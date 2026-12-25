@@ -71,3 +71,31 @@ assert(doc.includes('не построчно заверенный русский
 assert(doc.includes('не рецензировали'),'Independent expert review status must remain explicit');
 console.log('PASS: hadith context and 19-source comparative review matrix');
 console.log('NOT CERTIFIED: structural/test assertions do not independently attest Arabic or fiqh accuracy');
+
+// 25 Dec 2026: Quran.ai contextual review, both languages.
+// This protects the specific editorial changes; it is not an expert certification.
+const bilingualChecks=[
+ ['family-rights.html',['особой степени мужчин','https://quran.com/2:228/tafsirs/90','Любовь, милость и спокойствие']],
+ ['family-rights-tg.html',['мартабаи махсуси мардон','https://quran.com/2:228/tafsirs/90','Муҳаббат, раҳмат ва оромиш']],
+ ['family-mahr.html',['со стороны женщины или со стороны того','https://quran.com/2:237/tafsirs/91','https://quran.com/2:237/tafsirs/90','мнение об опекуне']],
+ ['family-mahr-tg.html',['аз ҷониби зан ё аз ҷониби касе','https://quran.com/2:237/tafsirs/91','https://quran.com/2:237/tafsirs/90','назари марбут ба валиро']],
+ ['family-nikah.html',['прочном завете между супругами','неправомерно забирать отданный махр']],
+ ['family-nikah-tg.html',['манъи бозпас гирифтани ноҳаққи маҳри додашуда','паймони устувори зану шавҳар']],
+ ['family-child-rights.html',['действие с фиником']],
+ ['family-child-rights-tg.html',['амале бо хурморо']],
+ ['family-prophetic-example.html',['вставал для неё']],
+ ['family-prophetic-example-tg.html',['барои адои он бармехост']],
+];
+for(const [file,phrases] of bilingualChecks){
+ const html=fs.readFileSync(file,'utf8');
+ for(const phrase of phrases)assert(html.includes(phrase),file+' missing '+phrase);
+}
+for(const file of fs.readdirSync('.').filter(p=>/^family-.*\.html$/.test(p)&&!p.endsWith('-tg.html'))){
+ const ru=fs.readFileSync(file,'utf8');
+ const tg=fs.readFileSync(file.replace('.html','-tg.html'),'utf8');
+ const urls=h=>[...h.matchAll(/href="(https?:\/\/[^"]+)"/g)].map(m=>m[1]);
+ const ids=h=>[...h.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(urls(tg),urls(ru),file+' RU/TG source URLs differ');
+ assert.deepEqual(ids(tg),ids(ru),file+' RU/TG anchors differ');
+}
+console.log('PASS: 5 bilingual source refinements and 12 family page pairs; no expert certification');
