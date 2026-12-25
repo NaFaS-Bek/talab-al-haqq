@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const db = require('../data/content.json');
+const db = require('./load-catalog.cjs').db;
 const cards = [...db.catalog.entries,...db.catalog_additions.entries];
 
 module.exports = async function checkStudy(page) {
@@ -42,7 +42,7 @@ async function checkLibrary(page) {
   await menu.click();
   const search=page.locator('#search');
   const results=page.locator('#screen [data-ayah]');
-  assert.equal(await results.count(),7);
+  assert.equal(await results.count(),12);
   assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource').filter(r=>/quran\/.+\.json/.test(r.name)).length),0);
   await page.selectOption('#q-topic','patience');
   assert.equal(await results.count(),1);
@@ -70,6 +70,7 @@ async function checkLibrary(page) {
     assert.equal(await page.locator('[data-current-ayah] .verse-translation').textContent(),segment.translationRu);
     assert.notEqual(await page.locator('[data-commentary] .bodycopy').textContent(),tg);
     await page.click('[data-neighbors] summary');
+    await page.waitForSelector('[data-adjacent] .arabic');
     assert.equal(await page.locator('[data-neighbors] .arabic').count(),['1:5','108:2','113:4','114:2'].includes(key)?2:1);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await page.click('[data-language="tg"]');
@@ -80,35 +81,92 @@ async function checkLibrary(page) {
     await page.click('[data-q-list]');
     assert.equal(await search.inputValue(),key);
   }
+  await search.fill('107:3');
+  await search.press('Enter');
+  await page.waitForSelector('[data-commentary="107:3"] a');
+  assert.equal(requests.length,3);
+  assert(requests[2].endsWith('batch3-a.json'));
+  await page.click('.q-topics [data-ayah="107:4"]');
+  await page.waitForSelector('[data-commentary="107:4"] a');
+  await page.waitForSelector('[data-adjacent] .arabic');
+  assert.equal(requests.length,4);
+  assert(requests[3].endsWith('batch3-b.json'));
+  assert.equal(await page.locator('[data-adjacent] .arabic').count(),2);
+  await page.click('[data-range] summary');
+  await page.waitForSelector('[data-range-body] .arabic');
+  assert.equal(await page.locator('[data-range-body] .arabic').count(),4);
+  await page.click('[data-range-start="1"]');
+  await page.waitForSelector('[data-range-body] .arabic');
+  assert.equal(await page.locator('[data-range-body] .arabic').count(),3);
+  await page.click('[data-q-list]');
+  for(const key of ['111:5','110:3','107:7','106:1','105:4']){
+    await search.fill(key);
+    await search.press('Enter');
+    await page.waitForSelector('[data-commentary] a');
+    const verse=allVerses.get(key);
+    for(const lang of ['tg','ru']){
+      if(lang==='ru') await page.click('[data-language="ru"]');
+      await page.waitForSelector('[data-commentary] a');
+      assert.equal(await page.locator('[data-current-ayah] .arabic').textContent(),verse.ar);
+      assert.equal(await page.locator('[data-current-ayah] .verse-translation').textContent(),verse[lang]);
+      assert.equal(await page.locator('[data-commentary] .bodycopy').textContent(),verse.note[lang]);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    }
+    await page.click('[data-language="tg"]');
+    await page.click('[data-q-list]');
+  }
   page.off('request',onRequest);
-  assert.equal(requests.length,2,'Each commentary chunk loads only once');
+  assert.equal(requests.length,4);
   await page.click('#nav [data-tab="dua"]');
 }
+
 const fs = require('node:fs');
-const {surahStudies,quranTopics}=require('node:vm').runInNewContext(
-  fs.readFileSync('data/quran/catalog.js','utf8')+';({surahStudies,quranTopics})');
-const chunks = new Map();
-const keys = new Set();
-for (const [id,study] of Object.entries(surahStudies)) {
-  const card=cards.find(c=>c.id===id);
-  assert.equal(card.segments[0].verseKey,study.first);
-  assert.equal(card.segments.length,study.count);
+const {surahStudies,quranTopics,quranCore}=require('node:vm').runInNewContext(
+  fs.readFileSync('data/quran/catalog.js','utf8')+'\n'+fs.readFileSync('data/quran/core.js','utf8')+';({surahStudies,quranTopics,quranCore})');
+const allVerses=new Map();
+const totals={1:7,103:3,105:5,106:4,107:7,108:3,109:6,110:3,111:5,112:4,113:5,114:6};
+const sha=s=>require('node:crypto').createHash('sha256').update(s).digest('hex');
+const official=[];
+for(const [n,count] of Object.entries(totals)){
+  const study=surahStudies['q_surah_'+n];
+  assert.equal(study.count,count);
+  assert.equal(study.first,n+':1');
   assert(study.topics.length && study.topics.every(t=>quranTopics[t]?.length===2));
-  assert.match(study.chunk,/^[a-z0-9-]+$/);
-  if(!chunks.has(study.chunk)) chunks.set(study.chunk,require('../data/quran/'+study.chunk+'.json'));
-  const notes=chunks.get(study.chunk);
   for(const lang of ['ru','tg']){
-    assert.equal(study.review[lang],study.count);
+    assert.equal(study.review[lang],count);
     for(const field of ['tafsir','context','lesson']) assert(study[lang][field]?.trim());
   }
-  assert.equal(study.review.tafsir,card.segments.filter(s=>notes[s.verseKey]?.ru && notes[s.verseKey].tg).length);
-  for(const {verseKey} of card.segments){
-    assert(!keys.has(verseKey));
-    keys.add(verseKey);
-    const note=notes[verseKey];
-    assert.equal(note.source,({'109:1':15,'114:2':15,'112:1':94,'1:1':94}[verseKey]||926));
-    assert(note.ru.trim() && note.tg.trim() && note.ru!==note.tg);
+  let next=1;
+  for(const {from,to,file} of study.ranges){
+    assert.equal(from,next);
+    assert(to>=from && to<=count);
+    assert.match(file,/^[a-z0-9-]+$/);
+    const data=require('../data/quran/'+file+'.json');
+    for(let i=from;i<=to;i++){
+      const key=n+':'+i;
+      assert(!allVerses.has(key));
+      assert.notEqual(!!quranCore[key],!!data.verses?.[key],key);
+      const verse=quranCore[key]||data.verses[key];
+      const note=verse.note||data[key];
+      assert(verse.ar.trim() && verse.ru.trim() && verse.tg.trim());
+      assert(note.ru.trim() && note.tg.trim() && note.ru!==note.tg);
+      assert.equal(note.source,({'106:1':15,'107:4':15,'109:1':15,'114:2':15,'112:1':94,'1:1':94}[key]||926));
+      allVerses.set(key,verse);
+      const prefix=i===1 && n!=='1' ? quranCore['1:1'].ar+' ' : '';
+      official.push(key+'|'+prefix+verse.ar);
+    }
+    next=to+1;
   }
+  assert.equal(next,count+1);
+  assert.equal(study.review.tafsir,count);
 }
-assert.equal(keys.size,34);
-assert.equal([...chunks.values()].reduce((n,c)=>n+Object.keys(c).length,0),keys.size);
+assert.equal(allVerses.size,58);
+assert.equal(Object.keys(surahStudies).length,12);
+// Exact 58 official export lines with their original leading basmalas, no Unicode normalization.
+assert.equal(sha(official.join('\n')),'c8dc60cac4c99fa37ab7f18f9be2587a51caefa9d25202af8a0340c2675ee3db');
+// Preserve all prior fields of the seven cards including identifiers, translations and source URLs.
+const stable=x=>JSON.stringify(x,(_,v)=>v && typeof v==='object'&&!Array.isArray(v)
+  ?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a<b?-1:1)):v);
+const {meanings}=require('./load-catalog.cjs');
+const legacy=cards.filter(x=>x.excerptKind==='full_surah').map(c=>[c,meanings[c.id]]);
+assert.equal(sha(stable(legacy)),'6606b10f78a44089338f5711ec2907d99868fbf69295e17f79c9902274716ef2');

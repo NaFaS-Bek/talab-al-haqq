@@ -3,7 +3,7 @@
 // A passing regression is NOT a specialist Quran recitation/translation certificate.
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const root=JSON.parse(fs.readFileSync('data/content.json','utf8'));
+const root=require('./load-catalog.cjs').db;
 const cards=[...(root.catalog?.entries||[]),...(root.catalog_additions?.entries||[])];
 const byId=new Map(cards.map(c=>[c.id,c]));
 const norm=x=>String(x??'').normalize('NFC').replace(/\s+/g,' ').trim();

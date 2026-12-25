@@ -1,0 +1,44 @@
+'use strict';
+const fs=require('node:fs');
+const vm=require('node:vm');
+const assert=require('node:assert/strict');
+
+// Exercise long pagination with metadata only. No synthetic scripture or commentary.
+const ctx=vm.createContext({
+  document:{addEventListener(){}}, clean:String, section:()=>'', isTajik:()=>false,
+  quranCore:{}, surahStudies:{}, quranTopics:{}, duaGroup:null
+});
+vm.runInContext(fs.readFileSync('quran.js','utf8'),ctx);
+const ranges=Array.from({length:15},(_,i)=>({from:20*i+1,to:Math.min(286,20*i+20),file:'test-'+i}));
+ctx.row={number:0,meta:{title:{ru:'Тест'},topics:[],count:286,first:'0:1',ranges,sources:[],ru:{}}};
+for(const v of [1,10,11,20,21,280,281,286]){
+  ctx.v=v;
+  const html=vm.runInContext('qSelection={index:0,verse:v};renderAyah(row,v)',ctx);
+  assert.equal((html.match(/<option /g)||[]).length,29);
+  assert.equal((html.match(/aria-current="true"/g)||[]).length,1);
+  assert(html.includes('data-ayah="0:'+v+'" aria-current="true"'));
+  assert((html.match(/data-ayah=/g)||[]).length<=12);
+  assert.equal(ctx.rangeFor(ctx.row,v).file,'test-'+Math.floor((v-1)/20));
+}
+assert.equal(ctx.rangeFor(ctx.row,287),undefined);
+
+module.exports=async function checkIndependence(browser){
+  const page=await browser.newPage({serviceWorkers:'block',viewport:{width:390,height:844}});
+  try {
+    await page.route('**/data/content.json',route=>route.abort());
+    await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
+    await page.click('#nav [data-tab="quran"]');
+    assert.equal(await page.locator('#screen [data-ayah]').count(),12);
+    for(const key of ['1:1','107:4','111:5']){
+      await page.fill('#search',key);
+      await page.press('#search','Enter');
+      await page.waitForSelector('[data-commentary] a');
+      assert.equal(await page.locator('[data-current-ayah]').getAttribute('data-current-ayah'),key);
+      await page.click('[data-range] summary');
+      await page.waitForSelector('[data-range-body] .arabic');
+      await page.click('[data-q-list]');
+    }
+    await page.click('[data-language="tg"]');
+    assert.equal(await page.locator('#screen h2').innerText(),'Омӯзиши Қуръон');
+  } finally { await page.close(); }
+};

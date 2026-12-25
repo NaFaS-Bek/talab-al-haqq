@@ -5,6 +5,7 @@ const assert=require('node:assert/strict');
 (async () => {
   const browser=await chromium.launch({headless:true});
   try {
+    await require('./quran-ranges.cjs')(browser);
     for (const width of [320, 390, 1280]) {
       const page=await browser.newPage({viewport:{width,height:840},serviceWorkers:'block'});
       const errors=[];

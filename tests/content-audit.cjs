@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs');
 const assert=require('node:assert/strict');
-const data=JSON.parse(fs.readFileSync('data/content.json','utf8'));
+const data=require('./load-catalog.cjs').db;
 const entries=[...data.catalog.entries,...data.catalog_additions.entries];
 const failures=[],warnings=[];
 const ids=new Set();

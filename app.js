@@ -40,8 +40,9 @@ const navIcons = {home:'home',quran:'quran',dua:'dua',names:'names',library:'lib
 document.querySelectorAll('.bottom button').forEach(b => b.querySelector('i').innerHTML = uiIcon(navIcons[b.dataset.tab]));
 const kindTitle = {dua:'Дуа и азкары',name:'Имя Аллаха',lib:'Исламские знания',history:'История ислама',caliph:'История халифов'};
 const isTajik = () => window.TalabI18n?.language() === 'tg';
+let cardMeanings = tajikDuaMeanings;
 function tajikMeaning(x) {
-  const t = Object.prototype.hasOwnProperty.call(tajikDuaMeanings,x.id) ? tajikDuaMeanings[x.id] : null;
+  const t = Object.prototype.hasOwnProperty.call(cardMeanings,x.id) ? cardMeanings[x.id] : null;
   if (!t || t.arabicText !== x.arabicText || JSON.stringify(t.sourceUrls) !== JSON.stringify((x.sourceRefs||[]).map(s=>s.url))) return null;
   if (t.segments && (!Array.isArray(x.segments) || Object.keys(t.segments).length !== x.segments.length || !x.segments.every(s=>t.segments[s.id]?.arabicText===s.arabicText))) return null;
   return t;
@@ -16135,6 +16136,7 @@ function duaCategoryEntries(id) {
   return collection ? collection.entryIds.map(key=>entries.find(x=>x.id===key)).filter(Boolean) : entries.filter(x=>(x.categoryIds||[]).includes(id));
 }
 function initData(d, c) {
+  cardMeanings = attachQuranTexts(d,tajikDuaMeanings,surahStudies,quranCore);
   db = d; caliphs = c;
   entries = [...new Map([...d.catalog.entries, ...d.catalog_additions.entries].map(x => [x.id, x])).values()];
   library = d.library.items; history = d.history.events; render();
@@ -16320,7 +16322,7 @@ function render() {
   if(tab==='quran') loadCommentary();
 }
 document.addEventListener('talab-language-change', () => {
-  if (db?.catalog?.entries) { render(); if (active) refreshDetail(); }
+  if (tab==='quran' || db?.catalog?.entries) { render(); if (active) refreshDetail(); }
 });
 
 function findRecord(key) {
@@ -17069,7 +17071,7 @@ document.addEventListener('keydown',e => {
 $('.sheet').addEventListener('scroll',() => { if(active) { reading[active.key]=$('.sheet').scrollTop;reading.last=active.key; } },{passive:true});
 window.addEventListener('pagehide',persistReading);
 new ResizeObserver(() => document.documentElement.style.setProperty('--nav-height',`${$('#nav').getBoundingClientRect().height}px`)).observe($('#nav'));
-Promise.all([fetch('data/content.json').then(r=>{if(!r.ok)throw Error(isTajik() ? 'Гирифтани муҳтаво муяссар нашуд' : 'Не удалось получить содержимое');return r.json();}),fetch('data/caliph_history.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,c])=>initData(d,c)).catch(err=>{$('#screen').innerHTML=`<p class="warning">${isTajik() ? 'Боргирии мавод муяссар нашуд. Сомонаи омодашударо тавассути веб-сервер кушоед.' : 'Не удалось загрузить материалы. Откройте подготовленный сайт через веб-сервер.'} ${clean(err.message)}</p>`;});
+Promise.all([fetch('data/content.json').then(r=>{if(!r.ok)throw Error(isTajik() ? 'Гирифтани муҳтаво муяссар нашуд' : 'Не удалось получить содержимое');return r.json();}),fetch('data/caliph_history.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,c])=>initData(d,c)).catch(err=>{if(tab==='quran') return; $('#screen').innerHTML=`<p class="warning">${isTajik() ? 'Боргирии мавод муяссар нашуд. Сомонаи омодашударо тавассути веб-сервер кушоед.' : 'Не удалось загрузить материалы. Откройте подготовленный сайт через веб-сервер.'} ${clean(err.message)}</p>`;});
 
 /* Same-origin static offline release; the storage keys above remain unchanged. */
 if('serviceWorker' in navigator && location.protocol!=='file:') {

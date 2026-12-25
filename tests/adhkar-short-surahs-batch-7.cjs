@@ -4,7 +4,7 @@
 // Verse counts and meanings checked at Quran.com; Dawud 5082 morning/evening rule at sunnah.com.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const data = JSON.parse(fs.readFileSync('data/content.json', 'utf8'));
+const data = require('./load-catalog.cjs').db;
 const cards = [...data.catalog.entries, ...data.catalog_additions.entries];
 const byId = new Map(cards.map(x=>[x.id,x]));
 const norm=s=>String(s||'').replace(/\s+/g,' ').trim();

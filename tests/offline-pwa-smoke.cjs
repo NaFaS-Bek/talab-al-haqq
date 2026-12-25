@@ -96,7 +96,7 @@ async function workerStatus(page){
   await page.reload({waitUntil:'domcontentloaded'});
   await page.locator('#screen .hero h1').waitFor();
   await page.locator('#nav [data-tab="quran"]').click();
-  for(const key of ['1:5','109:1']){
+  for(const key of ['1:5','109:1','107:3','107:4','111:5']){
     await page.locator('#search').fill(key);
     await page.locator('#search').press('Enter');
     await page.locator('[data-commentary] a').waitFor({timeout:5000});

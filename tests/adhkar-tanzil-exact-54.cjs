@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
 const fixture = JSON.parse(fs.readFileSync('tests/fixtures/tanzil-uthmani-1.1-quran-sample-54.json','utf8'));
-const data = JSON.parse(fs.readFileSync('data/content.json','utf8'));
+const data = require('./load-catalog.cjs').db;
 const entries = [...data.catalog.entries,...data.catalog_additions.entries];
 const quran = entries.filter(x => x.originKind === 'quran');
 const byId = new Map(quran.map(x => [x.id,x]));
