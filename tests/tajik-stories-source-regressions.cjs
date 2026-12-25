@@ -73,6 +73,15 @@ for(const stem of ['wudu-steps','salah-steps','arabic-reading-signs']){
  assert(g.includes('бозбинии мустақили'));
 }
 
+// Source-specific distinctions must survive in both languages.
+for(const suffix of ['','-tg']){
+ const wudu=fs.readFileSync('wudu-steps'+suffix+'.html','utf8');
+ const salah=fs.readFileSync('salah-steps'+suffix+'.html','utf8');
+ for(const school of ['hanafi','maliki','shafii','hanbali']) assert(wudu.includes('data-school="'+school+'"'),school+' distinction missing');
+ assert(wudu.includes('https://www.sistani.org/english/book/48/8295/'),'Sistani validity/precaution source missing');
+ assert(salah.includes('https://www.dar-alifta.org/en/fatwa/details/7895/what-is-the-ruling-on-making-qunut-during-the-morning-prayer'),'Fajr qunut comparison source missing');
+ assert(salah.includes('https://quran.com/2:144'),'Qibla source missing');
+}
 // Editorial meanings are bound to exact source text and source links.
 const catalog=JSON.parse(fs.readFileSync('data/content.json','utf8'));
 const duaRecords=[...catalog.catalog.entries,...catalog.catalog_additions.entries];
