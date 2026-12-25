@@ -101,6 +101,24 @@ async function workerStatus(page){
     assert.equal(await page.locator('html').getAttribute('lang'),name.endsWith('-tg.html')?'tg':'ru',
       'Offline page has wrong document language: '+name);
   }
+  // The service worker also resolves clean Workers URLs to the verified HTML bytes.
+  for(const [stem,anchor] of [['about',''],['stories','#story-abubakr'],['family-rights','#disagreements']]){
+    const suffix='?from=offline'+anchor;
+    for(const lang of ['tg','ru']){
+      const clean=stem+(lang==='tg'?'-tg':'');
+      const response=await page.goto(new URL(clean+suffix,base).href,{waitUntil:'domcontentloaded'});
+      assert.equal(response?.status(),200,'Offline clean URL: '+clean);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang,'Offline clean URL locale: '+clean);
+      assert((await page.title()).includes(lang==='tg'?'Талаб ал-Ҳаққ':'Талаб аль-Хакк'),'Offline clean URL title: '+clean);
+      const other=lang==='tg'?'ru':'tg';
+      const target=stem+(other==='tg'?'-tg':'')+'.html'+suffix;
+      await Promise.all([page.waitForURL(new URL(target,base).href,{waitUntil:'domcontentloaded',timeout:15000}),
+        page.locator('#talab-lang-switch [data-language="'+other+'"]').click()]);
+      assert.equal(await page.locator('html').getAttribute('lang'),other,'Offline clean URL locale switch: '+clean);
+    }
+  }
+  // Return to the original Russian locale before checking the saved application state.
+  await page.goto(new URL('about.html',base).href,{waitUntil:'domcontentloaded'});
   await page.goto(base,{waitUntil:'domcontentloaded'});
   await page.locator('#screen .hero h1').waitFor({state:'visible',timeout:18000});
   await page.waitForFunction(()=>document.querySelector('#offlineStatus')?.textContent==='Доступно офлайн');

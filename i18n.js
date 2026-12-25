@@ -115,25 +115,26 @@
     catch (_) { return 'ru'; }
   }
   const pairedLessons = ['five-pillars','pillar-shahada','pillar-salah','pillar-zakat','pillar-sawm','pillar-hajj','wudu-steps','salah-steps','arabic-reading-signs','family-rights','family-nikah','family-mahr','family-children','family-child-rights','family-parent-duties','family-custody','family-child-safety','family-teen-dialogue','family-filial-duties','family-prophetic-example','family-difficult-passages'];
+  // Static Workers can serve the same lesson at /lesson and /lesson.html.
+  // Resolve the page and its locale from either pathname, not stored preference.
+  function pageName() {
+    return location.pathname.split('/').pop().replace(/\.html$/, '');
+  }
   function pageKind() {
-    const name = location.pathname.split('/').pop();
-    if (name === 'about.html' || name === 'about-tg.html') return 'about';
-    if (name === 'stories.html' || name === 'stories-tg.html') return 'stories';
-    const stem = name.replace(/(?:-tg)?\.html$/, '');
-    if (pairedLessons.includes(stem)) return stem;
-    return 'other';
+    const stem = pageName().replace(/-tg$/, '');
+    return stem === 'about' || stem === 'stories' || pairedLessons.includes(stem) ? stem : 'other';
+  }
+  function currentLanguage() {
+    return pageKind() === 'other' ? language() : (pageName().endsWith('-tg') ? 'tg' : 'ru');
   }
   function setLanguage(lang) {
     if (!LOCALES.includes(lang)) return;
     try { localStorage.setItem(KEY, JSON.stringify(lang)); } catch (_) {}
-    if (pageKind() !== 'other') {
-      const destination = pageKind() === 'about'
-        ? (lang === 'tg' ? 'about-tg.html' : 'about.html')
-        : (lang === 'tg' ? pageKind()+'-tg.html' : pageKind()+'.html');
-      if (location.pathname.split('/').pop() !== destination) {
-        location.assign(destination + location.search + location.hash);
-        return;
-      }
+    const kind = pageKind();
+    if (kind !== 'other' && currentLanguage() !== lang) {
+      const destination = kind + (lang === 'tg' ? '-tg' : '') + '.html';
+      location.assign(destination + location.search + location.hash);
+      return;
     }
     renderSwitcher();
     document.dispatchEvent(new CustomEvent('talab-language-change', { detail: { lang } }));
@@ -142,9 +143,7 @@
   function renderSwitcher() {
     const slot = document.getElementById('talab-lang-switch');
     if (!slot) return;
-    const lang = pageKind() !== 'other'
-      ? (location.pathname.split('/').pop().endsWith('-tg.html') ? 'tg' : 'ru')
-      : language();
+    const lang = currentLanguage();
     slot.querySelectorAll('button[data-language]').forEach(btn => {
       const selected = btn.dataset.language === lang;
       btn.setAttribute('aria-pressed', String(selected));
@@ -192,9 +191,7 @@
     });
   }
   function apply() {
-    const lang = pageKind() !== 'other'
-      ? (location.pathname.endsWith('-tg.html') ? 'tg' : 'ru')
-      : language();
+    const lang = currentLanguage();
     document.documentElement.setAttribute('lang', lang);
     renderSwitcher();
     if (pageKind() !== 'other') return;
@@ -241,7 +238,7 @@
   document.head.appendChild(style);
   document.addEventListener('DOMContentLoaded', () => {
     if (pageKind() !== 'other') {
-      const pageLanguage = location.pathname.endsWith('-tg.html') ? 'tg' : 'ru';
+      const pageLanguage = currentLanguage();
       try { localStorage.setItem(KEY, JSON.stringify(pageLanguage)); } catch (_) {}
     }
     mountSwitcher();

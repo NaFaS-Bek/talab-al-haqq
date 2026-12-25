@@ -39,7 +39,9 @@ const pages=fs.readdirSync('.').filter(p=>p.endsWith('.html')).sort();
   for(const file of pages){
    const response=await page.goto(new URL(file,base).href,{waitUntil:'domcontentloaded',timeout:18000});
    assert.equal(response?.status(),200,'Unavailable offline curriculum: '+file);
-   assert((await page.title()).includes('Талаб аль-Хакк'),'Wrong cached page: '+file);
+   const lang=file.endsWith('-tg.html')?'tg':'ru';
+   assert((await page.title()).includes(lang==='tg'?'Талаб ал-Ҳаққ':'Талаб аль-Хакк'),'Wrong cached page: '+file);
+   if(file!=='index.html')assert.equal(await page.locator('html').getAttribute('lang'),lang,'Wrong cached locale: '+file);
   }
   await page.goto(base.href,{waitUntil:'domcontentloaded'});
   await page.locator('#screen .hero h1').waitFor({state:'visible',timeout:25000});
