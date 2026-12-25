@@ -17610,7 +17610,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:') {
       swSource=await response.text();
     } catch {
       if(!navigator.serviceWorker.controller) {
-        status.textContent='Офлайн-режим пока не проверен: не удалось получить файл сборки.';
+        status.textContent=(isTajik() ? "Реҷаи бе интернет ҳанӯз санҷида нашудааст: файли маҷмӯа дастрас нашуд." : "Офлайн-режим пока не проверен: не удалось получить файл сборки.");
         return;
       }
       // Offline navigation can be fully functional while sw.js cannot be
@@ -17619,7 +17619,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:') {
       channel.port1.onmessage=e=>{
         status.textContent=e.data.state==='ready'
           ? (isTajik() ? "Бе интернет дастрас аст" : "Доступно офлайн")
-          : 'Офлайн-копия не готова. Подключитесь к интернету для восстановления.';
+          : (isTajik() ? "Нусхаи офлайн омода нест. Барои барқарорсозӣ ба интернет пайваст шавед." : "Офлайн-копия не готова. Подключитесь к интернету для восстановления.");
         channel.port1.close();
       };
       navigator.serviceWorker.controller.postMessage({type:'NFS_PWA_STATUS'},[channel.port2]);
@@ -17648,15 +17648,15 @@ if('serviceWorker' in navigator && location.protocol!=='file:') {
       return;
     }
     if(swSource && /^const RELEASE\s*=\s*null;\s*$/m.test(swSource)) {
-      status.textContent='Онлайн-версия: офлайн-режим доступен только в подготовленной PWA-сборке.';
+      status.textContent=(isTajik() ? "Нусхаи онлайн: реҷаи бе интернет танҳо дар маҷмӯаи омодашудаи PWA дастрас аст." : "Онлайн-версия: офлайн-режим доступен только в подготовленной PWA-сборке.");
       return;
     }
     if(swSource && !/^const RELEASE\s*=\s*\{/m.test(swSource)) {
-      status.textContent='Офлайн-режим не подтверждён: манифест сборки отсутствует.';
+      status.textContent=(isTajik() ? "Реҷаи бе интернет тасдиқ нашудааст: манифести маҷмӯа мавҷуд нест." : "Офлайн-режим не подтверждён: манифест сборки отсутствует.");
       return;
     }
     const controlledAtLoad=!!navigator.serviceWorker.controller; let reloadRequested=false;
-  navigator.serviceWorker.addEventListener('message',e=>{const m=e.data||{};if(m.type==='NFS_PWA_PROGRESS')status.textContent=`Сохраняем для офлайн: ${m.completed} из ${m.total}`;if(m.type==='NFS_PWA_INSTALL_ERROR')status.textContent='Офлайн-загрузка не завершена. Освободите место и обновите страницу при подключении к интернету.';});
+  navigator.serviceWorker.addEventListener('message',e=>{const m=e.data||{};if(m.type==='NFS_PWA_PROGRESS')status.textContent=(isTajik() ? `Барои истифодаи бе интернет захира мешавад: ${m.completed} аз ${m.total}` : `Сохраняем для офлайн: ${m.completed} из ${m.total}`);if(m.type==='NFS_PWA_INSTALL_ERROR')status.textContent=(isTajik() ? "Боргирӣ барои истифодаи бе интернет анҷом наёфт. Ҷой холӣ кунед ва пас аз пайвастшавӣ ба интернет саҳифаро нав кунед." : "Офлайн-загрузка не завершена. Освободите место и обновите страницу при подключении к интернету.");});
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloadRequested||!controlledAtLoad){persistReading();location.reload();}});
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(async registration=>{
     const offer=()=>{if(registration.waiting)$('#updateBanner').hidden=false;};offer();
@@ -17665,7 +17665,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:') {
     $('#dismissUpdate').onclick=()=>{$('#updateBanner').hidden=true;};
     await navigator.serviceWorker.ready;
     const worker=navigator.serviceWorker.controller||registration.active;
-    if(worker){const channel=new MessageChannel();channel.port1.onmessage=e=>{status.textContent=e.data.state==='ready'?(isTajik() ? "Бе интернет дастрас аст" : "Доступно офлайн"):'Офлайн-копия не готова. Обновите страницу при подключении к интернету.';channel.port1.close();};worker.postMessage({type:'NFS_PWA_STATUS'},[channel.port2]);}
-  }).catch(()=>{status.textContent='Офлайн-копия пока недоступна. Откройте сайт по HTTPS и обновите страницу.';});
+    if(worker){const channel=new MessageChannel();channel.port1.onmessage=e=>{status.textContent=e.data.state==='ready'?(isTajik() ? "Бе интернет дастрас аст" : "Доступно офлайн"):(isTajik() ? "Нусхаи офлайн омода нест. Пас аз пайвастшавӣ ба интернет саҳифаро нав кунед." : "Офлайн-копия не готова. Обновите страницу при подключении к интернету.");channel.port1.close();};worker.postMessage({type:'NFS_PWA_STATUS'},[channel.port2]);}
+  }).catch(()=>{status.textContent=(isTajik() ? "Нусхаи офлайн ҳоло дастрас нест. Сомонаро тавассути HTTPS кушоед ва саҳифаро нав кунед." : "Офлайн-копия пока недоступна. Откройте сайт по HTTPS и обновите страницу.");});
   })().catch(()=>{status.textContent=(isTajik() ? "Санҷиши ҳолати реҷаи бе интернет муяссар нашуд." : "Не удалось проверить состояние офлайн-режима.");});
 }
