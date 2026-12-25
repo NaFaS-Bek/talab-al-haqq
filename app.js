@@ -16923,12 +16923,22 @@ function inlineSources(ids) {
 // Keep each biography's citations next to the relevant original section in both languages.
 function prophetSectionSources(refs, tg) {
   if (!Array.isArray(refs) || !refs.length) return '';
-  return '<details class="source-inline" data-prophet-section-sources><summary'+(tg?' lang="tg"':'')+'>'+(tg?'Сарчашмаҳои ин бахш':'Источники этого раздела')+'</summary>'+refs.map(sourceCard).join('')+'</details>';
+  return '<details class="source-inline" data-prophet-section-sources><summary'+(tg?' lang="tg"':'')+'>'+(tg?'Сарчашмаҳои ин бахш':'Источники этого раздела')+'</summary>'+refs.map(r=>sourceCard(prophetRangeSource(r))).join('')+'</details>';
+}
+// Render the complete explicitly cited range, never infer a verse range from prose.
+// Keep original catalog records and their translation snapshots unchanged.
+function prophetRangeSource(r) {
+  if (!r || r.kind!=='quran' || typeof r.reference!=='string' || typeof r.url!=='string' || !/^https:\/\/quran\.com\//.test(r.url)) return r;
+  const m=r.reference.match(/^Коран (\d{1,3}):(\d{1,3})[–-](\d{1,3})$/);
+  if (!m || +m[1]<1 || +m[1]>114 || +m[2]<1 || +m[3]<=+m[2] || +m[3]>286) return r;
+  return {...r,url:'https://quran.com/'+Number(m[1])+'/'+Number(m[2])+'-'+Number(m[3])};
 }
 function refsFor(x) {
   const direct = [...(x.sourceRefs || []),...(x.explanationSources || []),...(x.nameSource ? [x.nameSource] : []),...(x.sections || []).flatMap(s => s.sourceRefs || [])];
   const ids = [...(x.sourceIds || []),...(x.hasanStatusSourceIds || []),...(x.sections || []).flatMap(s => [...(s.sourceIds || []),...(s.views || []).flatMap(v => v.sourceIds || [])]),...(x.paragraphs || []).flatMap(p => p.sourceIds || [])];
-  return [...new Map([...direct,...ids.map(sourceById).filter(Boolean)].map(r => [JSON.stringify(r),r])).values()];
+  const refs=[...direct,...ids.map(sourceById).filter(Boolean)];
+  const displayed=x.kind==='prophet'?refs.map(prophetRangeSource):refs;
+  return [...new Map(displayed.map(r => [JSON.stringify(r),r])).values()];
 }
 function statusName(s) { if(isTajik()) return ({draft:'Омода шудааст; санҷиш анҷом наёфтааст',source_checked:'Бо сарчашмаҳои зикршуда муқоиса шудааст',reviewed:'Дар феҳрист ҳамчун санҷидашуда қайд шудааст',published:'Барои намоиш дар феҳристи аслӣ иҷозат дода шудааст'})[s] || s || 'Қайди алоҳида нест'; return ({draft:'Подготовлен; проверка не завершена',source_checked:'Сверен с указанными источниками',reviewed:'Отмечен как проверенный в каталоге',published:'Допущен к показу в исходном каталоге'})[s] || s || 'Нет отдельной отметки'; }
 // Hand-translated reading notes; bound to the exact Russian editorial note.

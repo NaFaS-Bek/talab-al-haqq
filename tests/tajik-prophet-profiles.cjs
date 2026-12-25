@@ -80,6 +80,12 @@ const sourceStart=app.indexOf('function prophetSectionSources('),sourceEnd=app.i
 assert(sourceStart>=0&&sourceEnd>sourceStart);
 vm.runInContext(app.slice(sourceStart,sourceEnd)+'\nthis.render=prophetSectionSources;',sourceCtx);
 assert.equal(sourceCtx.render([],true),'');
+let rangeCount=0;const rangeUrls=new Set();
+for(const p of prophets) for(const s of p.sections) for(const r of s.sourceRefs){
+ const m=r.kind==='quran'&&r.reference.match(/^Коран (\d+):(\d+)[–-](\d+)$/);
+ if(m){rangeCount++;rangeUrls.add('https://quran.com/'+m[1]+'/'+m[2]+'-'+m[3]);}
+}
+assert.equal(rangeCount,104);assert.equal(rangeUrls.size,61);
 for(const p of prophets){
   const t=ctx.resolve(p);assert(t.title.trim()&&t.summary.trim());
   for(const [i,s] of p.sections.entries()){
@@ -88,7 +94,11 @@ for(const p of prophets){
     for(const tg of [true,false]){
       const html=sourceCtx.render(s.sourceRefs,tg);
       assert(html.includes(tg?'Сарчашмаҳои ин бахш':'Источники этого раздела'));
-      assert.deepEqual([...html.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),s.sourceRefs.map(r=>r.url));
+      const expected=s.sourceRefs.map(r=>{
+        const m=r.kind==='quran'&&r.reference.match(/^Коран (\d+):(\d+)[–-](\d+)$/);
+        return m?'https://quran.com/'+m[1]+'/'+m[2]+'-'+m[3]:r.url;
+      });
+      assert.deepEqual([...html.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),expected);
     }
     for(const r of s.sourceRefs){assert(/^https:\/\/(quran\.com|sunnah\.com)\//.test(r.url));uniqueUrls.add(r.url);refCount++;}
     sectionCount++;
