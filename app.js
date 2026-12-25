@@ -16709,7 +16709,86 @@ const title = (x, kind) => kind === 'name' ? x.transliterationRu : kind === 'dua
 function tajikMeaningStatus() {
   return '<p class="attribution" lang="tg" data-tg-meaning-status="draft">Тарҷумаи таҳририи маъно ба тоҷикӣ; санҷиши мустақили забонӣ ва динӣ ҳанӯз анҷом наёфтааст. Матни аслӣ тағйир наёфтааст.</p>';
 }
+const studyTitle = () => isTajik() ? 'Омӯзиши Қуръон' : 'Изучение Корана';
+
+// The card owns the verses and translations. These notes refer to its first ayah.
+const surahStudies = {
+  q_surah_112: {
+    first: '112:1', count: 4,
+    sources: [94, 926],
+    ru: {
+      tafsir: 'Аль-Багави объясняет слово «ахад» как «единый».',
+      context: '«Аль-Джалалайн» связывает ниспослание с вопросом Пророку ﷺ о его Господе. У аль-Багави есть разные сообщения о том, кто задал вопрос.',
+      lesson: 'Как последний аят помогает понять, что значит «Единственный» в первом?'
+    },
+    tg: {
+      tafsir: 'Бағавӣ калимаи «аҳад»-ро ба маънои «ягона» шарҳ медиҳад.',
+      context: 'Дар «Ҷалолайн» нузули сураро ба саволе мепайванданд, ки аз Паёмбар ﷺ дар бораи Парвардигораш пурсиданд. Бағавӣ дар бораи он ки кӣ савол дод, ривоятҳои гуногун меорад.',
+      lesson: 'Ояти охир барои фаҳмидани маънои «Ягона» дар ояти аввал чӣ гуна кумак мекунад?'
+    }
+  },
+  q_surah_113: {
+    first: '113:1', count: 5,
+    sources: [926, 94, 90],
+    ru: {
+      tafsir: 'В «Аль-Джалалайн» слово «фаляк» объясняется как рассвет.',
+      context: 'Аль-Багави относит суру к мединскому периоду. Аль-Куртуби приводит оба мнения о времени ниспослания — мекканский и мединский периоды.',
+      lesson: 'К кому обращена просьба о защите в первом аяте? Проследите, как общая просьба во втором аяте уточняется в аятах 3–5.'
+    },
+    tg: {
+      tafsir: 'Дар «Ҷалолайн» калимаи «фалақ» ба маънои субҳидам шарҳ дода мешавад.',
+      context: 'Бағавӣ сураро ба давраи Мадина нисбат медиҳад. Қуртубӣ дар бораи замони нузули он ҳар ду назарро меорад — давраи Макка ва давраи Мадина.',
+      lesson: 'Дар ояти аввал аз кӣ паноҳ мехоҳанд? Бубинед, ки дар оятҳои 3–5 дархости умумии ояти дуюм чӣ гуна мушаххас мешавад.'
+    }
+  },
+  q_surah_114: {
+    first: '114:1', count: 6,
+    sources: [926, 94],
+    ru: {
+      tafsir: 'В «Аль-Джалалайн» слова «Господь людей» поясняются через два понятия — Творец людей и их Владыка.',
+      context: 'Аль-Багави относит суру к мединскому периоду. В комментарии к первому аяту он не указывает конкретного повода ниспослания.',
+      lesson: 'Как назван Тот, у Кого просят защиты в аятах 1–3? От чего просят защиты в аятах 4–6?'
+    },
+    tg: {
+      tafsir: 'Дар «Ҷалолайн» ибораи «Парвардигори мардум» бо ду мафҳум шарҳ дода мешавад — Офаридгор ва Соҳиби мардум.',
+      context: 'Бағавӣ сураро ба давраи Мадина нисбат медиҳад. Дар шарҳи ояти аввал ӯ сабаби мушаххаси нузулро зикр намекунад.',
+      lesson: 'Дар оятҳои 1–3 Зоте, ки аз Ӯ паноҳ мехоҳанд, бо кадом номҳо ёд мешавад? Дар оятҳои 4–6 аз чӣ паноҳ мехоҳанд?'
+    }
+  }
+};
+
+function studyFor(x) {
+  const study = surahStudies[x.id];
+  if (!study || x.excerptKind !== 'full_surah' || !tajikMeaning(x)) return null;
+  const number = study.first.split(':')[0];
+  return x.segments?.length === study.count &&
+    x.segments.every((s,i) => s.verseKey === number+':'+(i+1) && s.id === x.id+'_a'+(i+1)) ? study : null;
+}
+
+function studyPanel(x) {
+  const study = studyFor(x);
+  if (!study) return '';
+  const lang = isTajik() ? 'tg' : 'ru';
+  const tg = lang === 'tg';
+  const note = study[lang];
+  const authors = tg ? {94:'Бағавӣ',926:'Ҷалолайн',90:'Қуртубӣ'} : {94:'Аль-Багави',926:'Аль-Джалалайн',90:'Аль-Куртуби'};
+  const links = study.sources.map(id => `<a href="https://quran.com/${study.first}/tafsirs/${id}" target="_blank" rel="noopener noreferrer">${authors[id]} · ${study.first}</a>`).join(' · ');
+  return `<details class="source-inline" data-study lang="${lang}" ${duaGroup==='study'?'open':''}>
+    <summary>${studyTitle()} · ${study.first}–${study.count}</summary>
+    <h3 class="subheading">${tg?'Тафсир · нақли мухтасар':'Тафсир · краткий пересказ'} · ${study.first}</h3>
+    <p class="bodycopy">${clean(note.tafsir)}</p>
+    <h3 class="subheading">${tg?'Заминаи нузул':'Контекст ниспослания'}</h3>
+    <p class="bodycopy">${clean(note.context)}</p>
+    <p class="attribution">${tg?'Сарчашмаҳо ба арабӣ':'Источники на арабском'} · ${links}</p>
+    <h3 class="subheading">${tg?'Саволи таҳририя барои андеша':'Вопрос редакции для размышления'}</h3>
+    <p class="bodycopy">${clean(note.lesson)}</p>
+    <p class="attribution">${tg?'Тарҷумаи маъно ва шарҳҳо кори таҳририяанд. Санҷиши мустақили динӣ гузаронида нашудааст.':'Перевод смысла и пояснения подготовлены редакцией. Независимая богословская проверка не проводилась.'}</p>
+  </details>`;
+}
+
+
 function duaCategoryEntries(id) {
+  if(id==='study') return entries.filter(studyFor);
   if(id==='prophets') return entries.filter(x=>(x.categoryIds||[]).includes(id)||['q_7_23','q_27_19'].includes(x.id));
   // Curated morning/evening/daily collections include linked records from other categories.
   const collection = ['morning','evening','daily'].includes(id) && db.library?.collections?.find(c=>c.id===id);
@@ -16738,7 +16817,9 @@ function textSearch(x) {
   const t = tajikMeaning(x);
   const n = tajikName(x);
   const h=tajikCaliphProfile(x)||tajikLibraryProfile(x);
-  const words = [h?.title,h?.summary,...(h?.sections||[]).flatMap(s=>[s.title,s.text,s.uncertainty,...(s.views||[]).flatMap(v=>[v.title,v.text])]),n?.meaning,n?.explanation,t?.title,t?.meaning,x.titleRu,x.transliterationRu,x.translationRu,x.meaningRu,x.summaryRu,x.arabicText,x.arabicName,...(x.tagsRu || []),...(x.aliasesRu || []),...(x.searchTerms || []),...(x.sections || []).map(s => s.textRu)];
+  const study = studyFor(x);
+  const studyWords = study ? [studyTitle(), ...Object.values(study.ru), ...Object.values(study.tg), ...x.segments.map(s=>s.verseKey)] : [];
+  const words = [...studyWords,h?.title,h?.summary,...(h?.sections||[]).flatMap(s=>[s.title,s.text,s.uncertainty,...(s.views||[]).flatMap(v=>[v.title,v.text])]),n?.meaning,n?.explanation,t?.title,t?.meaning,x.titleRu,x.transliterationRu,x.translationRu,x.meaningRu,x.summaryRu,x.arabicText,x.arabicName,...(x.tagsRu || []),...(x.aliasesRu || []),...(x.searchTerms || []),...(x.sections || []).map(s => s.textRu)];
   return words.join(' ').toLocaleLowerCase('ru').includes(query.toLocaleLowerCase('ru'));
 }
 function item(x, kind, about = false) {
@@ -16755,9 +16836,9 @@ function home() {
   return `<section class="hero"><span class="eyebrow" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span><h1>Пусть каждый день начинается с доброго</h1><p>Дуа, утренние и вечерние азкары, имена Аллаха и исламские знания — в одном месте.</p><button data-tab="dua">Открыть молитвы →</button></section>${last ? section('Продолжить чтение') + item(last.data,last.kind) : ''}${section('Разделы')}<div class="grid"><button class="tile" data-tab="dua" data-filter="morning"><span class="emoji" aria-hidden="true">${uiIcon('sun')}</span><strong>Утренние азкары</strong><small>Начать день с поминания</small></button><button class="tile" data-tab="dua" data-filter="evening"><span class="emoji" aria-hidden="true">${uiIcon('moon')}</span><strong>Вечерние азкары</strong><small>Мольбы перед ночью</small></button><button class="tile" data-tab="dua"><span class="emoji" aria-hidden="true">${uiIcon('dua')}</span><strong>Дуа по ситуациям</strong><small>Обращения к Аллаху</small></button><button class="tile" data-tab="names"><span class="emoji" aria-hidden="true">${uiIcon('names')}</span><strong>99 имён Аллаха</strong><small>Значения и размышления</small></button><button class="tile" data-tab="library"><span class="emoji" aria-hidden="true">${uiIcon('library')}</span><strong>Исламские знания</strong><small>Вера, пророки, люди и события</small></button><button class="tile" data-tab="caliphs"><span class="emoji" aria-hidden="true">${uiIcon('library')}</span><strong>История халифов</strong><small>Биографии и источники</small></button><a class="tile tile-link" href="stories.html"><span class="emoji" aria-hidden="true">${uiIcon('library')}</span><strong>Поучительные истории</strong><small>Восемнадцать рассказов о семье, милосердии и мудрости</small></a><a class="tile tile-link" href="about.html"><span class="emoji" aria-hidden="true">${uiIcon('library')}</span><strong>О проекте</strong><small>Для кого сайт, источники и границы образовательных материалов</small></a><a class="tile tile-link" href="family-rights.html"><span class="emoji" aria-hidden="true">${uiIcon('heart')}</span><strong>Муж и жена: права и обязанности</strong><small>Коран, хадисы и жизненные примеры</small></a></div>${section('С чего начать')}<div class="quicklinks">${groupButton('Основы ислама','Вера, поклонение и повседневная практика','data-home-knowledge','basics')}${groupButton('Истории пророков','Биографии и уроки историй','data-home-knowledge','prophet')}${groupButton('Исторические события','Хронология исламской истории','data-home-knowledge','events')}</div>${section('Часто ищут','dua')}${entries.slice(0,3).map(x => item(x,'dua')).join('')}${footer()}`;
 }
 function dua() {
-  let cats = [{id:'morning',title:'Утренние азкары'},{id:'evening',title:'Вечерние азкары'},...db.catalog.categories,...db.catalog_additions.categories];
+  let cats = [{id:'study',title:studyTitle()},{id:'morning',title:'Утренние азкары'},{id:'evening',title:'Вечерние азкары'},...db.catalog.categories,...db.catalog_additions.categories];
   cats = [...new Map(cats.map(c => [c.id,c])).values()];
-  if (!duaGroup) return `${section('Дуа и азкары')}<p class="lead">Выберите тему. Материалы появятся только внутри выбранного раздела.</p>${search()}${query ? entries.filter(textSearch).map(x=>item(x,'dua')).join('') || empty() : cats.map(c => groupButton(c.id === 'surahs' ? 'Суры для чтения' : (c.titleRu || c.title),'Открыть материалы раздела','data-dua-group',c.id,duaCategoryEntries(c.id).length)).join('')}${footer()}`;
+  if (!duaGroup) return `${section('Дуа и азкары')}<p class="lead">Выберите тему. Материалы появятся только внутри выбранного раздела.</p>${search()}${query ? entries.filter(textSearch).map(x=>item(x,'dua')).join('') || empty() : cats.map(c => groupButton(c.id === 'surahs' ? 'Суры для чтения' : (c.titleRu || c.title),c.id==='study' ? (isTajik()?'Оятҳо, тафсир ва саволҳо':'Аяты, тафсир и вопросы') : 'Открыть материалы раздела','data-dua-group',c.id,duaCategoryEntries(c.id).length)).join('')}${footer()}`;
   const category = cats.find(c=>c.id===duaGroup);
   const a = duaCategoryEntries(duaGroup).filter(textSearch);
   return `${backButton('dua')}${section(duaGroup === 'surahs' ? 'Суры для чтения' : (category?.titleRu || category?.title || 'Дуа'))}${search()}<p class="lead">Материалов: ${a.length}</p>${a.map(x => item(x,'dua')).join('') || empty()}${footer()}`;
@@ -17503,6 +17584,7 @@ function details(r) {
     const t = localizedDua(x);
     const verses = verseReading(x);
     html += verses || arabic(x.arabicText);
+    if (verses) html += studyPanel(x);
     html += quranPauseComparison(x);
     if(x.transliterationRu) { const note = pronunciationExplanation(x); const quranReading = x.transliterationNoteRu ? null : linkedQuranReadingNote(x); html += `<details class="source-inline" open><summary>${t ? 'Транскрипсия (ба русӣ)' : 'Транскрипция'}</summary>${para('',x.transliterationRu)}${note ? `<p class="bodycopy" data-pronunciation-note><strong>Как читать:</strong> ${clean(note)}</p>` : ''}${quranReading ? `<p class="attribution" data-pronunciation-source><a href="${clean(quranReading.referenceUrl)}" target="_blank" rel="noopener noreferrer">${clean(quranReading.referenceLabel || 'Разбор слова: Quranic Arabic Corpus')}</a></p>` : ''}${quranReading?.pauseGuideUrl ? `<p class="attribution" data-pause-source><a href="${clean(quranReading.pauseGuideUrl)}" target="_blank" rel="noopener noreferrer">Общие правила остановки: About Tajweed</a></p>` : ''}</details>`; }
     if(t) {
@@ -17610,7 +17692,7 @@ function close() {
   if(previous) { active = null; show(previous.key,false,previous.scroll); return; }
   active = null; $('#modal').classList.add('hidden'); document.body.style.overflow = ''; lastFocus?.focus({preventScroll:true});
 }
-function refreshDetail() { if(!active) return; const y = $('.sheet').scrollTop; const expanded = $('#materialSource')?.open; $('#detail').innerHTML = details(active); if(expanded) $('#materialSource').open = true; $('.sheet').scrollTop = y; }
+function refreshDetail() { if(!active) return; const y = $('.sheet').scrollTop; const studyOpen = $('[data-study]')?.open; const expanded = $('#materialSource')?.open; $('#detail').innerHTML = details(active); if(expanded) $('#materialSource').open = true; if(studyOpen != null && $('[data-study]')) $('[data-study]').open = studyOpen; $('.sheet').scrollTop = y; }
 document.addEventListener('click',async e => {
   const b = e.target.closest('button,[data-close]'); if(!b) return;
   if(b.dataset.tab) { while(active) close(); if(b.dataset.tab === 'review') { toggleReview(); } else { reviewReturnState = null; setTab(b.dataset.tab); if(b.dataset.filter) { duaGroup=b.dataset.filter; render(); } } return; }

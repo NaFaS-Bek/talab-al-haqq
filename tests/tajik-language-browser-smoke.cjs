@@ -21,6 +21,7 @@ const assert=require('node:assert/strict');
       assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('nfs_lang'))),'tg');
       await page.locator('#nav [data-tab="dua"]').click();
       assert.equal(await page.locator('#screen h2').first().innerText(),'Дуоҳо ва зикрҳо');
+      await require('./quran-study.cjs')(page);
       await page.locator('[data-dua-group="morning"]').click();
       assert.equal(await page.locator('[data-open^="dua:"]').count(),7);
       await page.locator('[data-open="dua:q_surah_112"]').click();
