@@ -24,7 +24,11 @@ const assert = require('node:assert/strict');
       assert.match(await page.locator('#jafari').innerText(),/Протрите верхнюю поверхность стоп/);
       assert(await page.locator('section[aria-labelledby="basis"] a[href="https://quran.com/5:6"]').count()===1);
       assert(await page.locator('#sunni a[href="https://sunnah.com/bukhari:164"]').count()===1);
-      assert(await page.locator('#jafari a[href*="sistani.org"]').count()===1);
+      assert.equal(await page.locator('#jafari a[href="https://www.sistani.org/english/book/48/2154/"]').count(),1,'Jafari wudu source');
+      assert.equal(await page.locator('#jafari a[href="https://www.sistani.org/english/book/48/8295/"]').count(),1,'Jafari validity and precaution source');
+      for(const school of ['hanafi','maliki','shafii','hanbali']){
+        assert.equal(await page.locator('#sunni [data-school="'+school+'"] a[href^="https://"]').count(),1,school+' source');
+      }
       const feetFAQ=page.locator('#faq details').first();
       await feetFAQ.locator('summary').click();
       assert(await feetFAQ.evaluate(x=>x.open),'Wudu difference FAQ must open');
