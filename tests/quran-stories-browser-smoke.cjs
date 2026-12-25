@@ -75,7 +75,7 @@ const assert=require('node:assert/strict');
    assert.deepEqual(errors,[],'JS error on eighteen-story page');
    const tajikResponse=await page.goto('http://127.0.0.1:8765/stories-tg.html',{waitUntil:'networkidle'});
    assert.equal(tajikResponse?.status(),200);
-   assert.equal(await page.locator('article[data-story]').count(),18,'All Tajik stories preserved');
+   assert.equal(await page.locator('article.story[id^="story-"]').count(),18,'All Tajik stories preserved');
    assert.equal(await page.locator(audioControls).count(),0,'Tajik story audio controls must remain absent');
    assert.deepEqual(await page.evaluate(()=>window.__spokenChunks),[],'No automatic speech in Tajik stories');
    assert.equal(await report.count(),1);
