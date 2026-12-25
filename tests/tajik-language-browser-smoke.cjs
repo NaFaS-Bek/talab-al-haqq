@@ -164,11 +164,24 @@ const assert=require('node:assert/strict');
         assert.equal(await page.locator('#detail .counter').count(),0,id);
         await page.keyboard.press('Escape');
       }
-      for(const [id,warning] of [['name_083',/заиф/],['name_096',/шубҳа/]]){
+      assert.equal(await page.locator('[data-names-basis] a[href="https://quran.com/7/180"]').count(),1);
+      for(const [id,warning] of [['name_018',/шубҳа/],['name_083',/заиф/],['name_096',/шубҳа/]]){
         await page.locator('[data-open="name:'+id+'"]').click();
         assert.match(await page.locator('#detail [data-tg-name]').innerText(),warning,id);
+        assert.equal(await page.locator('#detail [data-name-basis-caution="'+id+'"]').count(),1,id);
+        assert.match(await page.locator('#detail [data-name-basis-caution]').innerText(),warning,id);
         await page.keyboard.press('Escape');
       }
+      await page.locator('#talab-lang-switch [data-language="ru"]').click();
+      for(const id of ['name_001','name_018','name_083','name_096']){
+        await page.locator('[data-open="name:'+id+'"]').click();
+        assert.equal(await page.locator('#detail [data-personal-dua]').count(),1,id);
+        assert.match(await page.locator('#detail [data-personal-dua]').innerText(),/не цитата из Корана или хадиса/);
+        assert.equal(await page.locator('#detail [data-name-basis-caution]').count(),id==='name_001'?0:1,id);
+        assert.equal(await page.locator('#detail .counter').count(),0,id);
+        await page.keyboard.press('Escape');
+      }
+      await page.locator('#talab-lang-switch [data-language="tg"]').click();
       await page.locator('#nav [data-tab="home"]').click();
       const aboutLink=page.locator('#screen a[href$="about-tg.html"]');
       assert.equal(await aboutLink.count(),1);

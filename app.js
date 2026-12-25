@@ -16766,7 +16766,8 @@ function empty() { return '<p class="empty">Подходящих материа�
 function names() {
   const c=db.names.collection;
   const intro=isTajik() ? '<p class="lead" lang="tg" data-tg-names-progress>Тарҷумаи таҳрирӣ: '+db.names.names.filter(tajikName).length+' аз '+db.names.names.length+' ном. Номи арабӣ ва транскрипсияи русӣ нигоҳ дошта мешаванд.</p><p class="reading-note" lang="tg">Ин рӯйхати мушаххаси Ибн Усаймин аз «Ал-қавоид ал-мусло» аст, на рӯйхати ягонаи мавриди иттифоқ. Ҳадиси <a href="https://sunnah.com/muslim:2677a" target="_blank" rel="noopener noreferrer">Муслим 2677a</a> аз 99 ном хабар медиҳад, аммо онҳоро як ба як номбар намекунад ва ҳамаи номҳоро бо ин адад маҳдуд намекунад. Нисбат ба Ал-Ҳафий ва Ал-Муҳсин худи муаллиф шубҳа изҳор кардааст; дар мавриди Ал-Ҷавод арзёбии ривоятҳо фарқ мекунад. Дуоҳо намунаҳои таълимии таҳрирӣ ҳастанд, на ҳадис. <a href="'+clean(c.url)+'" target="_blank" rel="noopener noreferrer">Рӯйхати муаллиф</a>.</p><details lang="ru"><summary>Описание перечня на русском</summary>'+para('',c.note)+'</details>' : '<p class="lead">Написание, значение и примеры личной мольбы.</p><p class="reading-note">'+clean(c.note)+' <a href="'+clean(c.url)+'" target="_blank" rel="noopener noreferrer">Перечень составителя</a>.</p>';
-  return section('99 имён Аллаха')+intro+search()+(db.names.names.filter(textSearch).map(x => item(x,'name')).join('') || empty())+footer();
+  const basis = '<p class="reading-note" data-names-basis="1">'+(isTajik()?'Қуръон ба дуо бо номҳои неки Аллоҳ даъват мекунад: ':'Коран призывает обращаться к Аллаху Его прекрасными именами: ')+'<a href="https://quran.com/7/180" target="_blank" rel="noopener noreferrer">7:180</a>. <a href="https://usul.ai/ar/t/the-fundamental-principles-on-the-names-and-attributes-of-allah/15" target="_blank" rel="noopener noreferrer">'+(isTajik()?'Идомаи рӯйхат ва қайдҳои худи муаллиф':'Продолжение списка и оговорки самого составителя')+'</a>.</p>';
+  return section('99 имён Аллаха')+intro+basis+search()+(db.names.names.filter(textSearch).map(x => item(x,'name')).join('') || empty())+footer();
 }
 function knowledge() {
   const groups = [
@@ -17528,13 +17529,21 @@ function details(r) {
   }
   if (kind === 'name') {
     const n=localizedName(x);
+    const tgName=isTajik();
+    const cautions={
+      name_018: ['Включение этого имени вызывает сомнение у самого составителя: Коран 19:47 содержит описание в определённом отношении. Личная мольба ниже — черновой пример, не установленная формула. Для практики можно обращаться к Аллаху именами с ясным основанием.','Худи муаллиф дар дохил кардани ин ном шубҳа дорад: дар Қуръон 19:47 сифат дар нисбати муайян омадааст. Дуои поён намунаи пешакист, на ибораи муқарраршуда. Барои амал метавон бо номҳои дорои асоси равшан ба Аллоҳ дуо кард.'],
+      name_083: ['Оценки разных передач не равнозначны. Тирмизи 2799 отмечен как слабый по Darussalam; другое сообщение признано достоверным аль-Альбани (Сахих аль-джами‘ 1744). Это не независимая оценка иснада.','Арзёбии ривоятҳои гуногун яксон нест. Тирмизӣ 2799 ба арзёбии Доруссалом заиф аст; ривояти дигарро Албонӣ саҳеҳ донистааст (Саҳеҳ ал-ҷомеъ 1744). Ин арзёбии мустақили иснод нест.'],
+      name_096: ['В выбранном перечне составитель оговорил сомнение в этом имени из-за передатчиков. Муслим 1955 не содержит слова «Мухсин». Личная мольба ниже — черновой пример, не установленная формула; для практики можно выбирать имена с ясным основанием.','Дар рӯйхати интихобшуда муаллиф ба сабаби ровиёни ҳадис дар ин ном шубҳа изҳор кардааст. Дар Муслим 1955 калимаи «Муҳсин» нест. Дуои поён намунаи пешакист, на ибораи муқарраршуда; барои амал метавон номҳои дорои асоси равшанро интихоб кард.']
+    };
+    const caution=Object.hasOwn(cautions,x.id)?cautions[x.id]:null;
+    if(caution) html += '<p class="reading-note" data-name-basis-caution="'+clean(x.id)+'" lang="'+(tgName?'tg':'ru')+'"><strong>'+(tgName?'Таваҷҷуҳ ба асос: ':'Важное уточнение об основании: ')+'</strong>'+clean(caution[tgName?1:0])+' '+(x.id==='name_083'?'<a href="https://sunnah.com/tirmidhi:2799" target="_blank" rel="noopener noreferrer">2799</a>':'<a href="https://usul.ai/ar/t/the-fundamental-principles-on-the-names-and-attributes-of-allah/15" target="_blank" rel="noopener noreferrer">'+(tgName?'Қайди муаллиф':'Оговорка составителя')+'</a>')+'</p>';
     if(n){
       html += arabic(x.arabic)+'<div lang="tg" data-tg-name="1">'+para('Маъно',n.meaning)+para('Шарҳ',n.explanation)+para('Асоси ном',n.basis)+'</div>';
       if(x.supplication) html += '<h3 class="subheading" lang="tg">Намунаи дуои шахсӣ</h3><p class="reading-note" lang="tg" data-personal-dua="1">Намунаи таълимии муаллифӣ; иқтибос аз Қуръон ё ҳадис нест. Шумораи муайяни такрор муқаррар нашудааст.</p>'+arabic(x.supplication.arabic)+para('Транскрипсия (ба русӣ)',x.supplication.transliterationRu)+'<div lang="tg" data-tg-name-dua="1">'+para('Тарҷумаи маънои дуо',n.dua)+'</div>';
       html += tajikMeaningStatus()+'<details lang="ru"><summary>Русские значения и пояснения</summary>'+para('Значение',x.meaningRu)+para('Пояснение',x.explanationRu)+para('Основание',x.nameSource?.basisNote)+para('Перевод смысла личной мольбы',x.supplication?.meaningRu)+'</details>';
     } else {
-      html += arabic(x.arabic) + para('Значение',x.meaningRu) + para('Пояснение',x.explanationRu);
-      if(x.supplication) html += `<h3 class="subheading">${clean(x.supplication.label || 'Пример личной мольбы')}</h3>` + arabic(x.supplication.arabic) + para('Транскрипция',x.supplication.transliterationRu) + para('Перевод смысла',x.supplication.meaningRu);
+      html += arabic(x.arabic) + para('Значение',x.meaningRu) + para('Пояснение',x.explanationRu) + para('Основание имени',x.nameSource?.basisNote);
+      if(x.supplication) html += `<h3 class="subheading">${clean(x.supplication.label || 'Пример личной мольбы')}</h3><p class="reading-note" lang="ru" data-personal-dua="1">Авторский учебный пример, не цитата из Корана или хадиса. Установленного числа повторений нет.</p>` + arabic(x.supplication.arabic) + para('Транскрипция',x.supplication.transliterationRu) + para('Перевод смысла',x.supplication.meaningRu);
       if(isTajik()) html += '<p class="attribution" lang="tg">Тарҷумаи тоҷикӣ ҳанӯз омода нест; матни русӣ нишон дода шудааст.</p>';
     }
   }

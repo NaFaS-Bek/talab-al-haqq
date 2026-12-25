@@ -125,6 +125,12 @@ assert.deepEqual(duaRecords.find(e=>e.id==='h_muslim_2202').repetitionRule.stage
 
 const nameMeanings=JSON.parse(fs.readFileSync('app.js','utf8').match(/const tajikNameMeanings = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
 assert.equal(catalog.names.names.length,99);
+assert.deepEqual(catalog.names.names.map(n=>n.number),Array.from({length:99},(_,i)=>i+1));
+assert.equal(new Set(catalog.names.names.map(n=>n.arabic)).size,99);
+assert.equal(catalog.names.names.filter(n=>n.nameSource.url.startsWith('https://quran.com/')).length,81);
+assert.equal(catalog.names.names.filter(n=>n.nameSource.url.startsWith('https://sunnah.com/')).length,16);
+assert.equal(catalog.names.names.filter(n=>n.supplication.kind==='personal' && n.supplication.source && n.supplication.arabic && n.supplication.transliterationRu && n.supplication.meaningRu).length,99);
+assert(catalog.names.names.every(n=>n.reviewStatus==='draft' && n.expertReview===null),'No expert review may be inferred');
 assert.deepEqual(Object.keys(nameMeanings),catalog.names.names.slice(0,99).map(n=>n.id));
 for(const [id,t] of Object.entries(nameMeanings)){
  const n=catalog.names.names.find(x=>x.id===id);
