@@ -49,6 +49,17 @@ for(const stem of ['five-pillars','pillar-shahada','pillar-salah','pillar-zakat'
  const m=JSON.parse(fs.readFileSync('sw.js','utf8').match(/^const RELEASE = (\{[^\r\n]+\});/m)[1]);
  assert(m.resources[stem+'-tg.html'],stem+' not in offline manifest');
 }
+// The editorial pass links each claim to its own primary source in both languages.
+for(const suffix of ['','-tg']){
+ const overview=fs.readFileSync('five-pillars'+suffix+'.html','utf8');
+ const salah=fs.readFileSync('pillar-salah'+suffix+'.html','utf8');
+ const hajj=fs.readFileSync('pillar-hajj'+suffix+'.html','utf8');
+ assert(overview.includes('https://quran.com/2:187'),'Fasting time source missing');
+ assert(overview.includes('https://sunnah.com/abudawud:1721'),'Once-in-life Hajj hadith missing');
+ assert(salah.includes('https://quran.com/2:144'),'Qibla source missing');
+ assert(hajj.includes('https://sunnah.com/abudawud:1721'),'Detailed Hajj source missing');
+}
+assert(fs.readFileSync('about-tg.html','utf8').includes('href="family-rights-tg.html"'),'Tajik about must lead to Tajik family section');
 console.log('PASS: five pillars overview and five lessons, Arabic and source parity');
 
 for(const stem of ['wudu-steps','salah-steps','arabic-reading-signs']){
