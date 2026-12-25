@@ -49,6 +49,17 @@ for(const stem of ['five-pillars','pillar-shahada','pillar-salah','pillar-zakat'
  const m=JSON.parse(fs.readFileSync('sw.js','utf8').match(/^const RELEASE = (\{[^\r\n]+\});/m)[1]);
  assert(m.resources[stem+'-tg.html'],stem+' not in offline manifest');
 }
+// The editorial pass links each claim to its own primary source in both languages.
+for(const suffix of ['','-tg']){
+ const overview=fs.readFileSync('five-pillars'+suffix+'.html','utf8');
+ const salah=fs.readFileSync('pillar-salah'+suffix+'.html','utf8');
+ const hajj=fs.readFileSync('pillar-hajj'+suffix+'.html','utf8');
+ assert(overview.includes('https://quran.com/2:187'),'Fasting time source missing');
+ assert(overview.includes('https://sunnah.com/abudawud:1721'),'Once-in-life Hajj hadith missing');
+ assert(salah.includes('https://quran.com/2:144'),'Qibla source missing');
+ assert(hajj.includes('https://sunnah.com/abudawud:1721'),'Detailed Hajj source missing');
+}
+assert(fs.readFileSync('about-tg.html','utf8').includes('href="family-rights-tg.html"'),'Tajik about must lead to Tajik family section');
 console.log('PASS: five pillars overview and five lessons, Arabic and source parity');
 
 for(const stem of ['wudu-steps','salah-steps','arabic-reading-signs']){
@@ -62,6 +73,15 @@ for(const stem of ['wudu-steps','salah-steps','arabic-reading-signs']){
  assert(g.includes('бозбинии мустақили'));
 }
 
+// Source-specific distinctions must survive in both languages.
+for(const suffix of ['','-tg']){
+ const wudu=fs.readFileSync('wudu-steps'+suffix+'.html','utf8');
+ const salah=fs.readFileSync('salah-steps'+suffix+'.html','utf8');
+ for(const school of ['hanafi','maliki','shafii','hanbali']) assert(wudu.includes('data-school="'+school+'"'),school+' distinction missing');
+ assert(wudu.includes('https://www.sistani.org/english/book/48/8295/'),'Sistani validity/precaution source missing');
+ assert(salah.includes('https://www.dar-alifta.org/en/fatwa/details/7895/what-is-the-ruling-on-making-qunut-during-the-morning-prayer'),'Fajr qunut comparison source missing');
+ assert(salah.includes('https://quran.com/2:144'),'Qibla source missing');
+}
 // Editorial meanings are bound to exact source text and source links.
 const catalog=JSON.parse(fs.readFileSync('data/content.json','utf8'));
 const duaRecords=[...catalog.catalog.entries,...catalog.catalog_additions.entries];
@@ -81,6 +101,19 @@ for(const [id,m] of Object.entries(meanings)){
   for(const s of e.segments) assert.equal(m.segments[s.id].arabicText,s.arabicText);
  }
 }
+assert.equal(duaRecords.reduce((n,x)=>n+x.segments.length,0),91);
+for(const e of duaRecords){
+ assert.equal(e.segments.map(s=>s.arabicText).join(' '),e.arabicText,e.id+': exact concatenation of segments');
+ assert(e.translationRu && e.transliterationRu && e.segments.every(s=>s.translationRu && s.transliterationRu),e.id+': RU reader fields');
+ assert(e.sourceRefs.length && e.sourceRefs.every(s=>/^https:\/\//.test(s.url)),e.id+': source URL metadata');
+}
+const repeatExpected={h_muslim_2202:[3,7],h_muslim_2727a:[34,33,33],h_muslim_2692:[100],h_abudawud_5088:[3],q_surah_112:[3],q_surah_113:[3],q_surah_114:[3]};
+assert.deepEqual(Object.keys(repeatExpected).sort(),duaRecords.filter(x=>x.repetitionRule).map(x=>x.id).sort());
+for(const [id,counts] of Object.entries(repeatExpected)){
+ const e=duaRecords.find(x=>x.id===id);
+ assert.deepEqual(e.repetitionRule.stages.map(s=>s.count),counts,id+': source-linked repetition counts');
+ for(const s of e.repetitionRule.stages) assert(e.sourceRefs.some(r=>r.url===s.sourceUrl),id+': repetition source must be in record');
+}
 console.log('PASS: all 43 Tajik meanings, exact Arabic and source guards');
 
 assert.equal(dailyIds.length,18);
@@ -92,6 +125,12 @@ assert.deepEqual(duaRecords.find(e=>e.id==='h_muslim_2202').repetitionRule.stage
 
 const nameMeanings=JSON.parse(fs.readFileSync('app.js','utf8').match(/const tajikNameMeanings = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
 assert.equal(catalog.names.names.length,99);
+assert.deepEqual(catalog.names.names.map(n=>n.number),Array.from({length:99},(_,i)=>i+1));
+assert.equal(new Set(catalog.names.names.map(n=>n.arabic)).size,99);
+assert.equal(catalog.names.names.filter(n=>n.nameSource.url.startsWith('https://quran.com/')).length,81);
+assert.equal(catalog.names.names.filter(n=>n.nameSource.url.startsWith('https://sunnah.com/')).length,16);
+assert.equal(catalog.names.names.filter(n=>n.supplication.kind==='personal' && n.supplication.source && n.supplication.arabic && n.supplication.transliterationRu && n.supplication.meaningRu).length,99);
+assert(catalog.names.names.every(n=>n.reviewStatus==='draft' && n.expertReview===null),'No expert review may be inferred');
 assert.deepEqual(Object.keys(nameMeanings),catalog.names.names.slice(0,99).map(n=>n.id));
 for(const [id,t] of Object.entries(nameMeanings)){
  const n=catalog.names.names.find(x=>x.id===id);
