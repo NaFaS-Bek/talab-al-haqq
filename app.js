@@ -17594,7 +17594,7 @@ document.addEventListener('keydown',e => {
 $('.sheet').addEventListener('scroll',() => { if(active) { reading[active.key]=$('.sheet').scrollTop;reading.last=active.key; } },{passive:true});
 window.addEventListener('pagehide',persistReading);
 new ResizeObserver(() => document.documentElement.style.setProperty('--nav-height',`${$('#nav').getBoundingClientRect().height}px`)).observe($('#nav'));
-Promise.all([fetch('data/content.json').then(r=>{if(!r.ok)throw Error('Не удалось получить содержимое');return r.json();}),fetch('data/caliph_history.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,c])=>initData(d,c)).catch(err=>{$('#screen').innerHTML=`<p class="warning">Не удалось загрузить материалы. Откройте подготовленный сайт через веб-сервер. ${clean(err.message)}</p>`;});
+Promise.all([fetch('data/content.json').then(r=>{if(!r.ok)throw Error(isTajik() ? 'Гирифтани муҳтаво муяссар нашуд' : 'Не удалось получить содержимое');return r.json();}),fetch('data/caliph_history.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,c])=>initData(d,c)).catch(err=>{$('#screen').innerHTML=`<p class="warning">${isTajik() ? 'Боргирии мавод муяссар нашуд. Сомонаи омодашударо тавассути веб-сервер кушоед.' : 'Не удалось загрузить материалы. Откройте подготовленный сайт через веб-сервер.'} ${clean(err.message)}</p>`;});
 
 /* Same-origin static offline release; the storage keys above remain unchanged. */
 if('serviceWorker' in navigator && location.protocol!=='file:') {
