@@ -85,7 +85,7 @@ for(const suffix of ['','-tg']){
 // Editorial meanings are bound to exact source text and source links.
 const catalog=JSON.parse(fs.readFileSync('data/content.json','utf8'));
 const duaRecords=[...catalog.catalog.entries,...catalog.catalog_additions.entries];
-const meanings=JSON.parse(fs.readFileSync('app.js','utf8').match(/const tajikDuaMeanings = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
+const meanings=JSON.parse(fs.readFileSync('data/dua-tg.js','utf8').match(/const tajikDuaMeanings = Object\.freeze\((\{[\s\S]*?\})\);/)[1]);
 const dailyIds=[...new Set(catalog.library.collections.filter(c=>['morning','evening','daily'].includes(c.id)).flatMap(c=>c.entryIds))].sort();
 const prophetIds=duaRecords.filter(x=>x.categoryIds.includes('prophets')||['q_7_23','q_27_19'].includes(x.id)).map(x=>x.id);
 assert.equal(prophetIds.length,13);

@@ -19,10 +19,10 @@ SW_LINE = re.compile(rb"(?m)^const RELEASE = (?:null|\{[^\r\n]+\});(?=\r?$)")
 REQUIRED = [
     "index.html", "app.js", "i18n.js", "style.css", "pillars-common.css",
     "manifest.webmanifest", "icon.svg",
-    "data/content.json", "data/caliph_history.json",
+    "quran.js", "data/dua-tg.js", "data/content.json", "data/caliph_history.json",
     "TANZIL-LICENSE.txt",
 ]
-ASSET_DIRS = ("fonts", "icons")
+ASSET_DIRS = ("fonts", "icons", "data/quran")
 MAX_ASSET_COUNT = 120
 
 

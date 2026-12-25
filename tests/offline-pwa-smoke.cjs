@@ -93,6 +93,17 @@ async function workerStatus(page){
   assert(baseline.reading?.includes('last'),'Reading progress must be saved');
 
   await context.setOffline(true);
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('#screen .hero h1').waitFor();
+  await page.locator('#nav [data-tab="quran"]').click();
+  for(const key of ['1:5','109:1']){
+    await page.locator('#search').fill(key);
+    await page.locator('#search').press('Enter');
+    await page.locator('[data-commentary] a').waitFor({timeout:5000});
+    assert.equal(await page.locator('[data-commentary]').getAttribute('data-commentary'),key);
+    await page.locator('[data-q-list]').click();
+  }
+
   for(const name of files){
     const response=await page.goto(new URL(name,base).href,{waitUntil:'domcontentloaded',timeout:15000});
     assert.equal(response?.status(),200,'Cached offline navigation failed: '+name);

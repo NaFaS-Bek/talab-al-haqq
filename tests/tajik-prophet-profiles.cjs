@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
-const app=fs.readFileSync('app.js','utf8'),db=JSON.parse(fs.readFileSync('data/content.json','utf8'));
+const app=fs.readFileSync('data/dua-tg.js','utf8')+fs.readFileSync('app.js','utf8'),db=JSON.parse(fs.readFileSync('data/content.json','utf8'));
 const start=app.indexOf('const tajikLibraryProfiles = '),end=app.indexOf('const title = (x, kind)',start);
 assert(start>=0&&end>start);
 const ctx=vm.createContext({isTajik:()=>true});
