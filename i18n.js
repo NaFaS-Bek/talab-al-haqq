@@ -190,11 +190,67 @@
       }
     });
   }
+  // Only permanent interface chrome: do not walk lesson or source text.
+  const chromeTranslations = Object.freeze({
+    "Talab al-Haqq · Поиск истины": "Talab al-Haqq · Ҷустуҷӯи ҳақиқат",
+    "Талаб аль-Хакк — главная": "Талаб ал-Ҳаққ — саҳифаи асосӣ",
+    "Источники и проверка": "Сарчашмаҳо ва санҷиш",
+    "Открыть «Источники и проверка»": "Кушодани «Сарчашмаҳо ва санҷиш»",
+    "Закрыть «Источники и проверка»": "Пӯшидани «Сарчашмаҳо ва санҷиш»",
+    "Сменить тему": "Иваз кардани мавзӯи ранг",
+    "Доступно обновление": "Навсозӣ дастрас аст",
+    "Обновить": "Навсозӣ кардан",
+    "Отложить обновление": "Ба таъхир гузоштани навсозӣ",
+    "Основная навигация": "Паймоиши асосӣ",
+    "Материал": "Мавод",
+    "Закрыть": "Пӯшидан",
+    "Сообщить об ошибке": "Хабар додан дар бораи хато",
+    "Не удалось сохранить изменения: проверьте свободное место и доступ к хранилищу браузера.": "Сабти тағйирот муяссар нашуд: ҷойи холӣ ва дастрасӣ ба захираи браузерро санҷед.",
+    "Офлайн-режим пока не проверен: не удалось получить файл сборки.": "Реҷаи бе интернет ҳанӯз санҷида нашудааст: файли маҷмӯа дастрас нашуд.",
+    "Доступно офлайн": "Бе интернет дастрас аст",
+    "Офлайн-копия не готова. Подключитесь к интернету для восстановления.": "Нусхаи офлайн омода нест. Барои барқарорсозӣ ба интернет пайваст шавед.",
+    "Офлайн-копия сохранена. Проверить обновления пока не удалось.": "Нусхаи офлайн захира шудааст. Санҷиши навсозиҳо ҳоло муяссар нашуд.",
+    "Онлайн-версия: офлайн-режим доступен только в подготовленной PWA-сборке.": "Нусхаи онлайн: реҷаи бе интернет танҳо дар маҷмӯаи омодашудаи PWA дастрас аст.",
+    "Офлайн-режим не подтверждён: манифест сборки отсутствует.": "Реҷаи бе интернет тасдиқ нашудааст: манифести маҷмӯа мавҷуд нест.",
+    "Офлайн-загрузка не завершена. Освободите место и обновите страницу при подключении к интернету.": "Боргирӣ барои истифодаи бе интернет анҷом наёфт. Ҷой холӣ кунед ва пас аз пайвастшавӣ ба интернет саҳифаро нав кунед.",
+    "Офлайн-копия не готова. Обновите страницу при подключении к интернету.": "Нусхаи офлайн омода нест. Пас аз пайвастшавӣ ба интернет саҳифаро нав кунед.",
+    "Офлайн-копия пока недоступна. Откройте сайт по HTTPS и обновите страницу.": "Нусхаи офлайн ҳоло дастрас нест. Сомонаро тавассути HTTPS кушоед ва саҳифаро нав кунед.",
+    "Не удалось проверить состояние офлайн-режима.": "Санҷиши ҳолати реҷаи бе интернет муяссар нашуд."
+  });
+  const chromeReverse = Object.fromEntries(Object.entries(chromeTranslations).map(([ru,tg])=>[tg,ru]));
+  function chromeText(value, lang) {
+    const key = value.trim();
+    const table = lang === 'tg' ? chromeTranslations : chromeReverse;
+    if (Object.prototype.hasOwnProperty.call(table,key)) return value.replace(key,table[key]);
+    const progress = lang === 'tg'
+      ? key.match(/^Сохраняем для офлайн: (\d+) из (\d+)$/)
+      : key.match(/^Барои истифодаи бе интернет захира мешавад: (\d+) аз (\d+)$/);
+    if (!progress) return value;
+    return value.replace(key,lang === 'tg'
+      ? 'Барои истифодаи бе интернет захира мешавад: '+progress[1]+' аз '+progress[2]
+      : 'Сохраняем для офлайн: '+progress[1]+' из '+progress[2]);
+  }
+  function localizeChrome(lang) {
+    for (const el of document.querySelectorAll('.brand small, #updateBanner > span, #reloadUpdate, .report-error > span:last-child, #storageMessage, #offlineStatus')) {
+      const next = chromeText(el.textContent,lang);
+      if (next !== el.textContent) el.textContent = next;
+    }
+    for (const el of document.querySelectorAll('.brand, #reviewBtn, #themeBtn, #dismissUpdate, #nav, #modal, #modal .close, .report-error')) {
+      for (const attr of ['aria-label','title']) {
+        const value = el.getAttribute(attr);
+        if (value !== null) {
+          const next = chromeText(value,lang);
+          if (next !== value) el.setAttribute(attr,next);
+        }
+      }
+    }
+  }
   function apply() {
     const lang = currentLanguage();
     document.documentElement.setAttribute('lang', lang);
     renderSwitcher();
     if (pageKind() !== 'other') return;
+    localizeChrome(lang);
     const screen = document.getElementById('screen');
     let msg = document.getElementById('talab-translation-notice');
     if (lang === 'tg') {

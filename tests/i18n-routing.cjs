@@ -13,7 +13,14 @@ function load(path,initial){
   const buttons=['ru','tg'].map(lang=>({dataset:{language:lang},pressed:null,
     setAttribute(k,v){if(k==='aria-pressed')this.pressed=v},classList:{toggle(){}}}));
   const slot={querySelectorAll(){return buttons}};
+  const chromeNode=(value,attributes={})=>({textContent:value,
+    getAttribute(k){return attributes[k]??null},setAttribute(k,v){attributes[k]=v}});
+  const report=chromeNode('Сообщить об ошибке',{'aria-label':'Сообщить об ошибке',title:'Сообщить об ошибке'});
+  const offline=chromeNode('Сохраняем для офлайн: 5 из 62');
+  const review=chromeNode('',{'aria-label':'Открыть «Источники и проверка»'});
+  const modal=chromeNode('',{'aria-label':'Материал'});
   const document={
+    querySelectorAll(selector){return selector.startsWith('.brand small')?[report,offline]:[report,review,modal]},
     getElementById(id){return id==='talab-lang-switch'?slot:null},
     createElement(){return {}},head:{appendChild(){}},
     documentElement:{setAttribute(k,v){attrs[k]=v}},
@@ -24,7 +31,7 @@ function load(path,initial){
   const window={};
   vm.runInNewContext(code,{document,location,localStorage,window,CustomEvent:class{}},{filename:'i18n.js'});
   events.DOMContentLoaded();
-  return {assigned,attrs,buttons,storage,api:window.TalabI18n};
+  return {assigned,attrs,buttons,storage,report,offline,review,modal,api:window.TalabI18n};
 }
 let checked=0;
 for(const stem of pairs){
@@ -51,6 +58,20 @@ for(const stem of pairs){
 for(const path of ['/','/index.html','/preview/','/preview/index.html']){
   const v=load(path,'tg');
   assert.equal(v.attrs.lang,'tg',path+': home inherits preference');
+  assert.equal(v.report.textContent,'Хабар додан дар бораи хато');
+  assert.equal(v.report.getAttribute('title'),'Хабар додан дар бораи хато');
+  assert.equal(v.offline.textContent,'Барои истифодаи бе интернет захира мешавад: 5 аз 62');
+  assert.equal(v.review.getAttribute('aria-label'),'Кушодани «Сарчашмаҳо ва санҷиш»');
+  assert.equal(v.modal.getAttribute('aria-label'),'Мавод');
+  v.api.setLanguage('ru');
+  assert.equal(v.report.textContent,'Сообщить об ошибке');
+  assert.equal(v.report.getAttribute('aria-label'),'Сообщить об ошибке');
+  assert.equal(v.offline.textContent,'Сохраняем для офлайн: 5 из 62');
+  assert.equal(v.review.getAttribute('aria-label'),'Открыть «Источники и проверка»');
+  assert.equal(v.modal.getAttribute('aria-label'),'Материал');
+  v.review.setAttribute('aria-label','Закрыть «Источники и проверка»');
+  v.api.setLanguage('tg');
+  assert.equal(v.review.getAttribute('aria-label'),'Пӯшидани «Сарчашмаҳо ва санҷиш»');
   v.api.setLanguage('ru');
   assert.equal(v.attrs.lang,'ru',path+': home locale changes in place');
   assert.deepEqual(v.assigned,[],path+': no navigation from home');
