@@ -8,7 +8,7 @@ const code=fs.readFileSync('i18n.js','utf8');
 const pairs=fs.readdirSync('.').filter(p=>p.endsWith('-tg.html')).sort()
   .map(p=>p.slice(0,-8));
 assert(pairs.length>=23,'The translated static page inventory must not shrink');
-function load(path,initial){
+function load(path,initial,withScreen=false){
   const assigned=[],attrs={},events={},storage=new Map([['nfs_lang',JSON.stringify(initial)]]);
   const buttons=['ru','tg'].map(lang=>({dataset:{language:lang},pressed:null,
     setAttribute(k,v){if(k==='aria-pressed')this.pressed=v},classList:{toggle(){}}}));
@@ -20,10 +20,14 @@ function load(path,initial){
   const review=chromeNode('',{'aria-label':'Открыть «Источники и проверка»'});
   const modal=chromeNode('',{'aria-label':'Материал'});
   const mounted=[];
+  const nodes=[{nodeValue:'Материалов: 14',parentElement:{closest:()=>false}},{nodeValue:'← Назад к разделам',parentElement:{closest:()=>false}},{nodeValue:'Главная',parentElement:{closest:s=>s.includes('[lang="ru"]')}},{nodeValue:'بسم الله',parentElement:{closest:()=>true}}];
+  const count=Object.assign(chromeNode('',{'aria-label':'Материалов: 14'}),{closest:()=>false});
+  const screen={querySelectorAll:s=>s==='[placeholder],[aria-label]'?[count]:[],prepend(el){mounted.push(el)}};
   const document={
     body:{appendChild(el){mounted.push(el)},classList:{add(){}}},
     querySelectorAll(selector){return selector.startsWith('.brand small')?[report,offline]:[report,review,modal]},
-    getElementById(id){return id==='talab-lang-switch'?slot:mounted.find(el=>el.id===id)||null},
+    getElementById(id){return id==='talab-lang-switch'?slot:id==='screen'&&withScreen?screen:mounted.find(el=>el.id===id)||null},
+    createTreeWalker(){let i=0;return {nextNode(){this.currentNode=nodes[i++];return !!this.currentNode}}},
     createElement(){return chromeNode('')},head:{appendChild(){}},
     documentElement:{setAttribute(k,v){attrs[k]=v}},
     addEventListener(k,f){events[k]=f},dispatchEvent(){},
@@ -31,9 +35,9 @@ function load(path,initial){
   const location={pathname:path,search:'?from=lesson',hash:'#anchor',assign(url){assigned.push(url)}};
   const localStorage={getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)};
   const window={};
-  vm.runInNewContext(code,{document,location,localStorage,window,CustomEvent:class{}},{filename:'i18n.js'});
+  vm.runInNewContext(code,{document,location,localStorage,window,NodeFilter:{SHOW_TEXT:4},CustomEvent:class{}},{filename:'i18n.js'});
   events.DOMContentLoaded();
-  return {assigned,attrs,buttons,storage,report,offline,review,modal,mounted,api:window.TalabI18n};
+  return {assigned,attrs,buttons,storage,report,offline,review,modal,mounted,nodes,count,api:window.TalabI18n};
 }
 let checked=0;
 for(const stem of pairs){
@@ -83,4 +87,10 @@ for(const path of ['/','/index.html','/preview/','/preview/index.html']){
   assert.equal(v.attrs.lang,'ru',path+': home locale changes in place');
   assert.deepEqual(v.assigned,[],path+': no navigation from home');
 }
+const catalog=load('/','tg',true);
+assert.equal(catalog.nodes[0].nodeValue,'Шумораи мавод: 14');
+assert.equal(catalog.count.getAttribute('aria-label'),'Шумораи мавод: 14');
+assert.equal(catalog.nodes[1].nodeValue,'← Бозгашт ба бахшҳо');
+assert.equal(catalog.nodes[2].nodeValue,'Главная','explicit Russian original must be protected');
+assert.equal(catalog.nodes[3].nodeValue,'بسم الله','Arabic text must be protected');
 console.log(`PASS: ${checked} static route/locale cases across ${pairs.length} language pairs plus 4 homepage cases`);
