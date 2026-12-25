@@ -36,6 +36,11 @@ function visit(dir=''){
 visit();
 const issues=[], stats={pages:pages.length,localLinks:0,externalLinks:0,anchorLinks:0,images:0,buttons:0};
 const htmls=new Map(pages.map(p=>[p,fs.readFileSync(p,'utf8')]));
+for(const [p,html] of htmls){
+ assert.match(html,/<script\b[^>]*\bsrc=["']i18n\.js["']/i,p+': shared report/language script missing');
+ assert.doesNotMatch(html,/<audio\b|\bspeechSynthesis\b|\bSpeechSynthesisUtterance\b/i,p+': audio must remain disabled');
+}
+assert.match(htmls.get('index.html'),/class="report-error"/,'Homepage report link missing');
 const cleanHtml=new Map(pages.map(p=>[p,htmls.get(p)
  .replace(/(<script\b[^>]*>)[\s\S]*?(<\/script>)/gi,'$1$2')
  .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,'')]));

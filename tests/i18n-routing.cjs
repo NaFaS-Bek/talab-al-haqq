@@ -19,10 +19,12 @@ function load(path,initial){
   const offline=chromeNode('Сохраняем для офлайн: 5 из 62');
   const review=chromeNode('',{'aria-label':'Открыть «Источники и проверка»'});
   const modal=chromeNode('',{'aria-label':'Материал'});
+  const mounted=[];
   const document={
+    body:{appendChild(el){mounted.push(el)},classList:{add(){}}},
     querySelectorAll(selector){return selector.startsWith('.brand small')?[report,offline]:[report,review,modal]},
-    getElementById(id){return id==='talab-lang-switch'?slot:null},
-    createElement(){return {}},head:{appendChild(){}},
+    getElementById(id){return id==='talab-lang-switch'?slot:mounted.find(el=>el.id===id)||null},
+    createElement(){return chromeNode('')},head:{appendChild(){}},
     documentElement:{setAttribute(k,v){attrs[k]=v}},
     addEventListener(k,f){events[k]=f},dispatchEvent(){},
   };
@@ -31,7 +33,7 @@ function load(path,initial){
   const window={};
   vm.runInNewContext(code,{document,location,localStorage,window,CustomEvent:class{}},{filename:'i18n.js'});
   events.DOMContentLoaded();
-  return {assigned,attrs,buttons,storage,report,offline,review,modal,api:window.TalabI18n};
+  return {assigned,attrs,buttons,storage,report,offline,review,modal,mounted,api:window.TalabI18n};
 }
 let checked=0;
 for(const stem of pairs){
@@ -42,6 +44,10 @@ for(const stem of pairs){
         const path=prefix+stem+(lang==='tg'?'-tg':'')+extension;
         const v=load(path,other);
         assert.equal(v.attrs.lang,lang,path+': actual page language');
+        assert.equal(v.mounted.length,1,path+': exactly one report link');
+        assert.equal(v.mounted[0].textContent,lang==='tg'?'Хабар додан дар бораи хато':'Сообщить об ошибке');
+        assert.equal(v.mounted[0].href,'https://github.com/NaFaS-Bek/talab-al-haqq/issues/new?template=bug_report.yml');
+        assert.equal(v.mounted[0].rel,'noopener noreferrer');
         assert.equal(v.api.language(),lang,path+': remembered language');
         assert.equal(v.buttons.find(b=>b.dataset.language===lang).pressed,'true',path+': selected control');
         assert.equal(v.buttons.find(b=>b.dataset.language===other).pressed,'false',path+': inactive control');
@@ -58,6 +64,7 @@ for(const stem of pairs){
 for(const path of ['/','/index.html','/preview/','/preview/index.html']){
   const v=load(path,'tg');
   assert.equal(v.attrs.lang,'tg',path+': home inherits preference');
+  assert.equal(v.mounted.length,0,path+': homepage already has a report link');
   assert.equal(v.report.textContent,'Хабар додан дар бораи хато');
   assert.equal(v.report.getAttribute('title'),'Хабар додан дар бораи хато');
   assert.equal(v.offline.textContent,'Барои истифодаи бе интернет захира мешавад: 5 аз 62');

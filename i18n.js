@@ -245,6 +245,21 @@
       }
     }
   }
+  // Static lessons use the same report destination as the homepage.
+  function mountStaticReport() {
+    if (pageKind() === 'other' || document.getElementById('talab-static-report')) return;
+    const link = document.createElement('a');
+    link.id = 'talab-static-report';
+    link.className = 'talab-static-report';
+    link.href = 'https://github.com/NaFaS-Bek/talab-al-haqq/issues/new?template=bug_report.yml';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    const label = currentLanguage() === 'tg' ? 'Хабар додан дар бораи хато' : 'Сообщить об ошибке';
+    link.textContent = label;
+    link.setAttribute('aria-label', label);
+    document.body.appendChild(link);
+    document.body.classList.add('talab-has-static-report');
+  }
   function apply() {
     const lang = currentLanguage();
     document.documentElement.setAttribute('lang', lang);
@@ -290,6 +305,8 @@
     '.talab-lang-switch button.is-selected{background:#456c59;color:#fff}' +
     '.talab-lang-switch button:focus-visible{outline:3px solid #d9c693;outline-offset:2px}' +
     '.talab-translation-notice{border:1px solid #68836e;border-radius:12px;padding:10px 14px;font-size:.92rem;margin:10px 0 16px;line-height:1.5}' +
+    '.talab-static-report{position:fixed;z-index:20;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 32px);box-sizing:border-box;padding:12px 16px;border:1px solid #d9c693;border-radius:24px;background:#203d32;color:#fff;text-decoration:none;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 3px 14px #0004}' +
+    '.talab-static-report:focus-visible{outline:3px solid #d9c693;outline-offset:3px}.talab-has-static-report{padding-bottom:76px}' +
     '@media(max-width:600px){.top{flex-wrap:wrap;gap:8px}.top .header-actions{width:100%;display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}.top .brand{max-width:100%}}';
   document.head.appendChild(style);
   document.addEventListener('DOMContentLoaded', () => {
@@ -298,6 +315,7 @@
       try { localStorage.setItem(KEY, JSON.stringify(pageLanguage)); } catch (_) {}
     }
     mountSwitcher();
+    mountStaticReport();
     apply();
   });
   window.TalabI18n = Object.freeze({ language, setLanguage, apply, translations });

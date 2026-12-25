@@ -40,16 +40,9 @@ for(const name of ['story-search','story-category','story-reset','results','stor
 }
 assert(page.includes('role="status" aria-live="polite"'),'Search count needs accessible status');
 assert(page.includes('function filterStories()'),'Search controls must have wired logic');
-assert.equal((page.match(/class="story-listen"/g)||[]).length,18,'Every story needs a listen button');
-for(const id of ['audio-play-visible','audio-player','audio-pause','audio-stop','audio-speed','audio-voice','audio-feedback']){
- assert(page.includes('id="'+id+'"'),'Missing audio control '+id);
-}
-assert(page.includes('SpeechSynthesisUtterance')&&page.includes('speechSynthesis'),'Missing speech API');
-for(const id of ['audio-preview','audio-pitch'])assert(page.includes('id="'+id+'"'),'Missing tone/preview '+id);
-assert(page.includes('function likelyMale(voice)'),'Expected automatic Russian male preference');
-assert(page.includes('utterance.pitch='),'Pitch tuning missing');
-assert(page.includes('h2, .narrative h3, .narrative p, .lesson h3, .lesson li'),'Must read narrative and lessons only');
-assert(page.includes('\\u0600-\\u06FF'),'Arabic-script exclusion required');
+// Audio was deliberately disabled; never restore browser speech implicitly.
+assert.doesNotMatch(page,/story-listen|audio-player|audio-play-visible|speechSynthesis|SpeechSynthesisUtterance|<audio\b/i);
+assert.doesNotMatch(fs.readFileSync('stories-tg.html','utf8'),/speechSynthesis|SpeechSynthesisUtterance|<audio\b/i);
 
 for(const category of ['all','forgiveness','trust','family','wisdom','companions','kindness']){
  assert(page.includes('<option value="'+category+'">'),'Missing category option '+category);
