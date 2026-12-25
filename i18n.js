@@ -43,12 +43,12 @@
     "Тревога и печаль": "Изтироб ва андӯҳ",
     "Усталость и нехватка сил": "Хастагӣ ва камбуди нерӯ",
     "Трудности и испытания": "Душвориҳо ва озмоишҳо",
-    "Долги и нужда": "Қарз",
+    "Долги и нужда": "Қарзҳо ва муҳтоҷӣ",
     "Утрата и несчастье": "Мусибат ва талафот",
-    "Семья, дети и родители": "Оила",
-    "Защита и благополучие": "Паноҳҷӯӣ",
-    "Прощение и работа над собой": "Омурзиш",
-    "Благодарность, знания и верное руководство": "Шукргузорӣ",
+    "Семья, дети и родители": "Оила, фарзандон ва падару модар",
+    "Защита и благополучие": "Муҳофизат ва беҳбудӣ",
+    "Прощение и работа над собой": "Омурзиш ва ислоҳи худ",
+    "Благодарность, знания и верное руководство": "Шукргузорӣ, дониш ва ҳидоят",
     "Пробуждение": "Бедор шудан",
     "Еда": "Хӯрок",
     "Выход из дома": "Аз хона баромадан",
@@ -107,7 +107,21 @@
     'Здесь будет избранное': 'Маводи дӯстдошта дар ин ҷо пайдо мешавад',
     'Откройте материал и нажмите «В избранное».':
       'Маводро кушоед ва «Ба дӯстдоштаҳо» -ро пахш кунед.',
-    'Нет отдельной отметки': 'Нишонаи ҷудогона вуҷуд надорад'
+    'Нет отдельной отметки': 'Нишонаи ҷудогона вуҷуд надорад',
+    "← Назад к разделам": "← Бозгашт ба бахшҳо",
+    "Учебные материалы": "Маводи омӯзишӣ",
+    "Пошаговые уроки намаза": "Дарсҳои қадам ба қадами намоз",
+    "Материалы ещё не загружены. Подготовьте полную версию сайта.": "Мавод ҳанӯз бор нашудааст. Нусхаи пурраи сомонаро омода кунед.",
+    "О проекте: наша цель, принципы и ограничения →": "Дар бораи лоиҳа: ҳадаф, принсипҳо ва маҳдудиятҳои мо →",
+    "Как читать сведения о проверке": "Чӣ гуна маълумоти санҷишро хондан лозим аст",
+    "Сверка с указанным источником и экспертная проверка — разные этапы. Сведения об арабском тексте, транскрипции, переводе и содержании показываются отдельно, если они есть в исходном каталоге. Отсутствие записи о проверке не означает одобрение.": "Муқоиса бо сарчашмаи зикршуда ва санҷиши коршиносӣ марҳилаҳои гуногунанд. Маълумот дар бораи матни арабӣ, транскрипсия, тарҷума ва муҳтаво, агар дар феҳристи аслӣ мавҷуд бошад, ҷудогона нишон дода мешавад. Набудани сабти санҷиш маънои тасдиқро надорад.",
+    "Подготовленные материалы могут требовать дополнительной проверки. Для религиозно-правовых вопросов учитывайте указанную традицию и контекст конкретных текстов.": "Маводи омодашуда метавонад санҷиши иловагиро талаб кунад. Дар масъалаҳои динию ҳуқуқӣ анъанаи зикршуда ва заминаи матнҳои мушаххасро ба назар гиред.",
+    "Семейные уроки: редакционный статус": "Дарсҳои оилавӣ: вазъи таҳрирӣ",
+    "В семейном разделе представлены десять тематических уроков: о браке, махре, воспитании детей, их правах и безопасности, обязанностях родителей, опеке, общении с подростками, почтении к родителям и семейном примере Пророка ﷺ. Материалы прошли редакционную сверку и автоматические технические проверки. Независимая содержательная проверка всех семейных уроков пока не проводилась; экспертное одобрение не заявляется.": "Дар бахши оила даҳ дарси мавзӯӣ пешниҳод шудааст: дар бораи никоҳ, маҳр, тарбияи фарзандон, ҳуқуқу амнияти онҳо, уҳдадориҳои падару модар, парасторӣ, муошират бо наврасон, эҳтироми падару модар ва намунаи оилавии Паёмбар ﷺ. Мавод аз муқоисаи таҳрирӣ ва санҷишҳои худкори техникӣ гузаштааст. Санҷиши мустақили муҳтавои ҳамаи дарсҳои оилавӣ ҳанӯз анҷом наёфтааст; тасдиқи коршиносӣ эълон намешавад.",
+    "Основа уроков — ссылки на Коран и хадисы. Пересказы смысла, педагогические примеры и различия правовых школ требуют внимательной сверки. Редакционные замечания и история последующих исправлений ведутся централизованно, а не внизу учебных страниц.": "Асоси дарсҳо истинод ба Қуръон ва ҳадисҳост. Баёни маъно, мисолҳои тарбиявӣ ва фарқиятҳои мазҳабҳои фиқҳӣ муқоисаи бодиққатро талаб мекунанд. Эродҳои таҳрирӣ ва таърихи ислоҳоти минбаъда ба таври мутамарказ нигоҳ дошта мешаванд, на дар поёни саҳифаҳои омӯзишӣ.",
+    "Внутренний документ контроля:": "Ҳуҷҷати дохилии назорат:",
+    "Сверка первоисточников семейного раздела": "Муқоисаи сарчашмаҳои аслии бахши оила",
+    "Загружаем материалы…": "Мавод бор мешавад…"
   });
   const notice = 'Қисме аз маводи динӣ ҳоло ба забони русӣ пешниҳод мешавад. Тарҷумаи тоҷикӣ дар ҳоли омодасозӣ ва санҷиш аст.';
   function language() {
@@ -115,25 +129,26 @@
     catch (_) { return 'ru'; }
   }
   const pairedLessons = ['five-pillars','pillar-shahada','pillar-salah','pillar-zakat','pillar-sawm','pillar-hajj','wudu-steps','salah-steps','arabic-reading-signs','family-rights','family-nikah','family-mahr','family-children','family-child-rights','family-parent-duties','family-custody','family-child-safety','family-teen-dialogue','family-filial-duties','family-prophetic-example','family-difficult-passages'];
+  // Static Workers can serve the same lesson at /lesson and /lesson.html.
+  // Resolve the page and its locale from either pathname, not stored preference.
+  function pageName() {
+    return location.pathname.split('/').pop().replace(/\.html$/, '');
+  }
   function pageKind() {
-    const name = location.pathname.split('/').pop();
-    if (name === 'about.html' || name === 'about-tg.html') return 'about';
-    if (name === 'stories.html' || name === 'stories-tg.html') return 'stories';
-    const stem = name.replace(/(?:-tg)?\.html$/, '');
-    if (pairedLessons.includes(stem)) return stem;
-    return 'other';
+    const stem = pageName().replace(/-tg$/, '');
+    return stem === 'about' || stem === 'stories' || pairedLessons.includes(stem) ? stem : 'other';
+  }
+  function currentLanguage() {
+    return pageKind() === 'other' ? language() : (pageName().endsWith('-tg') ? 'tg' : 'ru');
   }
   function setLanguage(lang) {
     if (!LOCALES.includes(lang)) return;
     try { localStorage.setItem(KEY, JSON.stringify(lang)); } catch (_) {}
-    if (pageKind() !== 'other') {
-      const destination = pageKind() === 'about'
-        ? (lang === 'tg' ? 'about-tg.html' : 'about.html')
-        : (lang === 'tg' ? pageKind()+'-tg.html' : pageKind()+'.html');
-      if (location.pathname.split('/').pop() !== destination) {
-        location.assign(destination + location.search + location.hash);
-        return;
-      }
+    const kind = pageKind();
+    if (kind !== 'other' && currentLanguage() !== lang) {
+      const destination = kind + (lang === 'tg' ? '-tg' : '') + '.html';
+      location.assign(destination + location.search + location.hash);
+      return;
     }
     renderSwitcher();
     document.dispatchEvent(new CustomEvent('talab-language-change', { detail: { lang } }));
@@ -142,9 +157,7 @@
   function renderSwitcher() {
     const slot = document.getElementById('talab-lang-switch');
     if (!slot) return;
-    const lang = pageKind() !== 'other'
-      ? (location.pathname.split('/').pop().endsWith('-tg.html') ? 'tg' : 'ru')
-      : language();
+    const lang = currentLanguage();
     slot.querySelectorAll('button[data-language]').forEach(btn => {
       const selected = btn.dataset.language === lang;
       btn.setAttribute('aria-pressed', String(selected));
@@ -169,7 +182,18 @@
     });
     renderSwitcher();
   }
-  const blocked = '.arabic, [lang="ar"], .verse-translation, .bodycopy, .source-record, .reading-note, .attribution, .source-info';
+  const blocked = '.arabic, [lang="ar"], [lang="ru"], .verse-translation, .bodycopy, .source-record, .reading-note, .attribution, .source-info';
+  function translateUIValue(key) {
+    if (Object.prototype.hasOwnProperty.call(translations,key)) return translations[key];
+    const count = key.match(/^Материалов:\s*(\d+)$/);
+    if (count) return 'Шумораи мавод: '+count[1];
+    // These are catalog review badges, not religious source text.
+    const badge = key.match(/^(.*?) · Экспертная проверка: (см\. сведения|не отмечена)$/);
+    if (badge && Object.prototype.hasOwnProperty.call(translations,badge[1])) {
+      return translations[badge[1]]+' · Санҷиши коршиносӣ: '+(badge[2]==='см. сведения'?'ба маълумот нигаред':'қайд нашудааст');
+    }
+    return key;
+  }
   function translateNodes(root) {
     if (!root) return;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -179,25 +203,96 @@
       if (node.parentElement?.closest(blocked)) continue;
       const old = node.nodeValue;
       const key = old.trim();
-      if (!Object.prototype.hasOwnProperty.call(translations, key)) continue;
-      node.nodeValue = old.replace(key, translations[key]);
+      const translated = translateUIValue(key);
+      if (translated !== key) node.nodeValue = old.replace(key,translated);
     }
     root.querySelectorAll('[placeholder],[aria-label]').forEach(el => {
+      if (el.closest(blocked)) return;
       for (const attr of ['placeholder','aria-label']) {
         const before = el.getAttribute(attr);
-        if (before && Object.prototype.hasOwnProperty.call(translations,before)) {
-          el.setAttribute(attr,translations[before]);
+        if (before) {
+          const after = translateUIValue(before);
+          if (after !== before) el.setAttribute(attr,after);
         }
       }
     });
   }
+  // Only permanent interface chrome: do not walk lesson or source text.
+  const chromeTranslations = Object.freeze({
+    "Talab al-Haqq · Поиск истины": "Talab al-Haqq · Ҷустуҷӯи ҳақиқат",
+    "Талаб аль-Хакк — главная": "Талаб ал-Ҳаққ — саҳифаи асосӣ",
+    "Источники и проверка": "Сарчашмаҳо ва санҷиш",
+    "Открыть «Источники и проверка»": "Кушодани «Сарчашмаҳо ва санҷиш»",
+    "Закрыть «Источники и проверка»": "Пӯшидани «Сарчашмаҳо ва санҷиш»",
+    "Сменить тему": "Иваз кардани мавзӯи ранг",
+    "Доступно обновление": "Навсозӣ дастрас аст",
+    "Обновить": "Навсозӣ кардан",
+    "Отложить обновление": "Ба таъхир гузоштани навсозӣ",
+    "Основная навигация": "Паймоиши асосӣ",
+    "Материал": "Мавод",
+    "Закрыть": "Пӯшидан",
+    "Сообщить об ошибке": "Хабар додан дар бораи хато",
+    "Не удалось сохранить изменения: проверьте свободное место и доступ к хранилищу браузера.": "Сабти тағйирот муяссар нашуд: ҷойи холӣ ва дастрасӣ ба захираи браузерро санҷед.",
+    "Офлайн-режим пока не проверен: не удалось получить файл сборки.": "Реҷаи бе интернет ҳанӯз санҷида нашудааст: файли маҷмӯа дастрас нашуд.",
+    "Доступно офлайн": "Бе интернет дастрас аст",
+    "Офлайн-копия не готова. Подключитесь к интернету для восстановления.": "Нусхаи офлайн омода нест. Барои барқарорсозӣ ба интернет пайваст шавед.",
+    "Офлайн-копия сохранена. Проверить обновления пока не удалось.": "Нусхаи офлайн захира шудааст. Санҷиши навсозиҳо ҳоло муяссар нашуд.",
+    "Онлайн-версия: офлайн-режим доступен только в подготовленной PWA-сборке.": "Нусхаи онлайн: реҷаи бе интернет танҳо дар маҷмӯаи омодашудаи PWA дастрас аст.",
+    "Офлайн-режим не подтверждён: манифест сборки отсутствует.": "Реҷаи бе интернет тасдиқ нашудааст: манифести маҷмӯа мавҷуд нест.",
+    "Офлайн-загрузка не завершена. Освободите место и обновите страницу при подключении к интернету.": "Боргирӣ барои истифодаи бе интернет анҷом наёфт. Ҷой холӣ кунед ва пас аз пайвастшавӣ ба интернет саҳифаро нав кунед.",
+    "Офлайн-копия не готова. Обновите страницу при подключении к интернету.": "Нусхаи офлайн омода нест. Пас аз пайвастшавӣ ба интернет саҳифаро нав кунед.",
+    "Офлайн-копия пока недоступна. Откройте сайт по HTTPS и обновите страницу.": "Нусхаи офлайн ҳоло дастрас нест. Сомонаро тавассути HTTPS кушоед ва саҳифаро нав кунед.",
+    "Не удалось проверить состояние офлайн-режима.": "Санҷиши ҳолати реҷаи бе интернет муяссар нашуд."
+  });
+  const chromeReverse = Object.fromEntries(Object.entries(chromeTranslations).map(([ru,tg])=>[tg,ru]));
+  function chromeText(value, lang) {
+    const key = value.trim();
+    const table = lang === 'tg' ? chromeTranslations : chromeReverse;
+    if (Object.prototype.hasOwnProperty.call(table,key)) return value.replace(key,table[key]);
+    const progress = lang === 'tg'
+      ? key.match(/^Сохраняем для офлайн: (\d+) из (\d+)$/)
+      : key.match(/^Барои истифодаи бе интернет захира мешавад: (\d+) аз (\d+)$/);
+    if (!progress) return value;
+    return value.replace(key,lang === 'tg'
+      ? 'Барои истифодаи бе интернет захира мешавад: '+progress[1]+' аз '+progress[2]
+      : 'Сохраняем для офлайн: '+progress[1]+' из '+progress[2]);
+  }
+  function localizeChrome(lang) {
+    for (const el of document.querySelectorAll('.brand small, #updateBanner > span, #reloadUpdate, .report-error > span:last-child, #storageMessage, #offlineStatus')) {
+      const next = chromeText(el.textContent,lang);
+      if (next !== el.textContent) el.textContent = next;
+    }
+    for (const el of document.querySelectorAll('.brand, #reviewBtn, #themeBtn, #dismissUpdate, #nav, #modal, #modal .close, .report-error')) {
+      for (const attr of ['aria-label','title']) {
+        const value = el.getAttribute(attr);
+        if (value !== null) {
+          const next = chromeText(value,lang);
+          if (next !== value) el.setAttribute(attr,next);
+        }
+      }
+    }
+  }
+  // Static lessons use the same report destination as the homepage.
+  function mountStaticReport() {
+    if (pageKind() === 'other' || document.getElementById('talab-static-report')) return;
+    const link = document.createElement('a');
+    link.id = 'talab-static-report';
+    link.className = 'talab-static-report';
+    link.href = 'https://github.com/NaFaS-Bek/talab-al-haqq/issues/new?template=bug_report.yml';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    const label = currentLanguage() === 'tg' ? 'Хабар додан дар бораи хато' : 'Сообщить об ошибке';
+    link.textContent = label;
+    link.setAttribute('aria-label', label);
+    document.body.appendChild(link);
+    document.body.classList.add('talab-has-static-report');
+  }
   function apply() {
-    const lang = pageKind() !== 'other'
-      ? (location.pathname.endsWith('-tg.html') ? 'tg' : 'ru')
-      : language();
+    const lang = currentLanguage();
     document.documentElement.setAttribute('lang', lang);
     renderSwitcher();
     if (pageKind() !== 'other') return;
+    localizeChrome(lang);
     const screen = document.getElementById('screen');
     let msg = document.getElementById('talab-translation-notice');
     if (lang === 'tg') {
@@ -237,14 +332,17 @@
     '.talab-lang-switch button.is-selected{background:#456c59;color:#fff}' +
     '.talab-lang-switch button:focus-visible{outline:3px solid #d9c693;outline-offset:2px}' +
     '.talab-translation-notice{border:1px solid #68836e;border-radius:12px;padding:10px 14px;font-size:.92rem;margin:10px 0 16px;line-height:1.5}' +
+    '.talab-static-report{position:fixed;z-index:20;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 32px);box-sizing:border-box;padding:12px 16px;border:1px solid #d9c693;border-radius:24px;background:#203d32;color:#fff;text-decoration:none;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 3px 14px #0004}' +
+    '.talab-static-report:focus-visible{outline:3px solid #d9c693;outline-offset:3px}.talab-has-static-report{padding-bottom:76px}' +
     '@media(max-width:600px){.top{flex-wrap:wrap;gap:8px}.top .header-actions{width:100%;display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}.top .brand{max-width:100%}}';
   document.head.appendChild(style);
   document.addEventListener('DOMContentLoaded', () => {
     if (pageKind() !== 'other') {
-      const pageLanguage = location.pathname.endsWith('-tg.html') ? 'tg' : 'ru';
+      const pageLanguage = currentLanguage();
       try { localStorage.setItem(KEY, JSON.stringify(pageLanguage)); } catch (_) {}
     }
     mountSwitcher();
+    mountStaticReport();
     apply();
   });
   window.TalabI18n = Object.freeze({ language, setLanguage, apply, translations });

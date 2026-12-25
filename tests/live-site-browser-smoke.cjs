@@ -35,14 +35,17 @@ const report={url:base.href,checkedAtUtc:new Date().toISOString(),method:'Remote
       const nav=performance.getEntriesByType('navigation')[0];
       const source=document.documentElement;
       return {
-       title:document.title,headingCount:document.querySelectorAll('h1').length,
+       title:document.title,language:source.lang,headingCount:document.querySelectorAll('h1').length,
        horizontalOverflowPx:Math.max(0,source.scrollWidth-window.innerWidth),
        ttfbMs:Math.round(nav?.responseStart||0),
        dclMs:Math.round(nav?.domContentLoadedEventEnd||0),
        lcpObservedMs:window.__talabLcp
       };
      });
-     assert(metrics.title.includes('Талаб аль-Хакк'),filename+': page title missing');
+     const expectedLanguage=filename.endsWith('-tg.html')?'tg':'ru';
+     const expectedBrand=expectedLanguage==='tg'?'Талаб ал-Ҳаққ':'Талаб аль-Хакк';
+     assert(metrics.title.includes(expectedBrand),filename+': localized page title missing');
+     if(filename!=='index.html')assert.equal(metrics.language,expectedLanguage,filename+': wrong document language');
      assert.equal(metrics.headingCount,1,filename+': page heading not ready');
      assert(metrics.horizontalOverflowPx<=2,filename+': horizontal overflow');
      assert.deepEqual(jsErrors,[],filename+': runtime script errors');
@@ -53,6 +56,24 @@ const report={url:base.href,checkedAtUtc:new Date().toISOString(),method:'Remote
      report.issues.push({page:filename,viewportWidth:viewport.width,error:String(e)});
     }
    }
+   // Exercise the extensionless URL emitted by Workers, not just local .html files.
+   try{
+    const query='?audit=language',fragment='#disagreements';
+    const expected=(url,lang)=>url.pathname.replace(/\.html$/,'')===new URL('family-rights'+(lang==='tg'?'-tg':''),base).pathname&&url.search===query&&url.hash===fragment;
+    await page.goto(new URL('family-rights-tg'+query+fragment,base).href,{waitUntil:'networkidle',timeout:45000});
+    assert(expected(new URL(page.url()),'tg'),'Initial clean Tajik URL must remain on the lesson');
+    for(const lang of ['tg','ru','tg','ru']){
+     const control=page.locator('#talab-lang-switch [data-language="'+lang+'"]');
+     if(!expected(new URL(page.url()),lang)){
+      await Promise.all([page.waitForURL(url=>expected(url,lang),{waitUntil:'domcontentloaded',timeout:12000}),control.click()]);
+     }
+     assert.equal(await page.locator('html').getAttribute('lang'),lang,'Static locale must match the page');
+     assert.equal(await control.getAttribute('aria-pressed'),'true','Selected language must match the page');
+     assert((await page.title()).includes(lang==='tg'?'Талаб ал-Ҳаққ':'Талаб аль-Хакк'),'Wrong localized title');
+     assert.equal(await page.locator('#disagreements').count(),1,'Lesson anchor must remain available');
+    }
+    report.interactions.push({viewportWidth:viewport.width,feature:'clean URL locale switch with query and fragment',ok:true});
+   }catch(e){report.issues.push({page:'family-rights language switch',viewportWidth:viewport.width,error:String(e)})}
    await page.goto(base.href,{waitUntil:'networkidle',timeout:45000});
    await page.locator('#screen .hero h1').waitFor({state:'visible',timeout:30000});
    try{

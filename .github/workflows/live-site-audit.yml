@@ -10,6 +10,13 @@ on:
       - 'tests/live-site-offline-smoke.cjs'
       - 'sw.js'
       - 'app.js'
+      - 'i18n.js'
+      - '*.html'
+      - 'style.css'
+      - 'pillars-common.css'
+      - 'data/**'
+      - 'wrangler.jsonc'
+      - 'tool/prepare_website.mjs'
       - 'tool/prepare_website.py'
   pull_request:
     branches: [main]
@@ -20,6 +27,13 @@ on:
       - 'tests/live-site-offline-smoke.cjs'
       - 'sw.js'
       - 'app.js'
+      - 'i18n.js'
+      - '*.html'
+      - 'style.css'
+      - 'pillars-common.css'
+      - 'data/**'
+      - 'wrangler.jsonc'
+      - 'tool/prepare_website.mjs'
       - 'tool/prepare_website.py'
       - '_headers'
   workflow_dispatch:

@@ -17496,7 +17496,7 @@ function details(r) {
       if(isTajik()) html += '<p class="attribution" lang="tg">Тарҷумаи тоҷикӣ ҳанӯз омода нест; матни русӣ нишон дода шудааст.</p>';
     }
     const stages = x.repetitionRule?.stages; const goal = stages?.length === 1 ? stages[0].count : null;
-    if (x.excerptKind !== 'dhikr_instruction') html += `<div class="counter"><button data-count="minus" aria-label="Уменьшить">−</button><strong id="countValue">${counts[key] || 0}</strong><button data-count="plus" aria-label="Увеличить">+</button></div><p class="lead" style="text-align:center">${goal ? `Счётчик повторений · ${goal} по указанному источнику` : 'Учебный счётчик: число повторений здесь не предписано'}</p><button class="action" data-count="reset">Сбросить счётчик</button>`;
+    if (x.excerptKind !== 'dhikr_instruction') html += `<div class="counter"><button data-count="minus" aria-label="${isTajik() ? 'Кам кардан' : 'Уменьшить'}">−</button><strong id="countValue">${counts[key] || 0}</strong><button data-count="plus" aria-label="${isTajik() ? 'Зиёд кардан' : 'Увеличить'}">+</button></div><p class="lead" style="text-align:center">${goal ? `Счётчик повторений · ${goal} по указанному источнику` : 'Учебный счётчик: число повторений здесь не предписано'}</p><button class="action" data-count="reset">${isTajik() ? 'Аз нав оғоз кардани ҳисобкунак' : 'Сбросить счётчик'}</button>`;
     if(stages?.length > 1) {
       const stageLabels={takbir:'Такбир — бузург шуморидани Аллоҳ',tasbih:'Тасбеҳ — пок донистани Аллоҳ',tahmid:'Ҳамд — ситоиши Аллоҳ',bismillah:'Ба номи Аллоҳ',refuge:'Дуои паноҳҷӯӣ'};
       html += t && ['h_muslim_2727a','h_muslim_2202'].includes(x.id)
@@ -17545,7 +17545,7 @@ function details(r) {
     }
     html += related(x.relatedEventIds,'history');
   }
-  html += sourceInfo(x) + `<div class="actions"><button class="action highlight" data-fav="${clean(key)}">${favs.includes(key) ? '♥ Убрать из избранного' : '♡ В избранное'}</button><button class="action" data-copy="1">Скопировать текст</button></div>`;
+  html += sourceInfo(x) + `<div class="actions"><button class="action highlight" data-fav="${clean(key)}">${favs.includes(key) ? (isTajik() ? "♥ Аз дӯстдоштаҳо хориҷ кардан" : "♥ Убрать из избранного") : (isTajik() ? "♡ Ба дӯстдоштаҳо" : "♡ В избранное")}</button><button class="action" data-copy="1">${isTajik() ? 'Нусхабардории матн' : 'Скопировать текст'}</button></div>`;
   return html;
 }
 function persistReading() {
@@ -17583,7 +17583,7 @@ document.addEventListener('click',async e => {
   if(b.dataset.open || b.dataset.about) { show(b.dataset.open || b.dataset.about,!!b.dataset.about); return; }
   if(b.dataset.fav) { const k = b.dataset.fav, next = favs.includes(k) ? favs.filter(v=>v!==k) : [...favs,k]; if(save('favs',next)) { favs=next; refreshDetail(); if(tab==='favorites') render(); } return; }
   if(b.dataset.count && active) { const k=active.key; const next={...counts,[k]:b.dataset.count==='reset'?0:Math.max(0,(counts[k]||0)+(b.dataset.count==='plus'?1:-1))}; if(save('counts',next)) {counts=next;$('#countValue').textContent=counts[k];} return; }
-  if(b.dataset.copy && active) { const x=active.data;const h=active.kind==='caliph'?localizedCaliph(x):active.kind==='lib'?localizedLibrary(x):null;const text=h?[h.title,x.arabicName,h.reign,h.summary,h.hasanStatusNote,...h.sections.flatMap(s=>[s.title,s.text,s.uncertainty,...(s.views||[]).flatMap(v=>[v.title,v.text])]),'Тарҷумаи таҳрирӣ; бозбинии мустақил анҷом наёфтааст.'].filter(Boolean).join('\n\n'):[title(x,active.kind),x.arabicText||x.arabic,x.transliterationRu,(active.kind==='dua'&&localizedDua(x)?.meaning)||(active.kind==='name'&&localizedName(x)?.meaning)||x.translationRu||x.meaningRu,x.summaryRu,...(x.sections||[]).map(s=>[s.titleRu,s.textRu].filter(Boolean).join('\n'))].filter(Boolean).join('\n\n');try{await navigator.clipboard.writeText(text);b.textContent='✓ Скопировано';}catch{b.textContent='Копирование недоступно';} }
+  if(b.dataset.copy && active) { const x=active.data;const h=active.kind==='caliph'?localizedCaliph(x):active.kind==='lib'?localizedLibrary(x):null;const text=h?[h.title,x.arabicName,h.reign,h.summary,h.hasanStatusNote,...h.sections.flatMap(s=>[s.title,s.text,s.uncertainty,...(s.views||[]).flatMap(v=>[v.title,v.text])]),'Тарҷумаи таҳрирӣ; бозбинии мустақил анҷом наёфтааст.'].filter(Boolean).join('\n\n'):[title(x,active.kind),x.arabicText||x.arabic,x.transliterationRu,(active.kind==='dua'&&localizedDua(x)?.meaning)||(active.kind==='name'&&localizedName(x)?.meaning)||x.translationRu||x.meaningRu,x.summaryRu,...(x.sections||[]).map(s=>[s.titleRu,s.textRu].filter(Boolean).join('\n'))].filter(Boolean).join('\n\n');try{await navigator.clipboard.writeText(text);b.textContent=(isTajik() ? "✓ Нусхабардорӣ шуд" : "✓ Скопировано");}catch{b.textContent=(isTajik() ? "Нусхабардорӣ дастнорас аст" : "Копирование недоступно");} }
 });
 document.addEventListener('input',e => { if(e.target.id==='search') { const start=e.target.selectionStart, end=e.target.selectionEnd; query=e.target.value; render(); const el=$('#search'); el.focus({preventScroll:true}); if(start!==null && end!==null) el.setSelectionRange(start,end); } });
 document.addEventListener('keydown',e => {
@@ -17594,7 +17594,7 @@ document.addEventListener('keydown',e => {
 $('.sheet').addEventListener('scroll',() => { if(active) { reading[active.key]=$('.sheet').scrollTop;reading.last=active.key; } },{passive:true});
 window.addEventListener('pagehide',persistReading);
 new ResizeObserver(() => document.documentElement.style.setProperty('--nav-height',`${$('#nav').getBoundingClientRect().height}px`)).observe($('#nav'));
-Promise.all([fetch('data/content.json').then(r=>{if(!r.ok)throw Error('Не удалось получить содержимое');return r.json();}),fetch('data/caliph_history.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,c])=>initData(d,c)).catch(err=>{$('#screen').innerHTML=`<p class="warning">Не удалось загрузить материалы. Откройте подготовленный сайт через веб-сервер. ${clean(err.message)}</p>`;});
+Promise.all([fetch('data/content.json').then(r=>{if(!r.ok)throw Error(isTajik() ? 'Гирифтани муҳтаво муяссар нашуд' : 'Не удалось получить содержимое');return r.json();}),fetch('data/caliph_history.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,c])=>initData(d,c)).catch(err=>{$('#screen').innerHTML=`<p class="warning">${isTajik() ? 'Боргирии мавод муяссар нашуд. Сомонаи омодашударо тавассути веб-сервер кушоед.' : 'Не удалось загрузить материалы. Откройте подготовленный сайт через веб-сервер.'} ${clean(err.message)}</p>`;});
 
 /* Same-origin static offline release; the storage keys above remain unchanged. */
 if('serviceWorker' in navigator && location.protocol!=='file:') {
@@ -17610,7 +17610,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:') {
       swSource=await response.text();
     } catch {
       if(!navigator.serviceWorker.controller) {
-        status.textContent='Офлайн-режим пока не проверен: не удалось получить файл сборки.';
+        status.textContent=(isTajik() ? "Реҷаи бе интернет ҳанӯз санҷида нашудааст: файли маҷмӯа дастрас нашуд." : "Офлайн-режим пока не проверен: не удалось получить файл сборки.");
         return;
       }
       // Offline navigation can be fully functional while sw.js cannot be
@@ -17618,8 +17618,8 @@ if('serviceWorker' in navigator && location.protocol!=='file:') {
       const channel=new MessageChannel();
       channel.port1.onmessage=e=>{
         status.textContent=e.data.state==='ready'
-          ? 'Доступно офлайн'
-          : 'Офлайн-копия не готова. Подключитесь к интернету для восстановления.';
+          ? (isTajik() ? "Бе интернет дастрас аст" : "Доступно офлайн")
+          : (isTajik() ? "Нусхаи офлайн омода нест. Барои барқарорсозӣ ба интернет пайваст шавед." : "Офлайн-копия не готова. Подключитесь к интернету для восстановления.");
         channel.port1.close();
       };
       navigator.serviceWorker.controller.postMessage({type:'NFS_PWA_STATUS'},[channel.port2]);
@@ -17643,20 +17643,20 @@ if('serviceWorker' in navigator && location.protocol!=='file:') {
           $('#dismissUpdate').onclick=()=>{$('#updateBanner').hidden=true;};
           await registration.update();
           offer();
-        }).catch(()=>{status.textContent='Офлайн-копия сохранена. Проверить обновления пока не удалось.';});
+        }).catch(()=>{status.textContent=(isTajik() ? "Нусхаи офлайн захира шудааст. Санҷиши навсозиҳо ҳоло муяссар нашуд." : "Офлайн-копия сохранена. Проверить обновления пока не удалось.");});
       },{once:true});
       return;
     }
     if(swSource && /^const RELEASE\s*=\s*null;\s*$/m.test(swSource)) {
-      status.textContent='Онлайн-версия: офлайн-режим доступен только в подготовленной PWA-сборке.';
+      status.textContent=(isTajik() ? "Нусхаи онлайн: реҷаи бе интернет танҳо дар маҷмӯаи омодашудаи PWA дастрас аст." : "Онлайн-версия: офлайн-режим доступен только в подготовленной PWA-сборке.");
       return;
     }
     if(swSource && !/^const RELEASE\s*=\s*\{/m.test(swSource)) {
-      status.textContent='Офлайн-режим не подтверждён: манифест сборки отсутствует.';
+      status.textContent=(isTajik() ? "Реҷаи бе интернет тасдиқ нашудааст: манифести маҷмӯа мавҷуд нест." : "Офлайн-режим не подтверждён: манифест сборки отсутствует.");
       return;
     }
     const controlledAtLoad=!!navigator.serviceWorker.controller; let reloadRequested=false;
-  navigator.serviceWorker.addEventListener('message',e=>{const m=e.data||{};if(m.type==='NFS_PWA_PROGRESS')status.textContent=`Сохраняем для офлайн: ${m.completed} из ${m.total}`;if(m.type==='NFS_PWA_INSTALL_ERROR')status.textContent='Офлайн-загрузка не завершена. Освободите место и обновите страницу при подключении к интернету.';});
+  navigator.serviceWorker.addEventListener('message',e=>{const m=e.data||{};if(m.type==='NFS_PWA_PROGRESS')status.textContent=(isTajik() ? `Барои истифодаи бе интернет захира мешавад: ${m.completed} аз ${m.total}` : `Сохраняем для офлайн: ${m.completed} из ${m.total}`);if(m.type==='NFS_PWA_INSTALL_ERROR')status.textContent=(isTajik() ? "Боргирӣ барои истифодаи бе интернет анҷом наёфт. Ҷой холӣ кунед ва пас аз пайвастшавӣ ба интернет саҳифаро нав кунед." : "Офлайн-загрузка не завершена. Освободите место и обновите страницу при подключении к интернету.");});
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloadRequested||!controlledAtLoad){persistReading();location.reload();}});
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(async registration=>{
     const offer=()=>{if(registration.waiting)$('#updateBanner').hidden=false;};offer();
@@ -17665,7 +17665,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:') {
     $('#dismissUpdate').onclick=()=>{$('#updateBanner').hidden=true;};
     await navigator.serviceWorker.ready;
     const worker=navigator.serviceWorker.controller||registration.active;
-    if(worker){const channel=new MessageChannel();channel.port1.onmessage=e=>{status.textContent=e.data.state==='ready'?'Доступно офлайн':'Офлайн-копия не готова. Обновите страницу при подключении к интернету.';channel.port1.close();};worker.postMessage({type:'NFS_PWA_STATUS'},[channel.port2]);}
-  }).catch(()=>{status.textContent='Офлайн-копия пока недоступна. Откройте сайт по HTTPS и обновите страницу.';});
-  })().catch(()=>{status.textContent='Не удалось проверить состояние офлайн-режима.';});
+    if(worker){const channel=new MessageChannel();channel.port1.onmessage=e=>{status.textContent=e.data.state==='ready'?(isTajik() ? "Бе интернет дастрас аст" : "Доступно офлайн"):(isTajik() ? "Нусхаи офлайн омода нест. Пас аз пайвастшавӣ ба интернет саҳифаро нав кунед." : "Офлайн-копия не готова. Обновите страницу при подключении к интернету.");channel.port1.close();};worker.postMessage({type:'NFS_PWA_STATUS'},[channel.port2]);}
+  }).catch(()=>{status.textContent=(isTajik() ? "Нусхаи офлайн ҳоло дастрас нест. Сомонаро тавассути HTTPS кушоед ва саҳифаро нав кунед." : "Офлайн-копия пока недоступна. Откройте сайт по HTTPS и обновите страницу.");});
+  })().catch(()=>{status.textContent=(isTajik() ? "Санҷиши ҳолати реҷаи бе интернет муяссар нашуд." : "Не удалось проверить состояние офлайн-режима.");});
 }

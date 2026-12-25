@@ -649,8 +649,12 @@ console.log('PASS: additional bilingual verse refinements');
  vm.runInContext(app.slice(from,to)+'\nthis.renderReading=readingSchemeInfo;this.notes=tajikReadingNotes;',sandbox);
  const ids=[...new Set(prophets.flatMap(p=>p.duaEntryIds||[]))].sort();
  assert.equal(ids.length,16);
- assert.deepEqual(Object.keys(sandbox.notes).sort(),ids);
  const entries=[...db.catalog.entries,...db.catalog_additions.entries];
+ // The reading-note dictionary now covers the entire 43-entry catalog, not only
+ // the 16 unique duas linked from biographies. Keep precise coverage for both.
+ assert.equal(entries.length,43);
+ assert.deepEqual(Object.keys(sandbox.notes).sort(),entries.map(e=>e.id).sort());
+ assert(ids.every(id=>Object.hasOwn(sandbox.notes,id)),'Missing linked prophetic reading note');
  for(const id of ids){
   const e=entries.find(x=>x.id===id),note=sandbox.notes[id];
   assert(e&&note,id);

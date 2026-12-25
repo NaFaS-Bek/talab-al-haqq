@@ -1,0 +1,96 @@
+'use strict';
+// Fast regression for real browser pathname formats (including Workers pretty URLs).
+// The production script runs unchanged in a minimal DOM/storage/navigation harness.
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const code=fs.readFileSync('i18n.js','utf8');
+const pairs=fs.readdirSync('.').filter(p=>p.endsWith('-tg.html')).sort()
+  .map(p=>p.slice(0,-8));
+assert(pairs.length>=23,'The translated static page inventory must not shrink');
+function load(path,initial,withScreen=false){
+  const assigned=[],attrs={},events={},storage=new Map([['nfs_lang',JSON.stringify(initial)]]);
+  const buttons=['ru','tg'].map(lang=>({dataset:{language:lang},pressed:null,
+    setAttribute(k,v){if(k==='aria-pressed')this.pressed=v},classList:{toggle(){}}}));
+  const slot={querySelectorAll(){return buttons}};
+  const chromeNode=(value,attributes={})=>({textContent:value,
+    getAttribute(k){return attributes[k]??null},setAttribute(k,v){attributes[k]=v}});
+  const report=chromeNode('Сообщить об ошибке',{'aria-label':'Сообщить об ошибке',title:'Сообщить об ошибке'});
+  const offline=chromeNode('Сохраняем для офлайн: 5 из 62');
+  const review=chromeNode('',{'aria-label':'Открыть «Источники и проверка»'});
+  const modal=chromeNode('',{'aria-label':'Материал'});
+  const mounted=[];
+  const nodes=[{nodeValue:'Материалов: 14',parentElement:{closest:()=>false}},{nodeValue:'← Назад к разделам',parentElement:{closest:()=>false}},{nodeValue:'Главная',parentElement:{closest:s=>s.includes('[lang="ru"]')}},{nodeValue:'بسم الله',parentElement:{closest:()=>true}}];
+  const count=Object.assign(chromeNode('',{'aria-label':'Материалов: 14'}),{closest:()=>false});
+  const screen={querySelectorAll:s=>s==='[placeholder],[aria-label]'?[count]:[],prepend(el){mounted.push(el)}};
+  const document={
+    body:{appendChild(el){mounted.push(el)},classList:{add(){}}},
+    querySelectorAll(selector){return selector.startsWith('.brand small')?[report,offline]:[report,review,modal]},
+    getElementById(id){return id==='talab-lang-switch'?slot:id==='screen'&&withScreen?screen:mounted.find(el=>el.id===id)||null},
+    createTreeWalker(){let i=0;return {nextNode(){this.currentNode=nodes[i++];return !!this.currentNode}}},
+    createElement(){return chromeNode('')},head:{appendChild(){}},
+    documentElement:{setAttribute(k,v){attrs[k]=v}},
+    addEventListener(k,f){events[k]=f},dispatchEvent(){},
+  };
+  const location={pathname:path,search:'?from=lesson',hash:'#anchor',assign(url){assigned.push(url)}};
+  const localStorage={getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)};
+  const window={};
+  vm.runInNewContext(code,{document,location,localStorage,window,NodeFilter:{SHOW_TEXT:4},CustomEvent:class{}},{filename:'i18n.js'});
+  events.DOMContentLoaded();
+  return {assigned,attrs,buttons,storage,report,offline,review,modal,mounted,nodes,count,api:window.TalabI18n};
+}
+let checked=0;
+for(const stem of pairs){
+  for(const lang of ['ru','tg']){
+    const other=lang==='ru'?'tg':'ru';
+    for(const extension of ['','.html']){
+      for(const prefix of ['/','/preview/']){
+        const path=prefix+stem+(lang==='tg'?'-tg':'')+extension;
+        const v=load(path,other);
+        assert.equal(v.attrs.lang,lang,path+': actual page language');
+        assert.equal(v.mounted.length,1,path+': exactly one report link');
+        assert.equal(v.mounted[0].textContent,lang==='tg'?'Хабар додан дар бораи хато':'Сообщить об ошибке');
+        assert.equal(v.mounted[0].href,'https://github.com/NaFaS-Bek/talab-al-haqq/issues/new?template=bug_report.yml');
+        assert.equal(v.mounted[0].rel,'noopener noreferrer');
+        assert.equal(v.api.language(),lang,path+': remembered language');
+        assert.equal(v.buttons.find(b=>b.dataset.language===lang).pressed,'true',path+': selected control');
+        assert.equal(v.buttons.find(b=>b.dataset.language===other).pressed,'false',path+': inactive control');
+        v.api.setLanguage(lang);
+        assert.deepEqual(v.assigned,[],path+': same-language click must not navigate');
+        v.api.setLanguage(other);
+        assert.equal(v.api.language(),other,path+': persist selected language');
+        assert.deepEqual(v.assigned,[stem+(other==='tg'?'-tg':'')+'.html?from=lesson#anchor'],path+': route, query and fragment');
+        checked++;
+      }
+    }
+  }
+}
+for(const path of ['/','/index.html','/preview/','/preview/index.html']){
+  const v=load(path,'tg');
+  assert.equal(v.attrs.lang,'tg',path+': home inherits preference');
+  assert.equal(v.mounted.length,0,path+': homepage already has a report link');
+  assert.equal(v.report.textContent,'Хабар додан дар бораи хато');
+  assert.equal(v.report.getAttribute('title'),'Хабар додан дар бораи хато');
+  assert.equal(v.offline.textContent,'Барои истифодаи бе интернет захира мешавад: 5 аз 62');
+  assert.equal(v.review.getAttribute('aria-label'),'Кушодани «Сарчашмаҳо ва санҷиш»');
+  assert.equal(v.modal.getAttribute('aria-label'),'Мавод');
+  v.api.setLanguage('ru');
+  assert.equal(v.report.textContent,'Сообщить об ошибке');
+  assert.equal(v.report.getAttribute('aria-label'),'Сообщить об ошибке');
+  assert.equal(v.offline.textContent,'Сохраняем для офлайн: 5 из 62');
+  assert.equal(v.review.getAttribute('aria-label'),'Открыть «Источники и проверка»');
+  assert.equal(v.modal.getAttribute('aria-label'),'Материал');
+  v.review.setAttribute('aria-label','Закрыть «Источники и проверка»');
+  v.api.setLanguage('tg');
+  assert.equal(v.review.getAttribute('aria-label'),'Пӯшидани «Сарчашмаҳо ва санҷиш»');
+  v.api.setLanguage('ru');
+  assert.equal(v.attrs.lang,'ru',path+': home locale changes in place');
+  assert.deepEqual(v.assigned,[],path+': no navigation from home');
+}
+const catalog=load('/','tg',true);
+assert.equal(catalog.nodes[0].nodeValue,'Шумораи мавод: 14');
+assert.equal(catalog.count.getAttribute('aria-label'),'Шумораи мавод: 14');
+assert.equal(catalog.nodes[1].nodeValue,'← Бозгашт ба бахшҳо');
+assert.equal(catalog.nodes[2].nodeValue,'Главная','explicit Russian original must be protected');
+assert.equal(catalog.nodes[3].nodeValue,'بسم الله','Arabic text must be protected');
+console.log(`PASS: ${checked} static route/locale cases across ${pairs.length} language pairs plus 4 homepage cases`);

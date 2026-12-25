@@ -8,6 +8,7 @@ const net=require('node:net');
 const {createHash}=require('node:crypto');
 const {performance}=require('node:perf_hooks');
 const cryptoHash=b=>createHash('sha256').update(b).digest('hex');
+const releaseAssets=['app.js','i18n.js','style.css','data/content.json','sw.js'];
 
 if(process.argv.includes('--help')){
  console.log('Usage: TALAB_SITE_URL=https://public-site.example/ node tests/live-site-audit.cjs');
@@ -54,9 +55,9 @@ async function pull(path){
  throw Error('More than three redirects for '+path);
 }
 (async()=>{
- const paths=['','family-rights.html','family-difficult-passages.html',
-  'five-pillars.html','arabic-reading-signs.html','app.js','style.css',
-  'data/content.json','manifest.webmanifest','sw.js'];
+ const paths=['','family-rights.html','family-rights-tg.html','family-difficult-passages.html',
+  'five-pillars.html','arabic-reading-signs.html','about-tg.html','stories-tg.html',
+  'manifest.webmanifest',...releaseAssets];
  const fetched=await Promise.all(paths.map(async p=>{
   try{return await pull(p)}catch(e){return {path:p,error:String(e)}}
  }));
@@ -71,10 +72,12 @@ async function pull(path){
   if(r.status===200){
    if(r.path===''||r.path.endsWith('.html')){
     const html=r.bytes.toString('utf8');
-    if(!/<title>[^<]*(Талаб аль-Хакк|Talab)/.test(html))
-     issues.push(r.path+': expected Talab al-Haqq HTML title missing');
+    const title=html.match(/<title>([^<]*)<\/title>/i)?.[1]||'';
+    const expectedBrand=r.path.endsWith('-tg.html')?'Талаб ал-Ҳаққ':'Талаб аль-Хакк';
+    if(!title.includes(expectedBrand))
+     issues.push(r.path+': expected localized Talab al-Haqq HTML title missing');
    }
-   if(['app.js','style.css','data/content.json','sw.js'].includes(r.path)){
+   if(releaseAssets.includes(r.path)){
     const local=fs.readFileSync(r.path);
     const matches=cryptoHash(r.bytes)===cryptoHash(local);
     item.matchesCheckedOutCommit=matches;
@@ -112,7 +115,7 @@ async function pull(path){
   checkedAtUtc:new Date().toISOString(),publicBaseUrl:base.href,
   comparedWith:'current checked-out repository commit (run only from main for production)',
   productionReachable:!fetched.some(r=>r.error||r.status!==200),
-  exactSourceAssetsMatch:['app.js','style.css','data/content.json','sw.js']
+  exactSourceAssetsMatch:releaseAssets
     .every(path=>output.some(r=>r.path===path&&r.status===200&&r.matchesCheckedOutCommit===true)),
   issues,warnings,requests:output
  };
