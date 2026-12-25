@@ -101,6 +101,19 @@ for(const [id,m] of Object.entries(meanings)){
   for(const s of e.segments) assert.equal(m.segments[s.id].arabicText,s.arabicText);
  }
 }
+assert.equal(duaRecords.reduce((n,x)=>n+x.segments.length,0),91);
+for(const e of duaRecords){
+ assert.equal(e.segments.map(s=>s.arabicText).join(' '),e.arabicText,e.id+': exact concatenation of segments');
+ assert(e.translationRu && e.transliterationRu && e.segments.every(s=>s.translationRu && s.transliterationRu),e.id+': RU reader fields');
+ assert(e.sourceRefs.length && e.sourceRefs.every(s=>/^https:\/\//.test(s.url)),e.id+': source URL metadata');
+}
+const repeatExpected={h_muslim_2202:[3,7],h_muslim_2727a:[34,33,33],h_muslim_2692:[100],h_abudawud_5088:[3],q_surah_112:[3],q_surah_113:[3],q_surah_114:[3]};
+assert.deepEqual(Object.keys(repeatExpected).sort(),duaRecords.filter(x=>x.repetitionRule).map(x=>x.id).sort());
+for(const [id,counts] of Object.entries(repeatExpected)){
+ const e=duaRecords.find(x=>x.id===id);
+ assert.deepEqual(e.repetitionRule.stages.map(s=>s.count),counts,id+': source-linked repetition counts');
+ for(const s of e.repetitionRule.stages) assert(e.sourceRefs.some(r=>r.url===s.sourceUrl),id+': repetition source must be in record');
+}
 console.log('PASS: all 43 Tajik meanings, exact Arabic and source guards');
 
 assert.equal(dailyIds.length,18);

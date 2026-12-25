@@ -97,6 +97,8 @@ const assert=require('node:assert/strict');
           assert.deepEqual(await page.locator('#detail .arabic').allTextContents(),arabicBefore,id+': Arabic unchanged after round trip');
           await tgSource.locator(':scope > summary').click();
         }
+        const rangeUrls={q_14_40_41:'https://quran.com/14/40-41',q_2_127_128:'https://quran.com/2/127-128',q_20_25_28:'https://quran.com/20/25-28'};
+        if(rangeUrls[id]) assert.equal(await page.locator('#detail [data-full-verse-source]').getAttribute('href'),rangeUrls[id],id+': complete range source');
         if(['q_7_23','q_21_87','q_20_25_28','q_27_19','q_5_114'].includes(id)) assert.equal(await page.locator('#detail [data-narrative-boundary]').count(),1);
         await page.keyboard.press('Escape');
       }
@@ -107,6 +109,26 @@ const assert=require('node:assert/strict');
         assert.equal(await page.locator('#detail [data-tg-meaning-status]').count(),1,id);
         assert.equal(await page.locator('#detail [data-tg-meaning]').count(),count,id);
         if(id==='h_muslim_2202') assert.match(await page.locator('#detail').innerText(),/Ба номи Аллоҳ: 3 бор[\s\S]*Дуои паноҳҷӯӣ: 7 бор/);
+        if(id==='h_muslim_2202'){
+          assert.equal(await page.locator('#detail [data-count="plus"]').count(),0,'No counter for the whole combined quotation');
+          const first=page.locator('#detail [data-repetition-stage="bismillah"]');
+          const second=page.locator('#detail [data-repetition-stage="refuge"]');
+          assert.equal(await first.count(),1);assert.equal(await second.count(),1);
+          await first.locator('[data-stage-count="reset"]').click();
+          await second.locator('[data-stage-count="reset"]').click();
+          await first.locator('[data-stage-count="plus"]').click();
+          await first.locator('[data-stage-count="plus"]').click();
+          await second.locator('[data-stage-count="plus"]').click();
+          assert.equal(await first.locator('[data-stage-value]').innerText(),'2');
+          assert.equal(await second.locator('[data-stage-value]').innerText(),'1');
+          await first.locator('[data-stage-count="reset"]').click();
+          assert.equal(await first.locator('[data-stage-value]').innerText(),'0');
+          assert.equal(await second.locator('[data-stage-value]').innerText(),'1','Reset must not affect another stage');
+          await page.keyboard.press('Escape');
+          await page.locator('[data-open="dua:'+id+'"]').click();
+          assert.equal(await second.locator('[data-stage-value]').innerText(),'1','Saved stage count survives reopening');
+          await second.locator('[data-stage-count="reset"]').click();
+        }
         // Cover the remaining linked prophetic duas outside the Prophets category.
         if(['h_bukhari_6369','h_muslim_2725a','q_2_250'].includes(id)){
           const source=page.locator('#detail #materialSource');

@@ -17134,11 +17134,19 @@ function verseReading(x) {
   const surahNumber = x.surahNumber || Number(sourceNumber.split(':')[0]);
   if (!surahNumber || !x.segments.every(s => /_a\d+$/.test(s.id || '') && s.arabicText && s.translationRu)) return '';
   const t = localizedDua(x);
+  // A range link supplements the original source record without modifying its citation or text.
+  const ranges = {q_14_40_41:[14,40,41],q_2_127_128:[2,127,128],q_20_25_28:[20,25,28]};
+  const range = Object.hasOwn(ranges,x.id) ? ranges[x.id] : null;
+  const fullRange = range && range[0]===surahNumber &&
+    sourceNumber===range[0]+':'+range[1]+'–'+range[2] &&
+    x.segments.length===range[2]-range[1]+1 &&
+    x.segments.every((s,i)=>s.verseKey===range[0]+':'+(range[1]+i))
+    ? '<p class="attribution"><a data-full-verse-source href="https://quran.com/'+range[0]+'/'+range[1]+'-'+range[2]+'" target="_blank" rel="noopener noreferrer">'+(t?'Ҳамаи оятҳо дар сарчашма':'Все аяты в источнике')+' ('+clean(sourceNumber)+')</a></p>' : '';
   const rows = x.segments.map(s => {
     const verseNumber = Number(s.id.match(/_a(\d+)$/)[1]);
     return `<section class="verse-card" aria-label="Аят ${surahNumber}:${verseNumber}"><div class="verse-heading">Аят ${surahNumber}:${verseNumber}</div><div class="arabic verse-arabic" lang="ar" dir="rtl">${clean(s.arabicText)}</div><p class="verse-translation"${t ? ' lang="tg" data-tg-meaning="1"' : ''}>${clean(t?.segments?.[s.id]?.meaning || s.translationRu)}</p>${t ? '<details><summary lang="ru">Русский перевод</summary><p class="verse-translation" lang="ru">'+clean(s.translationRu)+'</p></details>' : ''}</section>`;
   }).join('');
-  return `<div class="verse-reader" aria-label="Чтение по аятам"><p class="verse-intro">Текст разделён по аятам для удобного чтения. Перевод передаёт смысл.</p>${rows}</div>`;
+  return `<div class="verse-reader" aria-label="Чтение по аятам"><p class="verse-intro">Текст разделён по аятам для удобного чтения. Перевод передаёт смысл.</p>${fullRange}${rows}</div>`;
 }
 // Two source-linked timing rules absent from the large catalog are displayed as
 // read-only guidance until their metadata can be migrated into data/content.json.
@@ -17496,7 +17504,21 @@ function details(r) {
       if(isTajik()) html += '<p class="attribution" lang="tg">Тарҷумаи тоҷикӣ ҳанӯз омода нест; матни русӣ нишон дода шудааст.</p>';
     }
     const stages = x.repetitionRule?.stages; const goal = stages?.length === 1 ? stages[0].count : null;
-    if (x.excerptKind !== 'dhikr_instruction') html += `<div class="counter"><button data-count="minus" aria-label="${isTajik() ? 'Кам кардан' : 'Уменьшить'}">−</button><strong id="countValue">${counts[key] || 0}</strong><button data-count="plus" aria-label="${isTajik() ? 'Зиёд кардан' : 'Увеличить'}">+</button></div><p class="lead" style="text-align:center">${goal ? `Счётчик повторений · ${goal} по указанному источнику` : 'Учебный счётчик: число повторений здесь не предписано'}</p><button class="action" data-count="reset">${isTajik() ? 'Аз нав оғоз кардани ҳисобкунак' : 'Сбросить счётчик'}</button>`;
+    if (x.excerptKind !== 'dhikr_instruction' && !(stages?.length > 1)) html += `<div class="counter"><button data-count="minus" aria-label="${isTajik() ? 'Кам кардан' : 'Уменьшить'}">−</button><strong id="countValue">${counts[key] || 0}</strong><button data-count="plus" aria-label="${isTajik() ? 'Зиёд кардан' : 'Увеличить'}">+</button></div><p class="lead" style="text-align:center">${goal ? `Счётчик повторений · ${goal} по указанному источнику` : 'Учебный счётчик: число повторений здесь не предписано'}</p><button class="action" data-count="reset">${isTajik() ? 'Аз нав оғоз кардани ҳисобкунак' : 'Сбросить счётчик'}</button>`;
+    // Muslim 2202 gives two different utterances, not repetitions of the combined quotation.
+    if (x.id === 'h_muslim_2202' && stages?.length===2 &&
+      stages[0].id==='bismillah' && stages[0].count===3 &&
+      stages[1].id==='refuge' && stages[1].count===7 &&
+      stages.every(s=>s.sourceUrl==='https://sunnah.com/muslim:2202') &&
+      x.sourceRefs?.some(r=>r.url==='https://sunnah.com/muslim:2202')) {
+      html += '<p class="reading-note">'+(t?'Ҳар ибораро алоҳида ҳисоб кунед, на тамоми порчаро якбора.':'Считайте каждую формулу отдельно, а не весь отрывок целиком.')+'</p>';
+      html += stages.map(s=>{
+        const label=t?(s.id==='bismillah'?'Ба номи Аллоҳ':'Дуои паноҳҷӯӣ'):s.labelRu;
+        const stageKey=key+':stage:'+s.id;
+        return '<section class="review-card" data-repetition-stage="'+clean(s.id)+'"><h3>'+clean(label)+' · '+s.count+(t?' бор':' раз')+'</h3>'+
+          arabic(s.arabicText)+'<div class="counter"><button data-stage-count="minus" data-stage-id="'+clean(s.id)+'" aria-label="'+clean(label+' — '+(t?'Кам кардан':'Уменьшить'))+'">−</button><strong data-stage-value="'+clean(s.id)+'" aria-live="polite">'+(counts[stageKey]||0)+'</strong><button data-stage-count="plus" data-stage-id="'+clean(s.id)+'" aria-label="'+clean(label+' — '+(t?'Зиёд кардан':'Увеличить'))+'">+</button></div><button class="action" data-stage-count="reset" data-stage-id="'+clean(s.id)+'">'+(t?'Аз нав оғоз кардани ҳисобкунак':'Сбросить счётчик')+'</button></section>';
+      }).join('');
+    }
     if(stages?.length > 1) {
       const stageLabels={takbir:'Такбир — бузург шуморидани Аллоҳ',tasbih:'Тасбеҳ — пок донистани Аллоҳ',tahmid:'Ҳамд — ситоиши Аллоҳ',bismillah:'Ба номи Аллоҳ',refuge:'Дуои паноҳҷӯӣ'};
       html += t && ['h_muslim_2727a','h_muslim_2202'].includes(x.id)
@@ -17582,6 +17604,15 @@ document.addEventListener('click',async e => {
   if(b.dataset.filter) { filter = b.dataset.filter; render(); return; }
   if(b.dataset.open || b.dataset.about) { show(b.dataset.open || b.dataset.about,!!b.dataset.about); return; }
   if(b.dataset.fav) { const k = b.dataset.fav, next = favs.includes(k) ? favs.filter(v=>v!==k) : [...favs,k]; if(save('favs',next)) { favs=next; refreshDetail(); if(tab==='favorites') render(); } return; }
+  if(b.dataset.stageCount && active) {
+    const operation=b.dataset.stageCount,id=b.dataset.stageId;
+    const stage=active.data?.repetitionRule?.stages?.find(s=>s.id===id);
+    if(active.data?.id!=='h_muslim_2202'||!stage||!['plus','minus','reset'].includes(operation)) return;
+    const k=active.key+':stage:'+id;
+    const next={...counts,[k]:operation==='reset'?0:Math.max(0,(counts[k]||0)+(operation==='plus'?1:-1))};
+    if(save('counts',next)) {counts=next;const el=b.closest('[data-repetition-stage]')?.querySelector('[data-stage-value]');if(el)el.textContent=counts[k];}
+    return;
+  }
   if(b.dataset.count && active) { const k=active.key; const next={...counts,[k]:b.dataset.count==='reset'?0:Math.max(0,(counts[k]||0)+(b.dataset.count==='plus'?1:-1))}; if(save('counts',next)) {counts=next;$('#countValue').textContent=counts[k];} return; }
   if(b.dataset.copy && active) { const x=active.data;const h=active.kind==='caliph'?localizedCaliph(x):active.kind==='lib'?localizedLibrary(x):null;const text=h?[h.title,x.arabicName,h.reign,h.summary,h.hasanStatusNote,...h.sections.flatMap(s=>[s.title,s.text,s.uncertainty,...(s.views||[]).flatMap(v=>[v.title,v.text])]),'Тарҷумаи таҳрирӣ; бозбинии мустақил анҷом наёфтааст.'].filter(Boolean).join('\n\n'):[title(x,active.kind),x.arabicText||x.arabic,x.transliterationRu,(active.kind==='dua'&&localizedDua(x)?.meaning)||(active.kind==='name'&&localizedName(x)?.meaning)||x.translationRu||x.meaningRu,x.summaryRu,...(x.sections||[]).map(s=>[s.titleRu,s.textRu].filter(Boolean).join('\n'))].filter(Boolean).join('\n\n');try{await navigator.clipboard.writeText(text);b.textContent=(isTajik() ? "✓ Нусхабардорӣ шуд" : "✓ Скопировано");}catch{b.textContent=(isTajik() ? "Нусхабардорӣ дастнорас аст" : "Копирование недоступно");} }
 });
