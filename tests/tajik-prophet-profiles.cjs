@@ -696,3 +696,11 @@ console.log('PASS: additional bilingual verse refinements');
  assert.equal(sandbox.renderReading({id:ids[0]}),'');
  console.log('PASS: 16 reading-note snapshots, Russian/Tajik rendering and stale-translation fallback');
 }
+
+// The educational order and editorial nature must be explicitly stated in both languages.
+assert(app.includes('data-prophet-scope="1"'));
+assert(app.includes('data-prophet-editorial="1"'));
+assert(app.includes('а не точно установленная хронология'));
+assert(app.includes('на хронологияи дақиқи собитшуда'));
+assert(app.includes('не дословные цитаты Корана или хадисов'));
+assert(app.includes('на иқтибоси айнӣ аз Қуръон ё ҳадис'));
