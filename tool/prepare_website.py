@@ -23,7 +23,8 @@ REQUIRED = [
     "TANZIL-LICENSE.txt",
 ]
 ASSET_DIRS = ("fonts", "icons", "data/quran")
-MAX_ASSET_COUNT = 120
+MAX_OTHER_ASSETS = 120
+MAX_QURAN_FILES = 512
 
 
 def resource_files():
@@ -36,7 +37,15 @@ def resource_files():
         raise RuntimeError("Duplicate packaged path")
     if not 22 <= len([p for p in paths if p.endswith(".html")]) <= 100:
         raise RuntimeError("HTML curriculum inventory unexpectedly changed")
-    if len(paths) > MAX_ASSET_COUNT:
+    # catalog.js serializes surahStudies as JSON. Never execute it during packaging.
+    catalog = (ROOT / "data/quran/catalog.js").read_text(encoding="utf-8")
+    studies = json.loads(catalog.split("const surahStudies = ", 1)[1].strip().removesuffix(";"))
+    expected = {"data/quran/" + item["file"] + ".json"
+                for study in studies.values() for item in study["ranges"]}
+    chunks = {p for p in paths if p.startswith("data/quran/") and p.endswith(".json")}
+    if not chunks or chunks != expected:
+        raise RuntimeError("Quran files do not match catalog ranges")
+    if len(chunks) > MAX_QURAN_FILES or len(paths) - len(chunks) > MAX_OTHER_ASSETS:
         raise RuntimeError("Too many assets: review packaging scope")
     for name in paths:
         f = ROOT / name

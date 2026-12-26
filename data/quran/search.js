@@ -24,13 +24,17 @@ const verseSearch = (() => {
   function find(index,query,allowed,language) {
     const needle=normalize(query);
     if(!needle) return [];
+    // Match قرآن (also typed قران) against the separate hamza in قرءان.
+    // Expand only this query term, retaining the indexed spelling for partial matches.
+    const uthmani=needle.replace(/قران/g,'قرءان');
     const other=language==='ru'?'tg':'ru';
     const matches=[];
     for(const entry of index) {
       if(!allowed.has(entry.number)) continue;
       const lang=entry.fields[language].includes(needle)?language:
         entry.fields[other].includes(needle)?other:
-        (entry.fields.ar.includes(needle)||entry.alternate.includes(needle))?'ar':null;
+        (entry.fields.ar.includes(needle)||entry.alternate.includes(needle)||
+          (uthmani!==needle && (entry.fields.ar.includes(uthmani)||entry.alternate.includes(uthmani))))?'ar':null;
       if(lang) matches.push({key:entry.key,number:entry.number,lang,text:entry[lang]});
     }
     return matches;

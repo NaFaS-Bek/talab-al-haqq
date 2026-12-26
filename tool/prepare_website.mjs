@@ -26,7 +26,8 @@ const REQUIRED = [
   "TANZIL-LICENSE.txt",
 ];
 const ASSET_DIRS = ["fonts", "icons", "data/quran"];
-const MAX_ASSET_COUNT = 120;
+const MAX_OTHER_ASSETS = 120;
+const MAX_QURAN_FILES = 512;
 
 function fail(message) {
   throw new Error(message);
@@ -63,7 +64,18 @@ function resourceFiles() {
   if (htmlCount < 22 || htmlCount > 100) {
     fail("HTML curriculum inventory unexpectedly changed");
   }
-  if (paths.length > MAX_ASSET_COUNT) fail("Too many assets: review packaging scope");
+  // catalog.js serializes surahStudies as JSON. Never execute it during packaging.
+  const catalog = readFileSync(join(ROOT, "data/quran/catalog.js"), "utf8");
+  const studies = JSON.parse(catalog.split("const surahStudies = ")[1].trim().replace(/;$/, ""));
+  const expected = new Set(Object.values(studies).flatMap(study =>
+    study.ranges.map(item => "data/quran/" + item.file + ".json")));
+  const chunks = paths.filter(p => p.startsWith("data/quran/") && p.endsWith(".json"));
+  if (!chunks.length || chunks.length !== expected.size || chunks.some(p => !expected.has(p))) {
+    fail("Quran files do not match catalog ranges");
+  }
+  if (chunks.length > MAX_QURAN_FILES || paths.length - chunks.length > MAX_OTHER_ASSETS) {
+    fail("Too many assets: review packaging scope");
+  }
 
   paths.sort();
   for (const name of paths) {
