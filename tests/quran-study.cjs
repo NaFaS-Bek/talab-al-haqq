@@ -49,7 +49,8 @@ async function checkLibrary(page) {
   await page.selectOption('#q-topic','');
   await search.fill('ҳасад');
   await page.waitForSelector('[data-verse-results][data-ready]');
-  assert.deepEqual(await results.evaluateAll(list=>list.map(el=>el.dataset.ayah)),['59:9','113:5']);
+  assert.deepEqual(await page.locator('#screen .verse-hit').evaluateAll(list=>list.map(el=>el.dataset.ayah)),['59:9','113:5']);
+  assert.deepEqual(await results.evaluateAll(list=>list.map(el=>el.dataset.ayah)),['59:9','113:5','113:1']);
   await search.fill('1:8');
   assert.equal(await results.count(),0);
   await page.click('[data-q-clear]');
