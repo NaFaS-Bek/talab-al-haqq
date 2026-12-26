@@ -159,3 +159,5 @@ body.light .hero.hero-library{background:radial-gradient(ellipse at 82% 20%,#e0e
 @media(min-width:1000px){#nav.bottom button{position:relative}#nav.bottom button.active::before{left:0}}
 /* Do not hide a retry action when an ayah fails to load in compact/Arabic mode. */
 .q-reader[data-reader-mode=compact] [data-commentary]:has([data-q-retry]),.q-reader[data-reader-mode=arabic] [data-commentary]:has([data-q-retry]){display:block}
+/* The secondary destinations are always present in the full desktop sidebar. */
+@media(min-width:1000px){#nav.bottom .nav-secondary{display:flex}}
