@@ -28,6 +28,7 @@ async function checkIndex(){
   assert.equal(find('  \u064E  ').length,0);
   assert.equal(find('НЕСУЩЕСТВУЮЩЕЕСЛОВО').length,0);
   assert.equal(verseSearch.find(index,'ҳасад',allowed,'tg').map(x=>x.key).join(','),'59:9,113:5');
+  assert.equal(find('العالمين').map(x=>x.key).join(','),'1:2,59:16,69:43,81:29,83:6');
   assert.equal(find('ВАЗа').map(x=>x.key).join(','),'77:2');
   assert.equal(find('وَٱلْعَٰدِيَٰتِ')[0].key,'100:1');
   assert.equal(find('والعاديات')[0].key,'100:1');
