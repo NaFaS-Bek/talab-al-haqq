@@ -29,7 +29,7 @@ module.exports=async function checkIndependence(browser){
     await page.route('**/data/content.json',route=>route.abort());
     await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
     await page.click('#nav [data-tab="quran"]');
-    assert.equal(await page.locator('#screen [data-ayah]').count(),17);
+    assert.equal(await page.locator('#screen [data-ayah]').count(),22);
     for(const key of ['1:1','107:4','111:5']){
       await page.fill('#search',key);
       await page.press('#search','Enter');

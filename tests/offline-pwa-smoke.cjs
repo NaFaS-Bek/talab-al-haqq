@@ -130,7 +130,7 @@ async function workerStatus(page){
   assert.equal(await page.locator('[data-current-ayah]').getAttribute('data-current-ayah'),'104:3','Offline tools open the exact verse');
   await page.locator('[data-q-list]').click();
   // Cold search index, with the network already disconnected.
-  for(const [phrase,key] of [['бессмертным','104:3'],['вазни заррае некӣ','99:7'],['نار حامية','101:11'],['العالمين','1:2'],['сироту','107:2']]){
+  for(const [phrase,key] of [['ведь вместе с тяготой','94:5'],['инжиром','95:1'],['واسجد واقترب','96:19'],['шаби қадр аз','97:3'],['боғҳои ҷовидонист','98:8'],['бессмертным','104:3'],['вазни заррае некӣ','99:7'],['نار حامية','101:11'],['العالمين','1:2'],['сироту','107:2']]){
     await page.fill('#search',phrase);
     await page.press('#search','Enter');
     await page.waitForSelector('[data-commentary="'+key+'"] a',{timeout:8000});
