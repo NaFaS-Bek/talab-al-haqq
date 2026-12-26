@@ -8,16 +8,18 @@ const verseSearch = (() => {
       .replace(/[أإآٱ]/g,'ا').replace(/[ىی]/g,'ي').replace(/ک/g,'ك')
       .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   }
-  // Support both bare Uthmani lettering and spelling the superscript alif.
+  // The article in ٱلَّيْل uses one lam with shadda. Keep the original
+  // searchable and also index the common spelling with two lams.
+  const doubledLam=/ٱل(?:\u0651\u064e|\u064e\u0651)يْل/g;
   function expanded(text) {
-    return normalize(text.replace(/([^\s])\u0670/g,(_,letter)=>letter==='ى'?'ى':letter+'ا'));
+    return normalize(text.replace(doubledLam,'الليل').replace(/([^\s])\u0670/g,(_,letter)=>letter==='ى'?'ى':letter+'ا'));
   }
   function record(key,verse) {
     const {ar,ru,tg}=verse;
     if(!ar || !ru || !tg) throw Error(key);
     const arabic=normalize(ar);
     return {key,number:Number(key.split(':')[0]),ar,ru,tg,
-      fields:{ar:arabic,ru:normalize(ru),tg:normalize(tg)},alternate:ar.includes('\u0670')?expanded(ar):arabic};
+      fields:{ar:arabic,ru:normalize(ru),tg:normalize(tg)},alternate:expanded(ar)};
   }
   function find(index,query,allowed,language) {
     const needle=normalize(query);
