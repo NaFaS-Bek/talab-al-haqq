@@ -1,5 +1,5 @@
 'use strict';
-// Adapt the seven pre-existing devotional cards. The Quran reader never calls this.
+// Restore texts shared with devotional and wisdom cards. The Quran reader never calls this.
 function attachQuranTexts(db, meanings, catalog, verses) {
   const localized = {...meanings};
   for (const card of db.catalog_additions.entries) {
@@ -21,6 +21,15 @@ function attachQuranTexts(db, meanings, catalog, verses) {
     card.translationRu = parts.map(s=>s.translationRu).join(' ');
     tg.meaning = parts.map(s=>tg.segments[s.id].meaning).join(' ');
     localized[card.id] = tg;
+  }
+  for (const card of db.wisdom_quran?.items || []) {
+    const ref = card.wisdom?.canonicalKey;
+    if (card.sourceKind !== 'quran' || !ref?.startsWith('quran:')) continue;
+    if (card.arabicText != null || card.meaningRu != null) continue;
+    const verse = verses[ref.slice(6)];
+    if (!verse?.ar || !verse.ru) throw Error(card.id);
+    card.arabicText = verse.ar;
+    card.meaningRu = verse.ru;
   }
   return localized;
 }
