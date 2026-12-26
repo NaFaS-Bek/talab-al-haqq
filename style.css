@@ -161,3 +161,6 @@ body.light .hero.hero-library{background:radial-gradient(ellipse at 82% 20%,#e0e
 .q-reader[data-reader-mode=compact] [data-commentary]:has([data-q-retry]),.q-reader[data-reader-mode=arabic] [data-commentary]:has([data-q-retry]){display:block}
 /* The secondary destinations are always present in the full desktop sidebar. */
 @media(min-width:1000px){#nav.bottom .nav-secondary{display:flex}}
+/* Keep the root canvas aligned with the selected light reading theme. */
+html:has(body.light){background:#f7f5ef;color-scheme:light}
+body{min-height:100dvh}
