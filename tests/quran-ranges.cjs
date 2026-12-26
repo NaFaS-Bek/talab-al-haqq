@@ -6,7 +6,7 @@ const assert=require('node:assert/strict');
 // Exercise long pagination with metadata only. No synthetic scripture or commentary.
 const ctx=vm.createContext({
   document:{addEventListener(){}}, clean:String, section:()=>'', isTajik:()=>false,
-  quranCore:{}, surahStudies:{}, quranTopics:{}, duaGroup:null
+  quranCore:{}, surahStudies:{}, quranTopics:{}, duaGroup:null, get:(_key,fallback)=>fallback
 });
 vm.runInContext(fs.readFileSync('quran.js','utf8'),ctx);
 const ranges=Array.from({length:15},(_,i)=>({from:20*i+1,to:Math.min(286,20*i+20),file:'test-'+i}));
@@ -14,7 +14,8 @@ ctx.row={number:0,meta:{title:{ru:'Тест'},topics:[],count:286,first:'0:1',ra
 for(const v of [1,10,11,20,21,280,281,286]){
   ctx.v=v;
   const html=vm.runInContext('qSelection={index:0,verse:v};renderAyah(row,v)',ctx);
-  assert.equal((html.match(/<option /g)||[]).length,29);
+  const pageSelector=html.match(/<select id="q-page"[\s\S]*?<\/select>/)?.[0]||'';
+  assert.equal((pageSelector.match(/<option /g)||[]).length,29,'All 29 page ranges must remain selectable');
   assert.equal((html.match(/aria-current="true"/g)||[]).length,1);
   assert(html.includes('data-ayah="0:'+v+'" aria-current="true"'));
   assert((html.match(/data-ayah=/g)||[]).length<=12);
