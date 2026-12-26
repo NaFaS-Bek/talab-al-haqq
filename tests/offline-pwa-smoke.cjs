@@ -130,13 +130,19 @@ async function workerStatus(page){
   assert.equal(await page.locator('[data-current-ayah]').getAttribute('data-current-ayah'),'104:3','Offline tools open the exact verse');
   await page.locator('[data-q-list]').click();
   // Cold search index, with the network already disconnected.
-  for(const [phrase,key] of [['нашедшая покой','89:27'],['ағбаи душвор','90:11'],['قد افلح من','91:9'],['огне, который полыхает','92:14'],['светлым утром','93:1'],['ведь вместе с тяготой','94:5'],['инжиром','95:1'],['واسجد واقترب','96:19'],['шаби қадр аз','97:3'],['боғҳои ҷовидонист','98:8'],['бессмертным','104:3'],['вазни заррае некӣ','99:7'],['نار حامية','101:11'],['العالمين','1:2'],['грубо отталкивает сироту','107:2']]){
+  for(const [phrase,key] of [['вечерним заревом','84:16'],['дар Лавҳи Маҳфуз','85:22'],['النجم الثاقب','86:3'],['свитках Ибрахима','87:19'],['ба шутурон','88:17'],['нашедшая покой','89:27'],['ағбаи душвор','90:11'],['قد افلح من زكى','91:9'],['قد افلح من تزكى','87:14'],['огне, который полыхает','92:14'],['светлым утром','93:1'],['ведь вместе с тяготой','94:5'],['инжиром','95:1'],['واسجد واقترب','96:19'],['шаби қадр аз','97:3'],['боғҳои ҷовидонист','98:8'],['бессмертным','104:3'],['вазни заррае некӣ','99:7'],['نار حامية','101:11'],['العالمين','1:2'],['грубо отталкивает сироту','107:2']]){
     await page.fill('#search',phrase);
     await page.press('#search','Enter');
     await page.waitForSelector('[data-commentary="'+key+'"] a',{timeout:8000});
     assert.equal(await page.locator('[data-current-ayah]').getAttribute('data-current-ayah'),key);
     await page.click('[data-q-list]');
   }
+  await page.fill('#search','قد افلح من');
+  await page.waitForSelector('[data-verse-results][data-ready]');
+  assert.deepEqual(await page.locator('.verse-hit').evaluateAll(hits=>hits.map(h=>h.dataset.ayah)),['87:14','91:9']);
+  await page.click('.verse-hit[data-ayah="87:14"]');
+  await page.waitForSelector('[data-commentary="87:14"] a');
+  await page.click('[data-q-list]');
   await page.fill('#search','сироту');
   await page.waitForSelector('[data-verse-results][data-ready]');
   for(const key of ['90:15','93:9','107:2']){
