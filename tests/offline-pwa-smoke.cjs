@@ -122,6 +122,12 @@ async function workerStatus(page){
   await page.locator('.progress-bookmarks [data-q-open-saved="113:4"]').click();
   await page.waitForSelector('[data-commentary="113:4"] a');
   assert.equal(await page.locator('[data-q-bookmark="113:4"]').getAttribute('aria-pressed'),'true');
+  await page.locator('[data-reader-tools] summary').click();
+  await page.locator('#q-jump-surah').selectOption('104');
+  await page.locator('#q-jump-verse').fill('3');
+  await page.locator('#q-jump-form button[type=submit]').click();
+  await page.waitForSelector('[data-commentary="104:3"] a');
+  assert.equal(await page.locator('[data-current-ayah]').getAttribute('data-current-ayah'),'104:3','Offline tools open the exact verse');
   await page.locator('[data-q-list]').click();
   // Cold search index, with the network already disconnected.
   for(const [phrase,key] of [['бессмертным','104:3'],['вазни заррае некӣ','99:7'],['نار حامية','101:11'],['العالمين','1:2'],['сироту','107:2']]){
