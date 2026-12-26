@@ -96,6 +96,14 @@ async function workerStatus(page){
   await page.reload({waitUntil:'domcontentloaded'});
   await page.locator('#screen .hero h1').waitFor();
   await page.locator('#nav [data-tab="quran"]').click();
+  // Cold search index, with the network already disconnected.
+  for(const [phrase,key] of [['бессмертным','104:3'],['вазни заррае некӣ','99:7'],['نار حامية','101:11'],['العالمين','1:2'],['сироту','107:2']]){
+    await page.fill('#search',phrase);
+    await page.press('#search','Enter');
+    await page.waitForSelector('[data-commentary="'+key+'"] a',{timeout:8000});
+    assert.equal(await page.locator('[data-current-ayah]').getAttribute('data-current-ayah'),key);
+    await page.click('[data-q-list]');
+  }
   for(const key of ['1:5','109:1','107:3','107:4','111:5']){
     await page.locator('#search').fill(key);
     await page.locator('#search').press('Enter');

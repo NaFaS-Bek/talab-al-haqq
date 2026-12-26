@@ -107,3 +107,10 @@ main{max-width:960px}
 .q-library :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
 .q-library #q-topic{width:100%;margin-top:10px;background:var(--panel);color:var(--fg);border:1px solid var(--border);font:inherit}
+
+.q-library .verse-hit{width:100%;text-align:start}
+.q-library .verse-hit .itembody{min-width:0;width:100%}
+.q-library .verse-excerpt{display:block;color:var(--fg);white-space:normal;overflow-wrap:anywhere;line-height:1.55;margin-top:6px}
+.q-library .verse-excerpt[lang=ar]{font-family:Amiri,serif;text-align:right;font-size:1.5rem;line-height:1.9}
+.q-library .verse-hit strong{color:var(--gold)}
+#screen:has(.q-library) ~ .report-error{position:static;width:fit-content;margin:20px auto calc(var(--nav-height,68px) + 32px)}

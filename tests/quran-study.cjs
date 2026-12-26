@@ -42,14 +42,15 @@ async function checkLibrary(page) {
   await menu.click();
   const search=page.locator('#search');
   const results=page.locator('#screen [data-ayah]');
-  assert.equal(await results.count(),12);
+  assert.equal(await results.count(),17);
   assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource').filter(r=>/quran\/.+\.json/.test(r.name)).length),0);
   await page.selectOption('#q-topic','patience');
   assert.equal(await results.count(),1);
   assert.equal(await results.first().getAttribute('data-ayah'),'103:1');
   await page.selectOption('#q-topic','');
   await search.fill('ҳасад');
-  assert.equal(await results.first().getAttribute('data-ayah'),'113:1');
+  await page.waitForSelector('[data-verse-results][data-ready]');
+  assert.equal(await results.first().getAttribute('data-ayah'),'113:5');
   await search.fill('1:8');
   assert.equal(await results.count(),0);
   await page.click('[data-q-clear]');
@@ -117,6 +118,7 @@ async function checkLibrary(page) {
   }
   page.off('request',onRequest);
   assert.equal(requests.length,4);
+  await require('./quran-search.cjs').checkSearch(page);
   await page.click('#nav [data-tab="dua"]');
 }
 
@@ -124,7 +126,7 @@ const fs = require('node:fs');
 const {surahStudies,quranTopics,quranCore}=require('node:vm').runInNewContext(
   fs.readFileSync('data/quran/catalog.js','utf8')+'\n'+fs.readFileSync('data/quran/core.js','utf8')+';({surahStudies,quranTopics,quranCore})');
 const allVerses=new Map();
-const totals={1:7,103:3,105:5,106:4,107:7,108:3,109:6,110:3,111:5,112:4,113:5,114:6};
+const totals={1:7,99:8,100:11,101:11,102:8,103:3,104:9,105:5,106:4,107:7,108:3,109:6,110:3,111:5,112:4,113:5,114:6};
 const sha=s=>require('node:crypto').createHash('sha256').update(s).digest('hex');
 const official=[];
 for(const [n,count] of Object.entries(totals)){
@@ -160,10 +162,10 @@ for(const [n,count] of Object.entries(totals)){
   assert.equal(next,count+1);
   assert.equal(study.review.tafsir,count);
 }
-assert.equal(allVerses.size,58);
-assert.equal(Object.keys(surahStudies).length,12);
-// Exact 58 official export lines with their original leading basmalas, no Unicode normalization.
-assert.equal(sha(official.join('\n')),'c8dc60cac4c99fa37ab7f18f9be2587a51caefa9d25202af8a0340c2675ee3db');
+assert.equal(allVerses.size,105);
+assert.equal(Object.keys(surahStudies).length,17);
+// Exact 105 official export lines with their original leading basmalas, no Unicode normalization.
+assert.equal(sha(official.join('\n')),'2339e31f57876500b34589d2bc92549fcd604464df337908e45c39d5805512d6');
 // Preserve all prior fields of the seven cards including identifiers, translations and source URLs.
 const stable=x=>JSON.stringify(x,(_,v)=>v && typeof v==='object'&&!Array.isArray(v)
   ?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a<b?-1:1)):v);

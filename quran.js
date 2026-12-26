@@ -39,24 +39,17 @@ function commentaryAuthors() {
 const qLabel = (ru,tg) => isTajik() ? tg : ru;
 const qTopic = key => quranTopics[key][isTajik()?1:0];
 const normalizeQuery = s => s.toLowerCase().replace(/ё/g,'е').replace(/[-‑ʼ’‘']/g,'').trim();
-let qSelection = null, qFilter = '', qIndex;
-function resetQuran() { qSelection=null; qFilter=''; }
+let qSelection = null, qFilter = '', qIndex, qReturnHit;
+function resetQuran() { qSelection=null; qFilter=''; qReturnHit=null; }
 
 // Build search keys once, only on the first visit. Never transform displayed Arabic.
 function qTitle(row) { return isTajik()?row.meta.title.tg:row.meta.title.ru; }
 function quranIndex() {
   if (qIndex) return qIndex;
-  const coreTerms=new Map();
-  for(const [key,verse] of Object.entries(quranCore)){
-    const n=Number(key.split(':')[0]);
-    if(!coreTerms.has(n)) coreTerms.set(n,[]);
-    coreTerms.get(n).push(verse.ru,verse.tg,verse.ar);
-  }
   qIndex = Object.values(surahStudies).map(meta=>{
     const number=Number(meta.first.split(':')[0]);
     const terms=normalizeQuery([meta.title.ru,meta.title.tg,...meta.topics.flatMap(id=>quranTopics[id]),
-      ...Object.values(meta.ru),...Object.values(meta.tg),
-      ...(coreTerms.get(number)||[])].join(' '));
+      ...Object.values(meta.ru),...Object.values(meta.tg)].join(' '));
     return {number,meta,terms};
   }).sort((a,b)=>a.number-b.number);
   return qIndex;
@@ -74,21 +67,73 @@ function quranProgress(rows) {
   </details>`;
 }
 
+function renderVerseMatches(box,hits,rows,limit=15) {
+  const byNumber=new Map(rows.map(row=>[row.number,row]));
+  const html=hits.slice(0,limit).map(hit=>{
+    const title=qTitle(byNumber.get(hit.number));
+    return `<button class="item verse-hit" data-ayah="${hit.key}" data-match-lang="${hit.lang}">
+      <span class="itembody"><strong>${clean(title)} · ${hit.key}</strong>
+      <span class="verse-excerpt" lang="${hit.lang}" dir="${hit.lang==='ar'?'rtl':'ltr'}">${clean(hit.text)}</span></span></button>`;
+  }).join('');
+  box.innerHTML=`<p class="lead" role="status">${qLabel('Найдено аятов','Оятҳои ёфтшуда')} · ${hits.length}</p>${html}`;
+  if(hits.length>limit){
+    const more=document.createElement('button');
+    more.className='action';
+    more.textContent=qLabel('Показать ещё','Боз нишон додан');
+    more.onclick=()=>{
+      renderVerseMatches(box,hits,rows,limit+15);
+      box.querySelectorAll('.verse-hit')[limit].focus();
+    };
+    box.append(more);
+  }
+  box.dataset.ready='true';
+  if(box.dataset.enter) openSingleResult(box);
+}
+
+function openSingleResult(box) {
+  if(box && !box.dataset.ready) { box.dataset.enter='1'; return; }
+  const hits=document.querySelectorAll('#screen .verse-hit');
+  const matches=hits.length?hits:document.querySelectorAll('#screen [data-ayah]');
+  if(matches.length===1) matches[0].click();
+}
+
+async function searchVerses(box) {
+  const input=query, rows=quranIndex();
+  const allowed=new Set(rows.filter(r=>!qFilter||r.meta.topics.includes(qFilter)).map(r=>r.number));
+  try {
+    const index=await verseSearch.getIndex(rows);
+    if(!box.isConnected) return;
+    const hits=verseSearch.find(index,input,allowed,isTajik()?'tg':'ru');
+    const restore=hits.findIndex(hit=>hit.key===qReturnHit);
+    qReturnHit=null;
+    renderVerseMatches(box,hits,rows,15*Math.max(1,Math.ceil((restore+1)/15)));
+    if(restore>=0 && box.isConnected) box.querySelectorAll('.verse-hit')[restore].focus();
+  } catch {
+    if(!box.isConnected) return;
+    box.innerHTML=`<button class="action">${qLabel('Не удалось загрузить поиск по аятам. Повторить','Ҷустуҷӯи оятҳо бор нашуд. Такрор кардан')}</button>`;
+    box.firstElementChild.onclick=()=>searchVerses(box);
+  }
+}
+
+
 function renderQuran() {
   const rows=quranIndex();
   if(qSelection) return renderAyah(rows[qSelection.index],qSelection.verse);
   const input=normalizeQuery(query);
   const ref=input.match(/^(\d+)(?:\s*:\s*(\d+))?$/);
   const verse=ref?.[2]===undefined ? 1 : Number(ref[2]);
-  const placeholder=qLabel('Сура, тема или 1:5','Сура, мавзӯъ ё 1:5');
+  const placeholder=qLabel('Слово, фраза или 1:5','Калима, ибора ё 1:5');
+  const fullText=query.trim() && !ref && verseSearch.normalize(query);
   const results=rows.filter(r=>(!qFilter||r.meta.topics.includes(qFilter)) &&
     (ref ? r.number===Number(ref[1]) && verse>=1 && verse<=r.meta.count : r.terms.includes(input)));
   const options=['',...Object.keys(quranTopics)].map(key=>
     `<option value="${key}" ${key===qFilter?'selected':''}>${key?qTopic(key):qLabel('Все темы','Ҳамаи мавзӯъҳо')}</option>`).join('');
   return `<div class="q-library">${section(studyTitle())}
     ${quranProgress(rows)}
-    <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="${placeholder}" aria-label="${placeholder}" value="${clean(query)}"></label>
+    <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" dir="auto" placeholder="${placeholder}" aria-label="${placeholder}" value="${clean(query)}"></label>
+    <p class="attribution">${qLabel('Ищите по арабскому тексту, русскому или таджикскому переводу.','Аз матни арабӣ, тарҷумаи русӣ ё тоҷикӣ ҷустуҷӯ кунед.')}</p>
     <select class="action" id="q-topic" aria-label="${qLabel('Тема','Мавзӯъ')}">${options}</select>
+    ${fullText?`<div data-verse-results><p class="lead" role="status">${qLabel('Поиск по аятам…','Ҷустуҷӯи оятҳо…')}</p></div>`:''}
     <p class="lead" role="status">${qLabel('Найдено сур','Сураҳои ёфтшуда')} · ${results.length}</p>
     ${results.map(r=>groupButton(qTitle(r),
       (ref?.[2]?qLabel('Аят ','Оят ')+r.number+':'+verse+' · ':'')+r.meta.topics.map(qTopic).join(' · '),
@@ -179,6 +224,8 @@ function retryButton() {
 }
 
 async function loadCommentary() {
+  const results=$('[data-verse-results]');
+  if(results) return searchVerses(results);
   const box=$('[data-commentary]');
   if(!box || !qSelection) return;
   const {index,verse:v}=qSelection;
@@ -192,6 +239,11 @@ async function loadCommentary() {
     if(!box.isConnected) return;
     const current=verses.get(v), note=current.note;
     container.querySelector('[data-current-ayah]').innerHTML=verseHtml(row.number,v,current);
+    const match=qSelection.matchLang;
+    if((match==='tg'&&!isTajik()) || (match==='ru'&&isTajik())) {
+      const section=container.querySelector('[data-current-ayah] .verse-card');
+      section.insertAdjacentHTML('beforeend',`<p class="attribution" data-match-translation lang="${match}">${match.toUpperCase()} · ${clean(current[match])}</p>`);
+    }
     const author=commentaryAuthors()[note.source];
     box.innerHTML=`<h3 class="subheading">${qLabel('Тафсир · краткий пересказ','Тафсир · нақли мухтасар')}</h3>
       <p class="bodycopy">${clean(isTajik()?note.tg:note.ru)}</p>
@@ -226,7 +278,7 @@ document.addEventListener('click',event=>{
   const d=b.dataset;
   if('qRetry' in d) return loadCommentary();
   if(d.rangeStart) {
-    qSelection.verse=Number(d.rangeStart);
+    qSelection={index:qSelection.index,verse:Number(d.rangeStart)};
     render();
     $('[data-range]').open=true;
     $('[data-range-start][aria-pressed=true]').focus();
@@ -236,7 +288,8 @@ document.addEventListener('click',event=>{
     const [n,verse]=d.ayah.split(':').map(Number);
     const index=quranIndex().findIndex(r=>r.number===n);
     if(index<0 || !Number.isInteger(verse) || verse<1 || verse>quranIndex()[index].meta.count) return;
-    qSelection={index,verse};
+    if(d.matchLang) qReturnHit=d.ayah;
+    qSelection={index,verse,matchLang:d.matchLang};
   } else if('qList' in d) qSelection=null;
   else if('qClear' in d) { resetQuran(); query=''; }
   else return;
@@ -249,7 +302,7 @@ document.addEventListener('click',event=>{
 
 document.addEventListener('change',event=>{
   if(event.target.id==='q-page') {
-    qSelection.verse=Number(event.target.value);
+    qSelection={index:qSelection.index,verse:Number(event.target.value)};
     render();
     $('.q-topics [aria-current="true"]').focus();
     return;
@@ -261,7 +314,7 @@ document.addEventListener('change',event=>{
 });
 document.addEventListener('keydown',event=>{
   if(tab==='quran' && event.target.id==='search' && event.key==='Enter' && !event.isComposing) {
-    const matches=document.querySelectorAll('#screen [data-ayah]');
-    if(matches.length===1) matches[0].click();
+    event.preventDefault();
+    openSingleResult($('[data-verse-results]'));
   }
 });
