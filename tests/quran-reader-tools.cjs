@@ -65,6 +65,11 @@ const base='http://127.0.0.1:8765/';
    await page.locator('#themeBtn').click();
    if(width<1200)await summary.click();
    assert(await fit(),'Light/Tajik reader and tools must fit '+width);
+   if(width<=480){
+    const select=await page.locator('#q-reader-mode').boundingBox();
+    const settings=await page.locator('.q-reader-settings').boundingBox();
+    assert(select.width>=settings.width-2,'Full-width mode field prevents Tajik label clipping');
+   }
    if(width===1280||width===390)await page.screenshot({path:'navigation-reader-tools-'+width+'-tg-light.png',fullPage:true});
    await page.locator('.q-tools-progress').click();
    await page.locator('.personal-progress').waitFor();
