@@ -22,10 +22,10 @@ const SW = join(ROOT, "sw.js");
 const REQUIRED = [
   "index.html", "app.js", "i18n.js", "style.css", "pillars-common.css",
   "manifest.webmanifest", "icon.svg",
-  "data/content.json", "data/caliph_history.json",
+  "quran.js", "data/dua-tg.js", "data/content.json", "data/caliph_history.json",
   "TANZIL-LICENSE.txt",
 ];
-const ASSET_DIRS = ["fonts", "icons"];
+const ASSET_DIRS = ["fonts", "icons", "data/quran"];
 const MAX_ASSET_COUNT = 120;
 
 function fail(message) {

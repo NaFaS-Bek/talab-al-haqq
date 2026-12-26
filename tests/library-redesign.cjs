@@ -1,0 +1,68 @@
+'use strict';
+// Visual and interaction regressions for the library design; no content mutations.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ try {
+  for(const width of [320,390,768,1280,1920]){
+   const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});
+   const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
+   await page.locator('.hero h1').waitFor({state:'visible'});
+   const fit=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2);
+   assert(await fit(),'Home overflow: '+width);
+   assert.equal(await page.locator('#navMore').isVisible(),width<1000);
+   assert.equal(await page.locator('#nav [data-tab="names"]').isVisible(),width>=1000);
+   if(width<1000){
+    await page.locator('#navMore').click();
+    assert.equal(await page.locator('#navMore').getAttribute('aria-expanded'),'true');
+    assert(await page.locator('#nav [data-tab="names"]').isVisible());
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#navMore').getAttribute('aria-expanded'),'false');
+   }
+   assert.equal(await page.locator('#screen .hero [data-tab="quran"]').count(),1);
+   if([390,1280].includes(width)) await page.screenshot({path:`navigation-redesign-home-${width}-dark.png`,fullPage:true});
+   await page.locator('#themeBtn').click();
+   assert(await page.locator('body').evaluate(el=>el.classList.contains('light')));
+   assert(await fit(),'Light home overflow: '+width);
+   if([390,1280].includes(width)) await page.screenshot({path:`navigation-redesign-home-${width}-light.png`,fullPage:true});
+   await page.locator('#qSearchBtn').click();
+   assert.equal(await page.locator('#search').evaluate(el=>el===document.activeElement),true);
+   await page.locator('#search').fill('113:4');await page.locator('#search').press('Enter');
+   await page.waitForSelector('[data-commentary="113:4"] a');
+   const verse=page.locator('[data-current-ayah] .verse-arabic');const initial=await verse.textContent();
+   assert(await fit(),'Reader overflow: '+width);
+   assert.equal(await page.locator('#q-reader-mode').inputValue(),'study');
+   assert(await page.locator('[data-commentary]').isVisible());
+   await page.locator('#q-reader-mode').selectOption('compact');
+   assert(!(await page.locator('[data-commentary]').isVisible()));
+   assert(await page.locator('[data-current-ayah] .verse-translation').isVisible());
+   await page.locator('#q-reader-mode').selectOption('arabic');
+   assert(!(await page.locator('[data-current-ayah] .verse-translation').isVisible()));
+   assert.equal(await verse.textContent(),initial);
+   await page.locator('#q-reader-size').selectOption('large');
+   assert(await fit(),'Large Arabic overflow: '+width);
+   await page.locator('[data-language="tg"]').click();
+   await page.waitForSelector('[data-commentary="113:4"] a',{state:'attached'});
+   assert.equal(await verse.textContent(),initial);
+   assert.equal(await page.locator('#q-reader-mode').inputValue(),'arabic');
+   assert.equal(await page.locator('#q-reader-size').inputValue(),'large');
+   await page.locator('#nav [data-tab="home"]').click();
+   assert.equal(await page.locator('.hero h1').innerText(),'Исломро омӯзед. Ҳақиқатро бишносед.');
+   assert(await page.locator('[data-q-resume]').isVisible());
+   await page.reload({waitUntil:'networkidle'});
+   await page.locator('[data-q-resume]').click();
+   await page.waitForSelector('[data-current-ayah="113:4"] .arabic');
+   assert.equal(await verse.textContent(),initial);
+   await page.locator('#q-reader-mode').selectOption('study');
+   await page.locator('#q-reader-size').selectOption('normal');
+   await page.waitForSelector('[data-commentary="113:4"] a');
+   assert(await page.locator('[data-commentary]').isVisible());
+   assert(await fit(),'Tajik reader overflow: '+width);
+   if([390,1280].includes(width)) await page.screenshot({path:`navigation-redesign-quran-${width}-tg.png`,fullPage:true});
+   assert.deepEqual(errors,[],'JS errors at '+width);await context.close();
+  }
+  console.log('PASS library redesign: 5 widths, 2 themes, RU/TG, mobile navigation, reader preferences, exact Arabic, and resume after reload');
+ }finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1;});

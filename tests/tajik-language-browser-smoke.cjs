@@ -5,6 +5,8 @@ const assert=require('node:assert/strict');
 (async () => {
   const browser=await chromium.launch({headless:true});
   try {
+    await require('./quran-search.cjs').checkIndex();
+    await require('./quran-ranges.cjs')(browser);
     for (const width of [320, 390, 1280]) {
       const page=await browser.newPage({viewport:{width,height:840},serviceWorkers:'block'});
       const errors=[];
@@ -15,12 +17,13 @@ const assert=require('node:assert/strict');
       assert.equal(await page.locator('#talab-lang-switch button').count(),2);
       await page.locator('#talab-lang-switch [data-language="tg"]').click();
       assert.equal(await page.locator('html').getAttribute('lang'),'tg');
-      assert.equal(await page.locator('#screen h1').innerText(),'Бигзор ҳар рӯз бо некӣ оғоз шавад');
+      assert.equal(await page.locator('#screen h1').innerText(),'Исломро омӯзед. Ҳақиқатро бишносед.');
       assert.equal(await page.locator('#nav [data-tab="home"] span').innerText(),'Асосӣ');
       assert(await page.locator('#talab-translation-notice').isVisible());
       assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('nfs_lang'))),'tg');
       await page.locator('#nav [data-tab="dua"]').click();
       assert.equal(await page.locator('#screen h2').first().innerText(),'Дуоҳо ва зикрҳо');
+      await require('./quran-study.cjs')(page);
       await page.locator('[data-dua-group="morning"]').click();
       assert.equal(await page.locator('[data-open^="dua:"]').count(),7);
       await page.locator('[data-open="dua:q_surah_112"]').click();
@@ -144,6 +147,7 @@ const assert=require('node:assert/strict');
         await page.keyboard.press('Escape');
         await page.locator('[data-back="dua"]').click();
       }
+      if(await page.locator('#navMore').isVisible()) await page.locator('#navMore').click();
       await page.locator('#nav [data-tab="names"]').click();
       assert.match(await page.locator('[data-tg-names-progress]').innerText(),/99 аз 99/);
       assert.equal(await page.locator('[data-open^="name:"]').count(),99);
@@ -197,7 +201,7 @@ const assert=require('node:assert/strict');
       await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
       await page.locator('#screen .hero h1').waitFor({state:'visible'});
       assert.equal(await page.locator('html').getAttribute('lang'),'ru');
-      assert.equal(await page.locator('#screen h1').innerText(),'Пусть каждый день начинается с доброго');
+      assert.equal(await page.locator('#screen h1').innerText(),'Изучайте ислам. Познавайте истину.');
       await page.locator('#talab-lang-switch [data-language="tg"]').click();
       await page.locator('#screen a[href="stories-tg.html"]').click();
       await page.waitForURL('**/stories-tg.html');

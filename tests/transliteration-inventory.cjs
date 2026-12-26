@@ -3,7 +3,7 @@
 // Usage: node tests/transliteration-inventory.cjs > transliteration-inventory.json
 // It deliberately makes no changes and never labels religious text "verified".
 const fs = require('node:fs');
-const data = JSON.parse(fs.readFileSync('data/content.json', 'utf8'));
+const data = require('./load-catalog.cjs').db;
 const entries = [
   ...(data.catalog?.entries || []),
   ...(data.catalog_additions?.entries || []),

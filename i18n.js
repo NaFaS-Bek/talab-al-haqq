@@ -4,7 +4,17 @@
   const KEY = 'nfs_lang';
   const LOCALES = ['ru', 'tg'];
   const translations = Object.freeze({
-    'Главная': 'Асосӣ', 'Дуа': 'Дуо', 'Имена': 'Номҳо', 'Знания': 'Дониш',
+    'Ещё': 'Дигар', 'К содержанию': 'Ба муҳтаво', 'Поиск по Корану': 'Ҷустуҷӯ дар Қуръон', 'Поиск': 'Ҷустуҷӯ',
+    'Двуязычная библиотека': 'Китобхонаи дузабона',
+    'Изучайте ислам. Познавайте истину.': 'Исломро омӯзед. Ҳақиқатро бишносед.',
+    'Коран, дуа и исламские знания с опорой на источники. Учитесь в своём темпе на русском и таджикском языках.': 'Қуръон, дуоҳо ва донишҳои исломӣ бо такя ба сарчашмаҳо. Бо суръати худ ба забонҳои русӣ ва тоҷикӣ омӯзед.',
+    'Изучать Коран →': 'Омӯзиши Қуръон →', 'Библиотека знаний': 'Китобхонаи дониш',
+    'Арабский текст, переводы смысла, тафсиры и поиск по аятам.': 'Матни арабӣ, тарҷумаҳои маъно, тафсирҳо ва ҷустуҷӯ аз рӯи оятҳо.',
+    'Открыть библиотеку': 'Китобхонаро кушоед', 'Основы ислама, пророки, история и повседневная практика.': 'Асосҳои ислом, паёмбарон, таърих ва амалҳои рӯзмарра.',
+    'Выбрать направление': 'Самтро интихоб кунед', 'Каждый день': 'Ҳар рӯз', 'Люди, история и семья': 'Шахсиятҳо, таърих ва оила',
+    'Дуа в трудные моменты': 'Дуоҳо дар лаҳзаҳои душвор', 'Открытость и достоверность': 'Шаффофият ва эътимоднокӣ',
+    'Арабский оригинал, перевод смысла, источники и редакционные пояснения отделены друг от друга.': 'Матни аслии арабӣ, тарҷумаи маъно, сарчашмаҳо ва шарҳҳои таҳрирӣ аз ҳам ҷудо шудаанд.',
+    'Главная': 'Асосӣ', 'Коран': 'Қуръон', 'Дуа': 'Дуо', 'Имена': 'Номҳо', 'Знания': 'Дониш',
     'Избранное': 'Дӯстдоштаҳо', 'Источники и проверка': 'Сарчашмаҳо ва санҷиш',
     'Пусть каждый день начинается с доброго': 'Бигзор ҳар рӯз бо некӣ оғоз шавад',
     'Дуа, утренние и вечерние азкары, имена Аллаха и исламские знания — в одном месте.':
@@ -225,6 +235,7 @@
     "Открыть «Источники и проверка»": "Кушодани «Сарчашмаҳо ва санҷиш»",
     "Закрыть «Источники и проверка»": "Пӯшидани «Сарчашмаҳо ва санҷиш»",
     "Сменить тему": "Иваз кардани мавзӯи ранг",
+    "Поиск по Корану": "Ҷустуҷӯ дар Қуръон", "Поиск": "Ҷустуҷӯ", "К содержанию": "Ба муҳтаво",
     "Доступно обновление": "Навсозӣ дастрас аст",
     "Обновить": "Навсозӣ кардан",
     "Отложить обновление": "Ба таъхир гузоштани навсозӣ",
@@ -258,11 +269,11 @@
       : 'Сохраняем для офлайн: '+progress[1]+' из '+progress[2]);
   }
   function localizeChrome(lang) {
-    for (const el of document.querySelectorAll('.brand small, #updateBanner > span, #reloadUpdate, .report-error > span:last-child, #storageMessage, #offlineStatus')) {
+    for (const el of document.querySelectorAll('.brand small, #qSearchBtn span, .skip-link, #updateBanner > span, #reloadUpdate, .report-error > span:last-child, #storageMessage, #offlineStatus')) {
       const next = chromeText(el.textContent,lang);
       if (next !== el.textContent) el.textContent = next;
     }
-    for (const el of document.querySelectorAll('.brand, #reviewBtn, #themeBtn, #dismissUpdate, #nav, #modal, #modal .close, .report-error')) {
+    for (const el of document.querySelectorAll('.brand, #qSearchBtn, #reviewBtn, #themeBtn, #dismissUpdate, #nav, #modal, #modal .close, .report-error')) {
       for (const attr of ['aria-label','title']) {
         const value = el.getAttribute(attr);
         if (value !== null) {
@@ -333,6 +344,7 @@
     '.talab-lang-switch button:focus-visible{outline:3px solid #d9c693;outline-offset:2px}' +
     '.talab-translation-notice{border:1px solid #68836e;border-radius:12px;padding:10px 14px;font-size:.92rem;margin:10px 0 16px;line-height:1.5}' +
     '.talab-static-report{position:fixed;z-index:20;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 32px);box-sizing:border-box;padding:12px 16px;border:1px solid #d9c693;border-radius:24px;background:#203d32;color:#fff;text-decoration:none;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 3px 14px #0004}' +
+    'body.talab-has-static-report{padding-bottom:24px}body.talab-has-static-report>.talab-static-report{position:static;display:block;width:fit-content;margin:12px auto 28px;background:#203d32;border-radius:12px;box-shadow:none;padding:12px 18px}body.talab-has-static-report>header{border-bottom:1px solid var(--line,#385347)}body.talab-has-static-report h1{letter-spacing:-.025em;text-wrap:balance}body.talab-has-static-report main{scroll-margin-top:24px}' +
     '.talab-static-report:focus-visible{outline:3px solid #d9c693;outline-offset:3px}.talab-has-static-report{padding-bottom:76px}' +
     '@media(max-width:600px){.top{flex-wrap:wrap;gap:8px}.top .header-actions{width:100%;display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}.top .brand{max-width:100%}}';
   document.head.appendChild(style);

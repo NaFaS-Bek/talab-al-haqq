@@ -10,6 +10,7 @@ const assert=require('node:assert/strict');
       page.on('pageerror',e=>errors.push(e.message));
       await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
       const home=page.locator('a.tile-link[href="family-rights.html"]');
+      await page.locator('#screen .hero h1').waitFor({state:'visible'});
       assert.equal(await home.count(),1,'Homepage must contain family tile');
       await home.click();
       await page.waitForURL('**/family-rights.html');
