@@ -42,11 +42,10 @@ async function checkLibrary(page) {
   await menu.click();
   const search=page.locator('#search');
   const results=page.locator('#screen [data-ayah]');
-  assert.equal(await results.count(),22);
+  assert.equal(await results.count(),27);
   assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource').filter(r=>/quran\/.+\.json/.test(r.name)).length),0);
   await page.selectOption('#q-topic','patience');
-  assert.equal(await results.count(),1);
-  assert.equal(await results.first().getAttribute('data-ayah'),'103:1');
+  assert.deepEqual(await results.evaluateAll(list=>list.map(el=>el.dataset.ayah)),['90:1','103:1']);
   await page.selectOption('#q-topic','');
   await search.fill('ҳасад');
   await page.waitForSelector('[data-verse-results][data-ready]');
@@ -100,11 +99,12 @@ async function checkLibrary(page) {
   await page.waitForSelector('[data-range-body] .arabic');
   assert.equal(await page.locator('[data-range-body] .arabic').count(),3);
   await page.click('[data-q-list]');
-  for(const key of ['111:5','110:3','107:7','106:1','105:4','94:8','95:5','96:8','96:9','97:4','98:8']){
+  for(const key of ['111:5','110:3','107:7','106:1','105:4','94:8','95:5','96:8','96:9','97:4','98:8','89:14','89:15','90:9','90:10','90:11','91:5','92:9','92:11','92:12','92:19','93:11']){
     await search.fill(key);
     await search.press('Enter');
     await page.waitForSelector('[data-commentary] a');
     const verse=allVerses.get(key);
+    assert.equal(await page.locator('[data-commentary] a').getAttribute('href'),'https://quran.com/'+key+'/tafsirs/'+verse.note.source);
     for(const lang of ['tg','ru']){
       if(lang==='ru') await page.click('[data-language="ru"]');
       await page.waitForSelector('[data-commentary] a');
@@ -117,7 +117,7 @@ async function checkLibrary(page) {
     await page.click('[data-q-list]');
   }
   page.off('request',onRequest);
-  assert.equal(requests.length,6);
+  assert.equal(requests.length,11);
   await require('./quran-search.cjs').checkSearch(page);
   await page.click('#nav [data-tab="dua"]');
 }
@@ -126,7 +126,7 @@ const fs = require('node:fs');
 const {surahStudies,quranTopics,quranCore}=require('node:vm').runInNewContext(
   fs.readFileSync('data/quran/catalog.js','utf8')+'\n'+fs.readFileSync('data/quran/core.js','utf8')+';({surahStudies,quranTopics,quranCore})');
 const allVerses=new Map();
-const totals={1:7,94:8,95:8,96:19,97:5,98:8,99:8,100:11,101:11,102:8,103:3,104:9,105:5,106:4,107:7,108:3,109:6,110:3,111:5,112:4,113:5,114:6};
+const totals={1:7,89:30,90:20,91:15,92:21,93:11,94:8,95:8,96:19,97:5,98:8,99:8,100:11,101:11,102:8,103:3,104:9,105:5,106:4,107:7,108:3,109:6,110:3,111:5,112:4,113:5,114:6};
 const sha=s=>require('node:crypto').createHash('sha256').update(s).digest('hex');
 const official=[];
 for(const [n,count] of Object.entries(totals)){
@@ -152,7 +152,7 @@ for(const [n,count] of Object.entries(totals)){
       const note=verse.note||data[key];
       assert(verse.ar.trim() && verse.ru.trim() && verse.tg.trim());
       assert(note.ru.trim() && note.tg.trim() && note.ru!==note.tg);
-      assert.equal(note.source,({'106:1':15,'107:4':15,'109:1':15,'114:2':15,'112:1':94,'1:1':94}[key]||926));
+      assert.equal(note.source,({'90:9':90,'91:5':90,'92:9':90,'92:19':94,'106:1':15,'107:4':15,'109:1':15,'114:2':15,'112:1':94,'1:1':94}[key]||926));
       allVerses.set(key,verse);
       const prefix=i===1 && n!=='1' ? (study.basmala??quranCore['1:1'].ar)+' ' : '';
       official.push(key+'|'+prefix+verse.ar);
@@ -162,10 +162,10 @@ for(const [n,count] of Object.entries(totals)){
   assert.equal(next,count+1);
   assert.equal(study.review.tafsir,count);
 }
-assert.equal(allVerses.size,153);
-assert.equal(Object.keys(surahStudies).length,22);
-// Exact 153 official export lines with their original leading basmalas, no Unicode normalization.
-assert.equal(sha(official.join('\n')),'a4d40341e87eb24aab7ca8787e41ca97d760f5b3870ab949cab0f60cdccef422');
+assert.equal(allVerses.size,250);
+assert.equal(Object.keys(surahStudies).length,27);
+// Exact 250 official export lines with their original leading basmalas, no Unicode normalization.
+assert.equal(sha(official.join('\n')),'6a84ee213bcd02a32c88c48f24447056870be742a64c338dc8437d7d031b5537');
 // Preserve all prior fields of the seven cards including identifiers, translations and source URLs.
 const stable=x=>JSON.stringify(x,(_,v)=>v && typeof v==='object'&&!Array.isArray(v)
   ?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a<b?-1:1)):v);

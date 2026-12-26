@@ -30,7 +30,7 @@ function simulate(files) {
   const catalog='data/quran/catalog.js';
   const real=require('node:vm').runInNewContext(files.get(catalog)+';surahStudies');
   const extra={}, chunks=[];
-  let added=0;
+  let added=0, sentinel;
   lengths.forEach((profile,i)=>{
     const number=i+1, id='q_surah_'+number, count=profile.length;
     if(real[id]) { assert.equal(real[id].count,count); return; }
@@ -44,16 +44,18 @@ function simulate(files) {
       const verses=chunks[block]??={};
       verses[key]={ar:ar(n),ru:ru(Math.ceil(n*1.35)),tg:tg(Math.ceil(n*1.35)),
         note:{ru:ru(100),tg:tg(100),source:0}};
-      if(key==='93:11') verses[key].tg+=' санҷишохир';
+      sentinel=key;
     });
     const details={tafsir:ru(180),context:ru(180),lesson:ru(130)};
     extra[id]={first:number+':1',count,ranges,title:{ru:'TEST '+number,tg:'TEST '+number},
       topics:[],sources:[],ru:details,tg:details,review:{ru:0,tg:0,tafsir:0}};
   });
-  assert.equal(added,6083);
+  assert.equal(added+Object.values(real).reduce((n,s)=>n+s.count,0),6236);
+  if(sentinel) chunks.at(-1)[sentinel].tg+=' санҷишохир';
   files.set(catalog,Buffer.from(files.get(catalog)+'\nObject.assign(surahStudies,'+JSON.stringify(extra)+');'));
   chunks.forEach((verses,i)=>files.set('data/quran/test-'+i+'.json',
     Buffer.from(JSON.stringify({verses},null,2))));
+  return sentinel;
 }
 
 async function serve(model) {
@@ -64,7 +66,8 @@ async function serve(model) {
     files.set(name,read(name));
     assert.equal(sha(files.get(name)),hash,name);
   }
-  if(model) simulate(files);
+  const sentinel=model?simulate(files):undefined;
+  const expectedReads=[...files.keys()].filter(k=>/^data\/quran\/(batch|test-).*\.json$/.test(k)).length;
   const resources=Object.fromEntries([...files.keys()].sort().map(k=>[k,sha(files.get(k))]));
   const version=sha(JSON.stringify(resources));
   if(!model) assert.equal(version,release.version);
@@ -78,7 +81,7 @@ async function serve(model) {
     res.end(files.get(k));
   });
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
-  return {server,sizes,origin:'http://127.0.0.1:'+server.address().port};
+  return {server,sizes,sentinel,expectedReads,origin:'http://127.0.0.1:'+server.address().port};
 }
 
 // Measure input dispatch through ready result DOM, excluding automation round trips.
@@ -99,7 +102,7 @@ async function query(q) {
 }
 
 async function run(browser,model,offline){
-  const {server,sizes,origin}=await serve(model);
+  const {server,sizes,sentinel,expectedReads,origin}=await serve(model);
   const context=await browser.newContext({serviceWorkers:offline?'allow':'block'});
   try {
     const page=await context.newPage();
@@ -116,7 +119,7 @@ async function run(browser,model,offline){
     }
     const cold=[],warm=[],memory=[];
     const reads=()=>page.evaluate(()=>performance.getEntriesByType('resource').filter(r=>/quran\/.*\.json/.test(r.name)).length);
-    for(let i=0;i<5;i++){
+    for(let i=0;i<(process.env.SEARCH_SMOKE?1:5);i++){
       await page.reload({waitUntil:'networkidle'});
       await page.click('#nav [data-tab=quran]');
       assert.equal(await reads(),0);
@@ -126,10 +129,10 @@ async function run(browser,model,offline){
       cold.push(first.ms);
       const after=await heap();
       const chunks=await reads();
-      assert.equal(chunks,model?37:6);
+      assert.equal(chunks,expectedReads);
       const cases=[['а'],['ال'],['ӯ'],['инжиром','95:1'],['шаби қадр аз','97:3'],
-        ['واسجد واقترب','96:19'],['санҷишохир',model?'93:11':undefined],['неттакогорезультата',undefined]];
-      for(let j=0;j<40;j++){
+        ['واسجد واقترب','96:19'],['санҷишохир',sentinel],['неттакогорезультата',undefined]];
+      for(let j=0;j<(process.env.SEARCH_SMOKE?8:40);j++){
         const pair=cases[j%cases.length];
         const hit=await page.evaluate(query,pair[0]);
         if(pair.length===2) assert.equal(hit.key,pair[1]);

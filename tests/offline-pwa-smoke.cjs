@@ -130,13 +130,21 @@ async function workerStatus(page){
   assert.equal(await page.locator('[data-current-ayah]').getAttribute('data-current-ayah'),'104:3','Offline tools open the exact verse');
   await page.locator('[data-q-list]').click();
   // Cold search index, with the network already disconnected.
-  for(const [phrase,key] of [['ведь вместе с тяготой','94:5'],['инжиром','95:1'],['واسجد واقترب','96:19'],['шаби қадр аз','97:3'],['боғҳои ҷовидонист','98:8'],['бессмертным','104:3'],['вазни заррае некӣ','99:7'],['نار حامية','101:11'],['العالمين','1:2'],['сироту','107:2']]){
+  for(const [phrase,key] of [['нашедшая покой','89:27'],['ағбаи душвор','90:11'],['قد افلح من','91:9'],['огне, который полыхает','92:14'],['светлым утром','93:1'],['ведь вместе с тяготой','94:5'],['инжиром','95:1'],['واسجد واقترب','96:19'],['шаби қадр аз','97:3'],['боғҳои ҷовидонист','98:8'],['бессмертным','104:3'],['вазни заррае некӣ','99:7'],['نار حامية','101:11'],['العالمين','1:2'],['грубо отталкивает сироту','107:2']]){
     await page.fill('#search',phrase);
     await page.press('#search','Enter');
     await page.waitForSelector('[data-commentary="'+key+'"] a',{timeout:8000});
     assert.equal(await page.locator('[data-current-ayah]').getAttribute('data-current-ayah'),key);
     await page.click('[data-q-list]');
   }
+  await page.fill('#search','сироту');
+  await page.waitForSelector('[data-verse-results][data-ready]');
+  for(const key of ['90:15','93:9','107:2']){
+    assert.equal(await page.locator('.verse-hit[data-ayah="'+key+'"]').count(),1,key);
+  }
+  await page.click('.verse-hit[data-ayah="93:9"]');
+  await page.waitForSelector('[data-commentary="93:9"] a');
+  await page.click('[data-q-list]');
   for(const key of ['1:5','109:1','107:3','107:4','111:5']){
     await page.locator('#search').fill(key);
     await page.locator('#search').press('Enter');
