@@ -55,11 +55,26 @@ function quranIndex() {
   return qIndex;
 }
 
+function quranResume() {
+  const last=get('quran_last',null);
+  if (!last || !Number.isInteger(last.number) || !Number.isInteger(last.verse)) return null;
+  const row=quranIndex().find(r=>r.number===last.number);
+  return row && last.verse>=1 && last.verse<=row.meta.count ? {row,verse:last.verse} : null;
+}
+function readerPrefs() {
+  const saved=get('quran_reader',{});
+  return {mode:['study','compact','arabic'].includes(saved?.mode)?saved.mode:'study',size:['small','normal','large'].includes(saved?.size)?saved.size:'normal'};
+}
+function readerSettings(prefs) {
+  const option=(value,label,current)=>`<option value="${value}" ${current===value?'selected':''}>${label}</option>`;
+  return `<div class="q-reader-settings"><label>${qLabel('Режим чтения','Реҷаи қироат')}<select id="q-reader-mode" class="action">${option('study',qLabel('Изучение с пояснениями','Омӯзиш бо шарҳҳо'),prefs.mode)}${option('compact',qLabel('Компактное чтение','Қироати мухтасар'),prefs.mode)}${option('arabic',qLabel('Только арабский текст','Танҳо матни арабӣ'),prefs.mode)}</select></label><label>${qLabel('Размер текста','Андозаи матн')}<select id="q-reader-size" class="action">${option('small',qLabel('Меньше','Хурдтар'),prefs.size)}${option('normal',qLabel('Обычный','Муқаррарӣ'),prefs.size)}${option('large',qLabel('Больше','Калонтар'),prefs.size)}</select></label></div>`;
+}
+
 function quranProgress(rows) {
   const count=rows.reduce((n,r)=>n+r.meta.count,0);
   const sum=field=>rows.reduce((n,r)=>n+r.meta.review[field],0);
   return `<details class="source-inline q-progress">
-    <summary>${qLabel('Добавлено сур','Сураҳои иловашуда')} · ${rows.length} / 114</summary>
+    <summary>${qLabel('Добавлено сур','Сураҳои иловашуда')} · ${rows.length} / 114</summary><progress max="114" value="${rows.length}" aria-label="${qLabel('Добавлено сур','Сураҳои иловашуда')}"></progress>
     <p>${qLabel('Редакционная сверка переводов по аятам','Санҷиши таҳририи тарҷумаҳо аз рӯи оятҳо')}<br>
     RU ${sum('ru')} / ${count} · TG ${sum('tg')} / ${count}</p>
     <p>${qLabel('Аяты с пересказом тафсира','Оятҳо бо нақли мухтасари тафсир')} · ${sum('tafsir')} / ${count}</p>
@@ -128,7 +143,7 @@ function renderQuran() {
     (ref ? r.number===Number(ref[1]) && verse>=1 && verse<=r.meta.count : r.terms.includes(input)));
   const options=['',...Object.keys(quranTopics)].map(key=>
     `<option value="${key}" ${key===qFilter?'selected':''}>${key?qTopic(key):qLabel('Все темы','Ҳамаи мавзӯъҳо')}</option>`).join('');
-  return `<div class="q-library">${section(studyTitle())}
+  return `<div class="q-library q-catalog"><div class="q-page-intro"><span class="hero-kicker">${qLabel('Библиотека Корана','Китобхонаи Қуръон')}</span>${section(studyTitle())}<p>${qLabel('Найдите суру или аят, прочитайте оригинал и изучите смысл с указанием источников.','Сура ё оятро ёфта, матни аслӣ ва маънои онро бо сарчашмаҳо омӯзед.')}</p></div>
     ${quranProgress(rows)}
     <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" dir="auto" placeholder="${placeholder}" aria-label="${placeholder}" value="${clean(query)}"></label>
     <p class="attribution">${qLabel('Ищите по арабскому тексту, русскому или таджикскому переводу.','Аз матни арабӣ, тарҷумаи русӣ ё тоҷикӣ ҷустуҷӯ кунед.')}</p>
@@ -184,6 +199,7 @@ function verseHtml(number,i,verse) {
 
 function renderAyah(row,v) {
   const {number,meta}=row;
+  const prefs=readerPrefs();
   const key=number+':'+v;
   const range=rangeFor(row,v);
   const verseLabel=qLabel('Аят','Оят');
@@ -201,9 +217,10 @@ function renderAyah(row,v) {
   const full=`<details class="source-inline" data-range><summary>${meta.ranges.length===1?qLabel('Читать всю суру','Хондани тамоми сура'):qLabel('Читать по частям','Хондан ба қисмҳо')}</summary>
       <div class="q-actions">${meta.ranges.map(r=>`<button class="action" data-range-start="${r.from}" aria-pressed="${r===range}">${r.from}–${r.to}</button>`).join('')}</div>
       <div data-range-body></div></details>`;
-  return `<div class="q-library">
-    <button class="action" data-q-list>← ${qLabel('К списку сур','Ба рӯйхати сураҳо')}</button>
+  return `<div class="q-library q-reader" data-reader-mode="${prefs.mode}" data-reader-size="${prefs.size}">
+    <button class="action q-back" data-q-list>← ${qLabel('К списку сур','Ба рӯйхати сураҳо')}</button>
     ${section(qTitle(row))}
+    ${readerSettings(prefs)}
     <div class="q-topics" role="group" aria-label="${verseLabel}">${pages}${Array.from({length:end-start+1},(_,i)=>button(start+i,start+i)).join('')}</div>
     <p class="attribution">${qLabel('Арабский текст','Матни арабӣ')} · <a href="https://tanzil.net/" target="_blank" rel="noopener noreferrer">Tanzil Project</a> · <a href="TANZIL-LICENSE.txt">CC BY 3.0</a><br>
       ${qLabel('Редакционный перевод смысла','Тарҷумаи таҳририи маъно')}</p>
@@ -238,6 +255,8 @@ async function loadCommentary() {
     const verses=await fetchRange(row,v);
     if(!box.isConnected) return;
     const current=verses.get(v), note=current.note;
+    const last=get('quran_last',null);
+    if(last?.number!==row.number || last?.verse!==v) save('quran_last',{number:row.number,verse:v});
     container.querySelector('[data-current-ayah]').innerHTML=verseHtml(row.number,v,current);
     const match=qSelection.matchLang;
     if((match==='tg'&&!isTajik()) || (match==='ru'&&isTajik())) {
@@ -274,7 +293,9 @@ async function loadCommentary() {
 
 document.addEventListener('click',event=>{
   const b=event.target.closest('button');
-  if(!b || tab!=='quran') return;
+  if(!b) return;
+  if('qResume' in b.dataset) { const resume=quranResume(); if(!resume) return; setTab('quran'); qSelection={index:quranIndex().indexOf(resume.row),verse:resume.verse}; render(); $('[aria-current="true"]')?.focus(); return; }
+  if(tab!=='quran') return;
   const d=b.dataset;
   if('qRetry' in d) return loadCommentary();
   if(d.rangeStart) {
@@ -301,6 +322,13 @@ document.addEventListener('click',event=>{
 
 
 document.addEventListener('change',event=>{
+  if(['q-reader-mode','q-reader-size'].includes(event.target.id)) {
+    const prefs=readerPrefs(), field=event.target.id==='q-reader-mode'?'mode':'size';
+    const allowed=field==='mode'?['study','compact','arabic']:['small','normal','large'];
+    if(!allowed.includes(event.target.value)) return;
+    prefs[field]=event.target.value; save('quran_reader',prefs);
+    const reader=$('.q-reader'); if(reader) reader.dataset[field==='mode'?'readerMode':'readerSize']=prefs[field]; return;
+  }
   if(event.target.id==='q-page') {
     qSelection={index:qSelection.index,verse:Number(event.target.value)};
     render();

@@ -72,10 +72,12 @@ const fs=require('node:fs');
    await page.keyboard.press('Escape');
    assert(await page.locator('#modal').evaluate(el=>el.classList.contains('hidden')),
      'Escape should close the reader');
+   if(await page.locator('#navMore').isVisible()) await page.locator('#navMore').click();
    await page.locator('.bottom [data-tab="favorites"]').click();
    assert.equal(await page.locator('[data-open="'+key+'"]').count(),1,
      'Saved favorite should appear in favorites');
    await page.reload({waitUntil:'networkidle'});
+   if(await page.locator('#navMore').isVisible()) await page.locator('#navMore').click();
    await page.locator('.bottom [data-tab="favorites"]').click();
    assert.equal(await page.locator('[data-open="'+key+'"]').count(),1,
      'Favorite must survive reload');
@@ -92,6 +94,7 @@ const fs=require('node:fs');
    });
    await malformed.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
    await malformed.locator('#screen .hero h1').waitFor({state:'visible'});
+   await malformed.locator('#navMore').click();
    await malformed.locator('.bottom [data-tab="favorites"]').click();
    assert.equal(await malformed.locator('[data-open]').count(),0,
      'Malformed favorites should be treated as an empty selection');
