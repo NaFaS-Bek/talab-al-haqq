@@ -1,0 +1,30 @@
+{
+  "copyright": "# PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK\n#====================================================================\n#\n#  Tanzil Quran Text (Uthmani, Version 1.1)\n#  Copyright (C) 2007-2026 Tanzil Project\n#  License: Creative Commons Attribution 3.0\n#\n#  This copy of the Quran text is carefully produced, highly \n#  verified and continuously monitored by a group of specialists \n#  at Tanzil Project.\n#\n#  TERMS OF USE:\n#\n#  - Permission is granted to copy and distribute verbatim copies \n#    of this text, but CHANGING IT IS NOT ALLOWED.\n#\n#  - This Quran text can be used in any website or application, \n#    provided that its source (Tanzil Project) is clearly indicated, \n#    and a link is made to tanzil.net to enable users to keep\n#    track of changes.\n#\n#  - This copyright notice shall be included in all verbatim copies \n#    of the text, and shall be reproduced appropriately in all files \n#    derived from or containing substantial portion of this text.\n#\n#  Please check updates at: http://tanzil.net/updates/\n#\n#====================================================================\n",
+  "verses": {
+    "62:9": {
+      "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا نُودِىَ لِلصَّلَوٰةِ مِن يَوْمِ ٱلْجُمُعَةِ فَٱسْعَوْا۟ إِلَىٰ ذِكْرِ ٱللَّهِ وَذَرُوا۟ ٱلْبَيْعَ ذَٰلِكُمْ خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ",
+      "ru": "Верующие! Когда в пятницу раздаётся призыв к молитве, направляйтесь к поминанию Аллаха и оставьте торговлю. Это лучше для вас, если бы вы знали!",
+      "tg": "Эй муъминон! Вақте рӯзи ҷумъа ба намоз даъват мекунанд, ба сӯйи ёди Аллоҳ биравед ва хариду фурӯшро канор гузоред. Агар медонистед, ин бароятон беҳтар аст!",
+      "note": {
+        "source": 926,
+        "ru": "Авторы понимают призыв направиться к поминанию Аллаха как призыв идти на молитву.",
+        "tg": "Муаллифон даъват ба сӯйи ёди Аллоҳро даъват ба рафтан ба намоз медонанд."
+      }
+    },
+    "62:11": {
+      "ar": "وَإِذَا رَأَوْا۟ تِجَٰرَةً أَوْ لَهْوًا ٱنفَضُّوٓا۟ إِلَيْهَا وَتَرَكُوكَ قَآئِمًا قُلْ مَا عِندَ ٱللَّهِ خَيْرٌ مِّنَ ٱللَّهْوِ وَمِنَ ٱلتِّجَٰرَةِ وَٱللَّهُ خَيْرُ ٱلرَّٰزِقِينَ",
+      "ru": "Увидев торговлю или развлечение, они устремились к торговле, оставив тебя стоять. Скажи: «То, что у Аллаха, лучше развлечения и торговли. Аллах лучше всех наделяет уделом».",
+      "tg": "Ҳангоме ки тиҷорат ё дилхушиеро диданд, ба сӯйи тиҷорат шитофтанд ва туро истода гузоштанд. Бигӯ: «Он чи назди Аллоҳ аст, аз дилхушӣ ва тиҷорат беҳтар аст. Аллоҳ беҳтарини рӯзидиҳандагон аст».",
+      "note": {
+        "source": 926,
+        "ru": "В «Аль-Джалалайн» сказано, что Пророк ﷺ стоял, произнося проповедь. Под тем, что у Аллаха, понимается награда.",
+        "tg": "Дар «Ҷалолайн» омадааст, ки Паёмбар ﷺ истода хутба мехонд. Он чи назди Аллоҳ аст, ба маънои подош шарҳ дода мешавад."
+      }
+    }
+  },
+  "62:10": {
+    "source": 90,
+    "ru": "Аль-Куртуби истолковывает слова о том, чтобы разойтись после молитвы, как разрешение.",
+    "tg": "Қуртубӣ суханро дар бораи пароканда шудан пас аз намоз ҳамчун иҷозат шарҳ медиҳад."
+  }
+}
