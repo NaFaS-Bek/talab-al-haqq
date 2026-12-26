@@ -42,7 +42,7 @@ async function checkLibrary(page) {
   await menu.click();
   const search=page.locator('#search');
   const results=page.locator('#screen [data-ayah]');
-  assert.equal(await results.count(),49);
+  assert.equal(await results.count(),52);
   assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource').filter(r=>/quran\/.+\.json/.test(r.name)).length),0);
   await page.selectOption('#q-topic','patience');
   assert.deepEqual(await results.evaluateAll(list=>list.map(el=>el.dataset.ayah)),['68:1','70:1','73:1','74:1','76:1','90:1','103:1']);
@@ -104,7 +104,8 @@ async function checkLibrary(page) {
     '76:12','76:13','76:22','76:23','77:9','77:15','77:16','77:19','77:28','77:29','77:40','77:41','77:49','78:16','78:17','78:30','78:31',
     '73:10','73:11','73:20','74:10','74:11','74:15','74:20','74:30','74:31','74:43','74:44','74:47','74:48','75:15','75:16','75:23','75:25','75:26',
     '70:2','70:18','70:19','70:29','70:35','70:36','70:38','71:13','71:14','71:15','72:6','72:15','72:16',
-    '67:6','67:14','67:15','68:4','68:16','68:17','68:33','68:34','68:42','68:43','68:44','69:12','69:13','69:24','69:25','69:26','69:33','69:37','69:38','69:41']){
+    '67:6','67:14','67:15','68:4','68:16','68:17','68:33','68:34','68:42','68:43','68:44','69:12','69:13','69:24','69:25','69:26','69:33','69:37','69:38','69:41',
+    '64:2','64:7','64:9','64:10','64:11','64:12','64:13','65:2','65:4','65:7','65:8','66:2','66:5','66:6','66:8']){
     await search.fill(key);
     await search.press('Enter');
     await page.waitForSelector('[data-commentary] a');
@@ -122,7 +123,7 @@ async function checkLibrary(page) {
     await page.click('[data-q-list]');
   }
   page.off('request',onRequest);
-  assert.equal(requests.length,62);
+  assert.equal(requests.length,68);
   await require('./quran-search.cjs').checkSearch(page);
   await page.click('#nav [data-tab="dua"]');
 }
@@ -131,7 +132,7 @@ const fs = require('node:fs');
 const {surahStudies,quranTopics,quranCore}=require('node:vm').runInNewContext(
   fs.readFileSync('data/quran/catalog.js','utf8')+'\n'+fs.readFileSync('data/quran/core.js','utf8')+';({surahStudies,quranTopics,quranCore})');
 const allVerses=new Map();
-const totals={1:7,67:30,68:52,69:52,70:44,71:28,72:28,73:20,74:56,75:40,76:31,77:50,78:40,79:46,80:42,81:29,82:19,83:36,84:25,85:22,86:17,87:19,88:26,89:30,90:20,91:15,92:21,93:11,94:8,95:8,96:19,97:5,98:8,99:8,100:11,101:11,102:8,103:3,104:9,105:5,106:4,107:7,108:3,109:6,110:3,111:5,112:4,113:5,114:6};
+const totals={1:7,64:18,65:12,66:12,67:30,68:52,69:52,70:44,71:28,72:28,73:20,74:56,75:40,76:31,77:50,78:40,79:46,80:42,81:29,82:19,83:36,84:25,85:22,86:17,87:19,88:26,89:30,90:20,91:15,92:21,93:11,94:8,95:8,96:19,97:5,98:8,99:8,100:11,101:11,102:8,103:3,104:9,105:5,106:4,107:7,108:3,109:6,110:3,111:5,112:4,113:5,114:6};
 const sha=s=>require('node:crypto').createHash('sha256').update(s).digest('hex');
 const official=[];
 for(const [n,count] of Object.entries(totals)){
@@ -157,8 +158,8 @@ for(const [n,count] of Object.entries(totals)){
       const note=verse.note||data[key];
       assert(verse.ar.trim() && verse.ru.trim() && verse.tg.trim());
       assert(note.ru.trim() && note.tg.trim() && note.ru!==note.tg);
-      assert.equal(note.source,({'67:6':14,'68:3':94,'68:4':94,'68:5':94,'68:8':94,'68:21':94,'68:30':94,'68:34':90,'69:20':94,'69:21':94,'69:22':94,'69:26':14,'69:28':94,'69:33':14,'69:34':94,'69:41':90,'70:2':94,'70:19':94,'70:29':90,'70:35':90,'70:38':94,'71:13':94,'72:6':90,'74:15':94,'74:20':94,'74:43':90,'74:44':90,'75:23':90,'76:22':94,'77:9':94,'77:19':90,'77:24':90,'77:34':90,'77:37':90,'77:40':90,'77:45':90,'77:47':90,'77:49':90,'79:37':94,'80:7':94,'80:29':94,'80:34':90,'80:35':90,'80:38':94,'80:40':94,'81:15':94,'82:8':94,'82:12':94,'83:9':94,'83:10':90,'83:20':94,'83:22':90,'84:1':94,'85:11':94,'85:21':94,'88:4':90,'88:7':90,'88:18':94,'88:19':94,'90:9':90,'91:5':90,'92:9':90,'92:19':94,'106:1':15,'107:4':15,'109:1':15,'114:2':15,'112:1':94,'1:1':94}[key]||926));
-      allVerses.set(key,verse);
+      assert.equal(note.source,({'64:2':94,'64:7':94,'64:9':94,'64:12':90,'64:13':90,'65:2':90,'65:4':94,'66:2':90,'67:6':14,'68:3':94,'68:4':94,'68:5':94,'68:8':94,'68:21':94,'68:30':94,'68:34':90,'69:20':94,'69:21':94,'69:22':94,'69:26':14,'69:28':94,'69:33':14,'69:34':94,'69:41':90,'70:2':94,'70:19':94,'70:29':90,'70:35':90,'70:38':94,'71:13':94,'72:6':90,'74:15':94,'74:20':94,'74:43':90,'74:44':90,'75:23':90,'76:22':94,'77:9':94,'77:19':90,'77:24':90,'77:34':90,'77:37':90,'77:40':90,'77:45':90,'77:47':90,'77:49':90,'79:37':94,'80:7':94,'80:29':94,'80:34':90,'80:35':90,'80:38':94,'80:40':94,'81:15':94,'82:8':94,'82:12':94,'83:9':94,'83:10':90,'83:20':94,'83:22':90,'84:1':94,'85:11':94,'85:21':94,'88:4':90,'88:7':90,'88:18':94,'88:19':94,'90:9':90,'91:5':90,'92:9':90,'92:19':94,'106:1':15,'107:4':15,'109:1':15,'114:2':15,'112:1':94,'1:1':94}[key]||926));
+      allVerses.set(key,{...verse,note});
       const prefix=i===1 && n!=='1' ? (study.basmala??quranCore['1:1'].ar)+' ' : '';
       official.push(key+'|'+prefix+verse.ar);
     }
@@ -167,13 +168,17 @@ for(const [n,count] of Object.entries(totals)){
   assert.equal(next,count+1);
   assert.equal(study.review.tafsir,count);
 }
-assert.equal(allVerses.size,1002);
-assert.equal(Object.keys(surahStudies).length,49);
-// Exact 1002 official export lines with their original leading basmalas, no Unicode normalization.
-assert.equal(sha(official.join('\n')),'c11ebd0159953efad81c961b83911096e930b155c1d9622ac6409f8e964d3152');
+assert.equal(allVerses.size,1044);
+assert.equal(Object.keys(surahStudies).length,52);
+// Exact 1044 official export lines with their original leading basmalas, no Unicode normalization.
+assert.equal(sha(official.join('\n')),'b2cb1a02935a079850d5787b08cd2e0fd8a3c3b6515b629087416577636f40ed');
 // Preserve all prior fields of the seven cards including identifiers, translations and source URLs.
 const stable=x=>JSON.stringify(x,(_,v)=>v && typeof v==='object'&&!Array.isArray(v)
   ?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a<b?-1:1)):v);
+const wisdomCard=data=>data.wisdom_quran.items.find(c=>c.id==='wisdom_q_66_8');
+const rawWisdom=wisdomCard(JSON.parse(fs.readFileSync('data/content.json','utf8')));
+assert(!('arabicText' in rawWisdom) && !('meaningRu' in rawWisdom));
+assert.equal(sha(stable(wisdomCard(db))),'cec583a0f29ba60b85c580317f8bd8787b4699dacc2bff319687950ac77ed02d');
 const {meanings}=require('./load-catalog.cjs');
 const legacy=cards.filter(x=>x.excerptKind==='full_surah').map(c=>[c,meanings[c.id]]);
 assert.equal(sha(stable(legacy)),'6606b10f78a44089338f5711ec2907d99868fbf69295e17f79c9902274716ef2');
