@@ -1,0 +1,166 @@
+name: Deploy verified site to GitHub Pages
+on:
+  workflow_run:
+    workflows: ["Navigation smoke checks"]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/github-pages.yml'
+      - 'tests/pages-release-audit.cjs'
+permissions: {}
+concurrency:
+  group: pages-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'production' }}
+  cancel-in-progress: false
+
+jobs:
+  validate-pr:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tool/prepare_website.mjs --check-root && node tool/prepare_website.mjs --build build/website
+      - run: node tests/pages-release-audit.cjs --self-test
+
+  build:
+    if: >-
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository) ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      pages: read
+    outputs:
+      ready: ${{ steps.guard.outputs.ready }}
+      sha: ${{ steps.guard.outputs.sha }}
+    steps:
+      - name: Confirm current main, green tests, and Pages source
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE: ${{ github.event.workflow_run.head_sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "ready=false" >> "$GITHUB_OUTPUT"
+          current="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          if [[ "$CANDIDATE" != "$current" || "$CANDIDATE" != "$GITHUB_SHA" ]]; then
+            echo "A newer main exists; skip stale deployment."
+            exit 0
+          fi
+          source="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)"
+          if [[ "$source" != "workflow" ]]; then
+            echo "Pages still uses the existing branch. No deployment until owner switches Source."
+            exit 0
+          fi
+          # A manual run also requires green navigation checks for this exact main SHA.
+          count="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/navigation-smoke.yml/runs?branch=main&event=push&head_sha=$CANDIDATE&status=success" --jq '.total_count')"
+          [[ "$count" =~ ^[0-9]+$ && "$count" -gt 0 ]] || { echo "No successful main navigation run for this commit."; exit 1; }
+          echo "sha=$CANDIDATE" >> "$GITHUB_OUTPUT"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.guard.outputs.ready == 'true'
+        with:
+          ref: ${{ steps.guard.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        if: steps.guard.outputs.ready == 'true'
+        with:
+          node-version: '22'
+      - name: Build exact verified static release
+        if: steps.guard.outputs.ready == 'true'
+        run: |
+          python3 tool/prepare_website.py --check-root
+          node tool/prepare_website.mjs --check-root
+          node tool/prepare_website.mjs --build build/website
+          node tests/site-wide-integrity.cjs
+          node tests/pages-release-audit.cjs --self-test
+      - uses: actions/configure-pages@v5
+        if: steps.guard.outputs.ready == 'true'
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.guard.outputs.ready == 'true'
+        with:
+          path: build/website
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      deployed: ${{ steps.deployment.outcome }}
+    steps:
+      - name: Reject stale release before publishing
+        id: current
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE: ${{ needs.build.outputs.sha }}
+        run: |
+          current="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          [[ "$current" == "$CANDIDATE" ]] || { echo "Main changed; newer release will deploy instead."; exit 1; }
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)" == "workflow" ]]
+      - name: Deploy exact checked artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  verify:
+    needs: [build, deploy]
+    if: needs.deploy.outputs.deployed == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.build.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm live release and every offline resource on the custom domain
+        shell: bash
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if node tests/pages-release-audit.cjs; then exit 0; fi
+            sleep 20
+          done
+          exit 1
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Confirm public browser and offline functionality
+        run: |
+          node tests/live-site-browser-smoke.cjs
+          node tests/live-site-offline-smoke.cjs
+        env:
+          TALAB_SITE_URL: https://talab-al-haqq.ru/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pages-verification
+          path: |
+            pages-release-report.json
+            live-browser-report.json
+          if-no-files-found: warn
