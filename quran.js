@@ -61,6 +61,20 @@ function quranResume() {
   const row=quranIndex().find(r=>r.number===last.number);
   return row && last.verse>=1 && last.verse<=row.meta.count ? {row,verse:last.verse} : null;
 }
+function quranVerseRef(key) {
+  if(typeof key!=='string' || !/^\d{1,3}:\d{1,3}$/.test(key))return null;
+  const [number,verse]=key.split(':').map(Number);
+  const row=quranIndex().find(r=>r.number===number);
+  return row&&Number.isInteger(verse)&&verse>=1&&verse<=row.meta.count&&key===number+':'+verse?{row,verse}:null;
+}
+function quranBookmarks() {
+  const saved=get('quran_bookmarks_v1',[]);
+  return Array.isArray(saved)?[...new Set(saved.filter(key=>quranVerseRef(key)))]:[];
+}
+function quranBookmarkButton(key) {
+  const marked=quranBookmarks().includes(key);
+  return `<button class="action q-bookmark" data-q-bookmark="${key}" aria-pressed="${marked}">${marked?qLabel('✓ В закладках','✓ Дар хатчӯбҳо'):qLabel('＋ Добавить закладку','＋ Иловаи хатчӯб')}</button>`;
+}
 function readerPrefs() {
   const saved=get('quran_reader',{});
   return {mode:['study','compact','arabic'].includes(saved?.mode)?saved.mode:'study',size:['small','normal','large'].includes(saved?.size)?saved.size:'normal'};
@@ -225,6 +239,7 @@ function renderAyah(row,v) {
     <p class="attribution">${qLabel('Арабский текст','Матни арабӣ')} · <a href="https://tanzil.net/" target="_blank" rel="noopener noreferrer">Tanzil Project</a> · <a href="TANZIL-LICENSE.txt">CC BY 3.0</a><br>
       ${qLabel('Редакционный перевод смысла','Тарҷумаи таҳририи маъно')}</p>
     <div data-current-ayah="${key}">${legacy?verseHtml(number,v,quranCore[key]):''}</div>
+    <div class="q-bookmark-row">${quranBookmarkButton(key)}</div>
     <div class="q-actions">${v>1?button(v-1,'← '+verseLabel+' '+(v-1)):''}${v<meta.count?button(v+1,verseLabel+' '+(v+1)+' →'):''}</div>
     <section class="review-card" data-commentary="${key}" aria-live="polite">${qLabel('Загрузка пояснения…','Шарҳ бор мешавад…')}</section>
     <details class="source-inline" data-neighbors ${key==='107:4'?'open':''}><summary>${qLabel('Контекст · соседние аяты','Замина · оятҳои ҳамсоя')}</summary>
@@ -255,6 +270,7 @@ async function loadCommentary() {
     const verses=await fetchRange(row,v);
     if(!box.isConnected) return;
     const current=verses.get(v), note=current.note;
+    window.TalabI18n?.rememberReading('verse',key);
     const last=get('quran_last',null);
     if(last?.number!==row.number || last?.verse!==v) save('quran_last',{number:row.number,verse:v});
     container.querySelector('[data-current-ayah]').innerHTML=verseHtml(row.number,v,current);
@@ -295,6 +311,21 @@ document.addEventListener('click',event=>{
   const b=event.target.closest('button');
   if(!b) return;
   if('qResume' in b.dataset) { const resume=quranResume(); if(!resume) return; setTab('quran'); qSelection={index:quranIndex().indexOf(resume.row),verse:resume.verse}; render(); $('[aria-current="true"]')?.focus(); return; }
+  if(b.dataset.qOpenSaved) {
+    const ref=quranVerseRef(b.dataset.qOpenSaved);
+    if(!ref)return;
+    setTab('quran');qSelection={index:quranIndex().indexOf(ref.row),verse:ref.verse};render();window.scrollTo(0,0);return;
+  }
+  if(b.dataset.qBookmark) {
+    const key=b.dataset.qBookmark;
+    if(!quranVerseRef(key)) return;
+    const saved=quranBookmarks(), marked=saved.includes(key);
+    if(save('quran_bookmarks_v1',marked?saved.filter(x=>x!==key):[key,...saved])) {
+      if(tab==='progress'){render();document.querySelector('.progress-bookmarks')?.focus({preventScroll:true});}
+      else {b.setAttribute('aria-pressed',String(!marked));b.textContent=!marked?qLabel('✓ В закладках','✓ Дар хатчӯбҳо'):qLabel('＋ Добавить закладку','＋ Иловаи хатчӯб');}
+    }
+    return;
+  }
   if(tab!=='quran') return;
   const d=b.dataset;
   if('qRetry' in d) return loadCommentary();

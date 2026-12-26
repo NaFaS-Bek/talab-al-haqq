@@ -39,6 +39,7 @@ jobs:
           sleep 2
           node tests/library-redesign.cjs
           node tests/beginner-path.cjs
+          node tests/personal-progress.cjs
           node tests/browser-smoke.cjs
           node tests/site-wide-browser-smoke.cjs
           node tests/tajik-language-browser-smoke.cjs
