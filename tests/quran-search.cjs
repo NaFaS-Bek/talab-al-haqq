@@ -14,8 +14,8 @@ async function checkIndex(){
     read.add(file);
     return require('../data/quran/'+file+'.json');
   });
-  assert.equal(read.size,4);
-  assert.equal(index.length,105);
+  assert.equal(read.size,17);
+  assert.equal(index.length,359);
   const find=q=>verseSearch.find(index,q,allowed,'ru');
   for(const entry of index){
     for(const lang of ['ar','ru','tg']){
@@ -33,9 +33,10 @@ async function checkIndex(){
   assert.equal(find('نار حامية')[0].key,'101:11');
   assert.equal(find('ВАЗНИ   заррае некӣ')[0].key,'99:7');
   assert.equal(find('БОГАТСТВО, СДЕЛАЕТ')[0].key,'104:3');
+  assert.equal(find('قد افلح من').map(x=>x.key).join(','),'87:14,91:9');
   assert.equal(find('القارعة').map(x=>x.key).join(','),'101:1,101:2,101:3');
   assert.equal(verseSearch.find(index,'القارعة',new Set([99]),'tg').length,0);
-  console.log('PASS 105 verses × 3 texts, script variants, phrases, filters and unique chunk reads');
+  console.log('PASS 359 verses × 3 texts, script variants, phrases, filters and unique chunk reads');
 }
 
 async function checkSearch(page){
@@ -53,7 +54,7 @@ async function checkSearch(page){
   await page.waitForSelector('[data-verse-results][data-ready]');
   assert.equal(await matches.count(),0);
   await page.selectOption('#q-topic','');
-  for(const [phrase,key] of [['  БЕССМЕРТНЫМ','104:3'],['вазни заррае некӣ','99:7'],['نار حامية','101:11'],['о дарованных благах','102:8'],['комилан огоҳ','100:11']]){
+  for(const [phrase,key] of [['вечерним заревом','84:16'],['дар Лавҳи Маҳфуз','85:22'],['النجم الثاقب','86:3'],['свитках Ибрахима','87:19'],['ба шутурон','88:17'],['нашедшая покой','89:27'],['ағбаи душвор','90:11'],['قد افلح من زكى','91:9'],['قد افلح من تزكى','87:14'],['огне, который полыхает','92:14'],['светлым утром','93:1'],['ведь вместе с тяготой','94:5'],['инжиром','95:1'],['واسجد واقترب','96:19'],['шаби қадр аз','97:3'],['боғҳои ҷовидонист','98:8'],['  БЕССМЕРТНЫМ','104:3'],['вазни заррае некӣ','99:7'],['نار حامية','101:11'],['о дарованных благах','102:8'],['комилан огоҳ','100:11']]){
     await search.fill(phrase);
     await search.press('Enter');
     await page.waitForSelector('[data-commentary="'+key+'"] a');
