@@ -30,6 +30,38 @@
     try { localStorage.setItem(beginnerKey, JSON.stringify([...next])); return true; }
     catch (_) { return false; }
   }
+  const recentKey = 'nfs_study_recent_v1';
+  function validRecent(type,id) {
+    return typeof id==='string' && (type==='lesson' ? beginnerIds.includes(id) :
+      type==='verse' ? /^(?:[1-9]|[1-9]\d|10\d|11[0-4]):(?:[1-9]|[1-9]\d|[12]\d\d)$/.test(id) :
+      type==='material' ? /^(?:dua|lib|name|history|caliph):[a-z0-9_-]{1,100}$/i.test(id) : false);
+  }
+  function recentReading() {
+    try {
+      const raw=JSON.parse(localStorage.getItem(recentKey));
+      if(!Array.isArray(raw)) return [];
+      const unique=new Map();
+      for(const row of raw) if(row && validRecent(row.type,row.id) && !unique.has(row.type+':'+row.id))
+        unique.set(row.type+':'+row.id,{type:row.type,id:row.id});
+      return [...unique.values()].slice(0,12);
+    } catch (_) { return []; }
+  }
+  function rememberReading(type,id) {
+    if(!validRecent(type,id))return false;
+    const rows=recentReading();
+    if(rows[0]?.id===id && rows[0]?.type===type)return true;
+    try { localStorage.setItem(recentKey,JSON.stringify([{type,id},...rows.filter(x=>x.type!==type||x.id!==id)].slice(0,12)));return true; }
+    catch (_) { return false; }
+  }
+  function clearRecentReading() {
+    try { localStorage.setItem(recentKey,'[]');return true; } catch (_) { return false; }
+  }
+  function mountProgressReturn() {
+    const id=pageKind();
+    if(location.search!=='?from=progress' || !beginnerIds.includes(id))return;
+    const header=document.querySelector('body > header');
+    if(header){const link=document.createElement('a');link.href='./#progress';link.textContent=currentLanguage()==='tg'?'← Пешрафти ман':'← Мой прогресс';header.appendChild(link);}
+  }
   function mountBeginnerReturn() {
     const id = pageKind();
     if (location.search !== '?from=beginner' || !beginnerIds.includes(id)) return;
@@ -56,6 +88,7 @@
     if (header) { const back = document.createElement('a'); back.href = './#beginner'; back.textContent = tg ? '← Роҳи омӯзиш' : '← К плану обучения'; header.appendChild(back); }
   }
   const translations = Object.freeze({
+    'Мой прогресс': 'Пешрафти ман',
     'Ещё': 'Дигар', 'К содержанию': 'Ба муҳтаво', 'Поиск по Корану': 'Ҷустуҷӯ дар Қуръон', 'Поиск': 'Ҷустуҷӯ',
     'Двуязычная библиотека': 'Китобхонаи дузабона',
     'Изучайте ислам. Познавайте истину.': 'Исломро омӯзед. Ҳақиқатро бишносед.',
@@ -404,12 +437,14 @@
   document.addEventListener('DOMContentLoaded', () => {
     if (pageKind() !== 'other') {
       const pageLanguage = currentLanguage();
+      if(beginnerIds.includes(pageKind())) rememberReading('lesson',pageKind());
       try { localStorage.setItem(KEY, JSON.stringify(pageLanguage)); } catch (_) {}
     }
     mountSwitcher();
     mountStaticReport();
     mountBeginnerReturn();
+    mountProgressReturn();
     apply();
   });
-  window.TalabI18n = Object.freeze({ language, setLanguage, apply, translations, beginnerLessons, beginnerProgress, markBeginner });
+  window.TalabI18n = Object.freeze({ language, setLanguage, apply, translations, beginnerLessons, beginnerProgress, markBeginner, recentReading, rememberReading, clearRecentReading });
 })();

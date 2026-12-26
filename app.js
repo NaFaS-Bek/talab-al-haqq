@@ -33,11 +33,12 @@ let modalStack = [], lastFocus = null;
 let reviewReturnState = null;
 let knowledgeGroup = location.hash === '#beginner' ? 'beginner' : null, educationTopic = null, duaGroup = null;
 if (knowledgeGroup === 'beginner') tab = 'library';
+else if(location.hash === '#progress') tab='progress';
 const groupButton = (label, description, attr, value, count = null) => `<button class="item category-item" ${attr}="${clean(value)}"><span class="itembody"><strong>${clean(label)}</strong><small>${clean(description)}</small></span>${count === null ? '' : `<span class="category-count" aria-label="Материалов: ${count}">${count}</span>`}<span class="arrow" aria-hidden="true">›</span></button>`;
 const backButton = (target) => `<button class="action" data-back="${target}">← Назад к разделам</button>`;
 
 $('#reviewBtn').innerHTML = uiIcon('info');
-const navIcons = {home:'home',quran:'quran',dua:'dua',names:'names',library:'library',favorites:'heart'};
+const navIcons = {home:'home',quran:'quran',dua:'dua',names:'names',library:'library',favorites:'heart',progress:'library'};
 document.querySelectorAll('.bottom button').forEach(b => b.querySelector('i').innerHTML = uiIcon(navIcons[b.dataset.tab] || 'more'));
 $('#qSearchBtn i').innerHTML=uiIcon('search');
 function closeNavMore() { $('#nav').classList.remove('more-open'); $('#navMore').setAttribute('aria-expanded','false'); }
@@ -16340,6 +16341,32 @@ function caliphPage() {
   const terms=(i.terms || []).map((t,index) => `<section class="review-card"><h3${tg?' lang="tg"':''}>${clean(tg?.terms[index].term || t.termRu)}</h3>${tg?'<div lang="tg">'+para('',tg.terms[index].text)+'</div><details lang="ru"><summary>Пояснение на русском</summary>'+para('',t.textRu)+'</details>':para('',t.textRu)}${inlineSources(t.sourceIds)}</section>`).join('');
   return intro+introSource+terms+(isTajik()?'<p class="lead" lang="tg" data-tg-caliph-progress>Тарҷумаи шарҳи ҳол: '+caliphs.profiles.filter(tajikCaliphProfile).length+' аз '+caliphs.profiles.length+'. Шарҳи ҳолҳои тарҷуманашуда ва маълумоти библиографӣ ба русӣ нишон дода мешаванд.</p>':'')+search()+(caliphs.profiles.filter(textSearch).map(x => item(x,'caliph')).join('') || empty())+footer();
 }
+function progressPage() {
+  const ui=window.TalabI18n, tg=isTajik(), read=ui.beginnerProgress().length, total=ui.beginnerLessons.length;
+  const bookmarks=quranBookmarks(), favoritesList=favs.map(findRecord).filter(Boolean);
+  const resume=quranResume(), last=reading.last&&findRecord(reading.last);
+  const lessonLink=id=>id+(tg?'-tg':'')+'.html?from=progress';
+  function verseLink(key) {
+    const ref=quranVerseRef(key);
+    return ref?`<button class="item progress-link" data-q-open-saved="${clean(key)}"><span class="itembody"><strong>${clean(qTitle(ref.row))}</strong><small>${qLabel('Аят','Оят')} ${clean(key)}</small></span><span class="arrow" aria-hidden="true">›</span></button>`:'';
+  }
+  function recentRow(entry) {
+    if(entry.type==='verse')return verseLink(entry.id);
+    if(entry.type==='lesson'){
+      const lesson=ui.beginnerLessons.find(row=>row[0]===entry.id);
+      return lesson?`<a class="item progress-link" href="${lessonLink(entry.id)}"><span class="itembody"><strong>${clean(lesson[tg?2:1])}</strong><small>${qLabel('Учебный урок','Дарси омӯзишӣ')}</small></span><span class="arrow" aria-hidden="true">›</span></a>`:'';
+    }
+    const record=findRecord(entry.id);
+    return record?item(record.data,record.kind):'';
+  }
+  const recent=ui.recentReading().map(recentRow).filter(Boolean);
+  const next=ui.beginnerLessons.find(([id])=>!ui.beginnerProgress().includes(id));
+  return `<div class="personal-progress"><section class="progress-header"><span class="hero-kicker">${qLabel('Личное пространство','Фазои шахсӣ')}</span><h1>${qLabel('Мой прогресс','Пешрафти ман')}</h1><p>${qLabel('Ваши отметки и закладки хранятся в этом браузере, без аккаунта и синхронизации.','Қайдҳо ва хатчӯбҳои шумо танҳо дар ҳамин браузер, бе ҳисоб ва ҳамоҳангсозӣ нигоҳ дошта мешаванд.')}</p><div class="progress-stat-grid"><div><strong data-progress-lessons>${read} / ${total}</strong><small>${qLabel('уроков прочитано','дарс хонда шудааст')}</small></div><div><strong data-progress-bookmarks>${bookmarks.length}</strong><small>${qLabel('закладок аятов','хатчӯби оятҳо')}</small></div><div><strong>${favoritesList.length}</strong><small>${qLabel('в избранном','дар дӯстдоштаҳо')}</small></div></div></section>
+  <section class="progress-panel"><h2>${qLabel('Продолжить изучение','Идомаи омӯзиш')}</h2>${beginnerCard()}${next?`<a class="item progress-link" href="${beginnerHref(next[0])}"><span class="itembody"><strong>${clean(next[tg?2:1])}</strong><small>${qLabel('Первый непрочитанный урок','Аввалин дарси нахонда')}</small></span><span class="arrow" aria-hidden="true">›</span></a>`:''}${resume?verseLink(resume.row.number+':'+resume.verse):''}${last?item(last.data,last.kind):''}</section>
+  <section class="progress-panel progress-bookmarks" tabindex="-1"><h2>${qLabel('Закладки Корана','Хатчӯбҳои Қуръон')}</h2>${bookmarks.length?bookmarks.map(key=>`<div class="progress-bookmark-row">${verseLink(key)}<button class="action progress-remove" data-q-bookmark="${clean(key)}" aria-label="${qLabel('Удалить закладку','Ҳазфи хатчӯб')} ${key}">${qLabel('Удалить','Ҳазф')}</button></div>`).join(''):`<p class="lead">${qLabel('Откройте любой изучаемый аят и нажмите «Добавить закладку».','Ояти мавриди омӯзишро кушоед ва «Иловаи хатчӯб»-ро пахш кунед.')}</p>`}</section>
+  <section class="progress-panel"><h2>${qLabel('Избранное','Дӯстдоштаҳо')}</h2>${favoritesList.slice(0,3).map(x=>item(x.data,x.kind)).join('')||`<p class="lead">${qLabel('Здесь появятся сохранённые материалы.','Маводи захирашуда дар ин ҷо пайдо мешавад.')}</p>`}<button class="action" data-tab="favorites">${qLabel('Всё избранное','Ҳамаи дӯстдоштаҳо')} →</button></section>
+  <section class="progress-panel progress-history"><div class="sectionhead"><h2>${qLabel('Недавно открыто','Ба наздикӣ кушодашуда')}</h2>${recent.length?`<button class="action" data-clear-recent>${qLabel('Очистить список','Пок кардани рӯйхат')}</button>`:''}</div>${recent.join('')||`<p class="lead">${qLabel('Здесь будут последние открытые уроки, аяты и материалы.','Дар ин ҷо дарсҳо, оятҳо ва маводи охир кушодашуда пайдо мешаванд.')}</p>`}<p class="attribution">${qLabel('До 12 последних записей. Очистка списка не удаляет закладки, отметки уроков или последние позиции чтения.','То 12 сабти охир. Пок кардани рӯйхат хатчӯбҳо, қайди дарсҳо ё ҷойи охирини қироатро нест намекунад.')}</p></section></div>`;
+}
 function favorites() {
   const a = favs.map(findRecord).filter(Boolean);
   return `${section('Избранное')}<p class="lead">Сохранённые материалы в этом браузере.</p>${a.map(x => item(x.data,x.kind)).join('') || '<div class="empty"><span aria-hidden="true">♡</span><h3>Здесь будет избранное</h3><p>Откройте материал и нажмите «В избранное».</p></div>'}${footer()}`;
@@ -16349,15 +16376,15 @@ function review() {
   return `${section('Источники и проверка')}<p class="lead"><a href="about.html">О проекте: наша цель, принципы и ограничения →</a></p><section class="review-card"><h3>Как читать сведения о проверке</h3><p>Сверка с указанным источником и экспертная проверка — разные этапы. Сведения об арабском тексте, транскрипции, переводе и содержании показываются отдельно, если они есть в исходном каталоге. Отсутствие записи о проверке не означает одобрение.</p><p>Подготовленные материалы могут требовать дополнительной проверки. Для религиозно-правовых вопросов учитывайте указанную традицию и контекст конкретных текстов.</p></section><section class="review-card" id="family-review-status"><h3>Семейные уроки: редакционный статус</h3><p>В семейном разделе представлены десять тематических уроков: о браке, махре, воспитании детей, их правах и безопасности, обязанностях родителей, опеке, общении с подростками, почтении к родителям и семейном примере Пророка ﷺ. Материалы прошли редакционную сверку и автоматические технические проверки. Независимая содержательная проверка всех семейных уроков пока не проводилась; экспертное одобрение не заявляется.</p><p>Основа уроков — ссылки на Коран и хадисы. Пересказы смысла, педагогические примеры и различия правовых школ требуют внимательной сверки. Редакционные замечания и история последующих исправлений ведутся централизованно, а не внизу учебных страниц.</p><p>Внутренний документ контроля: <a href="https://github.com/NaFaS-Bek/talab-al-haqq/blob/main/docs/family-curriculum-source-review-2026-11-22.md" target="_blank" rel="noopener noreferrer">Сверка первоисточников семейного раздела</a>.</p></section><details class="source-info"><summary>О проекте</summary><p class="bodycopy" lang="ar" dir="rtl">طلب الحق</p><p class="bodycopy">Talab al-Haqq · Поиск истины</p><p class="bodycopy">Талаб аль-Хакк — исламский образовательный проект для изучения Корана, дуа, азкаров и исламских знаний с уважением к различным традициям и стремлением к достоверности</p><p class="bodycopy">Изучай с открытым сердцем. Ищи истину. Уважай различия</p><p class="attribution">Название обозначает стремление к познанию, а не притязание на исключительную истину.</p></details><details class="source-info"><summary>Офлайн и сохранения</summary><p class="bodycopy">На iPhone: Safari → «Поделиться» → «На экран “Домой”». Затем откройте приложение с новой иконки при подключении к интернету и дождитесь статуса «Доступно офлайн». Только после этого пользуйтесь им без сети.</p><p class="attribution">Safari и приложение на главном экране могут хранить данные отдельно. Сохранения остаются в выбранном браузере или приложении; удаление его данных удаляет локальные записи. Частный режим и очистка хранилища могут ограничивать сохранения.</p></details><details class="source-info" id="quran-display-policy"><summary>Коран: знаки остановки и достоверность отображения</summary><p class="bodycopy">Вакф — остановка, васл — продолжение чтения. Существуют разные настройки экспорта цифрового мусхафа. Отсутствие знака в каталоге само по себе не доказывает ошибку арабского текста.</p><p class="bodycopy">Система знаков по Tanzil: <span lang="ar" dir="rtl">ۘ</span> (م) — обязательная остановка; <span lang="ar" dir="rtl">ۙ</span> (لا) — недопустимая остановка; <span lang="ar" dir="rtl">ۚ</span> (ج) — можно остановиться или продолжить; <span lang="ar" dir="rtl">ۗ</span> (قلى) — предпочтительнее остановиться; <span lang="ar" dir="rtl">ۖ</span> (صلى) — предпочтительнее продолжить; пара <span lang="ar" dir="rtl">ۛ</span> (∴) — выбрать один из двух знаков для остановки, но не оба.</p><p class="bodycopy">У пяти дуа в закреплённом стороннем снимке Tanzil 1.1 найдены 10 знаков ۚ/ۖ, которые отсутствуют на сайте. Их позиции показываются только в раскрывающихся справочных блоках, не внутри арабских аятов. Прямая официальная выгрузка Tanzil подтвердила 54/54 контрольных аятов посимвольно. Однако параметры именно этого раннего стороннего снимка и экспертная оценка остановок не установлены.</p><p class="bodycopy">Основной арабский текст, огласовки и транскрипции не следует автоматически исправлять или дополнять по сторонней копии. Для практики чтения пользуйтесь полноценным мусхафом и преподавателем.</p><p class="attribution"><a href="https://tanzil.net/docs/pause_marks" target="_blank" rel="noopener noreferrer">Официальная таблица знаков Tanzil</a> · <a href="https://github.com/NaFaS-Bek/talab-al-haqq/blob/main/docs/quran-source-export-and-rendering-policy-2026-11-22.md" target="_blank" rel="noopener noreferrer">Редакционная политика проекта</a></p></details><details class="source-info"><summary>Лицензия текста Корана</summary><p class="bodycopy">Основа арабского текста: Tanzil Project, CC BY 3.0. Контрольные 54 аята посимвольно совпали с прямой официальной выгрузкой 22 ноября 2026 года. В другом стороннем снимке есть отличия служебных знаков; параметры его выгрузки отдельно не установлены.</p><a class="action" href="TANZIL-LICENSE.txt">Полный текст лицензии</a></details>${section('Сведения о материалах')}${search()}${records().filter(r => textSearch(r.data)).map(r => item(r.data,r.kind,true)).join('') || empty()}`;
 }
 function render() {
-  const beginnerRoute = tab==='library' && knowledgeGroup==='beginner';
-  if (beginnerRoute && location.hash!=='#beginner') window.history.replaceState(window.history.state,'',location.pathname+location.search+'#beginner');
-  else if (!beginnerRoute && location.hash==='#beginner') window.history.replaceState(window.history.state,'',location.pathname+location.search);
+  const route=tab==='library' && knowledgeGroup==='beginner'?'#beginner':tab==='progress'?'#progress':'';
+  if(route && location.hash!==route)window.history.replaceState(window.history.state,'',location.pathname+location.search+route);
+  else if(!route && ['#beginner','#progress'].includes(location.hash)) window.history.replaceState(window.history.state,'',location.pathname+location.search);
   document.body.classList.toggle('light',theme === 'light'); $('#themeBtn').innerHTML = uiIcon(theme === 'light' ? 'sun' : 'moon');
-  $('#screen').innerHTML = ({home,quran:renderQuran,dua,names,library:knowledge,favorites,review,caliphs:caliphPage}[tab] || home)();
+  $('#screen').innerHTML = ({home,quran:renderQuran,dua,names,library:knowledge,favorites,progress:progressPage,review,caliphs:caliphPage}[tab] || home)();
   $('#reviewBtn').setAttribute('aria-pressed', String(tab === 'review'));
   $('#reviewBtn').setAttribute('aria-label', tab === 'review' ? 'Закрыть «Источники и проверка»' : 'Открыть «Источники и проверка»');
   document.querySelectorAll('.bottom button[data-tab]').forEach(b => { const selected=b.dataset.tab === (tab === 'caliphs' ? 'library' : tab); b.classList.toggle('active',selected); if(selected) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
-  $('#navMore').classList.toggle('active',['names','favorites'].includes(tab));
+  $('#navMore').classList.toggle('active',['names','favorites','progress'].includes(tab));
   window.TalabI18n?.apply();
   if(tab==='quran') loadCommentary();
 }
@@ -17062,6 +17089,7 @@ function persistReading() {
 }
 function show(key, about = false, restoredScroll = null) {
   const r = findRecord(key); if(!r) return;
+  window.TalabI18n?.rememberReading('material',key);
   if(active) { persistReading(); modalStack.push({key:active.key,scroll:$('.sheet').scrollTop}); }
   else lastFocus = document.activeElement;
   active = {key,...r}; $('#detail').innerHTML = details(r); $('#modal').classList.remove('hidden'); document.body.style.overflow = 'hidden';
@@ -17073,7 +17101,7 @@ function close() {
   persistReading();
   const previous = modalStack.pop();
   if(previous) { active = null; show(previous.key,false,previous.scroll); return; }
-  active = null; $('#modal').classList.add('hidden'); document.body.style.overflow = ''; lastFocus?.focus({preventScroll:true});
+  active = null; $('#modal').classList.add('hidden'); document.body.style.overflow = ''; if(tab==='progress'){render();$('#screen').focus({preventScroll:true});}else lastFocus?.focus({preventScroll:true});
 }
 function refreshDetail() { if(!active) return; const y = $('.sheet').scrollTop; const studyOpen = $('[data-study]')?.open; const expanded = $('#materialSource')?.open; $('#detail').innerHTML = details(active); if(expanded) $('#materialSource').open = true; if(studyOpen != null && $('[data-study]')) $('[data-study]').open = studyOpen; $('.sheet').scrollTop = y; }
 document.addEventListener('click',async e => {
@@ -17081,6 +17109,11 @@ document.addEventListener('click',async e => {
   if(b.id==='navMore') { const opened=$('#nav').classList.toggle('more-open'); b.setAttribute('aria-expanded',String(opened)); if(opened) $('#nav [data-tab=names]').focus(); return; }
   if(b.dataset.tab) { const wasMore=$('#nav').classList.contains('more-open'); closeNavMore(); while(active) close(); if(b.dataset.tab === 'review') { toggleReview(); } else { reviewReturnState = null; setTab(b.dataset.tab); if(b.dataset.filter) { duaGroup=b.dataset.filter; render(); } if(b.id==='qSearchBtn') $('#search')?.focus(); else if(wasMore&&b.classList.contains('nav-secondary')) $('#screen').focus({preventScroll:true}); } return; }
   if(b.dataset.beginner) { openBeginner(); return; }
+  if('clearRecent' in b.dataset) {
+    if(window.confirm(qLabel('Очистить список недавно открытых материалов? Закладки и прогресс останутся.','Рӯйхати маводи ба наздикӣ кушодашударо пок мекунед? Хатчӯбҳо ва пешрафт боқӣ мемонанд.'))) {
+      if(window.TalabI18n.clearRecentReading())render();else $('#storageMessage').hidden=false;
+    } return;
+  }
   if(b.dataset.beginnerMark) {
     const id=b.dataset.beginnerMark, ui=window.TalabI18n;
     if(ui.markBeginner(id,!ui.beginnerProgress().includes(id))) {render(); document.querySelector('[data-beginner-mark="'+id+'"]')?.focus({preventScroll:true});}
