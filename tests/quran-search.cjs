@@ -14,8 +14,8 @@ async function checkIndex(){
     read.add(file);
     return require('../data/quran/'+file+'.json');
   });
-  assert.equal(read.size,52);
-  assert.equal(index.length,868);
+  assert.equal(read.size,62);
+  assert.equal(index.length,1002);
   const find=q=>verseSearch.find(index,q,allowed,'ru');
   for(const entry of index){
     for(const lang of ['ar','ru','tg']){
@@ -51,9 +51,9 @@ async function checkIndex(){
     const repeated=index.find(x=>x.key==='77:15')[field];
     assert.equal(find(repeated).map(x=>x.key).join(','),'77:15,77:19,77:24,77:28,77:34,77:37,77:40,77:45,77:47,77:49'+(field==='ar'?',83:10':''));
   }
-  assert.equal(find('القارعة').map(x=>x.key).join(','),'101:1,101:2,101:3');
+  assert.equal(find('القارعة').map(x=>x.key).join(','),'69:4,101:1,101:2,101:3');
   assert.equal(verseSearch.find(index,'القارعة',new Set([99]),'tg').length,0);
-  console.log('PASS 868 verses × 3 texts, script variants, phrases, filters and unique chunk reads');
+  console.log('PASS 1002 verses × 3 texts, script variants, phrases, filters and unique chunk reads');
 }
 
 async function checkSearch(page){
@@ -61,9 +61,9 @@ async function checkSearch(page){
   const matches=page.locator('.verse-hit');
   await search.fill('القارعة');
   await page.waitForSelector('[data-verse-results][data-ready]');
-  assert.equal(await matches.count(),3);
+  assert.deepEqual(await matches.evaluateAll(hits=>hits.map(h=>h.dataset.ayah)),['69:4','101:1','101:2','101:3']);
   assert.equal(await matches.first().locator('[lang="ar"]').getAttribute('dir'),'rtl');
-  await matches.nth(1).click();
+  await page.click('.verse-hit[data-ayah="101:2"]');
   await page.waitForSelector('[data-commentary="101:2"] a');
   await page.click('[data-q-list]');
   assert.equal(await search.inputValue(),'القارعة');
@@ -71,7 +71,7 @@ async function checkSearch(page){
   await page.waitForSelector('[data-verse-results][data-ready]');
   assert.equal(await matches.count(),0);
   await page.selectOption('#q-topic','');
-  for(const [phrase,key] of [['расплавленному металлу','70:8'],['ангушт ба гӯшҳояшон','71:7'],['قرانا عجبا','72:1'],['добрый заём','73:20'],['лашкарҳои парвардигоратро','74:31'],['الن نجمع عظامه','75:3'],['примесью камфоры','76:5'],['сешоха','77:30'],['وجعلنا الليل لباسا','78:10'],['священной долине Тува','79:16'],['бонги гӯшкаркунанда','80:33'],['واذا النجوم انكدرت','81:2'],['могилы будут разворочены','82:4'],['оби Тасним','83:27'],['вечерним заревом','84:16'],['дар Лавҳи Маҳфуз','85:22'],['النجم الثاقب','86:3'],['свитках Ибрахима','87:19'],['ба шутурон','88:17'],['нашедшая покой','89:27'],['ағбаи душвор','90:11'],['قد افلح من زكى','91:9'],['قد افلح من تزكى','87:14'],['огне, который полыхает','92:14'],['светлым утром','93:1'],['ведь вместе с тяготой','94:5'],['инжиром','95:1'],['واسجد واقترب','96:19'],['шаби қадр аз','97:3'],['боғҳои ҷовидонист','98:8'],['  БЕССМЕРТНЫМ','104:3'],['вазни заррае некӣ','99:7'],['نار حامية','101:11'],['о дарованных благах','102:8'],['комилан огоҳ','100:11']]){
+  for(const [phrase,key] of [['складывающих крылья','67:19'],['соҳибони боғро','68:17'],['سبع ليال وثمانية ايام','69:7'],['расплавленному металлу','70:8'],['ангушт ба гӯшҳояшон','71:7'],['قرانا عجبا','72:1'],['добрый заём','73:20'],['лашкарҳои парвардигоратро','74:31'],['الن نجمع عظامه','75:3'],['примесью камфоры','76:5'],['сешоха','77:30'],['وجعلنا الليل لباسا','78:10'],['священной долине Тува','79:16'],['бонги гӯшкаркунанда','80:33'],['واذا النجوم انكدرت','81:2'],['могилы будут разворочены','82:4'],['оби Тасним','83:27'],['вечерним заревом','84:16'],['дар Лавҳи Маҳфуз','85:22'],['النجم الثاقب','86:3'],['свитках Ибрахима','87:19'],['ба шутурон','88:17'],['нашедшая покой','89:27'],['ағбаи душвор','90:11'],['قد افلح من زكى','91:9'],['قد افلح من تزكى','87:14'],['огне, который полыхает','92:14'],['светлым утром','93:1'],['ведь вместе с тяготой','94:5'],['инжиром','95:1'],['واسجد واقترب','96:19'],['шаби қадр аз','97:3'],['боғҳои ҷовидонист','98:8'],['  БЕССМЕРТНЫМ','104:3'],['вазни заррае некӣ','99:7'],['نار حامية','101:11'],['о дарованных благах','102:8'],['комилан огоҳ','100:11']]){
     await search.fill(phrase);
     await search.press('Enter');
     await page.waitForSelector('[data-commentary="'+key+'"] a');
