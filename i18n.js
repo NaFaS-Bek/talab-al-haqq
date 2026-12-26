@@ -3,6 +3,58 @@
   'use strict';
   const KEY = 'nfs_lang';
   const LOCALES = ['ru', 'tg'];
+  // Local reading checklist only; never infer or score faith or religious practice.
+  const beginnerLessons = Object.freeze([
+    ['five-pillars','Пять столпов ислама','Панҷ рукни ислом','Введение','Шиносоӣ'],
+    ['pillar-shahada','Шахада','Шаҳодат','Основа веры','Асоси имон'],
+    ['wudu-steps','Омовение по шагам','Таҳорат қадам ба қадам','Подготовка к молитве','Омодагӣ ба намоз'],
+    ['pillar-salah','Намаз: основные понятия','Намоз: мафҳумҳои асосӣ','Знакомство с молитвой','Шиносоӣ бо намоз'],
+    ['salah-steps','Намаз по шагам','Намоз қадам ба қадам','Практический урок с различиями традиций','Дарси амалӣ бо фарқиятҳои анъанаҳо'],
+    ['arabic-reading-signs','Арабские буквы и огласовки','Ҳарфҳо ва ҳаракатҳои арабӣ','Знакомство с арабским письмом','Шиносоӣ бо хатти арабӣ'],
+    ['pillar-sawm','Пост','Рӯза','Знакомство с постом','Шиносоӣ бо рӯза'],
+    ['pillar-zakat','Закят','Закот','Знакомство с закятом','Шиносоӣ бо закот'],
+    ['pillar-hajj','Хадж','Ҳаҷ','Знакомство с паломничеством','Шиносоӣ бо ҳаҷ']
+  ].map(Object.freeze));
+  const beginnerIds = beginnerLessons.map(row => row[0]);
+  const beginnerKey = 'nfs_beginner_read_v1';
+  function beginnerProgress() {
+    try {
+      const value = JSON.parse(localStorage.getItem(beginnerKey));
+      return Array.isArray(value) ? [...new Set(value.filter(id => beginnerIds.includes(id)))] : [];
+    } catch (_) { return []; }
+  }
+  function markBeginner(id, read) {
+    if (!beginnerIds.includes(id) || typeof read !== 'boolean') return false;
+    const next = new Set(beginnerProgress());
+    if (read) next.add(id); else next.delete(id);
+    try { localStorage.setItem(beginnerKey, JSON.stringify([...next])); return true; }
+    catch (_) { return false; }
+  }
+  function mountBeginnerReturn() {
+    const id = pageKind();
+    if (location.search !== '?from=beginner' || !beginnerIds.includes(id)) return;
+    const main = document.querySelector('main');
+    if (!main || document.getElementById('beginner-lesson-end')) return;
+    const tg = currentLanguage() === 'tg';
+    const box = document.createElement('section');
+    box.id = 'beginner-lesson-end'; box.className = 'beginner-lesson-end';
+    const title = document.createElement('h2');
+    title.textContent = tg ? 'Қадами навбатӣ' : 'Следующий шаг'; box.appendChild(title);
+    const note = document.createElement('p');
+    note.textContent = tg ? 'Агар дарсро хонда бошед, онро қайд кунед ва ба рӯйхат баргардед.' : 'Если прочитали урок, отметьте его и вернитесь к плану.'; box.appendChild(note);
+    const button = document.createElement('button'); button.type = 'button';
+    button.textContent = tg ? 'Хондам — бозгашт' : 'Прочитал — к плану';
+    const link = document.createElement('a'); link.href = './#beginner';
+    link.textContent = tg ? 'Бозгашт бе қайд' : 'Вернуться без отметки';
+    const status = document.createElement('p'); status.setAttribute('role','status');
+    button.addEventListener('click', () => {
+      if (markBeginner(id,true)) location.assign('./#beginner');
+      else status.textContent = tg ? 'Қайд сабт нашуд. Дастрасӣ ба захираи браузерро санҷед.' : 'Отметка не сохранена. Проверьте доступ к хранилищу браузера.';
+    });
+    box.append(button, link, status); main.appendChild(box);
+    const header = document.querySelector('body > header');
+    if (header) { const back = document.createElement('a'); back.href = './#beginner'; back.textContent = tg ? '← Роҳи омӯзиш' : '← К плану обучения'; header.appendChild(back); }
+  }
   const translations = Object.freeze({
     'Ещё': 'Дигар', 'К содержанию': 'Ба муҳтаво', 'Поиск по Корану': 'Ҷустуҷӯ дар Қуръон', 'Поиск': 'Ҷустуҷӯ',
     'Двуязычная библиотека': 'Китобхонаи дузабона',
@@ -346,6 +398,7 @@
     '.talab-static-report{position:fixed;z-index:20;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 32px);box-sizing:border-box;padding:12px 16px;border:1px solid #d9c693;border-radius:24px;background:#203d32;color:#fff;text-decoration:none;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 3px 14px #0004}' +
     'body.talab-has-static-report{padding-bottom:24px}body.talab-has-static-report>.talab-static-report{position:static;display:block;width:fit-content;margin:12px auto 28px;background:#203d32;border-radius:12px;box-shadow:none;padding:12px 18px}body.talab-has-static-report>header{border-bottom:1px solid var(--line,#385347)}body.talab-has-static-report h1{letter-spacing:-.025em;text-wrap:balance}body.talab-has-static-report main{scroll-margin-top:24px}' +
     '.talab-static-report:focus-visible{outline:3px solid #d9c693;outline-offset:3px}.talab-has-static-report{padding-bottom:76px}' +
+    '.beginner-lesson-end{border:1px solid #68836e;border-radius:16px;padding:20px;margin:28px 0;background:var(--panel,#203d32);color:var(--ink,#f1eee5)}.beginner-lesson-end button,.beginner-lesson-end a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 14px;border:1px solid #68836e;border-radius:10px;font:600 14px/1.4 system-ui,sans-serif;cursor:pointer;margin:4px 8px 4px 0}.beginner-lesson-end button{background:#286b50;color:white}.beginner-lesson-end a{color:inherit;text-decoration:underline}.beginner-lesson-end button:focus-visible,.beginner-lesson-end a:focus-visible{outline:2px solid #d9c693;outline-offset:3px}' +
     '@media(max-width:600px){.top{flex-wrap:wrap;gap:8px}.top .header-actions{width:100%;display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}.top .brand{max-width:100%}}';
   document.head.appendChild(style);
   document.addEventListener('DOMContentLoaded', () => {
@@ -355,7 +408,8 @@
     }
     mountSwitcher();
     mountStaticReport();
+    mountBeginnerReturn();
     apply();
   });
-  window.TalabI18n = Object.freeze({ language, setLanguage, apply, translations });
+  window.TalabI18n = Object.freeze({ language, setLanguage, apply, translations, beginnerLessons, beginnerProgress, markBeginner });
 })();

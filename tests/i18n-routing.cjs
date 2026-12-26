@@ -94,3 +94,21 @@ assert.equal(catalog.nodes[1].nodeValue,'← Бозгашт ба бахшҳо');
 assert.equal(catalog.nodes[2].nodeValue,'Главная','explicit Russian original must be protected');
 assert.equal(catalog.nodes[3].nodeValue,'بسم الله','Arabic text must be protected');
 console.log(`PASS: ${checked} static route/locale cases across ${pairs.length} language pairs plus 4 homepage cases`);
+
+// The reading checklist never treats unknown ids, duplicates or malformed storage as progress.
+const progress=load('/', 'ru',true);
+const lessonIds=Array.from(progress.api.beginnerLessons, row=>row[0]);
+assert.equal(lessonIds.length,9);
+assert.equal(new Set(lessonIds).size,9);
+for(const id of lessonIds) for(const suffix of ['.html','-tg.html']) assert(fs.existsSync(id+suffix), 'Missing lesson: '+id+suffix);
+assert.equal(progress.api.markBeginner('unknown',true),false);
+assert.equal(progress.api.markBeginner(lessonIds[0],true),true);
+assert.equal(progress.api.markBeginner(lessonIds[0],true),true);
+assert.deepEqual(Array.from(progress.api.beginnerProgress()),[lessonIds[0]]);
+progress.storage.set('nfs_beginner_read_v1',JSON.stringify(['unknown',lessonIds[0],lessonIds[0],null]));
+assert.deepEqual(Array.from(progress.api.beginnerProgress()),[lessonIds[0]]);
+assert.equal(progress.api.markBeginner(lessonIds[0],false),true);
+assert.equal(progress.api.beginnerProgress().length,0);
+progress.storage.set('nfs_beginner_read_v1','{"bad":1}');
+assert.equal(progress.api.beginnerProgress().length,0);
+console.log('PASS beginner checklist: 9 pairs, valid ids, explicit marks, undo and malformed storage');
