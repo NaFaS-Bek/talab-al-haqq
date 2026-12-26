@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
   const browser = await chromium.launch({headless:true});
   try {
     for (const viewport of [{width:390,height:844},{width:1280,height:900}]) {
-      const page=await browser.newPage({viewport});
+      const page=await browser.newPage({viewport,serviceWorkers:'block'});
       const errors=[];
       page.on('pageerror',e=>errors.push(e.message));
       await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});

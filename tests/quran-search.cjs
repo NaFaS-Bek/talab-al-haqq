@@ -14,8 +14,8 @@ async function checkIndex(){
     read.add(file);
     return require('../data/quran/'+file+'.json');
   });
-  assert.equal(read.size,17);
-  assert.equal(index.length,359);
+  assert.equal(read.size,45);
+  assert.equal(index.length,768);
   const find=q=>verseSearch.find(index,q,allowed,'ru');
   for(const entry of index){
     for(const lang of ['ar','ru','tg']){
@@ -27,16 +27,27 @@ async function checkIndex(){
   }
   assert.equal(find('  \u064E  ').length,0);
   assert.equal(find('НЕСУЩЕСТВУЮЩЕЕСЛОВО').length,0);
-  assert.equal(find('ВАЗа').length,0);
+  assert.equal(find('ВАЗа').map(x=>x.key).join(','),'77:2');
   assert.equal(find('وَٱلْعَٰدِيَٰتِ')[0].key,'100:1');
   assert.equal(find('والعاديات')[0].key,'100:1');
+  for(const query of ['وجعلنا الليل لباسا','وجعلنا اليل لباسا']){
+    const hit=find(query);
+    assert.equal(hit.length,1);
+    assert.equal(hit[0].key,'78:10');
+    assert.equal(hit[0].text,index.find(x=>x.key==='78:10').ar);
+  }
   assert.equal(find('نار حامية')[0].key,'101:11');
   assert.equal(find('ВАЗНИ   заррае некӣ')[0].key,'99:7');
   assert.equal(find('БОГАТСТВО, СДЕЛАЕТ')[0].key,'104:3');
   assert.equal(find('قد افلح من').map(x=>x.key).join(','),'87:14,91:9');
+  assert.equal(find('праведные пребудут в блаженстве').map(x=>x.key).join(','),'82:13,83:22');
+  for(const field of ['ar','ru','tg']){
+    const repeated=index.find(x=>x.key==='77:15')[field];
+    assert.equal(find(repeated).map(x=>x.key).join(','),'77:15,77:19,77:24,77:28,77:34,77:37,77:40,77:45,77:47,77:49'+(field==='ar'?',83:10':''));
+  }
   assert.equal(find('القارعة').map(x=>x.key).join(','),'101:1,101:2,101:3');
   assert.equal(verseSearch.find(index,'القارعة',new Set([99]),'tg').length,0);
-  console.log('PASS 359 verses × 3 texts, script variants, phrases, filters and unique chunk reads');
+  console.log('PASS 768 verses × 3 texts, script variants, phrases, filters and unique chunk reads');
 }
 
 async function checkSearch(page){
@@ -54,7 +65,7 @@ async function checkSearch(page){
   await page.waitForSelector('[data-verse-results][data-ready]');
   assert.equal(await matches.count(),0);
   await page.selectOption('#q-topic','');
-  for(const [phrase,key] of [['вечерним заревом','84:16'],['дар Лавҳи Маҳфуз','85:22'],['النجم الثاقب','86:3'],['свитках Ибрахима','87:19'],['ба шутурон','88:17'],['нашедшая покой','89:27'],['ағбаи душвор','90:11'],['قد افلح من زكى','91:9'],['قد افلح من تزكى','87:14'],['огне, который полыхает','92:14'],['светлым утром','93:1'],['ведь вместе с тяготой','94:5'],['инжиром','95:1'],['واسجد واقترب','96:19'],['шаби қадр аз','97:3'],['боғҳои ҷовидонист','98:8'],['  БЕССМЕРТНЫМ','104:3'],['вазни заррае некӣ','99:7'],['نار حامية','101:11'],['о дарованных благах','102:8'],['комилан огоҳ','100:11']]){
+  for(const [phrase,key] of [['добрый заём','73:20'],['лашкарҳои парвардигоратро','74:31'],['الن نجمع عظامه','75:3'],['примесью камфоры','76:5'],['сешоха','77:30'],['وجعلنا الليل لباسا','78:10'],['священной долине Тува','79:16'],['бонги гӯшкаркунанда','80:33'],['واذا النجوم انكدرت','81:2'],['могилы будут разворочены','82:4'],['оби Тасним','83:27'],['вечерним заревом','84:16'],['дар Лавҳи Маҳфуз','85:22'],['النجم الثاقب','86:3'],['свитках Ибрахима','87:19'],['ба шутурон','88:17'],['нашедшая покой','89:27'],['ағбаи душвор','90:11'],['قد افلح من زكى','91:9'],['قد افلح من تزكى','87:14'],['огне, который полыхает','92:14'],['светлым утром','93:1'],['ведь вместе с тяготой','94:5'],['инжиром','95:1'],['واسجد واقترب','96:19'],['шаби қадр аз','97:3'],['боғҳои ҷовидонист','98:8'],['  БЕССМЕРТНЫМ','104:3'],['вазни заррае некӣ','99:7'],['نار حامية','101:11'],['о дарованных благах','102:8'],['комилан огоҳ','100:11']]){
     await search.fill(phrase);
     await search.press('Enter');
     await page.waitForSelector('[data-commentary="'+key+'"] a');

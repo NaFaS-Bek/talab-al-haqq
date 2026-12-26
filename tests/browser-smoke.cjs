@@ -7,6 +7,11 @@ const assert = require('node:assert/strict');
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
+  // A fresh profile reloads once when the first service worker takes control.
+  // Network idle can occur before that navigation on a large offline bundle.
+  await page.waitForFunction(()=>navigator.serviceWorker.controller &&
+    performance.getEntriesByType('navigation')[0]?.type==='reload' &&
+    document.readyState==='complete',null,{timeout:120000});
   assert.equal(await page.locator('.footer [data-tab="review"]').count(),0,'Duplicate review button must not appear at the bottom');
   await page.locator('#reviewBtn').click();
   assert.match(await page.locator('#screen .sectionhead h2').first().textContent(),/Источники и проверка/,'Header should open review information');
