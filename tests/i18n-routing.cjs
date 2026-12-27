@@ -9,7 +9,7 @@ const pairs=fs.readdirSync('.').filter(p=>p.endsWith('-tg.html')).sort()
   .map(p=>p.slice(0,-8));
 assert(pairs.length>=23,'The translated static page inventory must not shrink');
 function load(path,initial,withScreen=false){
-  const assigned=[],attrs={},events={},storage=new Map([['nfs_lang',JSON.stringify(initial)]]);
+  const assigned=[],attrs={},events={},windowEvents={},storage=new Map([['nfs_lang',JSON.stringify(initial)]]);
   const buttons=['ru','tg'].map(lang=>({dataset:{language:lang},pressed:null,
     setAttribute(k,v){if(k==='aria-pressed')this.pressed=v},classList:{toggle(){}}}));
   const slot={querySelectorAll(){return buttons}};
@@ -25,19 +25,20 @@ function load(path,initial,withScreen=false){
   const screen={querySelectorAll:s=>s==='[placeholder],[aria-label]'?[count]:[],prepend(el){mounted.push(el)}};
   const document={
     body:{appendChild(el){mounted.push(el)},classList:{add(){}}},
+    querySelector(){return null},
     querySelectorAll(selector){return selector.startsWith('.brand small')?[report,offline]:[report,review,modal]},
     getElementById(id){return id==='talab-lang-switch'?slot:id==='screen'&&withScreen?screen:mounted.find(el=>el.id===id)||null},
     createTreeWalker(){let i=0;return {nextNode(){this.currentNode=nodes[i++];return !!this.currentNode}}},
-    createElement(){return chromeNode('')},head:{appendChild(){}},
+    createElement(){return Object.assign(chromeNode(''),{addEventListener(){}})},head:{appendChild(){}},
     documentElement:{setAttribute(k,v){attrs[k]=v}},
     addEventListener(k,f){events[k]=f},dispatchEvent(){},
   };
   const location={pathname:path,search:'?from=lesson',hash:'#anchor',assign(url){assigned.push(url)}};
   const localStorage={getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)};
-  const window={};
+  const window={scrollY:0,addEventListener(k,f){windowEvents[k]=f}};
   vm.runInNewContext(code,{document,location,localStorage,window,NodeFilter:{SHOW_TEXT:4},CustomEvent:class{}},{filename:'i18n.js'});
   events.DOMContentLoaded();
-  return {assigned,attrs,buttons,storage,report,offline,review,modal,mounted,nodes,count,api:window.TalabI18n};
+  return {assigned,attrs,buttons,storage,report,offline,review,modal,mounted,nodes,count,window,windowEvents,api:window.TalabI18n};
 }
 let checked=0;
 for(const stem of pairs){
@@ -48,7 +49,10 @@ for(const stem of pairs){
         const path=prefix+stem+(lang==='tg'?'-tg':'')+extension;
         const v=load(path,other);
         assert.equal(v.attrs.lang,lang,path+': actual page language');
-        assert.equal(v.mounted.length,1,path+': exactly one report link');
+        assert.equal(v.mounted.length,2,path+': report link and one back-to-top button');
+        const scrollTop=v.mounted.find(el=>el.id==='talab-scroll-top');
+        assert.equal(scrollTop.getAttribute('aria-label'),lang==='tg'?'Ба болои саҳифа':'К началу страницы');
+        assert.equal(scrollTop.hidden,true);v.window.scrollY=250;v.windowEvents.scroll();assert.equal(scrollTop.hidden,false);
         assert.equal(v.mounted[0].textContent,lang==='tg'?'Хабар додан дар бораи хато':'Сообщить об ошибке');
         assert.equal(v.mounted[0].href,'https://github.com/NaFaS-Bek/talab-al-haqq/issues/new?template=bug_report.yml');
         assert.equal(v.mounted[0].rel,'noopener noreferrer');
@@ -68,7 +72,9 @@ for(const stem of pairs){
 for(const path of ['/','/index.html','/preview/','/preview/index.html']){
   const v=load(path,'tg');
   assert.equal(v.attrs.lang,'tg',path+': home inherits preference');
-  assert.equal(v.mounted.length,0,path+': homepage already has a report link');
+  assert.equal(v.mounted.length,1,path+': homepage has one back-to-top button and no duplicate report link');
+  const scrollTop=v.mounted[0];assert.equal(scrollTop.id,'talab-scroll-top');
+  assert.equal(scrollTop.getAttribute('aria-label'),'Ба болои саҳифа');
   assert.equal(v.report.textContent,'Хабар додан дар бораи хато');
   assert.equal(v.report.getAttribute('title'),'Хабар додан дар бораи хато');
   assert.equal(v.offline.textContent,'Барои истифодаи бе интернет захира мешавад: 5 аз 62');
@@ -76,6 +82,7 @@ for(const path of ['/','/index.html','/preview/','/preview/index.html']){
   assert.equal(v.modal.getAttribute('aria-label'),'Мавод');
   v.api.setLanguage('ru');
   assert.equal(v.report.textContent,'Сообщить об ошибке');
+  assert.equal(scrollTop.getAttribute('aria-label'),'К началу страницы');
   assert.equal(v.report.getAttribute('aria-label'),'Сообщить об ошибке');
   assert.equal(v.offline.textContent,'Сохраняем для офлайн: 5 из 62');
   assert.equal(v.review.getAttribute('aria-label'),'Открыть «Источники и проверка»');

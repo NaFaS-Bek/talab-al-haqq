@@ -383,9 +383,51 @@
     document.body.appendChild(link);
     document.body.classList.add('talab-has-static-report');
   }
+  // Shared navigation control for the interactive catalog and static lessons.
+  // The button belongs to the page, not to the Quran reader or a modal sheet.
+  function syncScrollTopLanguage(lang) {
+    const button = document.getElementById('talab-scroll-top');
+    if (!button) return;
+    const label = lang === 'tg' ? 'Ба болои саҳифа' : 'К началу страницы';
+    button.setAttribute('aria-label', label);
+    button.title = label;
+  }
+  function mountScrollTop() {
+    if (document.getElementById('talab-scroll-top')) return;
+    const button = document.createElement('button');
+    button.id = 'talab-scroll-top';
+    button.className = 'talab-scroll-top';
+    button.type = 'button';
+    button.hidden = true;
+    button.innerHTML = '<span aria-hidden="true">↑</span>';
+    document.body.appendChild(button);
+    syncScrollTopLanguage(currentLanguage());
+    const update = () => { button.hidden = window.scrollY < 240; };
+    window.addEventListener('scroll', update, {passive:true});
+    window.addEventListener('resize', update, {passive:true});
+    window.addEventListener('pageshow', update);
+    button.addEventListener('click', () => {
+      // Move focus before the scrolled-out button is hidden, without navigating.
+      const target = document.querySelector('header a, header button, main');
+      if (target) {
+        if (!target.matches('a,button,[tabindex]')) target.setAttribute('tabindex','-1');
+        target.focus({preventScroll:true});
+      }
+      window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    });
+    const header = document.querySelector('#app > .top');
+    if (header) {
+      const measure = () => document.documentElement.style.setProperty('--talab-header-height',`${Math.ceil(header.getBoundingClientRect().height)}px`);
+      measure();
+      if ('ResizeObserver' in window) new ResizeObserver(measure).observe(header);
+      else window.addEventListener('resize',measure,{passive:true});
+    }
+    update();
+  }
   function apply() {
     const lang = currentLanguage();
     document.documentElement.setAttribute('lang', lang);
+    syncScrollTopLanguage(lang);
     renderSwitcher();
     if (pageKind() !== 'other') return;
     localizeChrome(lang);
@@ -430,6 +472,7 @@
     '.talab-translation-notice{border:1px solid #68836e;border-radius:12px;padding:10px 14px;font-size:.92rem;margin:10px 0 16px;line-height:1.5}' +
     '.talab-static-report{position:fixed;z-index:20;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 32px);box-sizing:border-box;padding:12px 16px;border:1px solid #d9c693;border-radius:24px;background:#203d32;color:#fff;text-decoration:none;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 3px 14px #0004}' +
     'body.talab-has-static-report{padding-bottom:24px}body.talab-has-static-report>.talab-static-report{position:static;display:block;width:fit-content;margin:12px auto 28px;background:#203d32;border-radius:12px;box-shadow:none;padding:12px 18px}body.talab-has-static-report>header{border-bottom:1px solid var(--line,#385347)}body.talab-has-static-report h1{letter-spacing:-.025em;text-wrap:balance}body.talab-has-static-report main{scroll-margin-top:24px}' +
+    '.talab-scroll-top{position:fixed;z-index:10;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:48px;height:48px;display:grid;place-items:center;padding:0;border:1px solid var(--border,#68836e);border-radius:14px;background:var(--panel,#203d32);color:var(--gold,#c3ddae);box-shadow:0 3px 14px #0004;cursor:pointer;font:700 26px/1 system-ui,sans-serif}.talab-scroll-top[hidden],body:has(#modal:not(.hidden))>.talab-scroll-top,body:has(#nav.more-open)>.talab-scroll-top{display:none!important}.talab-scroll-top:hover{background:var(--panel2,#294c3d)}.talab-scroll-top:focus-visible{outline:3px solid var(--gold,#d9c693);outline-offset:3px}@media(max-width:999px){body:has(#app)>.talab-scroll-top{bottom:calc(var(--nav-height,70px) + 12px)}}' +
     '.talab-static-report:focus-visible{outline:3px solid #d9c693;outline-offset:3px}.talab-has-static-report{padding-bottom:76px}' +
     '.beginner-lesson-end{border:1px solid #68836e;border-radius:16px;padding:20px;margin:28px 0;background:var(--panel,#203d32);color:var(--ink,#f1eee5)}.beginner-lesson-end button,.beginner-lesson-end a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 14px;border:1px solid #68836e;border-radius:10px;font:600 14px/1.4 system-ui,sans-serif;cursor:pointer;margin:4px 8px 4px 0}.beginner-lesson-end button{background:#286b50;color:white}.beginner-lesson-end a{color:inherit;text-decoration:underline}.beginner-lesson-end button:focus-visible,.beginner-lesson-end a:focus-visible{outline:2px solid #d9c693;outline-offset:3px}' +
     '@media(max-width:600px){.top{flex-wrap:wrap;gap:8px}.top .header-actions{width:100%;display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}.top .brand{max-width:100%}}';
@@ -442,6 +485,7 @@
     }
     mountSwitcher();
     mountStaticReport();
+    mountScrollTop();
     mountBeginnerReturn();
     mountProgressReturn();
     apply();
