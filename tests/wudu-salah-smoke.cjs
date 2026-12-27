@@ -48,9 +48,38 @@ const assert = require('node:assert/strict');
       await page.goto('http://127.0.0.1:8765/wudu-steps.html');
       const wd=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth}));
       assert(wd.scroll<=wd.width+1,'Horizontal overflow on wudu '+viewport.width);
+      const expectedSchools=['hanafi','maliki','shafii','hanbali','jafari'];
+      const sourceSets=[];
+      for(const path of ['wudu-steps.html','wudu-steps-tg.html']){
+        await page.goto('http://127.0.0.1:8765/'+path,{waitUntil:'networkidle'});
+        assert.equal(await page.locator('html').getAttribute('lang'),path.includes('-tg')?'tg':'ru');
+        for(const id of ['when-needed','school-guides','nullifiers','practical','doubts','self-check']){
+          assert.equal(await page.locator('#'+id).count(),1,'Unique section '+id);
+          assert.equal(await page.locator('nav a[href="#'+id+'"]').count(),1,'Local jump '+id);
+        }
+        assert.deepEqual(await page.locator('[data-wudu-guide]').evaluateAll(els=>els.map(x=>x.dataset.wuduGuide)),expectedSchools);
+        assert.deepEqual(await page.locator('[data-wudu-nullifiers]').evaluateAll(els=>els.map(x=>x.dataset.wuduNullifiers)),expectedSchools);
+        for(const school of expectedSchools){
+          for(const attr of ['data-wudu-guide','data-wudu-nullifiers']){
+            const section=page.locator(`[${attr}="${school}"]`);
+            await section.locator('summary').click();
+            assert(await section.evaluate(el=>el.open),'Expandable '+school+' '+attr);
+            assert(await section.locator('a[href^="https://"]').count()>0,'School-specific sources');
+          }
+        }
+        assert.equal(await page.locator('#self-check details').count(),3);
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'No horizontal overflow with all five schools expanded');
+        const sourceList=await page.locator('main a[href^="https://"]').evaluateAll(els=>els.map(x=>x.getAttribute('href')).sort());
+        assert(sourceList.length>=40,'Expanded citations');sourceSets.push(sourceList);
+        await page.evaluate(()=>{scrollTo(0,800)});
+        await page.locator('#talab-scroll-top').waitFor({state:'visible'});
+        await page.locator('#talab-scroll-top').click();await page.waitForFunction(()=>scrollY<1);
+        await page.screenshot({path:'wudu-expanded-'+viewport.width+'-'+path.replace('.html','')+'.png',fullPage:false});
+      }
+      assert.deepEqual(sourceSets[0],sourceSets[1],'Both versions have identical source link inventories');
       assert.deepEqual(errors,[],'Browser JavaScript errors');
       await page.close();
     }
   } finally {await browser.close();}
-  console.log('PASS wudu and salah guides: navigation, source separation, ordered steps, responsive views');
+  console.log('PASS wudu and salah guides: navigation, source separation, ordered steps, responsive views, five guides, five nullifier lists, bilingual sources, self-check and return to top');
 })().catch(error=>{console.error(error);process.exit(1)});
