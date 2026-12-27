@@ -14,8 +14,8 @@ async function checkIndex(){
     read.add(file);
     return require('../data/quran/'+file+'.json');
   });
-  assert.equal(read.size,404);
-  assert.equal(index.length,4441);
+  assert.equal(read.size,407);
+  assert.equal(index.length,4493);
   const find=q=>verseSearch.find(index,q,allowed,'ru');
   for(const entry of index){
     for(const lang of ['ar','ru','tg']){
@@ -62,7 +62,7 @@ async function checkIndex(){
   }
   assert.equal(find('القارعة').map(x=>x.key).join(','),'69:4,101:1,101:2,101:3');
   assert.equal(verseSearch.find(index,'القارعة',new Set([99]),'tg').length,0);
-  console.log('PASS 4441 verses × 3 texts, script variants, phrases, filters and unique chunk reads');
+  console.log('PASS 4493 verses × 3 texts, script variants, phrases, filters and unique chunk reads');
 }
 
 async function checkSearch(page){
