@@ -1,0 +1,35 @@
+{
+  "copyright": "# PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK\n#====================================================================\n#\n#  Tanzil Quran Text (Uthmani, Version 1.1)\n#  Copyright (C) 2007-2026 Tanzil Project\n#  License: Creative Commons Attribution 3.0\n#\n#  This copy of the Quran text is carefully produced, highly \n#  verified and continuously monitored by a group of specialists \n#  at Tanzil Project.\n#\n#  TERMS OF USE:\n#\n#  - Permission is granted to copy and distribute verbatim copies \n#    of this text, but CHANGING IT IS NOT ALLOWED.\n#\n#  - This Quran text can be used in any website or application, \n#    provided that its source (Tanzil Project) is clearly indicated, \n#    and a link is made to tanzil.net to enable users to keep\n#    track of changes.\n#\n#  - This copyright notice shall be included in all verbatim copies \n#    of the text, and shall be reproduced appropriately in all files \n#    derived from or containing substantial portion of this text.\n#\n#  Please check updates at: http://tanzil.net/updates/\n#\n#====================================================================\n",
+  "verses": {
+    "36:81": {
+      "ar": "أَوَلَيْسَ ٱلَّذِى خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ بِقَٰدِرٍ عَلَىٰٓ أَن يَخْلُقَ مِثْلَهُم بَلَىٰ وَهُوَ ٱلْخَلَّٰقُ ٱلْعَلِيمُ",
+      "ru": "Разве Создавший небеса и землю не способен создать подобных им? Конечно, Он — Создатель, Знающий.",
+      "tg": "Оё он ки осмонҳову заминро офарид, ба офаридани монанди онҳо қодир нест? Бале, Ӯ офаринандаи бисёру доност.",
+      "note": {
+        "source": 926,
+        "ru": "«Аль-Джалалайн» поясняет сравнение величием небес и земли и способностью вновь создать людей.",
+        "tg": "«Ҷалолайн» муқоисаро ба бузургии осмонҳову замин ва қудрати дубора офаридани мардум шарҳ медиҳад."
+      }
+    },
+    "36:82": {
+      "ar": "إِنَّمَآ أَمْرُهُۥٓ إِذَآ أَرَادَ شَيْـًٔا أَن يَقُولَ لَهُۥ كُن فَيَكُونُ",
+      "ru": "Его повеление, когда желает Он чего-либо, лишь сказать ему: «Будь!» — и оно бывает.",
+      "tg": "Амри Ӯ, чун чизеро хоҳад, ин аст, ки ба он бигӯяд: «Бош!» — ва мешавад.",
+      "note": {
+        "source": 926,
+        "ru": "«Аль-Джалалайн» поясняет пожелание как волю к сотворению чего-либо и связывает наступление его бытия с этим повелением.",
+        "tg": "«Ҷалолайн» хоҳишро ба иродаи офаридани чизе шарҳ дода, падид омадани онро бо ин амр мепайвандад."
+      }
+    },
+    "36:83": {
+      "ar": "فَسُبْحَٰنَ ٱلَّذِى بِيَدِهِۦ مَلَكُوتُ كُلِّ شَىْءٍ وَإِلَيْهِ تُرْجَعُونَ",
+      "ru": "Пречист Тот, в Чьей руке владычество над всем, и к Нему вы возвращены будете.",
+      "tg": "Пок аст Он кас, ки фармонравоии ҳар чиз ба дасти Ӯст ва ба сӯи Ӯ бозгардонда мешавед.",
+      "note": {
+        "source": 926,
+        "ru": "«Аль-Джалалайн» поясняет владычество как всеобъемлющее могущество, а возвращение — как возвращение в будущей жизни.",
+        "tg": "«Ҷалолайн» фармонравоиро ба қудрати фарогир ва бозгаштро ба бозгашт дар охират шарҳ медиҳад."
+      }
+    }
+  }
+}
