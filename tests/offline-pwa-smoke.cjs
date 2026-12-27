@@ -145,6 +145,9 @@ async function workerStatus(page){
   await page.click('[data-q-list]');
   await page.fill('#search','العالمين');
   await page.waitForSelector('[data-verse-results][data-ready]');
+  assert.equal(await page.locator('.verse-hit').count(),15);
+  const moreVerseResults=page.locator('[data-verse-results] > button.action');
+  while(await moreVerseResults.count()) await moreVerseResults.click();
   assert.deepEqual(await page.locator('.verse-hit').evaluateAll(hits=>hits.map(h=>h.dataset.ayah)),['1:2','27:8','27:44','28:30','29:6','29:10','29:28','32:2','37:79','37:87','37:182','39:75','40:64','40:65','40:66','41:9','43:46','44:32','45:16','45:36','56:80','59:16','69:43','81:29','83:6']);
   await page.click('.verse-hit[data-ayah="81:29"]');
   await page.waitForSelector('[data-commentary="81:29"] a');
