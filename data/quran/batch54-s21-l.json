@@ -1,0 +1,25 @@
+{
+  "copyright": "# PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK\n#====================================================================\n#\n#  Tanzil Quran Text (Uthmani, Version 1.1)\n#  Copyright (C) 2007-2026 Tanzil Project\n#  License: Creative Commons Attribution 3.0\n#\n#  This copy of the Quran text is carefully produced, highly \n#  verified and continuously monitored by a group of specialists \n#  at Tanzil Project.\n#\n#  TERMS OF USE:\n#\n#  - Permission is granted to copy and distribute verbatim copies \n#    of this text, but CHANGING IT IS NOT ALLOWED.\n#\n#  - This Quran text can be used in any website or application, \n#    provided that its source (Tanzil Project) is clearly indicated, \n#    and a link is made to tanzil.net to enable users to keep\n#    track of changes.\n#\n#  - This copyright notice shall be included in all verbatim copies \n#    of the text, and shall be reproduced appropriately in all files \n#    derived from or containing substantial portion of this text.\n#\n#  Please check updates at: http://tanzil.net/updates/\n#\n#====================================================================\n",
+  "verses": {
+    "21:111": {
+      "ar": "وَإِنْ أَدْرِى لَعَلَّهُۥ فِتْنَةٌ لَّكُمْ وَمَتَٰعٌ إِلَىٰ حِينٍ",
+      "ru": "Я не знаю, быть может, это испытание для вас и пользование благами до срока».",
+      "tg": "Намедонам, шояд ин озмоише барои шумо ва баҳрамандӣ то муҳлат бошад».",
+      "note": {
+        "source": 926,
+        "ru": "«Аль-Джалалайн» связывает неустановленный срок с испытанием поведения и ограниченным временем земной жизни.",
+        "tg": "«Ҷалолайн» муҳлати номаълумро бо озмоиши рафтор ва вақти маҳдуди зиндагии дунё мепайвандад."
+      }
+    },
+    "21:112": {
+      "ar": "قَٰلَ رَبِّ ٱحْكُم بِٱلْحَقِّ وَرَبُّنَا ٱلرَّحْمَٰنُ ٱلْمُسْتَعَانُ عَلَىٰ مَا تَصِفُونَ",
+      "ru": "Он сказал: «Господь мой! Рассуди по истине. Наш Господь — Милостивый, у Него ищут помощи против того, что вы приписываете».",
+      "tg": "Гуфт: «Эй Парвардигори ман! Ба ҳақ доварӣ кун. Парвардигори мо Раҳмон аст, ки дар баробари он чи нисбат медиҳед, аз Ӯ ёрӣ меҷӯянд».",
+      "note": {
+        "source": 926,
+        "ru": "«Аль-Джалалайн» отмечает вариант чтения обращения, связывает просьбу с противостоянием ложным обвинениям. Сура завершается обращением за помощью к Аллаху.",
+        "tg": "«Ҷалолайн» қироати дигари хитобро ёд карда, дархостро бо муқобилат ба айбдоркуниҳои дурӯғ мепайвандад. Сура бо дархости ёрӣ аз Аллоҳ анҷом меёбад."
+      }
+    }
+  }
+}
