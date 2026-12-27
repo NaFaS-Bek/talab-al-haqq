@@ -14,8 +14,8 @@ async function checkIndex(){
     read.add(file);
     return require('../data/quran/'+file+'.json');
   });
-  assert.equal(read.size,423);
-  assert.equal(index.length,4770);
+  assert.equal(read.size,429);
+  assert.equal(index.length,4879);
   const find=q=>verseSearch.find(index,q,allowed,'ru');
   for(const entry of index){
     for(const lang of ['ar','ru','tg']){
@@ -28,8 +28,8 @@ async function checkIndex(){
   assert.equal(find('  \u064E  ').length,0);
   assert.equal(find('НЕСУЩЕСТВУЮЩЕЕСЛОВО').length,0);
   assert.equal(verseSearch.find(index,'ҳасад',allowed,'tg').map(x=>x.key).join(','),'45:17,48:15,59:9,113:5');
-  assert.equal(find('الحمد لله رب العالمين').map(x=>x.key).join(','),'1:2,37:182,39:75,40:65');
-  assert.equal(find('العالمين').map(x=>x.key).join(','),'1:2,15:70,26:16,26:23,26:47,26:77,26:98,26:109,26:127,26:145,26:164,26:165,26:180,26:192,27:8,27:44,28:30,29:6,29:10,29:28,32:2,37:79,37:87,37:182,39:75,40:64,40:65,40:66,41:9,43:46,44:32,45:16,45:36,56:80,59:16,69:43,81:29,83:6');
+  assert.equal(find('الحمد لله رب العالمين').map(x=>x.key).join(','),'1:2,10:10,37:182,39:75,40:65');
+  assert.equal(find('العالمين').map(x=>x.key).join(','),'1:2,10:10,10:37,15:70,26:16,26:23,26:47,26:77,26:98,26:109,26:127,26:145,26:164,26:165,26:180,26:192,27:8,27:44,28:30,29:6,29:10,29:28,32:2,37:79,37:87,37:182,39:75,40:64,40:65,40:66,41:9,43:46,44:32,45:16,45:36,56:80,59:16,69:43,81:29,83:6');
   // The repeated refrain of Surah 55 occurs at 31 distinct verse addresses.
   const refrainKeys=[13,16,18,21,23,25,28,30,32,34,36,38,40,42,45,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77].map(n=>'55:'+n).join(',');
   for(const field of ['ar','ru','tg']) assert.equal(find(index.find(x=>x.key==='55:13')[field]).map(x=>x.key).join(','),refrainKeys);
@@ -62,7 +62,7 @@ async function checkIndex(){
   }
   assert.equal(find('القارعة').map(x=>x.key).join(','),'69:4,101:1,101:2,101:3');
   assert.equal(verseSearch.find(index,'القارعة',new Set([99]),'tg').length,0);
-  console.log('PASS 4770 verses × 3 texts, script variants, phrases, filters and unique chunk reads');
+  console.log('PASS 4879 verses × 3 texts, script variants, phrases, filters and unique chunk reads');
 }
 
 async function checkSearch(page){
