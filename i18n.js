@@ -65,7 +65,7 @@
   function mountBeginnerReturn() {
     const id = pageKind();
     if (location.search !== '?from=beginner' || !beginnerIds.includes(id)) return;
-    const main = document.querySelector('main');
+    const main = document.querySelector('main > .lesson-content') || document.querySelector('main');
     if (!main || document.getElementById('beginner-lesson-end')) return;
     const tg = currentLanguage() === 'tg';
     const box = document.createElement('section');

@@ -31,10 +31,11 @@ footer{padding-bottom:54px;color:var(--muted);font-size:.9rem}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 </style>
+<link rel="stylesheet" href="lesson-layout.css">
 </head>
-<body>
+<body class="lesson-layout">
 <header><strong>Талаб аль-Хакк · Поиск истины</strong><a href="./">← На главную</a></header>
-<main>
+<main><div class="lesson-content">
 <p class="eyebrow">Коран и хадисы · Пророки, семьи и сподвижники</p>
 <h1>Поучительные истории из Корана и хадисов</h1>
 <p class="lead">Восемнадцать небольших историй о прощении, надежде, заботе о семье, мудром воспитании и верности. Каждый пересказ опирается на указанные аяты и, в истории об Абу Бакре, отдельный хадис.</p>
@@ -142,11 +143,11 @@ footer{padding-bottom:54px;color:var(--muted);font-size:.9rem}
 <p>Сочетание двух источников позволяет назвать спутника Абу Бакром, но <strong>нельзя выдавать содержание хадиса за дословную часть коранического аята</strong>. В этой истории нет придуманных подробностей о паутине, птицах, входе в пещеру или словах неизвестных людей. Толкование выражений о близости Аллаха здесь не превращается в буквальное описание Его местоположения.</p></div>
 <section class="lesson"><h3>Чему учит история — редакционные выводы</h3><ul><li>Верность проявляется в поддержке человека во время трудностей.</li><li>Испытывать тревогу в опасной ситуации естественно; источник описывает заботу спутника о безопасности.</li><li>При пересказе важно отличать сказанное в Коране от добавленных сведений отдельного хадиса.</li></ul></section>
 <h3>Подумай и обсуди</h3>
-<details><summary>Назван ли Абу Бакр по имени в аяте 9:40?</summary><p>Нет. В аяте говорится о спутнике Пророка ﷺ. Его имя устанавливается по сообщению <a href="https://sunnah.com/bukhari:3653" target="_blank" rel="noopener noreferrer">аль-Бухари, 3653</a>.</p></details>
-<details><summary>В чём заключалась тревога Абу Бакра согласно хадису?</summary><p>Он опасался, что преследователи увидят их, посмотрев под ноги. Это передано в <a href="https://sunnah.com/bukhari:3653" target="_blank" rel="noopener noreferrer">«Сахих аль-Бухари», 3653</a>.</p></details>
+<details><summary>Назван ли Абу Бакр по имени в аяте 9:40?</summary><p data-source-url="https://sunnah.com/bukhari:3653">Нет. В аяте говорится о спутнике Пророка ﷺ. Его имя устанавливается по сообщению <a href="https://sunnah.com/bukhari:3653" target="_blank" rel="noopener noreferrer">аль-Бухари, 3653</a>.</p></details>
+<details><summary>В чём заключалась тревога Абу Бакра согласно хадису?</summary><p data-source-url="https://sunnah.com/bukhari:3653">Он опасался, что преследователи увидят их, посмотрев под ноги. Это передано в <a href="https://sunnah.com/bukhari:3653" target="_blank" rel="noopener noreferrer">«Сахих аль-Бухари», 3653</a>.</p></details>
 <div class="sources"><strong>Источники двух разных типов — не смешивать.</strong><ul>
 <li><a href="https://quran.com/9/40" target="_blank" rel="noopener noreferrer">Коран, 9:40 — двое в пещере, слова поддержки</a></li>
-<li><a href="https://sunnah.com/bukhari:3653" target="_blank" rel="noopener noreferrer">Сахих аль-Бухари, 3653 — рассказ Абу Бакра от первого лица</a></li>
+<li data-source-url="https://sunnah.com/bukhari:3653"><a href="https://sunnah.com/bukhari:3653" target="_blank" rel="noopener noreferrer">Сахих аль-Бухари, 3653 — рассказ Абу Бакра от первого лица</a><span class="note"> В хадисе Абу Бакр рассказывает о своём опасении в пещере и ответе Пророка о поддержке Аллаха; имя спутника приводится именно этим сообщением, не текстом аята.</span></li>
 </ul><p>Ссылки на сообщения разных типов приведены раздельно. Хадис опубликован в сборнике «Сахих аль-Бухари»; отдельная экспертная оценка иснада нашим проектом не проводилась.</p></div>
 <p class="small">Статус: источники сопоставлены редакционно; независимая экспертная рецензия не проводилась.</p>
 </article>
@@ -416,6 +417,27 @@ footer{padding-bottom:54px;color:var(--muted);font-size:.9rem}
 
 <p class="empty" id="story-empty" hidden>По такому запросу историй пока нет. Попробуйте другую тему или сбросьте фильтр.</p>
 <section class="notice"><strong>Редакционное примечание.</strong> Возрастные пометки — ориентиры для семейного чтения, а не религиозные постановления. Ссылки на внешние источники требуют подключения к интернету; тексты восемнадцати историй доступны без сети в подготовленной проверяемой PWA-версии.</section>
+</div>
+<aside class="lesson-toc" aria-label="Оглавление урока"><p class="lesson-toc-heading">Оглавление</p><ul>
+<li><a href="#story-yusuf">Юсуф: прощение</a></li>
+<li><a href="#story-musa">Мать Мусы: доверие</a></li>
+<li><a href="#story-ibrahim">Ибрахим и Исмаил: общее дело</a></li>
+<li><a href="#story-maryam">Марьям: забота</a></li>
+<li><a href="#story-luqman">Лукман: мудрость</a></li>
+<li><a href="#story-abubakr">Абу Бакр: верность</a></li>
+<li><a href="#story-nuh">Нух: забота</a></li>
+<li><a href="#story-ayyub">Айюб: терпение</a></li>
+<li><a href="#story-yunus">Юнус: покаяние</a></li>
+<li><a href="#story-zakariya">Закария: надежда</a></li>
+<li><a href="#story-ibrahim-father">Ибрахим: уважение</a></li>
+<li><a href="#story-musa-well">Муса: помощь</a></li>
+<li><a href="#story-sulayman-ant">Сулейман: благодарность</a></li>
+<li><a href="#story-saba-queen">Правительница Сабы: совет</a></li>
+<li><a href="#story-musa-harun">Муса и Харун: поддержка</a></li>
+<li><a href="#story-cave-youths">Юноши пещеры: стойкость</a></li>
+<li><a href="#story-talut-jalut">Талут: испытание</a></li>
+<li><a href="#story-musa-servant">Муса: границы знания</a></li>
+</ul></aside>
 </main><footer>Талаб аль-Хакк · Поучительные истории · Источники: Коран и хадисы · <a href="./">Вернуться к знаниям</a></footer>
 <script>
 (function(){
@@ -435,6 +457,8 @@ footer{padding-bottom:54px;color:var(--muted);font-size:.9rem}
       const haystack=(story.dataset.search+' '+story.textContent).toLocaleLowerCase('ru');
       const matches=(tag==='all'||story.dataset.story===tag)&&(!q||haystack.includes(q));
       story.hidden=!matches;
+      const tocLink=document.querySelector('.lesson-toc a[href="#'+story.id+'"]');
+      if(tocLink)tocLink.closest('li').hidden=!matches;
       if(matches)shown++;
     }
     const ending=(shown%10===1&&shown%100!==11)?'история':(shown%10>=2&&shown%10<=4&&!(shown%100>=12&&shown%100<=14))?'истории':'историй';

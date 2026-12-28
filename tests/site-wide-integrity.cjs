@@ -106,7 +106,7 @@ for(const p of pages){
    if(!text&&!/\baria-label\s*=/.test(tag))issue(p,'unlabeled button');
  }
 }
-for(const css of ['style.css','pillars-common.css']){
+for(const css of ['style.css','pillars-common.css','lesson-layout.css']){
  const s=fs.readFileSync(css,'utf8');
  for(const m of s.matchAll(/url\(\s*["']?([^"'\)]+)["']?\s*\)/gi)){
    const url=m[1].trim();

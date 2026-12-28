@@ -28,10 +28,11 @@ footer{border-top:1px solid var(--line);padding-bottom:45px;font-size:.9rem;colo
 @media(max-width:600px){header,main,footer{padding:16px}.story{padding:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="lesson-layout.css">
 </head>
-<body>
+<body class="lesson-layout">
 <header><strong>Талаб ал-Ҳаққ · Ҷустуҷӯи ҳақиқат</strong><a href="./">← Ба саҳифаи асосӣ</a><noscript><a href="stories.html" lang="ru" hreflang="ru">Русский</a></noscript></header>
-<main>
+<main><div class="lesson-content">
 <p class="eyebrow">ҚУРЪОН ВА ҲАДИС · ҚИССАҲОИ ИБРАТОМӮЗ</p>
 <h1>Қиссаҳои ибратомӯз</h1>
 <p class="lead">Ҳаждаҳ қисса ба забони тоҷикӣ: бахшиш, умед дар рӯзҳои душвор, ҳамкории падару фарзанд, ғамхорӣ ва ҳикмати тарбия.</p>
@@ -192,11 +193,11 @@ footer{border-top:1px solid var(--line);padding-bottom:45px;font-size:.9rem;colo
 <li>Ҳангоми бозгӯӣ байни матни Қуръон ва маълумоти ривояти ҷудогона фарқ бояд гузошт.</li>
 </ul></section>
 <h3>Биандеш ва муҳокима кун</h3>
-<details><summary>Оё номи Абӯбакр дар ояти 9:40 омадааст?</summary><p>Не. Номи ҳамсафар аз ривояти <a href="https://sunnah.com/bukhari:3653" target="_blank" rel="noopener noreferrer">Саҳеҳи Бухорӣ, 3653</a> маълум мешавад.</p></details>
-<details><summary>Абӯбакр мувофиқи ҳадис аз чӣ нигарон буд?</summary><p>Аз он ки таъқибкунандагон онҳоро бубинанд. Сарчашма: <a href="https://sunnah.com/bukhari:3653" target="_blank" rel="noopener noreferrer">Саҳеҳи Бухорӣ, 3653</a>.</p></details>
+<details><summary>Оё номи Абӯбакр дар ояти 9:40 омадааст?</summary><p data-source-url="https://sunnah.com/bukhari:3653">Не. Номи ҳамсафар аз ривояти <a href="https://sunnah.com/bukhari:3653" target="_blank" rel="noopener noreferrer">Саҳеҳи Бухорӣ, 3653</a> маълум мешавад.</p></details>
+<details><summary>Абӯбакр мувофиқи ҳадис аз чӣ нигарон буд?</summary><p data-source-url="https://sunnah.com/bukhari:3653">Аз он ки таъқибкунандагон онҳоро бубинанд. Сарчашма: <a href="https://sunnah.com/bukhari:3653" target="_blank" rel="noopener noreferrer">Саҳеҳи Бухорӣ, 3653</a>.</p></details>
 <div class="sources"><strong>Ду навъи сарчашма — онҳоро бо ҳам омехта накунед.</strong><ul>
 <li><a href="https://quran.com/9/40" target="_blank" rel="noopener noreferrer">Қуръон, 9:40 — ду нафар дар ғор ва сухани дилбардорӣ</a></li>
-<li><a href="https://sunnah.com/bukhari:3653" target="_blank" rel="noopener noreferrer">Саҳеҳи Бухорӣ, 3653</a> — ривояти Абӯбакр дар бораи ҳодиса</li>
+<li data-source-url="https://sunnah.com/bukhari:3653"><a href="https://sunnah.com/bukhari:3653" target="_blank" rel="noopener noreferrer">Саҳеҳи Бухорӣ, 3653</a> — ривояти Абӯбакр дар бораи ҳодиса<span class="note"> Дар ҳадис Абӯбакр аз нигаронии худ дар ғор ва ҷавоби Паёмбар дар бораи дастгирии Аллоҳ ривоят мекунад; номи ҳамсафар дар ҳамин ривоят аст, на дар матни оят.</span></li>
 </ul><p>Ҳадис дар маҷмӯаи «Саҳеҳи Бухорӣ» оварда шудааст. Лоиҳа арзёбии мустақили иснодро анҷом надодааст.</p></div>
 <p class="small">Мақом: бозгӯӣ дар сатҳи таҳрирӣ муқоиса шудааст; ташхиси мустақили коршиносон анҷом наёфтааст.</p>
 </article>
@@ -496,6 +497,27 @@ footer{border-top:1px solid var(--line);padding-bottom:45px;font-size:.9rem;colo
 </ul></div><p class="small">Мақом: бозгӯӣ дар сатҳи таҳрирӣ муқоиса шудааст; ташхиси мустақили коршиносон анҷом наёфтааст. Барои кӯдакони то 14-сола тавсия мешавад, ки калонсолон пешакӣ қиссаро шарҳ диҳанд.</p>
 </article>
 <section class="notice"><strong>Ҳамаи 18 қисса ба тоҷикӣ дастрасанд.</strong> Матнҳо бозгӯии таҳрирӣ мебошанд ва ҳанӯз ба бозбинии мустақили забонӣ ва динӣ ниёз доранд. <a href="stories.html" lang="ru" hreflang="ru">Все 18 историй на русском</a>.</section>
+</div>
+<aside class="lesson-toc" aria-label="Мундариҷаи дарс"><p class="lesson-toc-heading">Мундариҷа</p><ul>
+<li><a href="#story-yusuf">Юсуф ва бародаронаш</a></li>
+<li><a href="#story-musa">Модари Мӯсо</a></li>
+<li><a href="#story-ibrahim">Иброҳим ва Исмоил</a></li>
+<li><a href="#story-maryam">Марям ва модараш</a></li>
+<li><a href="#story-luqman">Луқмон ва писараш</a></li>
+<li><a href="#story-abubakr">Абӯбакр дар ғор</a></li>
+<li><a href="#story-nuh">Паёмбар Нӯҳ ва писараш</a></li>
+<li><a href="#story-ayyub">Паёмбар Айюб</a></li>
+<li><a href="#story-yunus">Паёмбар Юнус</a></li>
+<li><a href="#story-zakariya">Паёмбар Закариё</a></li>
+<li><a href="#story-ibrahim-father">Иброҳим ва падараш</a></li>
+<li><a href="#story-musa-well">Мӯсо ва ду зан</a></li>
+<li><a href="#story-sulayman-ant">Сулаймон ва мӯрча</a></li>
+<li><a href="#story-saba-queen">Маликаи Сабаъ ва Сулаймон</a></li>
+<li><a href="#story-musa-harun">Паёмбарон Мӯсо ва Ҳорун</a></li>
+<li><a href="#story-cave-youths">Ҷавонони ғор (Асҳоби Каҳф)</a></li>
+<li><a href="#story-talut-jalut">Толут, Ҷолут ва Довуд</a></li>
+<li><a href="#story-musa-servant">Мӯсо ва бандаи Аллоҳ</a></li>
+</ul></aside>
 </main>
 <footer><a href="./">Ба саҳифаи асосӣ</a> · <a href="about-tg.html">Дар бораи лоиҳа</a> · Талаб ал-Ҳаққ</footer>
 <script>

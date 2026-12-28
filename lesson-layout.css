@@ -1,0 +1,106 @@
+/* Shared responsive shell for the standalone bilingual lessons.
+ * The existing lesson styles, text, navigation and source links are preserved.
+ * At wide desktop sizes the additional space holds a sticky contents list,
+ * not excessively long reading lines. Mobile keeps the familiar single column. */
+body.lesson-layout > main > .lesson-content {
+  min-width: 0;
+  max-width: 100%;
+}
+body.lesson-layout .lesson-toc {
+  display: none;
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  body.lesson-layout > header,
+  body.lesson-layout > main,
+  body.lesson-layout > footer {
+    width: 100%;
+    max-width: 960px;
+  }
+}
+@media (min-width: 1200px) {
+  body.lesson-layout > header,
+  body.lesson-layout > main,
+  body.lesson-layout > footer {
+    width: 100%;
+    max-width: 1320px;
+    padding-inline: 24px;
+  }
+  body.lesson-layout > main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(220px, 19vw, 268px);
+    gap: clamp(20px, 2vw, 28px);
+    align-items: start;
+  }
+  body.lesson-layout > main > .lesson-content {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    max-width: 980px;
+    margin-inline: auto;
+  }
+  body.lesson-layout .lesson-toc {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    position: sticky;
+    top: 24px;
+    max-height: calc(100dvh - 48px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    min-width: 0;
+    padding: 18px 14px;
+    border-radius: 16px;
+    border: 1px solid var(--line, var(--border, #35483e));
+    background: var(--panel, var(--card, #1b2923));
+    color: var(--ink, var(--fg, #f1f5ed));
+  }
+  body.lesson-layout .lesson-toc-heading {
+    font-size: .95rem;
+    font-weight: 750;
+    margin: 0 0 10px;
+    color: var(--accent, var(--gold, #c3ddae));
+  }
+  body.lesson-layout .lesson-toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 5px;
+  }
+  body.lesson-layout .lesson-toc li {
+    margin: 0;
+    min-width: 0;
+  }
+  body.lesson-layout .lesson-toc li[hidden] { display: none; }
+  body.lesson-layout .lesson-toc a {
+    display: block;
+    padding: 8px 10px;
+    min-height: 36px;
+    border-radius: 8px;
+    font-size: .87rem;
+    line-height: 1.4;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    color: inherit;
+  }
+  body.lesson-layout .lesson-toc a:hover {
+    background: var(--bg, #101a17);
+    text-decoration: underline;
+  }
+  body.lesson-layout .lesson-toc a:focus-visible {
+    outline: 2px solid var(--accent, var(--gold, #c3ddae));
+    outline-offset: -2px;
+  }
+}
+
+/* Optional bilingual source context remains usable without JavaScript. */
+.source-explainer {
+  margin: 0.65rem 0 1.15rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+.source-explainer summary { color: var(--accent); }
+.source-explainer ul { padding-inline-start: 1.25rem; }
+.source-explainer li + li { margin-block-start: 0.55rem; }
