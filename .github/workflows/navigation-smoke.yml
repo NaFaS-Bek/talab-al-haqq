@@ -51,6 +51,7 @@ jobs:
           node tests/caliph-source-explanations.cjs
           node tests/history-source-scope.cjs
           node tests/history-event-source-explanations.cjs
+          node tests/name-source-explanations.cjs
           node tests/tajik-language-browser-smoke.cjs
           node tests/quran-stories-browser-smoke.cjs
           node tests/site-performance-baseline.cjs
