@@ -53,21 +53,35 @@ const assert = require('node:assert/strict');
       for(const path of ['wudu-steps.html','wudu-steps-tg.html']){
         await page.goto('http://127.0.0.1:8765/'+path,{waitUntil:'networkidle'});
         assert.equal(await page.locator('html').getAttribute('lang'),path.includes('-tg')?'tg':'ru');
-        for(const id of ['when-needed','school-guides','nullifiers','practical','doubts','self-check']){
+        for(const id of ['when-needed','school-guides','nullifiers','ghusl','tayammum','practical','doubts','self-check']){
           assert.equal(await page.locator('#'+id).count(),1,'Unique section '+id);
           assert.equal(await page.locator('nav a[href="#'+id+'"]').count(),1,'Local jump '+id);
         }
         assert.deepEqual(await page.locator('[data-wudu-guide]').evaluateAll(els=>els.map(x=>x.dataset.wuduGuide)),expectedSchools);
         assert.deepEqual(await page.locator('[data-wudu-nullifiers]').evaluateAll(els=>els.map(x=>x.dataset.wuduNullifiers)),expectedSchools);
+        assert.deepEqual(await page.locator('[data-ghusl-guide]').evaluateAll(els=>els.map(x=>x.dataset.ghuslGuide)),expectedSchools);
+        assert.deepEqual(await page.locator('[data-tayammum-guide]').evaluateAll(els=>els.map(x=>x.dataset.tayammumGuide)),expectedSchools);
+        for (const id of ['school-guides','ghusl','tayammum']) {
+          const choice=page.locator(`[data-purity-choice] a[href="#${id}"]`);
+          assert.equal(await choice.count(),1);
+          await choice.click();
+          assert.equal(new URL(page.url()).hash,'#'+id);
+        }
+        assert.match(await page.locator('#school-guides-heading').innerText(),path.includes('-tg')?/панҷ.*чор суннӣ ва ҷаъфарӣ/i:/пяти.*четыре суннитские и джафаритская/i);
+        assert.equal(await page.locator('[data-ghusl-example="sunni"] .step').count(),4);
         for(const school of expectedSchools){
-          for(const attr of ['data-wudu-guide','data-wudu-nullifiers']){
+          for(const attr of ['data-wudu-guide','data-wudu-nullifiers','data-ghusl-guide','data-tayammum-guide']){
             const section=page.locator(`[${attr}="${school}"]`);
             await section.locator('summary').click();
             assert(await section.evaluate(el=>el.open),'Expandable '+school+' '+attr);
             assert(await section.locator('a[href^="https://"]').count()>0,'School-specific sources');
           }
         }
-        assert.equal(await page.locator('#self-check details').count(),3);
+        assert.equal(await page.locator('#self-check details').count(),6);
+        for (const el of await page.locator('#self-check details').all()) {
+          await el.locator('summary').click();
+          assert(await el.evaluate(x=>x.open),'Self-check answer opens');
+        }
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'No horizontal overflow with all five schools expanded');
         const sourceList=await page.locator('main a[href^="https://"]').evaluateAll(els=>els.map(x=>x.getAttribute('href')).sort());
         assert(sourceList.length>=40,'Expanded citations');sourceSets.push(sourceList);
@@ -77,9 +91,18 @@ const assert = require('node:assert/strict');
         await page.screenshot({path:'wudu-expanded-'+viewport.width+'-'+path.replace('.html','')+'.png',fullPage:false});
       }
       assert.deepEqual(sourceSets[0],sourceSets[1],'Both versions have identical source link inventories');
+      // Fragment targets must survive a locale switch for both new lessons.
+      for (const id of ['ghusl','tayammum']) {
+        await page.goto('http://127.0.0.1:8765/wudu-steps-tg.html#'+id,{waitUntil:'networkidle'});
+        await page.locator('#talab-lang-switch [data-language="ru"]').click();
+        await page.waitForURL('**/wudu-steps.html#'+id);
+        assert.equal(await page.locator('#'+id).count(),1);
+        await page.locator('#talab-lang-switch [data-language="tg"]').click();
+        await page.waitForURL('**/wudu-steps-tg.html#'+id);
+      }
       assert.deepEqual(errors,[],'Browser JavaScript errors');
       await page.close();
     }
   } finally {await browser.close();}
-  console.log('PASS wudu and salah guides: navigation, source separation, ordered steps, responsive views, five guides, five nullifier lists, bilingual sources, self-check and return to top');
+  console.log('PASS wudu and salah guides: navigation, source separation, ordered steps, responsive views, five school-specific wudu, ghusl and tayammum guides, choice links, five nullifier lists, bilingual sources, six self-checks and return to top');
 })().catch(error=>{console.error(error);process.exit(1)});
