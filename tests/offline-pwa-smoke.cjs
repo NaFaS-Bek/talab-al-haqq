@@ -91,6 +91,13 @@ async function workerStatus(page){
   await page.waitForSelector('[data-commentary="113:4"] a');
   await page.locator('[data-q-bookmark="113:4"]').click();
   await page.locator('#nav [data-tab="home"]').click();
+  const migratedWisdomIds=['wisdom_q_5_2','wisdom_q_5_39','wisdom_q_7_23','wisdom_q_7_205'];
+  const wisdomSnapshot=()=>page.evaluate(ids=>ids.map(id=>{
+    const card=db.wisdom_quran.items.find(x=>x.id===id);
+    if(!card?.arabicText || !card?.meaningRu) throw Error('Missing hydrated Wisdom record '+id);
+    return [card.id,card.arabicText,card.meaningRu];
+  }),migratedWisdomIds);
+  const wisdomBefore=await wisdomSnapshot();
   const baseline={
     favs:await stored(page,'nfs_favs'),
     counts:await stored(page,'nfs_counts'),
@@ -106,6 +113,7 @@ async function workerStatus(page){
   await context.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded'});
   await page.locator('#screen .hero h1').waitFor();
+  assert.deepEqual(await wisdomSnapshot(),wisdomBefore,'Migrated Wisdom strings must survive offline reload');
   await page.locator('.hero [data-beginner]').click();
   assert.equal(await page.locator('[data-beginner-count]').textContent(),'1 / 9');
   await page.locator('[data-beginner-next]').click();
@@ -154,7 +162,7 @@ async function workerStatus(page){
   assert.equal(await page.locator('.verse-hit').count(),15);
   const moreVerseResults=page.locator('[data-verse-results] > button.action');
   while(await moreVerseResults.count()) await moreVerseResults.click();
-  assert.deepEqual(await page.locator('.verse-hit').evaluateAll(hits=>hits.map(h=>h.dataset.ayah)),['1:2','10:10','10:37','15:70','26:16','26:23','26:47','26:77','26:98','26:109','26:127','26:145','26:164','26:165','26:180','26:192','27:8','27:44','28:30','29:6','29:10','29:28','32:2','37:79','37:87','37:182','39:75','40:64','40:65','40:66','41:9','43:46','44:32','45:16','45:36','56:80','59:16','69:43','81:29','83:6']);
+  assert.deepEqual(await page.locator('.verse-hit').evaluateAll(hits=>hits.map(h=>h.dataset.ayah)),['1:2','5:20','5:28','5:115','6:45','6:71','6:86','6:162','7:54','7:61','7:67','7:80','7:104','7:121','7:140','10:10','10:37','15:70','26:16','26:23','26:47','26:77','26:98','26:109','26:127','26:145','26:164','26:165','26:180','26:192','27:8','27:44','28:30','29:6','29:10','29:28','32:2','37:79','37:87','37:182','39:75','40:64','40:65','40:66','41:9','43:46','44:32','45:16','45:36','56:80','59:16','69:43','81:29','83:6']);
   await page.click('.verse-hit[data-ayah="81:29"]');
   await page.waitForSelector('[data-commentary="81:29"] a');
   await page.click('[data-q-list]');
@@ -172,11 +180,19 @@ async function workerStatus(page){
   await page.click('.verse-hit[data-ayah="93:9"]');
   await page.waitForSelector('[data-commentary="93:9"] a');
   await page.click('[data-q-list]');
-  for(const key of ['1:5','109:1','107:3','107:4','111:5','20:135','19:20','19:21','19:98','18:110','17:111','16:128','15:99','14:52','13:43','12:111','11:123','10:109']){
+  for(const key of ['1:5','109:1','107:3','107:4','111:5','20:135','19:20','19:21','19:98','18:110','17:111','16:128','15:99','14:52','13:43','12:111','11:123','10:109','9:1','9:20','9:21','9:129','8:75','7:206','6:165','5:6','5:120']){
     await page.locator('#search').fill(key);
     await page.locator('#search').press('Enter');
     await page.locator('[data-commentary] a').waitFor({timeout:5000});
     assert.equal(await page.locator('[data-commentary]').getAttribute('data-commentary'),key);
+    if(key==='5:6'){
+      const note=require('../data/quran/batch70-s5-a.json').verses['5:6'].note;
+      assert.equal(await page.locator('[data-commentary] .bodycopy').textContent(),note.ru);
+      await page.locator('[data-language="tg"]').click();
+      await page.waitForSelector('[data-commentary="5:6"] a');
+      assert.equal(await page.locator('[data-commentary] .bodycopy').textContent(),note.tg);
+      await page.locator('[data-language="ru"]').click();
+    }
     await page.locator('[data-q-list]').click();
   }
 
