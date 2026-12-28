@@ -34,8 +34,27 @@ const base='http://127.0.0.1:8765/';
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Overflow '+width+' '+file);
     await page.close();
    }
+   let salahBaseline;
+   for(const file of ['salah-steps.html','salah-steps-tg.html']){
+    const page=await context.newPage();
+    await page.goto(base+file);
+    const panels=page.locator('details.source-explainer');
+    assert.equal(await panels.count(),4);
+    const info=await panels.evaluateAll(nodes=>nodes.map(node=>({key:node.dataset.sourceExplainer,urls:[...node.querySelectorAll('[data-source-url]')].map(li=>li.dataset.sourceUrl)})));
+    const expected=await page.locator('main a[href^=http]').evaluateAll(els=>els.map(a=>a.href).filter(url=>!url.startsWith('https://quran.com/')));
+    assert.deepEqual(info.flatMap(({urls})=>urls).sort(),expected.sort());
+    if(salahBaseline)assert.deepEqual(info,salahBaseline);else salahBaseline=info;
+    for(const panel of await panels.all()){
+     await panel.evaluate(n=>{const parent=n.parentElement.closest('details');if(parent)parent.open=true;});
+     await panel.locator('summary').focus();
+     await page.keyboard.press('Enter');
+     assert(await panel.evaluate(n=>n.open));
+    }
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Overflow '+width+' '+file);
+    await page.close();
+   }
    await context.close();
   }
-  console.log('PASS source explainers: 84/84 panels + one existing self-check explanation, identical RU/TG mapping, keyboard expansion, widths 320–1920');
+  console.log('PASS source explainers: 84/84 wudu panels + one existing self-check explanation; 11/11 salah references, identical RU/TG mapping, keyboard expansion, widths 320–1920');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exit(1)});
