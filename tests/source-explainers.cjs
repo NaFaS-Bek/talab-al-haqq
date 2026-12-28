@@ -77,8 +77,27 @@ const base='http://127.0.0.1:8765/';
      await page.close();
     }
    }
+   for(const [lesson,count] of [['arabic-reading-signs',7],['stories',3]]){
+    let paired;
+    for(const suffix of ['','-tg']){
+     const page=await context.newPage();
+     await page.goto(base+lesson+suffix+'.html');
+     const expected=await page.locator('main a[href^=http]').evaluateAll(els=>els.map(a=>a.href).filter(url=>!url.startsWith('https://quran.com/')));
+     assert.equal(expected.length,count);
+     const urls=await page.locator('main [data-source-url]').evaluateAll(els=>els.map(el=>el.dataset.sourceUrl));
+     assert.deepEqual([...urls].sort(),expected.sort());
+     if(paired)assert.deepEqual(urls,paired);else paired=urls;
+     for(const panel of await page.locator('details.source-explainer').all()){
+      await panel.locator(':scope > summary').focus();
+      await page.keyboard.press('Enter');
+      assert(await panel.evaluate(n=>n.open));
+     }
+     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Overflow '+width+' '+lesson+suffix);
+     await page.close();
+    }
+   }
    await context.close();
   }
-  console.log('PASS source explainers: 84/84 wudu panels + one existing self-check explanation; 11/11 salah references; 12/12 pillars references, identical RU/TG mapping, keyboard expansion, widths 320–1920');
+  console.log('PASS source explainers: 84/84 wudu panels + one existing self-check explanation; 11/11 salah references; 12/12 pillars references; 10/10 reading/story references, identical RU/TG mapping, keyboard expansion, widths 320–1920');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exit(1)});
