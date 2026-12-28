@@ -20,7 +20,7 @@ const assert=require('node:assert/strict');
       }
       assert(await page.locator('a[href^="https://quran.com/"]').count()>=6,'Include primary Quran sources');
       assert(await page.locator('a[href^="https://sunnah.com/"]').count()>=3,'Include primary hadith sources');
-      await page.locator('a[href="#husband"]').click();
+      await page.locator('.lesson-content a[href="#husband"]').click();
       assert.equal(await page.locator('section#husband').count(),1,'Husband section reachable');
       const size=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth}));
       assert(size.scroll<=size.width+1,'Family guide horizontal overflow '+viewport.width);
