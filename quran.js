@@ -201,6 +201,16 @@ function rangeFor(row,v) {
   return row.meta.ranges.find(r=>r.from<=v && v<=r.to);
 }
 
+// Keep the original reading ranges unless a study packs several pages per file.
+function readingRanges(meta) {
+  const size=meta.readingPageSize;
+  if(!Number.isInteger(size) || size<1) return meta.ranges;
+  return meta.ranges.flatMap(({from,to})=>Array.from(
+    {length:Math.ceil((to-from+1)/size)},(_,i)=>({
+      from:from+i*size,to:Math.min(to,from+(i+1)*size-1)
+    })));
+}
+
 const rangeCache=new Map();
 async function fetchRange(row,v) {
   const {file,from,to}=rangeFor(row,v);
@@ -242,7 +252,8 @@ function renderAyah(row,v) {
   const {number,meta}=row;
   const prefs=readerPrefs();
   const key=number+':'+v;
-  const range=rangeFor(row,v);
+  const parts=readingRanges(meta);
+  const range=parts.find(r=>r.from<=v && v<=r.to);
   const verseLabel=qLabel('Аят','Оят');
   const button=(i,label)=>`<button class="action" data-ayah="${number}:${i}" ${i===v?'aria-current="true"':''}>${label}</button>`;
   const nav=i=>quranIndex()[i] ? `<button class="action" data-ayah="${quranIndex()[i].number}:1">${i<qSelection.index?'← ':''}${clean(qTitle(quranIndex()[i]))}${i>qSelection.index?' →':''}</button>` : '';
@@ -255,8 +266,8 @@ function renderAyah(row,v) {
       return `<option value="${first}" ${first===start?'selected':''}>${first}–${Math.min(first+pageSize-1,meta.count)}</option>`;
     }).join('')}</select>` : '';
   const legacy=quranCore[meta.first];
-  const full=`<details class="source-inline" data-range><summary>${meta.ranges.length===1?qLabel('Читать всю суру','Хондани тамоми сура'):qLabel('Читать по частям','Хондан ба қисмҳо')}</summary>
-      <div class="q-actions">${meta.ranges.map(r=>`<button class="action" data-range-start="${r.from}" aria-pressed="${r===range}">${r.from}–${r.to}</button>`).join('')}</div>
+  const full=`<details class="source-inline" data-range><summary>${parts.length===1?qLabel('Читать всю суру','Хондани тамоми сура'):qLabel('Читать по частям','Хондан ба қисмҳо')}</summary>
+      <div class="q-actions">${parts.map(r=>`<button class="action" data-range-start="${r.from}" aria-pressed="${r===range}">${r.from}–${r.to}</button>`).join('')}</div>
       <div data-range-body></div></details>`;
   return `<div class="q-library q-reader" data-reader-mode="${prefs.mode}" data-reader-size="${prefs.size}">
     <header class="q-reader-heading"><button class="action q-back" data-q-list>← ${qLabel('К списку сур','Ба рӯйхати сураҳо')}</button>
@@ -314,7 +325,10 @@ async function loadCommentary() {
       <a href="https://quran.com/${key}/tafsirs/${note.source}" target="_blank" rel="noopener noreferrer">${author} · ${key} ↗</a>
       <p class="attribution">${qLabel('Редакционный пересказ выбранного фрагмента. Независимая экспертиза не проводилась.','Нақли таҳририи порчаи интихобшуда. Санҷиши мустақили коршиносон гузаронида нашудааст.')}</p>`;
     const showRange=()=>{
-      if(full.open) full.querySelector('[data-range-body]').innerHTML=Array.from(verses,([i,s])=>verseHtml(row.number,i,s)).join('');
+      if(!full.open) return;
+      const {from,to}=readingRanges(row.meta).find(r=>r.from<=v && v<=r.to);
+      full.querySelector('[data-range-body]').innerHTML=Array.from({length:to-from+1},
+        (_,i)=>verseHtml(row.number,from+i,verses.get(from+i))).join('');
     };
     full.ontoggle=showRange;
     showRange();

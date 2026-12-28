@@ -85,3 +85,11 @@
 | 54:53 | [Аль-Джалалайн](https://quran.com/54:53/tafsirs/926) |
 | 54:54 | [Аль-Джалалайн](https://quran.com/54:54/tafsirs/926) |
 | 54:55 | [Аль-Джалалайн](https://quran.com/54:55/tafsirs/926) |
+
+Где дано пояснение в «Аль-Джалалайн» (соседний аят или повтор)
+
+- 54:21 → [54:18](https://quran.com/54:18/tafsirs/926)
+- 54:22 → [54:17](https://quran.com/54:17/tafsirs/926)
+- 54:32 → [54:17](https://quran.com/54:17/tafsirs/926)
+- 54:39 → [54:37](https://quran.com/54:37/tafsirs/926)
+- 54:40 → [54:17](https://quran.com/54:17/tafsirs/926)
