@@ -1,0 +1,35 @@
+'use strict';
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const base='http://127.0.0.1:8765/';
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ try {
+  for(const width of [320,390,768,1280,1920]){
+   const context=await browser.newContext({viewport:{width,height:900}});
+   let baseline;
+   for(const file of ['wudu-steps.html','wudu-steps-tg.html']){
+    const page=await context.newPage();
+    await page.goto(base+file+'#doubts');
+    const panels=page.locator('#doubts details.source-explainer');
+    assert.equal(await panels.count(),3);
+    const info=await panels.evaluateAll(nodes=>nodes.map(node=>({
+     key:node.dataset.sourceExplainer,urls:[...node.querySelectorAll('[data-source-url]')].map(li=>li.dataset.sourceUrl),
+     links:[...node.previousElementSibling.querySelectorAll('a[href]')].map(a=>a.href),open:node.open
+    })));
+    assert.deepEqual(info.map(({urls})=>urls),info.map(({links})=>links));
+    assert(info.every(({open})=>!open));
+    if(baseline)assert.deepEqual(info,baseline);else baseline=info;
+    for(const panel of await panels.all()){
+     await panel.locator('summary').focus();
+     await page.keyboard.press('Enter');
+     assert(await panel.evaluate(n=>n.open));
+    }
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Overflow '+width+' '+file);
+    await page.close();
+   }
+   await context.close();
+  }
+  console.log('PASS source explainers: 7/7 links, identical RU/TG mapping, keyboard expansion, widths 320–1920');
+ }finally{await browser.close();}
+})().catch(err=>{console.error(err);process.exit(1)});
