@@ -12,7 +12,7 @@ const base='http://127.0.0.1:8765/';
     const page=await context.newPage();
     await page.goto(base+file+'#doubts');
     const panels=page.locator('details.source-explainer');
-    assert.equal(await panels.count(),6);
+    assert.equal(await panels.count(),8);
     const info=await panels.evaluateAll(nodes=>nodes.map(node=>({
      key:node.dataset.sourceExplainer,urls:[...node.querySelectorAll('[data-source-url]')].map(li=>li.dataset.sourceUrl),
      links:[...(node.dataset.sourceExplainer.startsWith('doubts-')?node.previousElementSibling:node.closest('section')).querySelectorAll('a[href^="http"]')].map(a=>a.href).filter(url=>!url.startsWith('https://quran.com/')),open:node.open
@@ -30,6 +30,6 @@ const base='http://127.0.0.1:8765/';
    }
    await context.close();
   }
-  console.log('PASS source explainers: 17/17 non-Quran links, identical RU/TG mapping, keyboard expansion, widths 320–1920');
+  console.log('PASS source explainers: 30/30 non-Quran links, identical RU/TG mapping, keyboard expansion, widths 320–1920');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exit(1)});
