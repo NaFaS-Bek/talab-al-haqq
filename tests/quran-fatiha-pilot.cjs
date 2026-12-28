@@ -12,10 +12,22 @@ for(const card of cards){
 (async()=>{
   const browser=await chromium.launch(process.env.PILOT_CHROME?{channel:'chrome'}:{});
   try {
-    const page=await browser.newPage({viewport:{width:360,height:800},serviceWorkers:'block'});
+    const offline=process.env.PILOT_OFFLINE==='1';
+    const widths=offline?[390]:[320,390,1280];
+    for(const width of widths){
+    const context=await browser.newContext({viewport:{width,height:844},serviceWorkers:offline?'allow':'block'});
+    const page=await context.newPage();
+    const errors=[];page.on('pageerror',err=>errors.push(err.message));
     page.setDefaultTimeout(5000);
     const el=s=>page.locator(s);
     await page.goto(process.env.PILOT_URL||'http://127.0.0.1:8765/');
+    await el('#screen .hero h1').waitFor({timeout:30000});
+    if(offline){
+      await page.waitForFunction(()=>navigator.serviceWorker?.controller && document.querySelector('#offlineStatus')?.textContent==='Доступно офлайн',null,{timeout:120000});
+      await context.setOffline(true);
+      await page.reload({waitUntil:'domcontentloaded'});
+      await el('#screen .hero h1').waitFor({timeout:30000});
+    }
     await el('#qSearchBtn').click();
     await el('#search').fill('1:7');
     await el('#search').press('Enter');
@@ -32,6 +44,15 @@ for(const card of cards){
     assert(await line.isVisible());
     assert.match(await line.textContent(),/г̣айри.*д̣аа⁶ллиин$/);
     assert.deepEqual(await original(),before);
+    await el('[data-range] summary').click();
+    const ruLines=el('[data-range-body] .q-fatiha-hint:visible');await ruLines.first().waitFor();
+    assert.equal(await ruLines.count(),7);
+    const arExpected=await page.evaluate(()=>Array.from({length:7},(_,i)=>quranCore['1:'+(i+1)].ar));
+    assert.deepEqual(await el('[data-range-body] .verse-arabic').allTextContents(),arExpected);
+    const ruTexts=await ruLines.allTextContents();
+    assert(ruTexts.every(x=>x.length>5));assert(ruTexts.every(x=>!/[қҳғ]/i.test(x)));
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+    await el('[data-range] summary').click();
     await el('[data-q-bookmark="1:7"]').click();
     await open();
     await el('#q-reader-mode').selectOption('arabic');
@@ -47,6 +68,10 @@ for(const card of cards){
     await lines.first().waitFor();
     assert.equal(await lines.count(),7);
     assert.match(await lines.nth(5).textContent(),/мустақиим$/);
+    assert.deepEqual(await el('[data-range-body] .verse-arabic').allTextContents(),arExpected);
+    const tgTexts=await lines.allTextContents();assert(tgTexts.every(x=>x.length>5));
+    assert.equal(tgTexts.filter((x,i)=>x!==ruTexts[i]).length,7);
+    assert(tgTexts.some(x=>x.includes('қ')) && tgTexts.some(x=>x.includes('ғ')) && tgTexts.some(x=>x.includes('ҳ')));
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
     await open();
     await toggle.click();
@@ -58,6 +83,9 @@ for(const card of cards){
       await el('[data-current-ayah="'+n+':1"]').waitFor();
       assert.equal(await el('.q-fatiha-toggle,.q-fatiha-hint').count(),0);
     }
-    console.log('PASS Fatiha pilot RU/TG, modes, bookmark, range, 2:1, 9:1 and 34 legacy segments');
+    assert.deepEqual(errors,[]);
+    console.log('PASS Fatiha pilot '+width+'px '+(offline?'true offline':'online')+' RU/TG, modes, bookmark, range, 2:1, 9:1 and 34 legacy segments');
+    await context.close();
+    }
   } finally {await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});
