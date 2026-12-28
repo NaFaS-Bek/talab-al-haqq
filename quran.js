@@ -102,6 +102,7 @@ function readerTools(row,verse,prefs) {
     <div class="q-tools-divider"></div>
     <h3>${qLabel('Настройки отображения','Танзимоти намоиш')}</h3>
     ${readerSettings(prefs)}
+    ${row.number===1?`<button type="button" class="action q-fatiha-toggle" aria-pressed="${showFatihaReading}">${qLabel('Произношение кириллицей','Талаффуз бо хатти кириллӣ')}</button>`:''}
     <div class="q-tools-divider"></div>
     <button class="action q-tools-progress" data-tab="progress">${qLabel('Мои закладки и прогресс','Хатчӯбҳо ва пешрафти ман')} →</button>
     </div></details></aside>`;
@@ -240,10 +241,61 @@ async function fetchRange(row,v) {
   }
 }
 
+// Hand-edited Hafs readings, joined inside each ayah, full stop at its end.
+// No fallback to dua cards or automatic conversion between languages.
+const fatihaReading = {
+  ru: [
+    'Бисмиллаахи-р-рах̣маани-р-рах̣иим',
+    'Ал-х̣амду лиллаахи рабби-л-‘ааламиин',
+    'Ар-рах̣маани-р-рах̣иим',
+    'Маалики йауми-д-диин',
+    'ʼИййаака на‘буду уа-ʼиййаака наста‘иин',
+    'Ихдина-с̣-с̣ыраат̣а-л-мустак̣ыым',
+    'С̣ыраат̣а-л-лаз̱иина ʼан‘амта ‘алайхим г̣айри-л-маг̣д̣ууби ‘алайхим уа-ла-д̣-д̣аа⁶ллиин'
+  ],
+  tg: [
+    'Бисмиллоҳи-р-раҳ̣мони-р-раҳ̣иим',
+    'Ал-ҳ̣амду лиллоҳи рабби-л-‘оламиин',
+    'Ар-раҳ̣мони-р-раҳ̣иим',
+    'Молики йавми-д-диин',
+    'ʼИййока на‘буду ва-ʼиййока наста‘иин',
+    'Иҳдина-с̣-с̣ирот̣а-л-мустақиим',
+    'С̣ирот̣а-л-лаз̱иина ʼан‘амта ‘алайҳим ғайри-л-мағд̣ууби ‘алайҳим ва-ла-д̣-д̣о⁶ллиин'
+  ]
+};
+let showFatihaReading=false;
+
+function fatihaGuide() {
+  const tips=isTajik() ? [
+    'Аломати ‘ барои айн ва ʼ барои ҳамза аст. Ҳавои ҳ озодтар мебарояд, ҳ̣ аз миёнаи ҳалқ аст. Ғ ва қ чун дар ғайр ва қалам, в бо лабҳои гирд, бе расидани дандон ба лаб. З̱ бо нӯги забон миёни дандонҳо садо медиҳад.',
+    'С̣, т̣ ва д̣ ғафсанд. Барои д̣ канори забон ба дандонҳои курсии боло мерасад. Дар ин сабти тоҷикӣ о ба алифи дарози арабӣ (ā) ишора мекунад, аммо набояд онро ҳамчун о-и гирдлаб хонед. Ии ва уу низ як садои дарозанд. Л дар номи Аллоҳ пас аз и борик аст.',
+    'Ду ҳамсадои яксонро ҳатто бо дефис якҷо нигоҳ доред. Дефис ҷойи ист нест. Дар 1:6 садои а дар «иҳдина» ва дар 1:7 дар «ла» ҳангоми пайваст кӯтоҳ аст.'
+  ] : [
+    'Знак ‘ передаёт айн, ʼ — хамзу. Х — лёгкий выдох, х̣ — звук из середины глотки. К̣ произносится глубже к, г̣ — с трением в горле. З̱ — звонкий межзубный звук. В «уа» и «йау» у краткое, не образует слога.',
+    'С̣, т̣ и д̣ — эмфатические согласные. Для д̣ край языка касается верхних коренных зубов. Аа, ии, ыы и уу — один долгий гласный. Ы возле тяжёлых с̣ и к̣ приближённо передаёт более заднее звучание арабского и; это не отдельный арабский звук ы. Аа передаёт долгий а, в том числе более задний звук после тяжёлого согласного, а не чистое круглое о. Л в имени Аллаха после и произносится тонко.',
+    'Две одинаковые согласные, даже через дефис, удерживайте слитно. Дефис не означает паузу. В 1:6 конечное а в «ихдина» и в 1:7 а в «ла» при соединении краткие.'
+  ];
+  return `<div class="q-fatiha-hint">
+    <p class="attribution">${qLabel('Хафс от Асима · приближённая запись с остановкой в конце аята. Она не заменяет арабский текст и занятия с преподавателем.','Ҳафс аз Осим · сабти тахминӣ бо ист дар охири оят. Он ҷойи матни арабӣ ва омӯзиш бо устодро намегирад.')}</p>
+    <details class="source-inline"><summary>${qLabel('Как читать обозначения','Тарзи хондани аломатҳо')}</summary>
+      ${tips.map(t=>`<p class="bodycopy">${clean(t)}</p>`).join('')}
+      <p class="bodycopy">${qLabel('Обычная долгота — 2 счёта. В 1:7 аа⁶ тянется 6 счётов перед двойным л. Во всех семи окончаниях при полной остановке тяните ии (в 1:6 — ыы) на 2, 4 или 6 счётов. После последней согласной гласной нет.','О, ии ва уу дарозии одӣ — 2 ҳаракат аст. Дар 1:7 о⁶ пеш аз л-и дучанд 6 ҳаракат аст. Дар охири ҳар ҳафт оят ҳангоми исти пурра ии-ро 2, 4 ё 6 ҳаракат кашед. Пас аз ҳамсадои охир садонок нест.')}</p>
+    <p class="attribution">${isTajik()?'Намунаҳои қоидаи навишти тоҷикӣ (на тасдиқи мустақили ин сабт): <a href="https://shuroiulamo.tj/tj/faq/ids/1066" target="_blank" rel="noopener noreferrer">Маркази исломии Тоҷикистон</a> · <a href="https://quran.tj/surah/1" target="_blank" rel="noopener noreferrer">Quran.tj</a> · <a href="https://islamvoice.net/storage/contents/9067/tg_Education_prayer.pdf#page=8" target="_blank" rel="noopener noreferrer">Омӯзиши намоз</a>':'Пример русской передачи задних гласных, не экспертиза нашей записи: <a href="https://muslim.kz/ru/namaz/man/15" target="_blank" rel="noopener noreferrer">muslim.kz</a>'}</p>
+    </details></div>`;
+}
+
+function fatihaLine(number,i) {
+  if(number!==1) return '';
+  const lang=isTajik()?'tg':'ru';
+  const line=fatihaReading[lang][i-1];
+  return line ? `<p class="bodycopy q-fatiha-hint" dir="ltr" lang="${lang}">${clean(line)}</p>` : '';
+}
+
 function verseHtml(number,i,verse) {
   return `<section class="verse-card">
     <div class="verse-heading">${qLabel('Аят','Оят')} ${number}:${i}</div>
     <div class="arabic verse-arabic" lang="ar" dir="rtl">${clean(verse.ar)}</div>
+    ${fatihaLine(number,i)}
     <p class="verse-translation">${clean(isTajik()?verse.tg:verse.ru)}</p>
     </section>`;
 }
@@ -269,7 +321,7 @@ function renderAyah(row,v) {
   const full=`<details class="source-inline" data-range><summary>${parts.length===1?qLabel('Читать всю суру','Хондани тамоми сура'):qLabel('Читать по частям','Хондан ба қисмҳо')}</summary>
       <div class="q-actions">${parts.map(r=>`<button class="action" data-range-start="${r.from}" aria-pressed="${r===range}">${r.from}–${r.to}</button>`).join('')}</div>
       <div data-range-body></div></details>`;
-  return `<div class="q-library q-reader" data-reader-mode="${prefs.mode}" data-reader-size="${prefs.size}">
+  return `<div class="q-library q-reader" data-reader-mode="${prefs.mode}" data-reader-size="${prefs.size}" ${number===1 && showFatihaReading?'data-fatiha-on':''}>
     <header class="q-reader-heading"><button class="action q-back" data-q-list>← ${qLabel('К списку сур','Ба рӯйхати сураҳо')}</button>
     ${section(qTitle(row))}</header>
     ${readerTools(row,v,prefs)}
@@ -277,6 +329,7 @@ function renderAyah(row,v) {
     <div class="q-topics" role="group" aria-label="${verseLabel}">${pages}${Array.from({length:end-start+1},(_,i)=>button(start+i,start+i)).join('')}</div>
     <p class="attribution">${qLabel('Арабский текст','Матни арабӣ')} · <a href="https://tanzil.net/" target="_blank" rel="noopener noreferrer">Tanzil Project</a> · <a href="TANZIL-LICENSE.txt">CC BY 3.0</a><br>
       ${qLabel('Редакционный перевод смысла','Тарҷумаи таҳририи маъно')}</p>
+    ${number===1?fatihaGuide():''}
     <div data-current-ayah="${key}">${legacy?verseHtml(number,v,quranCore[key]):''}</div>
     <div class="q-bookmark-row">${quranBookmarkButton(key)}</div>
     <div class="q-actions">${v>1?button(v-1,'← '+verseLabel+' '+(v-1)):''}${v<meta.count?button(v+1,verseLabel+' '+(v+1)+' →'):''}</div>
@@ -351,6 +404,13 @@ async function loadCommentary() {
 
 
 document.addEventListener('click',event=>{
+  const toggle=event.target.closest('.q-fatiha-toggle');
+  if(toggle) {
+    showFatihaReading=!showFatihaReading;
+    toggle.setAttribute('aria-pressed',String(showFatihaReading));
+    toggle.closest('.q-reader').toggleAttribute('data-fatiha-on',showFatihaReading);
+    return;
+  }
   const b=event.target.closest('button');
   if(!b) return;
   if('qResume' in b.dataset) { const resume=quranResume(); if(!resume) return; setTab('quran'); qSelection={index:quranIndex().indexOf(resume.row),verse:resume.verse}; render(); $('[aria-current="true"]')?.focus(); return; }

@@ -41,6 +41,7 @@ jobs:
           node tests/beginner-path.cjs
           node tests/personal-progress.cjs
           node tests/quran-reader-tools.cjs
+          node tests/quran-fatiha-pilot.cjs
           node tests/quran-baqara-complete.cjs
           node tests/browser-smoke.cjs
           node tests/site-wide-browser-smoke.cjs
@@ -66,6 +67,7 @@ jobs:
           python3 -m http.server 8766 --bind 127.0.0.1 --directory build/website >/tmp/talab-offline.log 2>&1 &
           python3 -m http.server 8767 --bind 127.0.0.1 --directory build/tampered >/tmp/talab-tampered.log 2>&1 &
           sleep 2
+          PILOT_URL=http://127.0.0.1:8766/ PILOT_OFFLINE=1 node tests/quran-fatiha-pilot.cjs
           node tests/offline-pwa-smoke.cjs
       - uses: actions/upload-artifact@v4
         if: always()

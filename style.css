@@ -181,3 +181,8 @@ body{min-height:100dvh}
 
 /* Keep the beginner checklist aligned with the main library column. */
 .beginner-overview,.beginner-note,.beginner-phase{max-width:none;width:100%}
+
+.q-reader:not([data-fatiha-on]) .q-fatiha-hint,
+.q-reader[data-reader-mode=arabic] :is(.q-fatiha-toggle,.q-fatiha-hint){display:none}
+.q-fatiha-toggle[aria-pressed=true]{font-weight:700;text-decoration:underline}
+.q-fatiha-hint{overflow-wrap:anywhere}
