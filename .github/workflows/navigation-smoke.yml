@@ -48,6 +48,7 @@ jobs:
           node tests/source-explainers.cjs
           node tests/dua-source-explanations.cjs
           node tests/library-source-explanations.cjs
+          node tests/caliph-source-explanations.cjs
           node tests/tajik-language-browser-smoke.cjs
           node tests/quran-stories-browser-smoke.cjs
           node tests/site-performance-baseline.cjs
