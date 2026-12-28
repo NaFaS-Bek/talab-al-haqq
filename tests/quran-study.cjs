@@ -127,7 +127,9 @@ async function checkLibrary(page) {
   }
   await page.setViewportSize({width:390,height:844});
   page.off('request',onRequest);
-  assert.equal(requests.length,466);
+  // The reader also opens commentary ranges whose verses are fully present in the core.
+  // The independent search index needs 466 loads, but the complete reader regression needs 468.
+  assert.equal(requests.length,468);
   await require('./quran-search.cjs').checkSearch(page);
   await page.click('#nav [data-tab="dua"]');
 }
