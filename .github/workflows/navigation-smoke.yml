@@ -41,8 +41,13 @@ jobs:
           node tests/beginner-path.cjs
           node tests/personal-progress.cjs
           node tests/quran-reader-tools.cjs
+          node tests/quran-baqara-complete.cjs
           node tests/browser-smoke.cjs
           node tests/site-wide-browser-smoke.cjs
+          node tests/lesson-widths.cjs
+          node tests/source-explainers.cjs
+          node tests/dua-source-explanations.cjs
+          node tests/library-source-explanations.cjs
           node tests/tajik-language-browser-smoke.cjs
           node tests/quran-stories-browser-smoke.cjs
           node tests/site-performance-baseline.cjs

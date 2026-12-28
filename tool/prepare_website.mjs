@@ -20,7 +20,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SW = join(ROOT, "sw.js");
 const REQUIRED = [
-  "index.html", "app.js", "i18n.js", "style.css", "pillars-common.css",
+  "index.html", "app.js", "i18n.js", "style.css", "pillars-common.css", "lesson-layout.css",
   "manifest.webmanifest", "icon.svg",
   "quran.js", "data/dua-tg.js", "data/content.json", "data/caliph_history.json",
   "TANZIL-LICENSE.txt",

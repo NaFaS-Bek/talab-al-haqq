@@ -38,10 +38,10 @@ const assert = require('node:assert/strict');
       assert.match(await page.locator('h1').textContent(),/Намаз по шагам/);
       assert.equal(await page.locator('#first-rakah .steps .step').count(),6,'First rakah must have six learning steps');
       assert.equal(await page.locator('#second-rakah .steps .step').count(),5,'Second rakah and completion must have five steps');
-      assert.equal(await page.locator('#differences details').count(),3,'Salah differences must be described');
+      assert.equal(await page.locator('#differences > details').count(),3,'Salah differences must be described');
       assert(await page.locator('#sources a[href^="https://"]').count()>=5);
       await page.locator('#differences summary').first().click();
-      assert(await page.locator('#differences details').first().evaluate(x=>x.open),'Salah differences must expand');
+      assert(await page.locator('#differences > details').first().evaluate(x=>x.open),'Salah differences must expand');
       await page.screenshot({path:'salah-guide-'+viewport.width+'.png',fullPage:true});
       const dims=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth}));
       assert(dims.scroll<=dims.width+1,'Horizontal overflow on salah '+viewport.width);
@@ -72,7 +72,7 @@ const assert = require('node:assert/strict');
         for(const school of expectedSchools){
           for(const attr of ['data-wudu-guide','data-wudu-nullifiers','data-ghusl-guide','data-tayammum-guide']){
             const section=page.locator(`[${attr}="${school}"]`);
-            await section.locator('summary').click();
+            await section.locator(':scope > summary').click();
             assert(await section.evaluate(el=>el.open),'Expandable '+school+' '+attr);
             assert(await section.locator('a[href^="https://"]').count()>0,'School-specific sources');
           }

@@ -23,11 +23,12 @@ footer{color:var(--muted);font-size:.9rem;padding-bottom:48px}
 @media(max-width:520px){header,main,footer{padding:15px}.quick-nav a{width:100%;text-align:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="lesson-layout.css">
 </head>
 
-<body>
+<body class="lesson-layout">
 <header><strong>Талаб ал-Ҳаққ</strong><a href="./">← Ба саҳифаи асосӣ</a><a href="family-custody.html" hreflang="ru" lang="ru">Русский</a></header>
-<main>
+<main><div class="lesson-content">
 <p class="eyebrow">Донишҳои исломӣ · Оила ва муносибатҳо · Дарс дар бораи кӯдакон пас аз талоқ</p>
 <h1>Сарпарастӣ пас аз талоқ: манфиатҳои кӯдак ва уҳдадориҳои волидон</h1>
 <p class="lead">Талоқ муносибати зану шавҳарро тағйир медиҳад, аммо масъалаи ғамхорӣ ба кӯдакро бо шиорҳои «кӯдак ҳамеша назди модар мемонад» ё «ҳамеша ба падар дода мешавад» ҳал кардан мумкин нест. Сарчашмаҳо, фарқҳои ҳуқуқи исломӣ ва чораҳои муосири ҳифзи кӯдакро аз ҳам ҷудо мекунем. <strong>Ин дарс ҷойгузини ҳалли баҳси оилавӣ, расмиёти судӣ ё машварати ҳуқуқӣ нест.</strong></p>
@@ -43,6 +44,7 @@ footer{color:var(--muted);font-size:.9rem;padding-bottom:48px}
 <p>Дар адабиёти классикии фиқҳӣ <strong>ҳидона (ҳазона)</strong> ба маънои нигоҳубин ва тарбияи ҳаррӯзаи кӯдак аст. <strong>Вилоят</strong> — сарпарастии ҳуқуқӣ ва намояндагӣ, инчунин <strong>нафақа</strong> — таъминоти моддӣ ҷудогона баррасӣ мешаванд. Кӯдак бо кӣ зиндагӣ мекунад, кӣ хароҷоти ниёзҳои ӯро мепардозад ва кӣ қарорҳои ҳуқуқӣ қабул мекунад — <strong>ҳатман як масъала нестанд</strong>.</p>
 <p>Ҳатто дар дохили як мазҳаб шартҳои мушаххас метавонанд ба синну сол, амният, шароити зиндагӣ, издивоҷи волид ва дигар ҳолатҳо вобаста бошанд. Ин дарс <strong>муайян намекунад, ки кӯдаки мушаххас бояд бо кӣ зиндагӣ кунад</strong>.</p>
 <p class="sources">Муқоисаи истилоҳот ва мазҳабҳо (сарчашмаи дуюмдараҷа): <a href="https://al-islam.org/marriage-according-five-schools-islamic-law-muhammad-jawad-mughniyya/custody-al-hidanah" target="_blank" rel="noopener noreferrer">Муҳаммад Ҷавод Муғния, «Сарпарастӣ (ҳидона)»</a>.</p>
+<details class="source-explainer" data-source-explainer="family-custody-custody-1"><summary>Дар манбаъҳо чӣ гуфта шудааст?</summary><p class="note">Шарҳи кӯтоҳи ҳайати таҳририя ба маводи зикршуда; на тарҷумаи расмӣ, фатвои шахсӣ ё машварати тиббию ҳуқуқӣ.</p><ul><li data-source-url="https://al-islam.org/marriage-according-five-schools-islamic-law-muhammad-jawad-mughniyya/custody-al-hidanah"><strong>Муҳаммад Ҷавод Муғния, «Ҳидона».</strong> Асари муқоисавӣ нигоҳубини бевоситаи кӯдакро аз дигар навъҳои васоят ҷудо мекунад ва шарт, тартиб ва муҳлати нигоҳубинро дар панҷ мазҳаб баён мекунад. Ин баёни муаллиф аст; қарорҳои муосири марҷаҳо ва қонуни амалкунанда метавонанд фарқ кунанд.</li></ul></details>
 </section>
 <section class="card" id="custody-2">
 <h2>2. Қуръон бевосита чӣ мегӯяд</h2>
@@ -55,12 +57,14 @@ footer{color:var(--muted);font-size:.9rem;padding-bottom:48px}
 <p>Дар <strong>«Сунани Абӯдовуд», 2276</strong> зане мегӯяд, ки шавҳари собиқаш мехоҳад писарашро бигирад; Паёмбар ﷺ дар бораи ҳаққи авлотари ӯ то замоне сухан мегӯяд, ки зан дубора издивоҷ накунад. Дар Sunnah.com арзёбии <em>«ҳасан» аз ҷониби Албонӣ</em> оварда шудааст. <strong>Шартҳо ва паёмадҳои издивоҷи нав дар фиқҳ баррасиро талаб мекунанд, на татбиқи худкор ба ҳар оила.</strong></p>
 <p>Дар <strong>«Сунани Абӯдовуд», 2277</strong> баҳс дар бораи писаре тасвир шудааст: Абӯҳурайра нақл мекунад, ки дар ривоят аввал пешниҳоди ҳалли баҳс бо қуръапартоӣ баён шуд, сипас Паёмбар ﷺ ба кӯдак пешниҳод кард, ки дасти падар ё модарашро бигирад; кӯдак модарро интихоб кард. <strong>Ҳар ду ҷузъиёт дар ривояти аслӣ мавҷуданд; онро танҳо ҳамчун ҳаққи бешарти ҳар кӯдак ба интихоб бозгӯйӣ кардан мумкин нест.</strong> Дар Sunnah.com арзёбии <em>«саҳеҳ» аз ҷониби Албонӣ</em> зикр шудааст. <strong>Ин маънои онро надорад, ки ҳар кӯдак дар ҳар синну сол метавонад танҳо худаш масъалаи сарпарастиро ҳал кунад</strong> ва қарори ӯ ҳамеша бе ба назар гирифтани амнияту қонун кофӣ бошад.</p>
 <p class="sources">Ҳадисҳо: <a href="https://sunnah.com/abudawud:2276" target="_blank" rel="noopener noreferrer">Абӯдовуд, 2276</a> · <a href="https://sunnah.com/abudawud:2277" target="_blank" rel="noopener noreferrer">Абӯдовуд, 2277</a>. Арзёбии саҳеҳӣ мувофиқи ҳамин пешниҳоди ношир оварда шудааст ва экспертизаи мустақили сомона нест.</p>
+<details class="source-explainer" data-source-explainer="family-custody-custody-3"><summary>Дар манбаъҳо чӣ гуфта шудааст?</summary><p class="note">Шарҳи кӯтоҳи ҳайати таҳририя ба маводи зикршуда; на тарҷумаи расмӣ, фатвои шахсӣ ё машварати тиббию ҳуқуқӣ.</p><ul><li data-source-url="https://sunnah.com/abudawud:2276"><strong>Сунани Абу Довуд, 2276.</strong> Дар баҳси мушаххас оид ба кӯдак пас аз талоқ Паёмбар ҳаққи афзалиятноки модарро эътироф карда, шарти никоҳи навро зикр намуд. Мазҳабҳо шартҳо ва истисноҳоро гуногун мефаҳмонанд; ҳадис қарори судро иваз намекунад.</li><li data-source-url="https://sunnah.com/abudawud:2277"><strong>Сунани Абу Довуд, 2277.</strong> Абуҳурайра ҳолати ҷудогонаеро ривоят мекунад, ки ба кӯдак интихоби байни падару модар пешниҳод шуд ва ӯ модарро интихоб кард. Ин ҳадди умумии синну сол ё иҷозати фишор ба кӯдак барои интихоб нест.</li></ul></details>
 </section>
 <section class="card" id="custody-4">
 <h2>4. Пас аз талоқ: нигоҳубин, маблағ ва робита бо волидон</h2>
 <p>Нигоҳубини кӯдак ва таъминоти моддиро бояд ҷудо аз низои шахсии ҳамсарони собиқ баррасӣ кард. Қуръон 2:233 ба уҳдадориҳо дар заминаи ширмаконӣ ва 65:6–7 ба хароҷот ҳангоми талоқ дахл доранд. Нафақаи мушаххас, маҳалли зиндагӣ, мулоқот, сафар, ҳуҷҷатҳо ва ҳаққи қабули қарорҳо аз рӯйи қонуни татбиқшаванда ва баррасии соҳибихтисоси фиқҳӣ муайян мешаванд.</p>
 <p><strong>Кӯдакро ҳамчун воситаи фишор истифода бурдан мумкин нест</strong>: ӯро аз ғамхории зарурӣ маҳрум кардан, робитаро подоши пардохти маблағ қарор додан ё ӯро ба қасосгирӣ аз ҳамсари собиқ ҷалб намудан. Ин қоидаи амалии муносибати бехатар ба кӯдак аст, <strong>на иқтибоси айнан аз оятҳо</strong>. Робита бо волид бояд бо назардошти амният муҳокима шавад: ҳангоми таҳдиди воқеӣ ва зӯроварӣ набояд ба хотири «нигоҳ доштани робита» ба таври абстрактӣ мулоқоти хатарнокро талаб кард.</p>
 <p class="sources">Қуръон: <a href="https://quran.com/2/233" target="_blank" rel="noopener noreferrer">2:233</a> · <a href="https://quran.com/65/6" target="_blank" rel="noopener noreferrer">65:6</a> · <a href="https://quran.com/65/7" target="_blank" rel="noopener noreferrer">65:7</a>. Тавсияҳои муосир оид ба дастгирии кӯдак ҳангоми талоқ: <a href="https://www.unicef.org/uruguay/crianza/etapa-escolar/cuando-los-padres-con-hijos-se-separan-algunas-recomendaciones" target="_blank" rel="noopener noreferrer">UNICEF (маводи педагогӣ)</a>.</p>
+<details class="source-explainer" data-source-explainer="family-custody-custody-4"><summary>Дар манбаъҳо чӣ гуфта шудааст?</summary><p class="note">Шарҳи кӯтоҳи ҳайати таҳририя ба маводи зикршуда; на тарҷумаи расмӣ, фатвои шахсӣ ё машварати тиббию ҳуқуқӣ.</p><ul><li data-source-url="https://www.unicef.org/uruguay/crianza/etapa-escolar/cuando-los-padres-con-hijos-se-separan-algunas-recomendaciones"><strong>ЮНИСЕФ Уругвай (испанӣ), ҷудоии волидон.</strong> Тавсияҳо нигоҳ доштани масъулияти падару модар, дастгирии кӯдак ва ҷалб накардани ӯ ба баҳси калонсолонро шарҳ медиҳанд. Муошират бо волидон бояд бехатар бошад; мавод ҷойи ҳуқуқии зисти кӯдакро муайян намекунад.</li></ul></details>
 </section>
 <section class="card" id="custody-5">
 <h2>5. Чаро мазҳабҳои фиқҳии суннӣ ҷавобҳои гуногун медиҳанд</h2>
@@ -71,12 +75,14 @@ footer{color:var(--muted);font-size:.9rem;padding-bottom:48px}
 <li><strong>Анъанаҳои шофеӣ ва ҳанбалӣ:</strong> дар баррасии сарпарастӣ масъалаи интихоби кӯдак пас аз расидан ба дараҷаи муайяни камолот бо шартҳои гуногун матраҳ мешавад. Аз ин ҳаққи интихоби озод барои навзод ё нодида гирифтани хатар барнамеояд.</li>
 </ul>
 <p class="sources">Сарчашмаҳои дуюмдараҷа, <strong>на Қуръон ва на ҳадис</strong>: <a href="https://al-islam.org/marriage-according-five-schools-islamic-law-muhammad-jawad-mughniyya/custody-al-hidanah" target="_blank" rel="noopener noreferrer">Муқоисаи панҷ мазҳаб, М. Ҷ. Муғния</a> · <a href="https://dorar.net/en/feqhia/461" target="_blank" rel="noopener noreferrer">Dorar.net: баррасии фиқҳии сарпарастӣ</a>.</p>
+<details class="source-explainer" data-source-explainer="family-custody-custody-5"><summary>Дар манбаъҳо чӣ гуфта шудааст?</summary><p class="note">Шарҳи кӯтоҳи ҳайати таҳририя ба маводи зикршуда; на тарҷумаи расмӣ, фатвои шахсӣ ё машварати тиббию ҳуқуқӣ.</p><ul><li data-source-url="https://al-islam.org/marriage-according-five-schools-islamic-law-muhammad-jawad-mughniyya/custody-al-hidanah"><strong>Муҳаммад Ҷавод Муғния, «Ҳидона».</strong> Асари муқоисавӣ нигоҳубини бевоситаи кӯдакро аз дигар навъҳои васоят ҷудо мекунад ва шарт, тартиб ва муҳлати нигоҳубинро дар панҷ мазҳаб баён мекунад. Ин баёни муаллиф аст; қарорҳои муосири марҷаҳо ва қонуни амалкунанда метавонанд фарқ кунанд.</li><li data-source-url="https://dorar.net/en/feqhia/461"><strong>Dorar, ҳидона аз рӯйи чор мазҳаби суннӣ.</strong> Маънои нигоҳубини кӯдак, ҳатмӣ будани он, афзалияти модар дар синни хурд ва назарҳои гуногун дар бораи нигоҳубинкунандагони баъдӣ шарҳ дода шудаанд. Ин баёни фиқҳӣ аст, на ҷойгузини қонуни маҳаллии оила.</li></ul></details>
 </section>
 <section class="card" id="custody-6">
 <h2>6. Анъанаи ҷаъфарӣ: намунаи мавқеи як фақеҳи муайян</h2>
 <p>Дар сомонаи расмии оятуллоҳ Алӣ ас-Систонӣ, дар <strong>ҳукми 2476</strong>, гуфта мешавад, ки падар наметавонад кӯдакро то ба охир расидани ду сол аз модар ҷудо кунад; ба унвони эҳтиёти тавсиявӣ то ҳафтсолагӣ ҷудо накардани онҳо тавсия мешавад. Дар он бевосита таъкид шудааст: <strong>агар ҷудоӣ ба кӯдак зарар расонад, он ҷоиз нест</strong>.</p>
 <p>Ин <strong>мавқеи як фақеҳи мушаххаси ҷаъфарӣ</strong> аст. Бе асос онро назари ҳамаи шиён, исмоилиён ё сунниён эълон кардан мумкин нест. Асари муқоисавии дигар, ки дар Al-Islam.org ҷойгир шудааст, равиши дигари синнусолиро барои писарону духтарон баён мекунад; фарқи баёни муаллифон нишон медиҳад, ки нисбатдиҳии дақиқ чаро зарур аст.</p>
 <p class="sources">Нашри аслии назари фиқҳӣ: <a href="https://www.sistani.org/english/book/48/2372/" target="_blank" rel="noopener noreferrer">Систонӣ, ҳукми 2476</a>. Муқоисаи дуюмдараҷа: <a href="https://al-islam.org/marriage-according-five-schools-islamic-law-muhammad-jawad-mughniyya/custody-al-hidanah" target="_blank" rel="noopener noreferrer">Муғния, бахши сарпарастӣ</a>.</p>
+<details class="source-explainer" data-source-explainer="family-custody-custody-6"><summary>Дар манбаъҳо чӣ гуфта шудааст?</summary><p class="note">Шарҳи кӯтоҳи ҳайати таҳририя ба маводи зикршуда; на тарҷумаи расмӣ, фатвои шахсӣ ё машварати тиббию ҳуқуқӣ.</p><ul><li data-source-url="https://www.sistani.org/english/book/48/2372/"><strong>Систонӣ, масъалаи 2476.</strong> То дусолагӣ нигоҳубин ҳаққи муштараки падару модар аст; падар наметавонад кӯдакро аз модар ҷудо кунад. То ҳафтсолагӣ ҷудо накардан эҳтиёти мустаҳаб аст; агар ҷудоӣ ба кӯдак зарар расонад, он манъ аст. Ин назари марҷаи мушаххас аст, на дастур барои худсарона иваз кардани ҷойи зисти кӯдак.</li><li data-source-url="https://al-islam.org/marriage-according-five-schools-islamic-law-muhammad-jawad-mughniyya/custody-al-hidanah"><strong>Муҳаммад Ҷавод Муғния, «Ҳидона».</strong> Асари муқоисавӣ нигоҳубини бевоситаи кӯдакро аз дигар навъҳои васоят ҷудо мекунад ва шарт, тартиб ва муҳлати нигоҳубинро дар панҷ мазҳаб баён мекунад. Ин баёни муаллиф аст; қарорҳои муосири марҷаҳо ва қонуни амалкунанда метавонанд фарқ кунанд.</li></ul></details>
 </section>
 <section class="card" id="custody-7">
 <h2>7. Ҳолатҳои амалӣ: амнияти кӯдакро аз баҳс болотар гузоред</h2>
@@ -86,6 +92,7 @@ footer{color:var(--muted);font-size:.9rem;padding-bottom:48px}
 <p class="example"><strong>Ҳолат: яке аз волидон ба дигаре таҳдид мекунад ва кӯдак аз мулоқот метарсад.</strong> Робитаи хатарнокро ҳамчун уҳдадории баромада аз шиори динӣ ба нақша нагиред. Авлавият ба амнияти фаврӣ дода мешавад; баъдан ёрии хадамоти дахлдор ва ҳуқуқшиноси огоҳ аз қонуни маҳаллӣ зарур аст.</p>
 <p class="example"><strong>Ҳолат: волидон дар шаҳрҳои гуногун зиндагӣ мекунанд.</strong> Тартиби оқилонаву бехатари робита, рафтуомад, таҳсил ва саломатиро муҳокима кунед; синну сол ва ниёзҳои кӯдакро ба назар гиред. Сафарҳои байналмилалӣ, қарорҳои сарпарастӣ ва бознигарии тартиби мулоқот машварати ҳуқуқиро талаб мекунанд, на интихоби худсаронаи як ҳадис.</p>
 <p class="sources">Роҳнамоии педагогӣ, <strong>на сарчашмаи динӣ</strong>: <a href="https://www.unicef.org/uruguay/crianza/etapa-escolar/cuando-los-padres-con-hijos-se-separan-algunas-recomendaciones" target="_blank" rel="noopener noreferrer">UNICEF: чӣ гуна ба кӯдак дар бораи ҷудоии волидон нақл кунем</a>.</p>
+<details class="source-explainer" data-source-explainer="family-custody-custody-7"><summary>Дар манбаъҳо чӣ гуфта шудааст?</summary><p class="note">Шарҳи кӯтоҳи ҳайати таҳририя ба маводи зикршуда; на тарҷумаи расмӣ, фатвои шахсӣ ё машварати тиббию ҳуқуқӣ.</p><ul><li data-source-url="https://www.unicef.org/uruguay/crianza/etapa-escolar/cuando-los-padres-con-hijos-se-separan-algunas-recomendaciones"><strong>ЮНИСЕФ Уругвай (испанӣ), ҷудоии волидон.</strong> Тавсияҳо нигоҳ доштани масъулияти падару модар, дастгирии кӯдак ва ҷалб накардани ӯ ба баҳси калонсолонро шарҳ медиҳанд. Муошират бо волидон бояд бехатар бошад; мавод ҷойи ҳуқуқии зисти кӯдакро муайян намекунад.</li></ul></details>
 </section>
 <section class="card" id="custody-8">
 <h2>8. Дониши худро бисанҷед</h2>
@@ -104,6 +111,17 @@ footer{color:var(--muted);font-size:.9rem;padding-bottom:48px}
 <a href="family-filial-duties-tg.html" hreflang="tg">Эҳтироми падару модар: ғамхорӣ ва ҳудуди итоат →</a>
 <a href="family-rights-tg.html" hreflang="tg">Ҳуқуқи зану шавҳар →</a>
 </div></section>
+</div>
+<aside class="lesson-toc" aria-label="Мундариҷаи дарс"><p class="lesson-toc-heading">Мундариҷа</p><ul>
+<li><a href="#custody-1">1. Маънои сарпарастӣ</a></li>
+<li><a href="#custody-2">2. Ғамхорӣ дар Қуръон</a></li>
+<li><a href="#custody-3">3. Ҳадисҳо дар бораи сарпарастӣ</a></li>
+<li><a href="#custody-4">4. Уҳдадориҳои волидон</a></li>
+<li><a href="#custody-5">5. Мазҳабҳои суннӣ</a></li>
+<li><a href="#custody-6">6. Намунаи фиқҳи ҷаъфарӣ</a></li>
+<li><a href="#custody-7">7. Ҳолатҳои амалӣ</a></li>
+<li><a href="#custody-8">8. Дониши худро бисанҷед</a></li>
+</ul></aside>
 </main>
 <footer>Талаб ал-Ҳаққ · Оила ва муносибатҳо.</footer>
 <script src="i18n.js" defer></script>
