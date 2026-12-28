@@ -1,0 +1,38 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const{chromium}=require('playwright');
+const db=JSON.parse(fs.readFileSync('data/content.json','utf8')),src=fs.readFileSync('data/dua-tg.js','utf8');
+const map=vm.runInNewContext(src+'\nJSON.parse(JSON.stringify(historicalSourceTg));');
+const checked=new Map(db.history.sources.filter(r=>map[r.url+'\n'+r.noteRu]?.fields.excerptRu?.ru===r.excerptRu).map(r=>[r.id,r]));
+assert.equal(checked.size,30);
+for(const r of checked.values()){
+ const v=map[r.url+'\n'+r.noteRu];for(const [k,f] of Object.entries(v.fields)){assert.equal(r[k],f.ru);assert(f.tg.length>5);}
+}
+function refs(x){return [...new Set([...(x.sourceIds||[]),...(x.paragraphs||[]).flatMap(p=>p.sourceIds||[])])].map(id=>checked.get(id)).filter(Boolean)}
+const events=db.history.events.filter(x=>refs(x).length);
+(async()=>{const browser=await chromium.launch({headless:true});try{
+ for(const [width,lang] of [[320,'ru'],[390,'tg'],[1280,'tg']]){
+  const page=await browser.newPage({viewport:{width,height:840},serviceWorkers:'block'});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});await page.locator('#screen .hero h1').waitFor();
+  if(lang==='tg')await page.locator('#talab-lang-switch [data-language="tg"]').click();
+  await page.locator('#nav [data-tab="library"]').click();await page.locator('[data-knowledge-group="events"]').click();
+  const seen=new Set();
+  for(const event of events){
+   await page.locator('#screen [data-open="history:'+event.id+'"]').click();
+   const panel=page.locator('#detail #materialSource');await panel.locator(':scope > summary').click();
+   for(const r of refs(event)){
+    const v=map[r.url+'\n'+r.noteRu];const rec=panel.locator('.source-record').filter({has:page.locator('a[href="'+r.url+'"]')});
+    assert.equal(await rec.count(),1,r.id);
+    if(lang==='tg')for(const [k,f] of Object.entries(v.fields)){
+     const el=rec.locator('[data-library-source-tg="'+k+'"]');assert.equal(await el.count(),1,r.id+' '+k);assert.equal(await el.getAttribute('lang'),'tg');assert.equal(await el.textContent(),f.tg);
+    }else assert((await rec.innerText()).includes(r.excerptRu),r.id);
+    seen.add(r.id);
+   }
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),event.id+' overflow');
+   await page.keyboard.press('Escape');
+  }
+  assert.equal(seen.size,16);assert.equal(events.length,10);assert.deepEqual(errors,[]);
+  console.log('History event source explanations',width,lang,seen.size,'visible; 30 original records prepared PASS');
+  await page.close();
+ }
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

@@ -16401,7 +16401,7 @@ function findRecord(key) {
 function para(t,v) { return v ? `${t ? `<h3 class="subheading">${clean(t)}</h3>` : ''}<p class="bodycopy">${clean(v)}</p>` : ''; }
 function warning(v) { return v ? `<p class="warning">${clean(v)}</p>` : ''; }
 function arabic(v) { return v ? `<div class="arabic" lang="ar" dir="rtl">${clean(v)}</div>` : ''; }
-function sourceById(id) { return [...(caliphs?.sources || []),...(db.history?.sources || [])].find(s => s.id === id); }
+function sourceById(id, scope) { const primary=scope==="history" ? (db.history?.sources || []) : (caliphs?.sources || []); const secondary=scope==="history" ? (caliphs?.sources || []) : (db.history?.sources || []); return primary.find(s=>s.id===id) || secondary.find(s=>s.id===id); }
 function sourceCard(r) {
   if (typeof r === 'string') r = {reference:r};
   const labels = {reference:'Издание',collection:'Сборник',location:'Место в источнике',number:'Номер',exactVariant:'Передача',kind:'Вид источника',tradition:'Традиция',note:'Примечание',noteRu:'Примечание',basisNote:'Основание',excerptRu:'Подготовленный отрывок / пояснение',translator:'Атрибуция',textKind:'Вид текста',reviewStatus:'Статус в каталоге',referenceEn:'Название издания',grade:'Оценка',gradeSource:'Источник оценки'};
@@ -16413,8 +16413,8 @@ function sourceCard(r) {
   const sourceValue = (k,v) => { const field=librarySource?.fields?.[k]; return tg && field && field.ru===v ? `<span lang="tg" data-library-source-tg="${clean(k)}">${clean(field.tg)}</span>` : clean(brandMetadata(typeof v === "object" ? JSON.stringify(v,null,2) : v)); };
   return `<div class="source-record">${Object.entries(r).filter(([k,v]) => !['id','url','arabicText'].includes(k) && v != null && v !== '').map(([k,v]) => `<p><strong>${clean((tg?localizedLabels[k]:null) || labels[k] || k)}:</strong> ${sourceValue(k,v)}</p>`).join('')}${r.arabicText ? arabic(r.arabicText) : ''}${tg && librarySource ? '<p class="attribution" lang="tg">Шарҳи таҳрирӣ бар асоси сарчашмаи нишондодашуда, на тарҷумаи расмии он.</p>' : ''}${librarySource?.summary ? `<div data-library-source-summary lang="${tg?'tg':'ru'}"><h4 class="subheading">${tg?'Шарҳи сарчашма':'Пояснение источника'}</h4><p class="bodycopy">${clean(tg?librarySource.summary.tg:librarySource.summary.ru)}</p><p class="attribution">${tg?'Шарҳи таҳрирӣ, на тарҷумаи расмии ҳадис.':'Редакционное пояснение, не официальный перевод хадиса.'}</p></div>` : ''}${explanation ? `<div data-dua-source-explanation lang="${tg?'tg':'ru'}"><h4 class="subheading">${tg?'Шарҳи сарчашма':'Пояснение источника'}</h4><p class="bodycopy">${clean(tg?explanation.tg:explanation.ru)}</p><p class="attribution">${tg?'Шарҳи таҳрирӣ, на тарҷумаи расмии ҳадис.':'Редакционное пояснение, не официальный перевод хадиса.'}</p></div>` : ''}${r.url && /^https:\/\//.test(r.url) ? `<a class="action" href="${clean(r.url)}" target="_blank" rel="noopener noreferrer">${tg?'Матни аслӣ дар сомонаи сарчашма':'Оригинал на сайте источника'} ↗</a><p class="attribution">${tg?'Барои кушодани саҳифаи беруна интернет лозим аст. Шарҳи боло бе интернет дастрас аст.':'Внешняя страница требует интернета. Подготовленная справка выше доступна офлайн.'}</p>` : ''}</div>`;
 }
-function inlineSources(ids) {
-  const a = [...new Set(ids || [])].map(sourceById).filter(Boolean);
+function inlineSources(ids, scope) {
+  const a = [...new Set(ids || [])].map(id=>sourceById(id,scope)).filter(Boolean);
   return a.length ? `<details class="source-inline"><summary>${isTajik()?'Сарчашмаҳои ин порча':'Источники этого фрагмента'}</summary>${a.map(sourceCard).join('')}</details>` : '';
 }
 // Keep each biography's citations next to the relevant original section in both languages.
@@ -16433,7 +16433,7 @@ function prophetRangeSource(r) {
 function refsFor(x) {
   const direct = [...(x.sourceRefs || []),...(x.explanationSources || []),...(x.nameSource ? [x.nameSource] : []),...(x.sections || []).flatMap(s => s.sourceRefs || [])];
   const ids = [...(x.sourceIds || []),...(x.hasanStatusSourceIds || []),...(x.sections || []).flatMap(s => [...(s.sourceIds || []),...(s.views || []).flatMap(v => v.sourceIds || [])]),...(x.paragraphs || []).flatMap(p => p.sourceIds || [])];
-  const refs=[...direct,...ids.map(sourceById).filter(Boolean)];
+  const refs=[...direct,...ids.map(id=>sourceById(id,Array.isArray(x.paragraphs)?"history":undefined)).filter(Boolean)];
   const displayed=x.kind==='prophet'?refs.map(prophetRangeSource):refs;
   return [...new Map(displayed.map(r => [JSON.stringify(r),r])).values()];
 }
@@ -17069,7 +17069,7 @@ function details(r) {
   }
   if (kind === 'history') {
     html += para('Событие',x.summaryRu) + para('Время',x.dateRu) + para('Место',x.placeRu);
-    for(const p of x.paragraphs || []) html += `<section id="paragraph-${clean(p.id)}">${para(p.headingRu,p.textRu)}${warning(p.disputeRu)}${inlineSources(p.sourceIds)}</section>`;
+    for(const p of x.paragraphs || []) html += `<section id="paragraph-${clean(p.id)}">${para(p.headingRu,p.textRu)}${warning(p.disputeRu)}${inlineSources(p.sourceIds,"history")}</section>`;
     html += related(x.relatedEventIds,'history');
   }
   if (kind === 'caliph') {
