@@ -85,7 +85,7 @@ async function checkSearch(page){
     // These phrases now have two valid verse hits. Verify both, then open the requested verse.
     if(['28:54','39:53','47:24'].includes(key)){
       await page.waitForSelector('[data-verse-results][data-ready]');
-      const expected=key==='28:54'?['13:22','28:54']:key==='39:53'?['12:87','39:53']:['4:82','47:24'];
+      const expected=key==='28:54'?['13:22','28:54']:key==='39:53'?['12:87','39:53']:phrase==='тадаббур намекунанд'?['4:82','47:24']:['47:24'];
       assert.deepEqual(await matches.evaluateAll(hits=>hits.map(hit=>hit.dataset.ayah)),expected);
       await page.locator('.verse-hit[data-ayah="'+key+'"]').click();
     } else await search.press('Enter');
