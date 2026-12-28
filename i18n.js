@@ -180,6 +180,8 @@
     'Арабский алфавит и огласовки': 'Алифбои арабӣ ва ҳаракатҳо',
     'Открыть урок: алфавит и огласовки': 'Дарсро кушоед: алифбо ва ҳаракатҳо',
     'Буквы и огласовки в одном контейнере, интерактивные задания': 'Ҳарфҳо, ҳаракатҳо ва машқҳои интерактивӣ',
+    '3. Намаз в разных традициях': '3. Намоз дар анъанаҳои гуногун',
+    'Пять мазхабов и отдельный раздел о низаритской молитве': 'Панҷ мазҳаб ва бахши ҷудогона дар бораи ибодати низорӣ',
     'Начните с практических уроков': 'Аз дарсҳои амалӣ оғоз кунед',
     'Омовение и молитва разобраны отдельно, с источниками и пояснениями различий школ.': 'Таҳорат ва намоз ҷудогона бо сарчашмаҳо ва шарҳи фарқи мазҳабҳо оварда шудаанд.',
     '1. Омовение (тахарат): по шагам': '1. Таҳорат: қадам ба қадам',
@@ -222,7 +224,7 @@
     try { const v = JSON.parse(localStorage.getItem(KEY)); return LOCALES.includes(v) ? v : 'ru'; }
     catch (_) { return 'ru'; }
   }
-  const pairedLessons = ['five-pillars','pillar-shahada','pillar-salah','pillar-zakat','pillar-sawm','pillar-hajj','wudu-steps','salah-steps','arabic-reading-signs','family-rights','family-nikah','family-mahr','family-children','family-child-rights','family-parent-duties','family-custody','family-child-safety','family-teen-dialogue','family-filial-duties','family-prophetic-example','family-difficult-passages'];
+  const pairedLessons = ['five-pillars','pillar-shahada','pillar-salah','pillar-zakat','pillar-sawm','pillar-hajj','wudu-steps','salah-steps','salah-comparison','arabic-reading-signs','family-rights','family-nikah','family-mahr','family-children','family-child-rights','family-parent-duties','family-custody','family-child-safety','family-teen-dialogue','family-filial-duties','family-prophetic-example','family-difficult-passages'];
   // Static Workers can serve the same lesson at /lesson and /lesson.html.
   // Resolve the page and its locale from either pathname, not stored preference.
   function pageName() {
