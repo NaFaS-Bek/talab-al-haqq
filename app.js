@@ -17170,9 +17170,12 @@ if('serviceWorker' in navigator && location.protocol!=='file:') {
     const status=$('#offlineStatus');
     let swSource=null;
     try {
-      const response=await fetch('./sw.js',{cache:'no-store'});
-      if(!response.ok) throw Error('Service worker script unavailable');
-      swSource=await response.text();
+      if(window.nfsPwaSource) swSource=await window.nfsPwaSource;
+      else {
+        const response=await fetch('./sw.js',{cache:'no-store'});
+        if(response.ok) swSource=await response.text();
+      }
+      if(!swSource) throw Error('Service worker script unavailable');
     } catch {
       if(!navigator.serviceWorker.controller) {
         status.textContent=(isTajik() ? "Реҷаи бе интернет ҳанӯз санҷида нашудааст: файли маҷмӯа дастрас нашуд." : "Офлайн-режим пока не проверен: не удалось получить файл сборки.");
@@ -17221,11 +17224,16 @@ if('serviceWorker' in navigator && location.protocol!=='file:') {
       return;
     }
     const controlledAtLoad=!!navigator.serviceWorker.controller; let reloadRequested=false;
-  navigator.serviceWorker.addEventListener('message',e=>{const m=e.data||{};if(m.type==='NFS_PWA_PROGRESS')status.textContent=(isTajik() ? `Барои истифодаи бе интернет захира мешавад: ${m.completed} аз ${m.total}` : `Сохраняем для офлайн: ${m.completed} из ${m.total}`);if(m.type==='NFS_PWA_INSTALL_ERROR')status.textContent=(isTajik() ? "Боргирӣ барои истифодаи бе интернет анҷом наёфт. Ҷой холӣ кунед ва пас аз пайвастшавӣ ба интернет саҳифаро нав кунед." : "Офлайн-загрузка не завершена. Освободите место и обновите страницу при подключении к интернету.");});
+  const onPwaMessage=e=>{const m=e.data||{};if(m.type==='NFS_PWA_PROGRESS')status.textContent=(isTajik() ? `Барои истифодаи бе интернет захира мешавад: ${m.completed} аз ${m.total}` : `Сохраняем для офлайн: ${m.completed} из ${m.total}`);if(m.type==='NFS_PWA_INSTALL_ERROR')status.textContent=(isTajik() ? "Боргирӣ барои истифодаи бе интернет анҷом наёфт. Ҷой холӣ кунед ва пас аз пайвастшавӣ ба интернет саҳифаро нав кунед." : "Офлайн-загрузка не завершена. Освободите место и обновите страницу при подключении к интернету.");};
+  navigator.serviceWorker.addEventListener('message',onPwaMessage);
+  if(window.nfsPwaLastMessage) onPwaMessage({data:window.nfsPwaLastMessage});
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloadRequested||!controlledAtLoad){persistReading();location.reload();}});
-  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(async registration=>{
+  (window.nfsPwaRegistration || Promise.resolve(null)).then(registration=>registration || navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})).then(async registration=>{
     const offer=()=>{if(registration.waiting)$('#updateBanner').hidden=false;};offer();
-    registration.addEventListener('updatefound',()=>{const worker=registration.installing;worker?.addEventListener('statechange',()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller)offer();});});
+    const watchInstalling=()=>{const worker=registration.installing;worker?.addEventListener('statechange',()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller)offer();});};
+    registration.addEventListener('updatefound',watchInstalling);
+    watchInstalling();
+
     $('#reloadUpdate').onclick=()=>{persistReading();reloadRequested=true;registration.waiting?.postMessage({type:'NFS_PWA_ACTIVATE'});};
     $('#dismissUpdate').onclick=()=>{$('#updateBanner').hidden=true;};
     await navigator.serviceWorker.ready;

@@ -60,6 +60,8 @@ jobs:
           node tests/wudu-salah-smoke.cjs
           node tests/family-rights-smoke.cjs
           node tests/family-curriculum-smoke.cjs
+      - name: Offline cache delta and interrupted-download regression
+        run: node tests/offline-cache-delta.cjs
       - name: Real offline install, update, data and integrity regression
         run: |
           cp -a build/website build/tampered

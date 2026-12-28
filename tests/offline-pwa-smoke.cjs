@@ -50,7 +50,7 @@ async function workerStatus(page){
   }));
 }
 (async()=>{
- const browser=await chromium.launch({headless:true});
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined});
  try{
   const context=await browser.newContext({serviceWorkers:'allow',viewport:{width:390,height:844}});
   const page=await context.newPage();
@@ -244,9 +244,28 @@ async function workerStatus(page){
   assert.notEqual(v2,initial.version,'Update needs a new content-addressed version');
   // The page stays open: reconnecting must discover the new release
   // by the 'online' listener installed during its last offline load.
+  const updateNetwork=new Set();
+  const trackUpdateRequest=request=>{
+    if(request.serviceWorker() && request.url().startsWith(base)){
+      updateNetwork.add(new URL(request.url()).pathname.slice(1));
+    }
+  };
+  context.on('request',trackUpdateRequest);
+  // A stale local byte sequence must never be copied merely on the matching manifest hash.
+  await page.evaluate(async version=>{
+    const name=(await caches.keys()).find(n=>n.endsWith(':content:'+version));
+    const cache=await caches.open(name);
+    await cache.put(new URL('style.css',location.href),new Response('tampered cached CSS'));
+  },initial.version);
   await context.setOffline(false);
   await page.waitForFunction(()=>Boolean(document.querySelector('#updateBanner')&&!document.querySelector('#updateBanner').hidden),
     null,{timeout:120000});
+  context.off('request',trackUpdateRequest);
+  assert(updateNetwork.has('index.html'),'Only the changed HTML needs a fresh verified fetch');
+  assert(updateNetwork.has('style.css'),'A corrupted cached resource must be fetched again');
+  assert(!updateNetwork.has('data/content.json'),'Unchanged content must not download again');
+  assert(!updateNetwork.has('app.js'),'Unchanged application must not download again');
+  console.log('Incremental network downloads:',[...updateNetwork].sort().join(', '));
   // Wait for the controllerchange-triggered reload to settle. Polling the
   // controller before its navigation finishes can briefly see the old client.
   const upgradeNavigation=page.waitForNavigation({waitUntil:'domcontentloaded',timeout:120000});
@@ -266,6 +285,13 @@ async function workerStatus(page){
     null,{timeout:30000});
   const upgraded=await workerStatus(page);
   assert.equal(upgraded.activeVersion,v2,'New worker must be active after accepting update');
+  // Eviction of an individual resource repairs only that resource, without installing again.
+  await page.evaluate(async version=>{
+    const name=(await caches.keys()).find(n=>n.endsWith(':content:'+version));
+    await (await caches.open(name)).delete(new URL('about.html',location.href));
+  },v2);
+  assert.equal((await workerStatus(page)).state,'ready','A missing resource repairs on status check');
+  assert.equal((await workerStatus(page)).version,v2,'Repair must not change the release');
   for(const [name,key] of Object.entries({
     favs:'nfs_favs',counts:'nfs_counts',theme:'nfs_theme',reading:'nfs_reading',beginner:'nfs_beginner_read_v1',bookmarks:'nfs_quran_bookmarks_v1'
   }))assert.equal(await stored(page,key),baseline[name],
