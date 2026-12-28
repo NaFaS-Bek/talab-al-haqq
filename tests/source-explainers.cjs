@@ -53,8 +53,32 @@ const base='http://127.0.0.1:8765/';
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Overflow '+width+' '+file);
     await page.close();
    }
+   for(const [lesson,count] of [['five-pillars',6],['pillar-shahada',1],['pillar-salah',1],['pillar-zakat',1],['pillar-hajj',3]]){
+    let pillarBaseline;
+    for(const suffix of ['','-tg']){
+     const page=await context.newPage();
+     await page.goto(base+lesson+suffix+'.html');
+     const panels=page.locator('.source-explainer');
+     const info=await panels.evaluateAll(nodes=>nodes.map(node=>({key:node.dataset.sourceExplainer,urls:[...node.querySelectorAll('[data-source-url]')].map(li=>li.dataset.sourceUrl)})));
+     const expected=await page.locator('main a[href^=http]').evaluateAll(els=>els.map(a=>a.href).filter(url=>!url.startsWith('https://quran.com/')));
+     assert.equal(expected.length,count,lesson+suffix);
+     assert.deepEqual(info.flatMap(({urls})=>urls).sort(),expected.sort());
+     if(pillarBaseline)assert.deepEqual(info,pillarBaseline);else pillarBaseline=info;
+     for(const panel of await panels.all()){
+      const summary=await panel.evaluate(n=>{const parent=n.parentElement.closest('details');if(parent)parent.open=true;return n.tagName==='DETAILS';});
+      if(summary){
+       await panel.locator(':scope > summary').focus();
+       await page.keyboard.press('Enter');
+       assert(await panel.evaluate(n=>n.open));
+      }
+      assert(await panel.isVisible());
+     }
+     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Overflow '+width+' '+lesson+suffix);
+     await page.close();
+    }
+   }
    await context.close();
   }
-  console.log('PASS source explainers: 84/84 wudu panels + one existing self-check explanation; 11/11 salah references, identical RU/TG mapping, keyboard expansion, widths 320–1920');
+  console.log('PASS source explainers: 84/84 wudu panels + one existing self-check explanation; 11/11 salah references; 12/12 pillars references, identical RU/TG mapping, keyboard expansion, widths 320–1920');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exit(1)});
