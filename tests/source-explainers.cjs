@@ -53,7 +53,7 @@ const base='http://127.0.0.1:8765/';
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Overflow '+width+' '+file);
     await page.close();
    }
-   for(const [lesson,count] of [['five-pillars',6],['pillar-shahada',1],['pillar-salah',1],['pillar-zakat',1],['pillar-hajj',3]]){
+   for(const [lesson,count] of [['five-pillars',6],['pillar-shahada',1],['pillar-salah',1],['pillar-zakat',1],['pillar-hajj',3],['family-nikah',2],['family-mahr',1],['family-rights',5],['family-child-rights',4],['family-prophetic-example',4],['family-children',12],['family-parent-duties',6],['family-teen-dialogue',10],['family-custody',9],['family-child-safety',13],['family-difficult-passages',13],['family-filial-duties',8]]){
     let pillarBaseline;
     for(const suffix of ['','-tg']){
      const page=await context.newPage();
@@ -98,6 +98,6 @@ const base='http://127.0.0.1:8765/';
    }
    await context.close();
   }
-  console.log('PASS source explainers: 84/84 wudu panels + one existing self-check explanation; 11/11 salah references; 12/12 pillars references; 10/10 reading/story references, identical RU/TG mapping, keyboard expansion, widths 320–1920');
+  console.log('PASS source explainers: 84/84 wudu panels + one existing self-check explanation; 11/11 salah references; 12/12 pillars references; 87/87 family references; 10/10 reading/story references, identical RU/TG mapping, keyboard expansion, widths 320–1920');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exit(1)});
