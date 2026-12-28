@@ -72,7 +72,7 @@ const assert = require('node:assert/strict');
         for(const school of expectedSchools){
           for(const attr of ['data-wudu-guide','data-wudu-nullifiers','data-ghusl-guide','data-tayammum-guide']){
             const section=page.locator(`[${attr}="${school}"]`);
-            await section.locator('summary').click();
+            await section.locator(':scope > summary').click();
             assert(await section.evaluate(el=>el.open),'Expandable '+school+' '+attr);
             assert(await section.locator('a[href^="https://"]').count()>0,'School-specific sources');
           }
