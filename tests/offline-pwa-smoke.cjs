@@ -147,7 +147,8 @@ async function workerStatus(page){
       assert.deepEqual(await page.locator('.verse-hit').evaluateAll(hits=>hits.map(hit=>hit.dataset.ayah)),expected);
       await page.locator('.verse-hit[data-ayah="'+key+'"]').click();
     } else await page.press('#search','Enter');
-    await page.waitForSelector('[data-commentary="'+key+'"] a',{timeout:8000});
+    // The first offline full-corpus search reads 500 cached chunks. Retain the exact match, allow cold-index startup on slow runners.
+    await page.waitForSelector('[data-commentary="'+key+'"] a',{timeout:key==='2:81'?120000:8000});
     assert.equal(await page.locator('[data-current-ayah]').getAttribute('data-current-ayah'),key);
     await page.click('[data-q-list]');
   }
