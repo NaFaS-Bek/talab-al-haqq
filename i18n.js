@@ -218,7 +218,6 @@
     "Сверка первоисточников семейного раздела": "Муқоисаи сарчашмаҳои аслии бахши оила",
     "Загружаем материалы…": "Мавод бор мешавад…"
   });
-  const notice = 'Қисме аз маводи динӣ ҳоло ба забони русӣ пешниҳод мешавад. Тарҷумаи тоҷикӣ дар ҳоли омодасозӣ ва санҷиш аст.';
   function language() {
     try { const v = JSON.parse(localStorage.getItem(KEY)); return LOCALES.includes(v) ? v : 'ru'; }
     catch (_) { return 'ru'; }
@@ -432,25 +431,15 @@
     if (pageKind() !== 'other') return;
     localizeChrome(lang);
     const screen = document.getElementById('screen');
-    let msg = document.getElementById('talab-translation-notice');
     if (lang === 'tg') {
       translateNodes(screen);
       translateNodes(document.getElementById('nav'));
-      if (screen && !msg) {
-        msg = document.createElement('p');
-        msg.id = 'talab-translation-notice';
-        msg.className = 'talab-translation-notice';
-        msg.setAttribute('role','note');
-        screen.prepend(msg);
-      }
-      if (msg) msg.textContent = notice;
       if (screen) {
         screen.querySelectorAll('a[href="about.html"]').forEach(a => a.href='about-tg.html');
         screen.querySelectorAll('a[href="stories.html"]').forEach(a => a.href='stories-tg.html');
         for (const stem of pairedLessons) screen.querySelectorAll('a[href="'+stem+'.html"]').forEach(a => a.href=stem+'-tg.html');
       }
      } else {
-      if (msg) msg.remove();
       const nav = document.getElementById('nav');
       if (nav) {
         const reverse = Object.fromEntries(Object.entries(translations).map(([ru,tg])=>[tg,ru]));
@@ -469,7 +458,6 @@
     '.talab-lang-switch button{cursor:pointer;font:600 12px/1.2 system-ui,sans-serif;min-height:34px;min-width:48px;padding:5px 7px;border:0;border-radius:8px;color:inherit;background:transparent}' +
     '.talab-lang-switch button.is-selected{background:#456c59;color:#fff}' +
     '.talab-lang-switch button:focus-visible{outline:3px solid #d9c693;outline-offset:2px}' +
-    '.talab-translation-notice{border:1px solid #68836e;border-radius:12px;padding:10px 14px;font-size:.92rem;margin:10px 0 16px;line-height:1.5}' +
     '.talab-static-report{position:fixed;z-index:20;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 32px);box-sizing:border-box;padding:12px 16px;border:1px solid #d9c693;border-radius:24px;background:#203d32;color:#fff;text-decoration:none;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 3px 14px #0004}' +
     'body.talab-has-static-report{padding-bottom:24px}body.talab-has-static-report>.talab-static-report{position:static;display:block;width:fit-content;margin:12px auto 28px;background:#203d32;border-radius:12px;box-shadow:none;padding:12px 18px}body.talab-has-static-report>header{border-bottom:1px solid var(--line,#385347)}body.talab-has-static-report h1{letter-spacing:-.025em;text-wrap:balance}body.talab-has-static-report main{scroll-margin-top:24px}' +
     '.talab-scroll-top{position:fixed;z-index:10;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:48px;height:48px;display:grid;place-items:center;padding:0;border:1px solid var(--border,#68836e);border-radius:14px;background:var(--panel,#203d32);color:var(--gold,#c3ddae);box-shadow:0 3px 14px #0004;cursor:pointer;font:700 26px/1 system-ui,sans-serif}.talab-scroll-top[hidden],body:has(#modal:not(.hidden))>.talab-scroll-top,body:has(#nav.more-open)>.talab-scroll-top{display:none!important}.talab-scroll-top:hover{background:var(--panel2,#294c3d)}.talab-scroll-top:focus-visible{outline:3px solid var(--gold,#d9c693);outline-offset:3px}@media(max-width:999px){body:has(#app)>.talab-scroll-top{bottom:calc(var(--nav-height,70px) + 12px)}}' +
