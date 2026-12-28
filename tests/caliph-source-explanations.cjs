@@ -7,8 +7,8 @@ const map=vm.runInNewContext(src+'\nJSON.parse(JSON.stringify(historicalSourceTg
 const checked=new Map(db.sources.filter(r=>!r.url.includes('islamansiklopedisi.org.tr')).map(r=>[r.id,r]));
 assert.equal(checked.size,39);
 for(const r of checked.values()){
- const v=map[r.url+'\n'+r.noteRu];assert(v?.fields); if(r.kind==='hadith')assert(v.summary.ru&&v.summary.tg);
- for(const [k,f] of Object.entries(v.fields)){assert.equal(r[k],f.ru);assert(f.tg.length>15);}
+ const v=map[r.url+'\n'+r.noteRu+'\n'+r.location];assert(v?.fields); if(r.kind==='hadith')assert(v.summary.ru&&v.summary.tg);
+ for(const [k,f] of Object.entries(v.fields).filter(([k])=>Object.hasOwn(r,k))){assert.equal(r[k],f.ru);assert(f.tg.length>15);}
 }
 function refs(x){
  return [...new Set([...(x.sourceIds||[]),...(x.hasanStatusSourceIds||[]),...(x.sections||[]).flatMap(s=>[...(s.sourceIds||[]),...(s.views||[]).flatMap(v=>v.sourceIds||[])])])].map(id=>checked.get(id)).filter(Boolean);
@@ -25,11 +25,11 @@ function refs(x){
    async function review(panel,records){
     await panel.locator(':scope > summary').click();
     for(const r of records){
-     const key=r.url+'\n'+r.noteRu,v=map[key],rec=panel.locator('.source-record').filter({has:page.locator('a[href="'+r.url+'"]')}).filter({hasText:(lang==='tg'?v.fields.noteRu.tg:r.noteRu).replace(/\n/g,' ')});
+     const key=r.url+'\n'+r.noteRu+'\n'+r.location,v=map[key],rec=panel.locator('.source-record').filter({has:page.locator('a[href="'+r.url+'"]')}).filter({hasText:(lang==='tg'?v.fields.noteRu.tg:r.noteRu).replace(/\n/g,' ')});
      assert.equal(await rec.count(),1,r.id);
      const summary=rec.locator('[data-library-source-summary]');
      if(v.summary){assert.equal(await summary.count(),1,r.id);assert.equal(await summary.getAttribute('lang'),lang);assert.equal(await summary.locator('.bodycopy').innerText(),v.summary[lang]);}else assert.equal(await summary.count(),0,r.id);
-     if(lang==='tg')for(const [k,f] of Object.entries(v.fields)){
+     if(lang==='tg')for(const [k,f] of Object.entries(v.fields).filter(([k])=>Object.hasOwn(r,k))){
       const val=rec.locator('[data-library-source-tg="'+k+'"]');assert.equal(await val.getAttribute('lang'),'tg');assert.equal((await val.textContent()).trim(),f.tg.trim());
      }
      else assert.equal(await rec.locator('[data-library-source-tg]').count(),0);

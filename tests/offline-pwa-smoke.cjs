@@ -275,6 +275,25 @@ async function workerStatus(page){
   assert(newHtml.includes(marker),'Updated offline cache must serve v2 content');
   await page.locator('#screen .hero h1').waitFor({state:'visible',timeout:15000});
   assert.equal((await workerStatus(page)).activeVersion,v2,'Update must still work offline');
+  // Historical sources must be readable in Tajik even without a network or an external site.
+  await page.locator('#talab-lang-switch [data-language="tg"]').click();
+  await page.locator('#nav [data-tab="library"]').click();
+  await page.locator('[data-knowledge-group="events"]').click();
+  await page.locator('#screen [data-open="history:event_quran_transmission"]').click();
+  const eventSource=page.locator('#detail #materialSource');
+  await eventSource.locator(':scope > summary').click();
+  const eventRecord=eventSource.locator('.source-record').filter({has:page.locator('a[href="https://sunnah.com/bukhari:4986"]')});
+  assert.equal(await eventRecord.locator('[data-library-source-tg="excerptRu"]').count(),1);
+  assert.match(await eventRecord.locator('[data-library-source-tg="excerptRu"]').innerText(),/Зайд/);
+  await page.keyboard.press('Escape');
+  await page.locator('[data-back="library"]').click();
+  await page.locator('[data-knowledge-group="caliphs"]').click();
+  await page.locator('#screen [data-open="caliph:person_abu_bakr"]').click();
+  const biographySource=page.locator('#detail #materialSource');
+  await biographySource.locator(':scope > summary').click();
+  const biographyRecord=biographySource.locator('.source-record').filter({has:page.locator('a[href="https://sunnah.com/bukhari:4986"]')});
+  assert.equal(await biographyRecord.locator('[data-library-source-summary][lang="tg"]').count(),1);
+  assert.equal(await biographyRecord.locator('[data-library-source-tg="excerptRu"]').count(),0,'Biography must retain its own source record');
   await context.close();
 
   // Tampered file served against a signed manifest must fail install atomically.

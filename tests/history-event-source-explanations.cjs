@@ -3,10 +3,10 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const{chromium}=require('playwright');
 const db=JSON.parse(fs.readFileSync('data/content.json','utf8')),src=fs.readFileSync('data/dua-tg.js','utf8');
 const map=vm.runInNewContext(src+'\nJSON.parse(JSON.stringify(historicalSourceTg));');
-const checked=new Map(db.history.sources.filter(r=>map[r.url+'\n'+r.noteRu]?.fields.excerptRu?.ru===r.excerptRu).map(r=>[r.id,r]));
-assert.equal(checked.size,30);
+const checked=new Map(db.history.sources.filter(r=>map[r.url+'\n'+r.noteRu+'\n'+r.location]?.fields.excerptRu?.ru===r.excerptRu).map(r=>[r.id,r]));
+assert.equal(checked.size,89);
 for(const r of checked.values()){
- const v=map[r.url+'\n'+r.noteRu];for(const [k,f] of Object.entries(v.fields)){assert.equal(r[k],f.ru);assert(f.tg.length>5);}
+ const v=map[r.url+'\n'+r.noteRu+'\n'+r.location];for(const [k,f] of Object.entries(v.fields)){assert.equal(r[k],f.ru);assert(f.tg.length>5);}
 }
 function refs(x){return [...new Set([...(x.sourceIds||[]),...(x.paragraphs||[]).flatMap(p=>p.sourceIds||[])])].map(id=>checked.get(id)).filter(Boolean)}
 const events=db.history.events.filter(x=>refs(x).length);
@@ -21,18 +21,18 @@ const events=db.history.events.filter(x=>refs(x).length);
    await page.locator('#screen [data-open="history:'+event.id+'"]').click();
    const panel=page.locator('#detail #materialSource');await panel.locator(':scope > summary').click();
    for(const r of refs(event)){
-    const v=map[r.url+'\n'+r.noteRu];const rec=panel.locator('.source-record').filter({has:page.locator('a[href="'+r.url+'"]')});
+    const v=map[r.url+'\n'+r.noteRu+'\n'+r.location];const rec=panel.locator('.source-record').filter({has:page.locator('a[href="'+r.url+'"]')}).filter({hasText:(lang==='tg'?v.fields.noteRu.tg:r.noteRu).replace(/\n/g,' ')});
     assert.equal(await rec.count(),1,r.id);
     if(lang==='tg')for(const [k,f] of Object.entries(v.fields)){
      const el=rec.locator('[data-library-source-tg="'+k+'"]');assert.equal(await el.count(),1,r.id+' '+k);assert.equal(await el.getAttribute('lang'),'tg');assert.equal(await el.textContent(),f.tg);
-    }else assert((await rec.innerText()).includes(r.excerptRu),r.id);
+    }else assert((await rec.textContent()).includes(r.excerptRu),r.id);
     seen.add(r.id);
    }
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),event.id+' overflow');
    await page.keyboard.press('Escape');
   }
-  assert.equal(seen.size,16);assert.equal(events.length,10);assert.deepEqual(errors,[]);
-  console.log('History event source explanations',width,lang,seen.size,'visible; 30 original records prepared PASS');
+  assert.equal(seen.size,58);assert.equal(events.length,26);assert.deepEqual(errors,[]);
+  console.log('History event source explanations',width,lang,seen.size,'visible; 89 original records prepared PASS');
   await page.close();
  }
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
