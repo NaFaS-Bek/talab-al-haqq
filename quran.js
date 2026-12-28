@@ -102,7 +102,6 @@ function readerTools(row,verse,prefs) {
     <div class="q-tools-divider"></div>
     <h3>${qLabel('Настройки отображения','Танзимоти намоиш')}</h3>
     ${readerSettings(prefs)}
-    ${row.number===1?`<button type="button" class="action q-fatiha-toggle" aria-pressed="${showFatihaReading}">${qLabel('Произношение кириллицей','Талаффуз бо хатти кириллӣ')}</button>`:''}
     <div class="q-tools-divider"></div>
     <button class="action q-tools-progress" data-tab="progress">${qLabel('Мои закладки и прогресс','Хатчӯбҳо ва пешрафти ман')} →</button>
     </div></details></aside>`;
@@ -263,7 +262,7 @@ const fatihaReading = {
     'С̣ирот̣а-л-лаз̱иина ʼан‘амта ‘алайҳим ғайри-л-мағд̣ууби ‘алайҳим ва-ла-д̣-д̣о⁶ллиин'
   ]
 };
-let showFatihaReading=false;
+let showFatihaReading=true;
 
 function fatihaGuide() {
   const tips=isTajik() ? [
@@ -329,7 +328,7 @@ function renderAyah(row,v) {
     <div class="q-topics" role="group" aria-label="${verseLabel}">${pages}${Array.from({length:end-start+1},(_,i)=>button(start+i,start+i)).join('')}</div>
     <p class="attribution">${qLabel('Арабский текст','Матни арабӣ')} · <a href="https://tanzil.net/" target="_blank" rel="noopener noreferrer">Tanzil Project</a> · <a href="TANZIL-LICENSE.txt">CC BY 3.0</a><br>
       ${qLabel('Редакционный перевод смысла','Тарҷумаи таҳририи маъно')}</p>
-    ${number===1?fatihaGuide():''}
+    ${number===1?`<div class="q-fatiha-control"><span>${qLabel('Произношение кириллицей','Талаффуз бо хатти кириллӣ')}</span><button type="button" class="action q-fatiha-toggle" aria-label="${qLabel('Произношение кириллицей','Талаффуз бо хатти кириллӣ')}" aria-pressed="${showFatihaReading}">${showFatihaReading?qLabel('Скрыть','Пинҳон кардан'):qLabel('Показать','Нишон додан')}</button></div>${fatihaGuide()}`:''}
     <div data-current-ayah="${key}">${legacy?verseHtml(number,v,quranCore[key]):''}</div>
     <div class="q-bookmark-row">${quranBookmarkButton(key)}</div>
     <div class="q-actions">${v>1?button(v-1,'← '+verseLabel+' '+(v-1)):''}${v<meta.count?button(v+1,verseLabel+' '+(v+1)+' →'):''}</div>
@@ -408,6 +407,7 @@ document.addEventListener('click',event=>{
   if(toggle) {
     showFatihaReading=!showFatihaReading;
     toggle.setAttribute('aria-pressed',String(showFatihaReading));
+    toggle.textContent=showFatihaReading?qLabel('Скрыть','Пинҳон кардан'):qLabel('Показать','Нишон додан');
     toggle.closest('.q-reader').toggleAttribute('data-fatiha-on',showFatihaReading);
     return;
   }

@@ -37,8 +37,14 @@ for(const card of cards){
     const line=el('[data-current-ayah] .q-fatiha-hint');
     const original=()=>el('[data-current-ayah] .arabic, [data-current-ayah] .verse-translation').allTextContents();
     const before=await original();
-    await open();
-    assert.equal(await toggle.getAttribute('aria-pressed'),'false');
+    assert.equal(await toggle.getAttribute('aria-pressed'),'true');
+    assert(await toggle.isVisible() && await line.isVisible());
+    assert.equal(await toggle.textContent(),'Скрыть');
+    assert.equal(await tools.locator('.q-fatiha-toggle').count(),0);
+    if(width<1200) assert.equal(await tools.evaluate(t=>t.open),false);
+    assert.deepEqual(await el('[data-current-ayah] .verse-card').evaluate(node=>Array.from(node.children).slice(1).map(n=>n.className)),['arabic verse-arabic','bodycopy q-fatiha-hint','verse-translation']);
+    await toggle.click();
+    assert.equal(await toggle.textContent(),'Показать');
     assert(!await line.isVisible());
     await toggle.click();
     assert(await line.isVisible());
@@ -62,6 +68,7 @@ for(const card of cards){
     await el('[data-language="tg"]').click();
     await el('[data-commentary="1:7"] a').waitFor({state:'attached'});
     assert.match(await line.textContent(),/алайҳим ғайри.*д̣о⁶ллиин$/);
+    assert.equal(await toggle.textContent(),'Пинҳон кардан');
     assert.equal(await el('[data-q-bookmark="1:7"]').getAttribute('aria-pressed'),'true');
     await el('[data-range] summary').click();
     const lines=el('[data-range-body] .q-fatiha-hint:visible');
