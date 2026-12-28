@@ -61,7 +61,7 @@ for(const card of cards){
     assert(await line.isVisible());
     await el('[data-language="tg"]').click();
     await el('[data-commentary="1:7"] a').waitFor({state:'attached'});
-    assert.match(await line.textContent(),/алайҳим ғайри.*д̣аа⁶ллиин$/);
+    assert.match(await line.textContent(),/алайҳим ғайри.*д̣о⁶ллиин$/);
     assert.equal(await el('[data-q-bookmark="1:7"]').getAttribute('aria-pressed'),'true');
     await el('[data-range] summary').click();
     const lines=el('[data-range-body] .q-fatiha-hint:visible');
@@ -72,6 +72,17 @@ for(const card of cards){
     const tgTexts=await lines.allTextContents();assert(tgTexts.every(x=>x.length>5));
     assert.equal(tgTexts.filter((x,i)=>x!==ruTexts[i]).length,7);
     assert(tgTexts.some(x=>x.includes('қ')) && tgTexts.some(x=>x.includes('ғ')) && tgTexts.some(x=>x.includes('ҳ')));
+    // Native Tajik vowel convention: Arabic long ā is written о, not аа.
+    const expectedLongA=['лоҳи-р-раҳ̣мони','лиллоҳи рабби-л-‘олам','раҳ̣мони','Молики','Иййока','с̣ирот̣а','С̣ирот̣а'];
+    expectedLongA.forEach((value,i)=>assert(tgTexts[i].includes(value),'TG 1:'+(i+1)+' native long-a spelling'));
+    assert.equal(tgTexts.join('').match(/о/g)?.length,11,'Eleven long ā positions use о');
+    assert(tgTexts.every(x=>!x.includes('аа')));
+    assert(tgTexts[6].includes('д̣о⁶ллиин'));
+    assert(ruTexts[5].includes('с̣ыраат̣а-л-мустак̣ыым'));
+    assert(ruTexts[6].startsWith('С̣ыраат̣а'));
+    assert((await el('.q-fatiha-hint details').textContent()).includes('о⁶'));
+    assert.equal(await el('.q-fatiha-hint a[href="https://shuroiulamo.tj/tj/faq/ids/1066"]').count(),1);
+
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
     await open();
     await toggle.click();
