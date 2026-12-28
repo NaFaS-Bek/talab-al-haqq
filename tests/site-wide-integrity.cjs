@@ -249,7 +249,7 @@ console.log('PASS site-wide static integrity; NOT CERTIFIED: external URLs, runt
 // Source UI localization preserves Arabic and exact destination.
 {
  const vm=require('node:vm');const ctx={language:'tg',clean:s=>String(s),brandMetadata:s=>s};ctx.isTajik=()=>ctx.language==='tg';vm.createContext(ctx);
- vm.runInContext(app.slice(app.indexOf('function arabic(v)'),app.indexOf('function sourceById(id)'))+app.slice(app.indexOf('function sourceCard(r)'),app.indexOf('function inlineSources(ids)')),ctx);
+ vm.runInContext(app.slice(app.indexOf('function arabic(v)'),app.indexOf('function sourceById('))+app.slice(app.indexOf('function sourceCard(r)'),app.indexOf('function inlineSources(')),ctx);
  const source={reference:'Exact original',locationRu:'Русский оригинал',arabicText:'بِسْمِ اللَّهِ',url:'https://example.org/source'};
  const tg=ctx.sourceCard(source);assert(tg.includes('Нашр')&&tg.includes('Ҷой дар сарчашма')&&tg.includes('Матни аслӣ дар сомонаи сарчашма'));
  ctx.language='ru';const ru=ctx.sourceCard(source);assert(ru.includes('Издание')&&ru.includes('Оригинал на сайте источника'));
