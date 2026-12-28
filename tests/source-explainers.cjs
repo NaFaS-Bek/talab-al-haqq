@@ -11,11 +11,11 @@ const base='http://127.0.0.1:8765/';
    for(const file of ['wudu-steps.html','wudu-steps-tg.html']){
     const page=await context.newPage();
     await page.goto(base+file+'#doubts');
-    const panels=page.locator('#doubts details.source-explainer');
-    assert.equal(await panels.count(),3);
+    const panels=page.locator('details.source-explainer');
+    assert.equal(await panels.count(),6);
     const info=await panels.evaluateAll(nodes=>nodes.map(node=>({
      key:node.dataset.sourceExplainer,urls:[...node.querySelectorAll('[data-source-url]')].map(li=>li.dataset.sourceUrl),
-     links:[...node.previousElementSibling.querySelectorAll('a[href]')].map(a=>a.href),open:node.open
+     links:[...(node.dataset.sourceExplainer.startsWith('doubts-')?node.previousElementSibling:node.closest('section')).querySelectorAll('a[href^="http"]')].map(a=>a.href).filter(url=>!url.startsWith('https://quran.com/')),open:node.open
     })));
     assert.deepEqual(info.map(({urls})=>urls),info.map(({links})=>links));
     assert(info.every(({open})=>!open));
@@ -30,6 +30,6 @@ const base='http://127.0.0.1:8765/';
    }
    await context.close();
   }
-  console.log('PASS source explainers: 7/7 links, identical RU/TG mapping, keyboard expansion, widths 320–1920');
+  console.log('PASS source explainers: 17/17 non-Quran links, identical RU/TG mapping, keyboard expansion, widths 320–1920');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exit(1)});
