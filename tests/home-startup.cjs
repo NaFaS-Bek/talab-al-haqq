@@ -24,6 +24,12 @@ const gate=()=>{ let release; const wait=new Promise(resolve=>{release=resolve})
         else await r.continue();
       });
       await page.addInitScript(()=>{
+        new MutationObserver((_,observer)=>{
+          if(document.querySelector('link[rel="preload"][href="data/content.json"]')) {
+            window.catalogPreloadAt=performance.now();
+            observer.disconnect();
+          }
+        }).observe(document,{childList:true,subtree:true});
         localStorage.setItem('nfs_lang','"tg"');
         localStorage.setItem('nfs_theme','"light"');
       });
@@ -57,8 +63,15 @@ const gate=()=>{ let release; const wait=new Promise(resolve=>{release=resolve})
       }
       if(route==='home') {
         // app.js is still gated. Only the post-paint preload can start this request.
-        await page.waitForFunction(()=>document.querySelector('link[rel="preload"][href="data/content.json"]'));
+        await page.waitForFunction(()=>window.catalogPreloadAt);
+        assert(await page.evaluate(()=>window.catalogPreloadAt>=1995),'Preload started before the two-second window');
         assert(await page.evaluate(()=>performance.getEntriesByName('first-contentful-paint').length>0));
+      }
+      if(route==='quran' || route==='beginner') {
+        // Keep app.js gated beyond the timer while the hero action is queued.
+        await page.waitForFunction(()=>performance.now()>2200);
+        assert.equal(await page.evaluate(()=>window.catalogPreloadAt),undefined);
+        assert.equal(catalogRequests,0);
       }
       if(route.startsWith('#')) assert.equal(catalogRequests,0);
       app.release();
