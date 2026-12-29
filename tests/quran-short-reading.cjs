@@ -128,17 +128,30 @@ const source=fs.readFileSync('quran.js','utf8');
           const expected=rows.filter(x=>x.surah===Number(surah));
           assert.equal(await line.textContent(),expected[0][lng]);
           assert.deepEqual(await el('[data-current-ayah] .verse-card').evaluate(node=>Array.from(node.children).slice(1).map(n=>n.className)),['arabic verse-arabic','bodycopy q-fatiha-hint','verse-translation']);
-          await el('[data-range] summary').click();
-          const all=el('[data-range-body] .q-fatiha-hint');await all.first().waitFor();
-          assert.equal(await all.count(),n);
-          assert.deepEqual(await all.allTextContents(),expected.map(x=>x[lng]));
-          const ar=Array.from({length:n},(_,i)=>originalArabic[surah+':'+(i+1)]);
-          assert.deepEqual(await el('[data-range-body] .verse-arabic').allTextContents(),ar);
-          assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
-          await el('[data-range] summary').click();
           await el('[data-neighbors] summary').click();
           const next=el('[data-adjacent] .q-fatiha-hint');await next.waitFor();
           assert.equal(await next.textContent(),expected[1][lng]);
+          await el('[data-range] summary').click();
+          // The Quran reader deliberately splits some short surahs (e.g. 107) into reading ranges.
+          // Visit and assert EVERY range, not just the first one; do not assume one range per surah.
+          const study=Object.values(catalog).find(s=>s.first.startsWith(surah+':'));
+          const size=study.readingPageSize;
+          const ranges=study.ranges.flatMap(({from,to})=>Number.isInteger(size)&&size>0?
+            Array.from({length:Math.ceil((to-from+1)/size)},(_,i)=>({from:from+i*size,to:Math.min(to,from+(i+1)*size-1)})):[{from,to}]);
+          assert.equal(ranges.reduce((total,r)=>total+r.to-r.from+1,0),n);
+          assert.deepEqual(await el('[data-range-start]').allTextContents(),ranges.map(r=>r.from+'–'+r.to));
+          for(const [index,{from,to}] of ranges.entries()){
+            if(index>0)await el('[data-range-start="'+from+'"]').click();
+            await el('[data-current-ayah="'+surah+':'+from+'"]').waitFor();
+            await el('[data-range-body] [data-reading-ayah="'+surah+':'+from+'"] .q-fatiha-hint').waitFor();
+            const all=el('[data-range-body] .q-fatiha-hint');
+            assert.equal(await all.count(),to-from+1);
+            assert.deepEqual(await all.allTextContents(),expected.slice(from-1,to).map(x=>x[lng]));
+            const ar=Array.from({length:to-from+1},(_,i)=>originalArabic[surah+':'+(from+i)]);
+            assert.deepEqual(await el('[data-range-body] .verse-arabic').allTextContents(),ar);
+            assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+          }
+          await el('[data-range] summary').click();
         }
       }
       await open();await el('#q-jump-surah').selectOption('2');await el('#q-jump-form button').click();
