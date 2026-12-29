@@ -28,6 +28,7 @@ jobs:
         run: node tests/external-links-inventory.cjs
       - run: node tests/navigation-smoke.cjs
       - run: node tests/content-audit.cjs
+      - run: python3 tool/render_salah_comparison.py --check
       - run: node tests/quran-stories-source-regressions.cjs
       - run: node tests/tajik-stories-source-regressions.cjs
       - run: node tests/tajik-prophet-profiles.cjs
@@ -58,6 +59,7 @@ jobs:
           node tests/arabic-lesson-smoke.cjs
           node tests/five-pillars-smoke.cjs
           node tests/wudu-salah-smoke.cjs
+          node tests/salah-comparison-browser.cjs
           node tests/family-rights-smoke.cjs
           node tests/family-curriculum-smoke.cjs
       - name: Offline cache delta and interrupted-download regression
