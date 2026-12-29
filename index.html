@@ -30,13 +30,92 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 <meta property="og:title" content="Талаб аль-Хакк"><meta property="og:site_name" content="Талаб аль-Хакк"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
 <meta property="og:description" content="Талаб аль-Хакк — исламский образовательный проект для изучения Корана, дуа, азкаров и исламских знаний с уважением к различным традициям и стремлением к достоверности">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><title>Талаб аль-Хакк — Поиск истины</title><link rel="stylesheet" href="style.css"></head>
-<body><div id="app">
-<a class="skip-link" href="#screen">К содержанию</a>
-<header class="top"><a class="brand" href="./" aria-label="Талаб аль-Хакк — главная"><img class="brandlogo" src="icon.svg" width="48" height="48" alt=""><span><b>Талаб аль-Хакк</b><small>Talab al-Haqq · Поиск истины</small></span></a><div class="header-actions"><button class="iconbtn header-search" id="qSearchBtn" data-tab="quran" aria-label="Поиск по Корану" title="Поиск по Корану"><i aria-hidden="true"></i><span>Поиск</span></button><button class="iconbtn" id="reviewBtn" data-tab="review" aria-label="Источники и проверка" title="Источники и проверка">ⓘ</button><button class="iconbtn" id="themeBtn" aria-label="Сменить тему">☾</button></div></header>
+<body><script>
+(() => {
+  function read(key) {
+    try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+  }
+  document.body.classList.toggle('light',read('nfs_theme') === 'light');
+  if (read('nfs_lang') === 'tg') document.documentElement.lang = 'tg';
+  if (['#progress','#beginner'].includes(location.hash)) document.body.classList.add('direct-route');
+})();
+</script><div id="app">
+<a class="skip-link" href="#screen" data-start-tg="Ба муҳтаво">К содержанию</a>
+<header class="top"><a class="brand" href="./" aria-label="Талаб аль-Хакк — главная"><img class="brandlogo" src="icon.svg" width="48" height="48" alt=""><span><b>Талаб аль-Хакк</b><small data-start-tg="Talab al-Haqq · Ҷустуҷӯи ҳақиқат">Talab al-Haqq · Поиск истины</small></span></a><div class="header-actions">
+<div id="talab-lang-switch" class="talab-lang-switch" role="group" aria-label="Язык сайта / Забони сомона">
+<button type="button" data-language="ru" lang="ru">Русский</button>
+<button type="button" data-language="tg" lang="tg">Тоҷикӣ</button>
+</div>
+<button class="iconbtn header-search" id="qSearchBtn" data-tab="quran" aria-label="Поиск по Корану" title="Поиск по Корану"><i aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></i><span data-start-tg="Ҷустуҷӯ">Поиск</span></button><button class="iconbtn" id="reviewBtn" data-tab="review" aria-label="Источники и проверка" title="Источники и проверка"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg></button><button class="iconbtn" id="themeBtn" aria-label="Сменить тему"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15A8 8 0 0 1 9 4a8 8 0 1 0 11 11Z"/></svg><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></button></div></header>
 <p id="offlineStatus" class="offline-status" role="status" aria-live="polite"></p><div id="updateBanner" class="update-banner" hidden><span>Доступно обновление</span><button class="action" id="reloadUpdate">Обновить</button><button class="iconbtn" id="dismissUpdate" aria-label="Отложить обновление">×</button></div>
-<main id="screen" tabindex="-1"><p class="lead">Загружаем материалы…</p><noscript><section aria-label="Учебные материалы без JavaScript"><p><strong>Для интерактивного каталога нужен JavaScript.</strong> Но основные учебные страницы можно открыть и без него:</p><p><a href="about.html">О проекте и проверке источников</a> · <a href="about-tg.html" lang="tg">Дар бораи лоиҳа (тоҷикӣ)</a> · <a href="stories-tg.html" lang="tg">Қиссаҳои ибратомӯз (тоҷикӣ)</a> · <a href="stories.html">Поучительные истории из Корана</a> · <a href="five-pillars.html">Пять столпов ислама</a> · <a href="five-pillars-tg.html" lang="tg">Панҷ рукни ислом (тоҷикӣ)</a> · <a href="family-rights.html">Семья и отношения</a> · <a href="arabic-reading-signs.html">Арабские буквы и знаки чтения</a> · <a href="arabic-reading-signs-tg.html" lang="tg">Аломатҳои хониши арабӣ (тоҷикӣ)</a> · <a href="wudu-steps.html">Омовение по шагам</a> · <a href="wudu-steps-tg.html" lang="tg">Таҳорат: қадам ба қадам (тоҷикӣ)</a> · <a href="salah-steps.html">Намаз по шагам</a> · <a href="salah-steps-tg.html" lang="tg">Намоз қадам ба қадам (тоҷикӣ)</a>.</p></section></noscript></main>
-<nav id="nav" class="bottom" aria-label="Основная навигация"><button data-tab="home" class="active"><i aria-hidden="true">⌂</i><span>Главная</span></button><button data-tab="quran"><i aria-hidden="true"></i><span>Коран</span></button><button data-tab="dua"><i aria-hidden="true">☪</i><span>Дуа</span></button><button data-tab="library"><i aria-hidden="true">▤</i><span>Знания</span></button><button class="nav-more" id="navMore" type="button" aria-expanded="false"><i aria-hidden="true"></i><span>Ещё</span></button><button class="nav-secondary" data-tab="names"><i aria-hidden="true">✧</i><span>Имена</span></button><button class="nav-secondary" data-tab="favorites"><i aria-hidden="true">♡</i><span>Избранное</span></button><button class="nav-secondary" data-tab="progress"><i aria-hidden="true"></i><span>Мой прогресс</span></button></nav>
+<main id="screen" tabindex="-1">
+<section id="homeHero" class="hero hero-library">
+    <div class="hero-content"><span class="hero-kicker" data-start-tg="Китобхонаи дузабона">Двуязычная библиотека</span><span class="eyebrow" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span><h1 data-start-tg="Исломро омӯзед. Ҳақиқатро бишносед.">Изучайте ислам. Познавайте истину.</h1><p data-start-tg="Қуръон, дуоҳо ва донишҳои исломӣ бо такя ба сарчашмаҳо. Бо суръати худ ба забонҳои русӣ ва тоҷикӣ омӯзед.">Коран, дуа и исламские знания с опорой на источники. Учитесь в своём темпе на русском и таджикском языках.</p><div class="hero-actions"><button data-tab="quran" data-start-tg="Омӯзиши Қуръон →">Изучать Коран →</button><button class="secondary" data-beginner="1" data-start-tg="Аз куҷо оғоз кунем">С чего начать</button></div></div>
+    <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 270 270" fill="none"><g stroke="currentColor" stroke-width=".8" opacity=".55"><path d="M135 9 161 66 224 46 204 109 261 135 204 161 224 224 161 204 135 261 109 204 46 224 66 161 9 135 66 109 46 46 109 66Z"/><path d="M135 34 174 96 236 135 174 174 135 236 96 174 34 135 96 96Z"/><circle cx="135" cy="135" r="94"/><circle cx="135" cy="135" r="71"/><path d="M135 34v61m101 40h-61m-40 101v-61M34 135h61"/></g><g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M135 113c-13-12-29-12-42-9v57c14-3 29-1 42 11 13-12 28-14 42-11v-57c-13-3-29-3-42 9Z"/><path d="M135 113v59M102 121c8-1 15 0 23 5m-23 8c8-1 15 0 23 5m43-18c-8-1-15 0-23 5m23 8c-8-1-15 0-23 5"/><path d="M135 77 137.5 83.5 144 86 137.5 88.5 135 95 132.5 88.5 126 86 132.5 83.5Z"/></g></svg></div>
+  </section>
+<div id="homeContent"></div>
+<p id="startupStatus" class="lead" role="status" hidden data-start-tg="Мавод бор мешавад…">Загружаем материалы…</p>
+<noscript><section aria-label="Учебные материалы без JavaScript"><p><strong>Для интерактивного каталога нужен JavaScript.</strong> Но основные учебные страницы можно открыть и без него:</p><p><a href="about.html">О проекте и проверке источников</a> · <a href="about-tg.html" lang="tg">Дар бораи лоиҳа (тоҷикӣ)</a> · <a href="stories-tg.html" lang="tg">Қиссаҳои ибратомӯз (тоҷикӣ)</a> · <a href="stories.html">Поучительные истории из Корана</a> · <a href="five-pillars.html">Пять столпов ислама</a> · <a href="five-pillars-tg.html" lang="tg">Панҷ рукни ислом (тоҷикӣ)</a> · <a href="family-rights.html">Семья и отношения</a> · <a href="arabic-reading-signs.html">Арабские буквы и знаки чтения</a> · <a href="arabic-reading-signs-tg.html" lang="tg">Аломатҳои хониши арабӣ (тоҷикӣ)</a> · <a href="wudu-steps.html">Омовение по шагам</a> · <a href="wudu-steps-tg.html" lang="tg">Таҳорат: қадам ба қадам (тоҷикӣ)</a> · <a href="salah-steps.html">Намаз по шагам</a> · <a href="salah-steps-tg.html" lang="tg">Намоз қадам ба қадам (тоҷикӣ)</a>.</p></section></noscript></main>
+<nav id="nav" class="bottom" aria-label="Основная навигация"><button data-tab="home" class="active"><i aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8M5 10v11h14V10"/></svg></i><span data-start-tg="Асосӣ">Главная</span></button><button data-tab="quran"><i aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M7 2v20M13.5 6l4 5-4 5-4-5zM10 19h7"/></svg></i><span data-start-tg="Қуръон">Коран</span></button><button data-tab="dua"><i aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-3H3V4h2Zm9 3a3 3 0 0 1 3-3h4v14h-3a4 4 0 0 0-4 3"/></svg></i><span data-start-tg="Дуо">Дуа</span></button><button data-tab="library"><i aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h8M8 17h5"/></svg></i><span data-start-tg="Дониш">Знания</span></button><button class="nav-more" id="navMore" type="button" aria-expanded="false"><i aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></i><span data-start-tg="Дигар">Ещё</span></button><button class="nav-secondary" data-tab="names"><i aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg></i><span data-start-tg="Номҳо">Имена</span></button><button class="nav-secondary" data-tab="favorites"><i aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5a5 5 0 0 0-8 1 5 5 0 0 0-8-1c-5 5 1 10 8 15 7-5 13-10 8-15Z"/></svg></i><span data-start-tg="Дӯстдоштаҳо">Избранное</span></button><button class="nav-secondary" data-tab="progress"><i aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h8M8 17h5"/></svg></i><span data-start-tg="Пешрафти ман">Мой прогресс</span></button></nav>
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Материал"><div class="shade" data-close="1"></div><div class="sheet" tabindex="-1"><div class="handle"></div><button class="close" data-close="1" aria-label="Закрыть">✕</button><div id="detail"></div></div></div>
 
-<a class="report-error" href="mailto:talabalhaqq.support@gmail.com" aria-label="Обратная связь" title="Обратная связь"><span aria-hidden="true">✉</span><span>Обратная связь</span></a>
-<div id="storageMessage" class="storage-message" role="alert" hidden>Не удалось сохранить изменения: проверьте свободное место и доступ к хранилищу браузера.</div></div><script src="i18n.js" defer></script><script src="data/dua-tg.js" defer></script><script src="data/quran/catalog.js" defer></script><script src="data/quran/core.js" defer></script><script src="data/quran/bridge.js" defer></script><script src="data/quran/search.js" defer></script><script src="quran.js" defer></script><script src="app.js" defer></script></body></html>
+<a class="report-error" href="mailto:talabalhaqq.support@gmail.com" aria-label="Обратная связь" title="Обратная связь"><span aria-hidden="true">✉</span><span data-start-tg="Алоқаи бозгашт">Обратная связь</span></a>
+<div id="storageMessage" class="storage-message" role="alert" hidden>Не удалось сохранить изменения: проверьте свободное место и доступ к хранилищу браузера.</div></div><script>
+// The same nodes remain in use after the catalog arrives.
+window.homeShell = (() => {
+  const hero = document.getElementById('homeHero');
+  const more = document.getElementById('homeContent');
+  const status = document.getElementById('startupStatus');
+  const switcher = document.getElementById('talab-lang-switch');
+  const labels = Array.from(document.querySelectorAll('[data-start-tg]'), el => [el, el.textContent]);
+  const direct = document.body.classList.contains('direct-route');
+  let pending = null;
+
+  function localize(lang) {
+    document.documentElement.lang = lang;
+    for (const [el,ru] of labels) {
+      const text = lang === 'tg' ? el.dataset.startTg : ru;
+      if (el.textContent !== text) el.textContent = text;
+    }
+    for (const button of switcher.querySelectorAll('button')) {
+      const selected = button.dataset.language === lang;
+      button.classList.toggle('is-selected',selected);
+      button.setAttribute('aria-pressed',String(selected));
+    }
+  }
+
+  function store(key,value) {
+    try { localStorage.setItem('nfs_'+key, JSON.stringify(value)); return true; }
+    catch { document.getElementById('storageMessage').hidden=false; return false; }
+  }
+
+  function earlyClick(event) {
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button.dataset.language) {
+      if (!window.TalabI18n && store('lang',button.dataset.language)) localize(button.dataset.language);
+    } else if (button.id === 'themeBtn') {
+      const light = !document.body.classList.contains('light');
+      if (store('theme',light?'light':'dark')) document.body.classList.toggle('light',light);
+    } else if (button.matches('[data-tab],[data-beginner],#navMore')) {
+      pending = button;
+      status.hidden = false;
+    }
+  }
+
+  hero.hidden = direct;
+  document.body.classList.remove('direct-route');
+  status.hidden = !direct;
+  localize(document.documentElement.lang);
+  document.addEventListener('talab-language-change', e=>localize(e.detail.lang));
+  document.addEventListener('click',earlyClick);
+  return {hero,more,status,connect() {
+    document.removeEventListener('click',earlyClick);
+    const button = pending;
+    pending = null;
+    status.hidden = !direct;
+    if (button) button.click();
+  }};
+})();
+</script>
+<script src="i18n.js" defer></script><script src="data/dua-tg.js" defer></script><script src="data/quran/catalog.js" defer></script><script src="data/quran/core.js" defer></script><script src="data/quran/bridge.js" defer></script><script src="data/quran/search.js" defer></script><script src="quran.js" defer></script><script src="app.js" defer></script></body></html>

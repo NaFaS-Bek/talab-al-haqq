@@ -261,17 +261,19 @@
     });
   }
   function mountSwitcher() {
-    if (document.getElementById('talab-lang-switch')) return;
-    const header = document.querySelector('.header-actions') || document.querySelector('body > header');
-    if (!header) return;
-    const slot = document.createElement('div');
-    slot.id = 'talab-lang-switch';
-    slot.className = 'talab-lang-switch';
-    slot.setAttribute('role', 'group');
-    slot.setAttribute('aria-label', 'Язык сайта / Забони сомона');
-    slot.innerHTML = '<button type="button" data-language="ru" lang="ru">Русский</button>' +
-      '<button type="button" data-language="tg" lang="tg">Тоҷикӣ</button>';
-    header.insertBefore(slot, header.firstChild);
+    let slot = document.getElementById('talab-lang-switch');
+    if (!slot) {
+      const header = document.querySelector('.header-actions') || document.querySelector('body > header');
+      if (!header) return;
+      slot = document.createElement('div');
+      slot.id = 'talab-lang-switch';
+      slot.className = 'talab-lang-switch';
+      slot.setAttribute('role', 'group');
+      slot.setAttribute('aria-label', 'Язык сайта / Забони сомона');
+      slot.innerHTML = '<button type="button" data-language="ru" lang="ru">Русский</button>' +
+        '<button type="button" data-language="tg" lang="tg">Тоҷикӣ</button>';
+      header.insertBefore(slot, header.firstChild);
+    }
     slot.addEventListener('click', e => {
       const target = e.target.closest('button[data-language]');
       if (target) setLanguage(target.dataset.language);
@@ -506,27 +508,28 @@
     }
   }
   const style = document.createElement('style');
-  style.textContent = '.talab-lang-switch{display:inline-flex;gap:3px;padding:3px;border:1px solid #63816d;border-radius:12px;align-items:center;max-width:100%;flex-shrink:0}' +
-    '.talab-lang-switch button{cursor:pointer;font:600 12px/1.2 system-ui,sans-serif;min-height:34px;min-width:48px;padding:5px 7px;border:0;border-radius:8px;color:inherit;background:transparent}' +
-    '.talab-lang-switch button.is-selected{background:#456c59;color:#fff}' +
-    '.talab-lang-switch button:focus-visible{outline:3px solid #d9c693;outline-offset:2px}' +
+  style.textContent = (window.homeShell ? '' :
+    '.talab-lang-switch{display:inline-flex;gap:3px;padding:3px;border:1px solid #63816d;border-radius:12px;align-items:center;max-width:100%;flex-shrink:0}.talab-lang-switch button{cursor:pointer;font:600 12px/1.2 system-ui,sans-serif;min-height:34px;min-width:48px;padding:5px 7px;border:0;border-radius:8px;color:inherit;background:transparent}.talab-lang-switch button.is-selected{background:#456c59;color:#fff}.talab-lang-switch button:focus-visible{outline:3px solid #d9c693;outline-offset:2px}') +
     '.talab-static-report{position:fixed;z-index:20;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 32px);box-sizing:border-box;padding:12px 16px;border:1px solid #d9c693;border-radius:24px;background:#203d32;color:#fff;text-decoration:none;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 3px 14px #0004}' +
     'body.talab-has-static-report{padding-bottom:24px}body.talab-has-static-report>.talab-static-report{position:static;display:block;width:fit-content;margin:12px auto 28px;background:#203d32;border-radius:12px;box-shadow:none;padding:12px 18px}body.talab-has-static-report>header{border-bottom:1px solid var(--line,#385347)}body.talab-has-static-report h1{letter-spacing:-.025em;text-wrap:balance}body.talab-has-static-report main{scroll-margin-top:24px}' +
     '.talab-scroll-top{position:fixed;z-index:10;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:48px;height:48px;display:grid;place-items:center;padding:0;border:1px solid var(--border,#68836e);border-radius:14px;background:var(--panel,#203d32);color:var(--gold,#c3ddae);box-shadow:0 3px 14px #0004;cursor:pointer;font:700 26px/1 system-ui,sans-serif}.talab-scroll-top[hidden],body:has(#modal:not(.hidden))>.talab-scroll-top,body:has(#nav.more-open)>.talab-scroll-top{display:none!important}.talab-scroll-top:hover{background:var(--panel2,#294c3d)}.talab-scroll-top:focus-visible{outline:3px solid var(--gold,#d9c693);outline-offset:3px}@media(max-width:999px){body:has(#app)>.talab-scroll-top{bottom:calc(var(--nav-height,70px) + 12px)}}' +
     '.talab-feedback-dialog{box-sizing:border-box;width:min(460px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid var(--border,#68836e);border-radius:18px;padding:20px;background:var(--panel,#203d32);color:var(--fg,var(--ink,#f1eee5));font:400 16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}.talab-feedback-dialog::backdrop{background:#0009}.talab-feedback-dialog h2{margin:0 0 12px;font-size:1.35rem}.talab-feedback-dialog p{margin:12px 0}.talab-feedback-dialog a{color:inherit;text-decoration:underline}.talab-feedback-choices{display:grid;gap:8px}.talab-feedback-choices a,.talab-feedback-close{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 12px;border:1px solid #68836e;border-radius:10px;background:transparent;color:inherit;cursor:pointer;font:600 15px/1.4 system-ui,sans-serif;text-align:center}.talab-feedback-close{width:100%;margin-top:16px}.talab-feedback-dialog :is(a,button):focus-visible{outline:3px solid var(--gold,#d9c693);outline-offset:3px}.talab-feedback-note{font-size:.875rem}' +
     '.talab-static-report:focus-visible{outline:3px solid #d9c693;outline-offset:3px}.talab-has-static-report{padding-bottom:76px}' +
     '.beginner-lesson-end{border:1px solid #68836e;border-radius:16px;padding:20px;margin:28px 0;background:var(--panel,#203d32);color:var(--ink,#f1eee5)}.beginner-lesson-end button,.beginner-lesson-end a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 14px;border:1px solid #68836e;border-radius:10px;font:600 14px/1.4 system-ui,sans-serif;cursor:pointer;margin:4px 8px 4px 0}.beginner-lesson-end button{background:#286b50;color:white}.beginner-lesson-end a{color:inherit;text-decoration:underline}.beginner-lesson-end button:focus-visible,.beginner-lesson-end a:focus-visible{outline:2px solid #d9c693;outline-offset:3px}' +
-    '@media(max-width:600px){.top{flex-wrap:wrap;gap:8px}.top .header-actions{width:100%;display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}.top .brand{max-width:100%}}';
+    (window.homeShell ? '' : '@media(max-width:600px){.top{flex-wrap:wrap;gap:8px}.top .header-actions{width:100%;display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}.top .brand{max-width:100%}}');
   document.head.appendChild(style);
+  // The main document has a pre-rendered switcher. Bind it as soon as this
+  // deferred script runs, without waiting for the large catalog scripts.
+  if (window.homeShell) { mountSwitcher(); mountFeedback(); apply(); }
   document.addEventListener('DOMContentLoaded', () => {
     if (pageKind() !== 'other') {
       const pageLanguage = currentLanguage();
       if(beginnerIds.includes(pageKind())) rememberReading('lesson',pageKind());
       try { localStorage.setItem(KEY, JSON.stringify(pageLanguage)); } catch (_) {}
     }
-    mountSwitcher();
+    if (!window.homeShell) mountSwitcher();
     mountStaticReport();
-    mountFeedback();
+    if (!window.homeShell) mountFeedback();
     mountScrollTop();
     mountBeginnerReturn();
     mountProgressReturn();

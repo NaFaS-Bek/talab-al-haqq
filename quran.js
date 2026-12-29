@@ -337,7 +337,7 @@ function renderAyah(row,v) {
       <div data-adjacent></div></details>
     ${studyPanel(null,meta)}
     ${full}
-    ${legacy && db.catalog ? `<button class="action" data-open="dua:q_surah_${number}">${qLabel('Карточка чтения и избранное','Корти қироат ва дӯстдоштаҳо')}</button>` : ''}
+    ${legacy ? `<button class="action" data-await-catalog ${db.catalog?'':'hidden'} data-open="dua:q_surah_${number}">${qLabel('Карточка чтения и избранное','Корти қироат ва дӯстдоштаҳо')}</button>` : ''}
     <div class="q-actions">${nav(qSelection.index-1)}${nav(qSelection.index+1)}</div>
     </div>
   </div>`;
@@ -403,6 +403,7 @@ async function loadCommentary() {
 
 
 document.addEventListener('click',event=>{
+  if(typeof tab==='undefined') return; // Reader bundle may precede app.js.
   const toggle=event.target.closest('.q-fatiha-toggle');
   if(toggle) {
     showFatihaReading=!showFatihaReading;
@@ -494,7 +495,7 @@ document.addEventListener('change',event=>{
   $('#q-topic').focus({preventScroll:true});
 });
 document.addEventListener('keydown',event=>{
-  if(tab==='quran' && event.target.id==='search' && event.key==='Enter' && !event.isComposing) {
+  if(event.target.id==='search' && tab==='quran' && event.key==='Enter' && !event.isComposing) {
     event.preventDefault();
     openSingleResult($('[data-verse-results]'));
   }

@@ -37,10 +37,12 @@ else if(location.hash === '#progress') tab='progress';
 const groupButton = (label, description, attr, value, count = null) => `<button class="item category-item" ${attr}="${clean(value)}"><span class="itembody"><strong>${clean(label)}</strong><small>${clean(description)}</small></span>${count === null ? '' : `<span class="category-count" aria-label="Материалов: ${count}">${count}</span>`}<span class="arrow" aria-hidden="true">›</span></button>`;
 const backButton = (target) => `<button class="action" data-back="${target}">← Назад к разделам</button>`;
 
-$('#reviewBtn').innerHTML = uiIcon('info');
-const navIcons = {home:'home',quran:'quran',dua:'dua',names:'names',library:'library',favorites:'heart',progress:'library'};
-document.querySelectorAll('.bottom button').forEach(b => b.querySelector('i').innerHTML = uiIcon(navIcons[b.dataset.tab] || 'more'));
-$('#qSearchBtn i').innerHTML=uiIcon('search');
+const {hero:homeHero,more:homeContent,status:startupStatus} = window.homeShell;
+let catalogFailure = '';
+function catalogWarning() {
+  const title = isTajik() ? 'Боргирии мавод муяссар нашуд.' : 'Не удалось загрузить материалы.';
+  return `<p class="warning" role="alert">${title} ${clean(catalogFailure)}</p>`;
+}
 function closeNavMore() { $('#nav').classList.remove('more-open'); $('#navMore').setAttribute('aria-expanded','false'); }
 const kindTitle = {dua:'Дуа и азкары',name:'Имя Аллаха',lib:'Исламские знания',history:'История ислама',caliph:'История халифов'};
 const isTajik = () => window.TalabI18n?.language() === 'tg';
@@ -16143,7 +16145,10 @@ function initData(d, c) {
   cardMeanings = attachQuranTexts(d,tajikDuaMeanings,surahStudies,quranCore);
   db = d; caliphs = c;
   entries = [...new Map([...d.catalog.entries, ...d.catalog_additions.entries].map(x => [x.id, x])).values()];
-  library = d.library.items; history = d.history.events; render();
+  library = d.library.items; history = d.history.events;
+  // Do not discard a search, a focused lesson or a reader opened while fetching.
+  if (tab !== 'quran' && !(tab === 'library' && knowledgeGroup === 'beginner')) render();
+  else document.querySelector('[data-await-catalog]')?.removeAttribute('hidden');
 }
 function setTab(t) { if(t==='quran') resetQuran(); tab = t; query = ''; filter = 'all'; knowledgeGroup = null; educationTopic = null; duaGroup = null; render(); window.scrollTo(0, 0); }
 function toggleReview() {
@@ -16198,10 +16203,7 @@ function home() {
   const resume = quranResume();
   const gridTile=(icon,label,desc,attrs)=>`<button class="tile" ${attrs}><span class="emoji" aria-hidden="true">${uiIcon(icon)}</span><strong>${label}</strong><small>${desc}</small><span class="tile-arrow" aria-hidden="true">↗</span></button>`;
   const count=Object.keys(surahStudies).length;
-  return `<section class="hero hero-library">
-    <div class="hero-content"><span class="hero-kicker">Двуязычная библиотека</span><span class="eyebrow" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span><h1>Изучайте ислам. Познавайте истину.</h1><p>Коран, дуа и исламские знания с опорой на источники. Учитесь в своём темпе на русском и таджикском языках.</p><div class="hero-actions"><button data-tab="quran">Изучать Коран →</button><button class="secondary" data-beginner="1">С чего начать</button></div></div>
-    <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 270 270" fill="none"><g stroke="currentColor" stroke-width=".8" opacity=".55"><path d="M135 9 161 66 224 46 204 109 261 135 204 161 224 224 161 204 135 261 109 204 46 224 66 161 9 135 66 109 46 46 109 66Z"/><path d="M135 34 174 96 236 135 174 174 135 236 96 174 34 135 96 96Z"/><circle cx="135" cy="135" r="94"/><circle cx="135" cy="135" r="71"/><path d="M135 34v61m101 40h-61m-40 101v-61M34 135h61"/></g><g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M135 113c-13-12-29-12-42-9v57c14-3 29-1 42 11 13-12 28-14 42-11v-57c-13-3-29-3-42 9Z"/><path d="M135 113v59M102 121c8-1 15 0 23 5m-23 8c8-1 15 0 23 5m43-18c-8-1-15 0-23 5m23 8c-8-1-15 0-23 5"/><path d="M135 77 137.5 83.5 144 86 137.5 88.5 135 95 132.5 88.5 126 86 132.5 83.5Z"/></g></svg></div>
-  </section>
+  return `
   ${resume||last?`${section('Продолжить чтение')}<div class="resume-grid">${resume?`<button class="item resume-card" data-q-resume><span class="resume-icon">${uiIcon('quran')}</span><span class="itembody"><strong>${clean(qTitle(resume.row))}</strong><small>${qLabel('Аят','Оят')} ${resume.row.number}:${resume.verse} · ${qLabel('Продолжить изучение','Идомаи омӯзиш')}</small></span><span aria-hidden="true" class="arrow">›</span></button>`:''}${last?item(last.data,last.kind):''}</div>`:''}
   ${section('Библиотека знаний')}<div class="home-feature-grid">
     <button class="tile feature-tile feature-quran" data-tab="quran"><span class="emoji" aria-hidden="true">${uiIcon('quran')}</span><span class="feature-tag"><b>${count}</b> / 114</span><strong>Коран</strong><small>Арабский текст, переводы смысла, тафсиры и поиск по аятам.</small><span class="feature-link">Открыть библиотеку <span aria-hidden="true">→</span></span></button>
@@ -16380,7 +16382,19 @@ function render() {
   if(route && location.hash!==route)window.history.replaceState(window.history.state,'',location.pathname+location.search+route);
   else if(!route && ['#beginner','#progress'].includes(location.hash)) window.history.replaceState(window.history.state,'',location.pathname+location.search);
   document.body.classList.toggle('light',theme === 'light'); $('#themeBtn').innerHTML = uiIcon(theme === 'light' ? 'sun' : 'moon');
-  $('#screen').innerHTML = ({home,quran:renderQuran,dua,names,library:knowledge,favorites,progress:progressPage,review,caliphs:caliphPage}[tab] || home)();
+  const screen = $('#screen');
+  if (tab === 'home') {
+    homeHero.hidden = false;
+    if (homeHero.parentNode !== screen) screen.replaceChildren(homeHero,homeContent,startupStatus);
+    if (db.catalog) homeContent.innerHTML = home();
+    else if (catalogFailure) homeContent.innerHTML = catalogWarning();
+  } else if (!db.catalog && tab !== 'quran' && !(tab === 'library' && knowledgeGroup === 'beginner')) {
+    if (catalogFailure) screen.innerHTML = catalogWarning();
+    else { startupStatus.hidden = false; screen.replaceChildren(startupStatus); }
+  } else {
+    screen.innerHTML = ({quran:renderQuran,dua,names,library:knowledge,favorites,progress:progressPage,review,caliphs:caliphPage}[tab])();
+  }
+  if (tab === 'home') startupStatus.hidden = true;
   $('#reviewBtn').setAttribute('aria-pressed', String(tab === 'review'));
   $('#reviewBtn').setAttribute('aria-label', tab === 'review' ? 'Закрыть «Источники и проверка»' : 'Открыть «Источники и проверка»');
   document.querySelectorAll('.bottom button[data-tab]').forEach(b => { const selected=b.dataset.tab === (tab === 'caliphs' ? 'library' : tab); b.classList.toggle('active',selected); if(selected) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
@@ -16389,7 +16403,7 @@ function render() {
   if(tab==='quran') loadCommentary();
 }
 document.addEventListener('talab-language-change', () => {
-  if (tab==='quran' || db?.catalog?.entries) { render(); if (active) refreshDetail(); }
+  if (tab==='quran' || knowledgeGroup==='beginner' || db?.catalog?.entries || catalogFailure) { render(); if (active) refreshDetail(); }
 });
 
 function findRecord(key) {
@@ -17112,7 +17126,7 @@ function refreshDetail() { if(!active) return; const y = $('.sheet').scrollTop; 
 document.addEventListener('click',async e => {
   const b = e.target.closest('button,[data-close]'); if(!b) return;
   if(b.id==='navMore') { const opened=$('#nav').classList.toggle('more-open'); b.setAttribute('aria-expanded',String(opened)); if(opened) $('#nav [data-tab=names]').focus(); return; }
-  if(b.dataset.tab) { const wasMore=$('#nav').classList.contains('more-open'); closeNavMore(); while(active) close(); if(b.dataset.tab === 'review') { toggleReview(); } else { reviewReturnState = null; setTab(b.dataset.tab); if(b.dataset.filter) { duaGroup=b.dataset.filter; render(); } if(b.id==='qSearchBtn') $('#search')?.focus(); else if(wasMore&&b.classList.contains('nav-secondary')) $('#screen').focus({preventScroll:true}); } return; }
+  if(b.dataset.tab) { const wasMore=$('#nav').classList.contains('more-open'); closeNavMore(); while(active) close(); if(b.dataset.tab === 'review') { toggleReview(); } else { reviewReturnState = null; setTab(b.dataset.tab); if(b.dataset.filter) { duaGroup=b.dataset.filter; render(); } if(b.id==='qSearchBtn') $('#search')?.focus(); else if(homeHero.contains(b) || (wasMore&&b.classList.contains('nav-secondary'))) $('#screen').focus({preventScroll:true}); } return; }
   if(b.dataset.beginner) { openBeginner(); return; }
   if('clearRecent' in b.dataset) {
     if(window.confirm(qLabel('Очистить список недавно открытых материалов? Закладки и прогресс останутся.','Рӯйхати маводи ба наздикӣ кушодашударо пок мекунед? Хатчӯбҳо ва пешрафт боқӣ мемонанд.'))) {
@@ -17159,7 +17173,18 @@ document.addEventListener('keydown',e => {
 $('.sheet').addEventListener('scroll',() => { if(active) { reading[active.key]=$('.sheet').scrollTop;reading.last=active.key; } },{passive:true});
 window.addEventListener('pagehide',persistReading);
 new ResizeObserver(() => document.documentElement.style.setProperty('--nav-height',`${$('#nav').getBoundingClientRect().height}px`)).observe($('#nav'));
-Promise.all([fetch('data/content.json').then(r=>{if(!r.ok)throw Error(isTajik() ? 'Гирифтани муҳтаво муяссар нашуд' : 'Не удалось получить содержимое');return r.json();}),fetch('data/caliph_history.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,c])=>initData(d,c)).catch(err=>{if(tab==='quran') return; $('#screen').innerHTML=`<p class="warning">${isTajik() ? 'Боргирии мавод муяссар нашуд. Сомонаи омодашударо тавассути веб-сервер кушоед.' : 'Не удалось загрузить материалы. Откройте подготовленный сайт через веб-сервер.'} ${clean(err.message)}</p>`;});
+window.homeShell.connect();
+if (knowledgeGroup === 'beginner' && !document.querySelector('.beginner-overview')) render();
+Promise.all([
+  fetch('data/content.json').then(r=>{
+    if(!r.ok) throw Error('HTTP '+r.status);
+    return r.json();
+  }),
+  fetch('data/caliph_history.json').then(r=>r.ok?r.json():null).catch(()=>null)
+]).then(([d,c])=>initData(d,c)).catch(err=>{
+  catalogFailure = err.message || String(err);
+  if(tab !== 'quran' && knowledgeGroup !== 'beginner') render();
+});
 
 /* Same-origin static offline release; the storage keys above remain unchanged. */
 if('serviceWorker' in navigator && location.protocol!=='file:') {
