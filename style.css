@@ -186,10 +186,11 @@ body{min-height:100dvh}
 /* Keep the beginner checklist aligned with the main library column. */
 .beginner-overview,.beginner-note,.beginner-phase{max-width:none;width:100%}
 
-.q-reader:not([data-fatiha-on]) .q-fatiha-hint,
-.q-reader[data-reader-mode=arabic] :is(.q-fatiha-control,.q-fatiha-hint){display:none}
+.q-reader:not([data-fatiha-on]) :is(.q-fatiha-hint,.q-reading-note),
+.q-reader[data-reader-mode=arabic] :is(.q-fatiha-control,.q-fatiha-hint,.q-reading-note){display:none}
 .q-fatiha-control{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0;color:var(--muted);font-size:.875rem}.q-fatiha-toggle{min-height:44px}.q-fatiha-toggle[aria-pressed=true]{font-weight:650}
 .q-fatiha-hint{overflow-wrap:anywhere}
+.q-sakt-mark{font-family:Amiri,serif;unicode-bidi:isolate;white-space:nowrap}
 
 /* Match the final header geometry from the first paint. */
 .talab-lang-switch{display:inline-flex;gap:3px;padding:3px;border:1px solid #63816d;border-radius:12px;align-items:center;max-width:100%;flex-shrink:0}
