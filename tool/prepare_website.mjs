@@ -25,7 +25,7 @@ const REQUIRED = [
   "quran.js", "data/dua-tg.js", "data/content.json", "data/caliph_history.json",
   "TANZIL-LICENSE.txt",
 ];
-const ASSET_DIRS = ["fonts", "icons", "data/quran"];
+const ASSET_DIRS = ["fonts", "icons", "data/quran", "data/pronunciation"];
 const MAX_OTHER_ASSETS = 120;
 const MAX_QURAN_FILES = 512;
 
