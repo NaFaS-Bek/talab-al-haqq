@@ -37,6 +37,12 @@ def run(folder):
         dest.relative_to(folder.resolve())
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text("test", encoding="utf-8")
+    # The reader's map remains data, not executable code. Preserve its exact
+    # literal in the fixture, and test that extra/missing packs are rejected.
+    import re
+    source = (ROOT / "quran.js").read_text(encoding="utf-8")
+    pack_map = re.search(r"const shortReadingFiles = \{[^}]*\};", source)[0]
+    (folder / "quran.js").write_text(pack_map, encoding="utf-8")
     data = folder / "data/quran"
     catalog = data / "catalog.js"
     ranges = []
@@ -55,6 +61,27 @@ def run(folder):
     (data / "test-0.json").unlink()
     verify(folder, "Quran files do not match catalog ranges")
     extra.rename(data / "test-0.json")
+    pronunciation = folder / "data/pronunciation"
+    stray = pronunciation / "unexpected.json"
+    stray.write_text("test", encoding="utf-8")
+    verify(folder, "Quran pronunciation files do not match reader map")
+    stray.unlink()
+    first = next(pronunciation.glob("*.json"))
+    content = first.read_bytes()
+    first.unlink()
+    verify(folder, "Quran pronunciation files do not match reader map")
+    first.write_bytes(content)
+    verify(folder)
+    # A full 114-surah synthetic map must not consume general-asset slots.
+    for f in pronunciation.glob("*.json"):
+        f.unlink()
+    for i in range(1,115):
+        (pronunciation / f"{i}.json").write_text("test", encoding="utf-8")
+    (folder / "quran.js").write_text("const shortReadingFiles = {" + ",".join(f"{i}:'{i}'" for i in range(1,115)) + "};", encoding="utf-8")
+    verify(folder)
+    (folder / "quran.js").write_text("const shortReadingFiles = {115:'115'};", encoding="utf-8")
+    verify(folder, "Invalid Quran pronunciation pack map")
+    (folder / "quran.js").write_text("const shortReadingFiles = {" + ",".join(f"{i}:'{i}'" for i in range(1,115)) + "};", encoding="utf-8")
     for i in range(120):
         (folder / "icons" / f"test-{i}.svg").write_text("test", encoding="utf-8")
     verify(folder, "Too many assets")
