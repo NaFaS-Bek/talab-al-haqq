@@ -328,7 +328,7 @@
     "Основная навигация": "Паймоиши асосӣ",
     "Материал": "Мавод",
     "Закрыть": "Пӯшидан",
-    "Сообщить об ошибке": "Хабар додан дар бораи хато",
+    "Обратная связь": "Алоқаи бозгашт",
     "Не удалось сохранить изменения: проверьте свободное место и доступ к хранилищу браузера.": "Сабти тағйирот муяссар нашуд: ҷойи холӣ ва дастрасӣ ба захираи браузерро санҷед.",
     "Офлайн-режим пока не проверен: не удалось получить файл сборки.": "Реҷаи бе интернет ҳанӯз санҷида нашудааст: файли маҷмӯа дастрас нашуд.",
     "Доступно офлайн": "Бе интернет дастрас аст",
@@ -369,20 +369,70 @@
       }
     }
   }
-  // Static lessons use the same report destination as the homepage.
+  // Feedback uses a public project mailbox. It only opens the visitor's
+  // mail composer: the site never collects addresses, stores or sends messages.
+  const feedbackAddress = 'talabalhaqq.support@gmail.com';
+  const feedbackText = {
+    ru:{title:'Обратная связь',types:{error:'Сообщить об ошибке',complaint:'Оставить жалобу',suggestion:'Предложить улучшение'},intro:'Выберите тему. В почтовом приложении откроется черновик письма со ссылкой на страницу. Отправьте его самостоятельно.',fallback:'Если почтовое приложение не открывается, напишите на этот адрес вручную:',privacy:'Не указывайте пароли и другие конфиденциальные данные.',close:'Закрыть',page:'Страница',section:'Раздел',ayah:'Аят',description:'Описание'},
+    tg:{title:'Алоқаи бозгашт',types:{error:'Хабар додан дар бораи хато',complaint:'Фиристодани шикоят',suggestion:'Пешниҳоди беҳбудӣ'},intro:'Мавзӯъро интихоб кунед. Дар барномаи почта пешнависи нома бо пайванди саҳифа кушода мешавад. Номаро худатон фиристед.',fallback:'Агар барномаи почта кушода нашавад, ба ин нишонӣ мустақиман нависед:',privacy:'Рамзҳо ва дигар маълумоти махфиро нанависед.',close:'Пӯшидан',page:'Саҳифа',section:'Бахш',ayah:'Оят',description:'Тавсиф'}
+  };
+  function feedbackMail(kind,lang,href,section='',ayah='') {
+    const t=feedbackText[lang] || feedbackText.ru;
+    const type=t.types[kind];
+    if(!type) return 'mailto:'+feedbackAddress;
+    // Search parameters can contain private text or tracking tokens: omit them.
+    const url=new URL(href,'https://talab-al-haqq.ru/');
+    url.search='';url.username='';url.password='';
+    if(!/^#[a-z0-9_-]+$/i.test(url.hash))url.hash='';
+    const safeSection=['home','quran','dua','names','library','favorites','progress'].includes(section)?section:'';
+    const safeAyah=/^[1-9]\d{0,2}:[1-9]\d{0,2}$/.test(ayah)?ayah:'';
+    const body=[t.page+': '+url.href, ...(safeSection?[t.section+': '+safeSection]:[]), ...(safeAyah?[t.ayah+': '+safeAyah]:[]),'',t.description+':',''].join('\r\n');
+    return 'mailto:'+feedbackAddress+'?subject='+encodeURIComponent('Talab al-Haqq · '+type)+'&body='+encodeURIComponent(body);
+  }
   function mountStaticReport() {
     if (pageKind() === 'other' || document.getElementById('talab-static-report')) return;
     const link = document.createElement('a');
     link.id = 'talab-static-report';
     link.className = 'talab-static-report';
-    link.href = 'https://github.com/NaFaS-Bek/talab-al-haqq/issues/new?template=bug_report.yml';
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    const label = currentLanguage() === 'tg' ? 'Хабар додан дар бораи хато' : 'Сообщить об ошибке';
+    link.href = 'mailto:'+feedbackAddress;
+    const label = feedbackText[currentLanguage()].title;
     link.textContent = label;
     link.setAttribute('aria-label', label);
+    link.setAttribute('aria-haspopup','dialog');
     document.body.appendChild(link);
     document.body.classList.add('talab-has-static-report');
+  }
+  function mountFeedback() {
+    const home=document.querySelector('.report-error');
+    if(home)home.setAttribute('aria-haspopup','dialog');
+    document.addEventListener('click',event=>{
+      const trigger=event.target.closest?.('.report-error, #talab-static-report');
+      if(!trigger || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button!==0) return;
+      if(document.getElementById('talab-feedback-dialog')){event.preventDefault();return;}
+      const dialog=document.createElement('dialog');
+      if(typeof dialog.showModal!=='function')return; // direct mailto fallback
+      event.preventDefault();
+      const lang=currentLanguage(),t=feedbackText[lang];
+      dialog.id='talab-feedback-dialog';dialog.className='talab-feedback-dialog';
+      dialog.setAttribute('aria-labelledby','talab-feedback-title');
+      const heading=document.createElement('h2');heading.id='talab-feedback-title';heading.textContent=t.title;
+      const intro=document.createElement('p');intro.textContent=t.intro;
+      const choices=document.createElement('div');choices.className='talab-feedback-choices';
+      const nav=document.querySelector('#nav button[data-tab].active');
+      const ayah=document.querySelector('[data-current-ayah]')?.getAttribute('data-current-ayah') || '';
+      for(const [kind,label] of Object.entries(t.types)){
+        const link=document.createElement('a');link.dataset.feedbackKind=kind;link.textContent=label;
+        link.href=feedbackMail(kind,lang,location.href,nav?.dataset.tab || '',ayah);
+        choices.appendChild(link);
+      }
+      const fallback=document.createElement('p');fallback.textContent=t.fallback+' ';
+      const address=document.createElement('a');address.href='mailto:'+feedbackAddress;address.textContent=feedbackAddress;fallback.appendChild(address);
+      const privacy=document.createElement('p');privacy.className='talab-feedback-note';privacy.textContent=t.privacy;
+      const close=document.createElement('button');close.type='button';close.className='talab-feedback-close';close.textContent=t.close;close.addEventListener('click',()=>dialog.close());
+      dialog.append(heading,intro,choices,fallback,privacy,close);
+      dialog.addEventListener('close',()=>{dialog.remove();trigger.focus();},{once:true});
+      document.body.appendChild(dialog);dialog.showModal();choices.querySelector('a')?.focus();
+    });
   }
   // Shared navigation control for the interactive catalog and static lessons.
   // The button belongs to the page, not to the Quran reader or a modal sheet.
@@ -463,6 +513,7 @@
     '.talab-static-report{position:fixed;z-index:20;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 32px);box-sizing:border-box;padding:12px 16px;border:1px solid #d9c693;border-radius:24px;background:#203d32;color:#fff;text-decoration:none;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 3px 14px #0004}' +
     'body.talab-has-static-report{padding-bottom:24px}body.talab-has-static-report>.talab-static-report{position:static;display:block;width:fit-content;margin:12px auto 28px;background:#203d32;border-radius:12px;box-shadow:none;padding:12px 18px}body.talab-has-static-report>header{border-bottom:1px solid var(--line,#385347)}body.talab-has-static-report h1{letter-spacing:-.025em;text-wrap:balance}body.talab-has-static-report main{scroll-margin-top:24px}' +
     '.talab-scroll-top{position:fixed;z-index:10;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:48px;height:48px;display:grid;place-items:center;padding:0;border:1px solid var(--border,#68836e);border-radius:14px;background:var(--panel,#203d32);color:var(--gold,#c3ddae);box-shadow:0 3px 14px #0004;cursor:pointer;font:700 26px/1 system-ui,sans-serif}.talab-scroll-top[hidden],body:has(#modal:not(.hidden))>.talab-scroll-top,body:has(#nav.more-open)>.talab-scroll-top{display:none!important}.talab-scroll-top:hover{background:var(--panel2,#294c3d)}.talab-scroll-top:focus-visible{outline:3px solid var(--gold,#d9c693);outline-offset:3px}@media(max-width:999px){body:has(#app)>.talab-scroll-top{bottom:calc(var(--nav-height,70px) + 12px)}}' +
+    '.talab-feedback-dialog{box-sizing:border-box;width:min(460px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid var(--border,#68836e);border-radius:18px;padding:20px;background:var(--panel,#203d32);color:var(--fg,var(--ink,#f1eee5));font:400 16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}.talab-feedback-dialog::backdrop{background:#0009}.talab-feedback-dialog h2{margin:0 0 12px;font-size:1.35rem}.talab-feedback-dialog p{margin:12px 0}.talab-feedback-dialog a{color:inherit;text-decoration:underline}.talab-feedback-choices{display:grid;gap:8px}.talab-feedback-choices a,.talab-feedback-close{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 12px;border:1px solid #68836e;border-radius:10px;background:transparent;color:inherit;cursor:pointer;font:600 15px/1.4 system-ui,sans-serif;text-align:center}.talab-feedback-close{width:100%;margin-top:16px}.talab-feedback-dialog :is(a,button):focus-visible{outline:3px solid var(--gold,#d9c693);outline-offset:3px}.talab-feedback-note{font-size:.875rem}' +
     '.talab-static-report:focus-visible{outline:3px solid #d9c693;outline-offset:3px}.talab-has-static-report{padding-bottom:76px}' +
     '.beginner-lesson-end{border:1px solid #68836e;border-radius:16px;padding:20px;margin:28px 0;background:var(--panel,#203d32);color:var(--ink,#f1eee5)}.beginner-lesson-end button,.beginner-lesson-end a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 14px;border:1px solid #68836e;border-radius:10px;font:600 14px/1.4 system-ui,sans-serif;cursor:pointer;margin:4px 8px 4px 0}.beginner-lesson-end button{background:#286b50;color:white}.beginner-lesson-end a{color:inherit;text-decoration:underline}.beginner-lesson-end button:focus-visible,.beginner-lesson-end a:focus-visible{outline:2px solid #d9c693;outline-offset:3px}' +
     '@media(max-width:600px){.top{flex-wrap:wrap;gap:8px}.top .header-actions{width:100%;display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}.top .brand{max-width:100%}}';
@@ -475,10 +526,11 @@
     }
     mountSwitcher();
     mountStaticReport();
+    mountFeedback();
     mountScrollTop();
     mountBeginnerReturn();
     mountProgressReturn();
     apply();
   });
-  window.TalabI18n = Object.freeze({ language, setLanguage, apply, translations, beginnerLessons, beginnerProgress, markBeginner, recentReading, rememberReading, clearRecentReading });
+  window.TalabI18n = Object.freeze({ language, setLanguage, apply, translations, beginnerLessons, beginnerProgress, markBeginner, recentReading, rememberReading, clearRecentReading, feedbackMail });
 })();
