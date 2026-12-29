@@ -12,7 +12,8 @@ function load(path,initial,withScreen=false){
   const assigned=[],attrs={},events={},windowEvents={},storage=new Map([['nfs_lang',JSON.stringify(initial)]]);
   const buttons=['ru','tg'].map(lang=>({dataset:{language:lang},pressed:null,
     setAttribute(k,v){if(k==='aria-pressed')this.pressed=v},classList:{toggle(){}}}));
-  const slot={querySelectorAll(){return buttons}};
+  const slotEvents={};
+  const slot={querySelectorAll(){return buttons},addEventListener(type,listener){assert.equal(slotEvents[type],undefined,'language switcher must not be bound twice');slotEvents[type]=listener}};
   const chromeNode=(value,attributes={})=>({textContent:value,
     getAttribute(k){return attributes[k]??null},setAttribute(k,v){attributes[k]=v}});
   const report=chromeNode('Обратная связь',{'aria-label':'Обратная связь',title:'Обратная связь'});
@@ -38,7 +39,7 @@ function load(path,initial,withScreen=false){
   const window={scrollY:0,addEventListener(k,f){windowEvents[k]=f}};
   vm.runInNewContext(code,{URL,document,location,localStorage,window,NodeFilter:{SHOW_TEXT:4},CustomEvent:class{}},{filename:'i18n.js'});
   events.DOMContentLoaded();
-  return {assigned,attrs,buttons,storage,report,offline,review,modal,mounted,nodes,count,window,windowEvents,api:window.TalabI18n};
+  return {assigned,attrs,buttons,storage,report,offline,review,modal,mounted,nodes,count,window,windowEvents,slotEvents,api:window.TalabI18n};
 }
 let checked=0;
 for(const stem of pairs){
@@ -57,6 +58,7 @@ for(const stem of pairs){
         assert.equal(v.mounted[0].href,'mailto:talabalhaqq.support@gmail.com');
         assert.equal(v.mounted[0].getAttribute('aria-haspopup'),'dialog');
         assert.equal(v.api.language(),lang,path+': remembered language');
+        assert.equal(typeof v.slotEvents.click,'function',path+': existing switcher has a click handler');
         assert.equal(v.buttons.find(b=>b.dataset.language===lang).pressed,'true',path+': selected control');
         assert.equal(v.buttons.find(b=>b.dataset.language===other).pressed,'false',path+': inactive control');
         v.api.setLanguage(lang);
