@@ -60,6 +60,7 @@ jobs:
           node tests/five-pillars-smoke.cjs
           node tests/wudu-salah-smoke.cjs
           node tests/salah-comparison-browser.cjs
+          node tests/feedback-browser.cjs
           node tests/family-rights-smoke.cjs
           node tests/family-curriculum-smoke.cjs
       - name: Offline cache delta and interrupted-download regression

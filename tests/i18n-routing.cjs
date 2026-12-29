@@ -15,7 +15,7 @@ function load(path,initial,withScreen=false){
   const slot={querySelectorAll(){return buttons}};
   const chromeNode=(value,attributes={})=>({textContent:value,
     getAttribute(k){return attributes[k]??null},setAttribute(k,v){attributes[k]=v}});
-  const report=chromeNode('Сообщить об ошибке',{'aria-label':'Сообщить об ошибке',title:'Сообщить об ошибке'});
+  const report=chromeNode('Обратная связь',{'aria-label':'Обратная связь',title:'Обратная связь'});
   const offline=chromeNode('Сохраняем для офлайн: 5 из 62');
   const review=chromeNode('',{'aria-label':'Открыть «Источники и проверка»'});
   const modal=chromeNode('',{'aria-label':'Материал'});
@@ -36,7 +36,7 @@ function load(path,initial,withScreen=false){
   const location={pathname:path,search:'?from=lesson',hash:'#anchor',assign(url){assigned.push(url)}};
   const localStorage={getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)};
   const window={scrollY:0,addEventListener(k,f){windowEvents[k]=f}};
-  vm.runInNewContext(code,{document,location,localStorage,window,NodeFilter:{SHOW_TEXT:4},CustomEvent:class{}},{filename:'i18n.js'});
+  vm.runInNewContext(code,{URL,document,location,localStorage,window,NodeFilter:{SHOW_TEXT:4},CustomEvent:class{}},{filename:'i18n.js'});
   events.DOMContentLoaded();
   return {assigned,attrs,buttons,storage,report,offline,review,modal,mounted,nodes,count,window,windowEvents,api:window.TalabI18n};
 }
@@ -53,9 +53,9 @@ for(const stem of pairs){
         const scrollTop=v.mounted.find(el=>el.id==='talab-scroll-top');
         assert.equal(scrollTop.getAttribute('aria-label'),lang==='tg'?'Ба болои саҳифа':'К началу страницы');
         assert.equal(scrollTop.hidden,true);v.window.scrollY=250;v.windowEvents.scroll();assert.equal(scrollTop.hidden,false);
-        assert.equal(v.mounted[0].textContent,lang==='tg'?'Хабар додан дар бораи хато':'Сообщить об ошибке');
-        assert.equal(v.mounted[0].href,'https://github.com/NaFaS-Bek/talab-al-haqq/issues/new?template=bug_report.yml');
-        assert.equal(v.mounted[0].rel,'noopener noreferrer');
+        assert.equal(v.mounted[0].textContent,lang==='tg'?'Алоқаи бозгашт':'Обратная связь');
+        assert.equal(v.mounted[0].href,'mailto:talabalhaqq.support@gmail.com');
+        assert.equal(v.mounted[0].getAttribute('aria-haspopup'),'dialog');
         assert.equal(v.api.language(),lang,path+': remembered language');
         assert.equal(v.buttons.find(b=>b.dataset.language===lang).pressed,'true',path+': selected control');
         assert.equal(v.buttons.find(b=>b.dataset.language===other).pressed,'false',path+': inactive control');
@@ -75,15 +75,15 @@ for(const path of ['/','/index.html','/preview/','/preview/index.html']){
   assert.equal(v.mounted.length,1,path+': homepage has one back-to-top button and no duplicate report link');
   const scrollTop=v.mounted[0];assert.equal(scrollTop.id,'talab-scroll-top');
   assert.equal(scrollTop.getAttribute('aria-label'),'Ба болои саҳифа');
-  assert.equal(v.report.textContent,'Хабар додан дар бораи хато');
-  assert.equal(v.report.getAttribute('title'),'Хабар додан дар бораи хато');
+  assert.equal(v.report.textContent,'Алоқаи бозгашт');
+  assert.equal(v.report.getAttribute('title'),'Алоқаи бозгашт');
   assert.equal(v.offline.textContent,'Барои истифодаи бе интернет захира мешавад: 5 аз 62');
   assert.equal(v.review.getAttribute('aria-label'),'Кушодани «Сарчашмаҳо ва санҷиш»');
   assert.equal(v.modal.getAttribute('aria-label'),'Мавод');
   v.api.setLanguage('ru');
-  assert.equal(v.report.textContent,'Сообщить об ошибке');
+  assert.equal(v.report.textContent,'Обратная связь');
   assert.equal(scrollTop.getAttribute('aria-label'),'К началу страницы');
-  assert.equal(v.report.getAttribute('aria-label'),'Сообщить об ошибке');
+  assert.equal(v.report.getAttribute('aria-label'),'Обратная связь');
   assert.equal(v.offline.textContent,'Сохраняем для офлайн: 5 из 62');
   assert.equal(v.review.getAttribute('aria-label'),'Открыть «Источники и проверка»');
   assert.equal(v.modal.getAttribute('aria-label'),'Материал');
@@ -132,3 +132,18 @@ assert.equal(progress.api.recentReading().length,1);
 assert.equal(progress.api.clearRecentReading(),true);
 assert.equal(progress.api.recentReading().length,0);
 console.log('PASS recent reading: validated records, deduplication, MRU, bounded history, clear');
+
+// The only destination is the public project mailbox; query parameters are private.
+for(const lang of ['ru','tg']){
+ const api=load('/',lang).api;
+ for(const kind of ['error','complaint','suggestion']){
+  const link=new URL(api.feedbackMail(kind,lang,'https://talab-al-haqq.ru/salah-steps.html?private=SECRET#differences','quran','1:7'));
+  assert.equal(link.protocol,'mailto:');assert.equal(link.pathname,'talabalhaqq.support@gmail.com');
+  assert(link.searchParams.get('subject').startsWith('Talab al-Haqq · '));
+  const body=link.searchParams.get('body');assert(body.includes('https://talab-al-haqq.ru/salah-steps.html#differences'));assert(body.includes('1:7'));assert(!body.includes('SECRET'));
+ }
+ assert.equal(api.feedbackMail('invalid',lang,'https://talab-al-haqq.ru/'),'mailto:talabalhaqq.support@gmail.com');
+}
+const mail=progress.api.feedbackMail('error','ru','https://talab-al-haqq.ru/?token=PRIVATE%40x#%0Atamper','private note','bad');
+assert(!decodeURIComponent(mail).includes('PRIVATE'));assert(!decodeURIComponent(mail).includes('tamper'));assert(!decodeURIComponent(mail).includes('private note'));
+console.log('PASS feedback mailto: 6 localized topics, canonical page link, safe Quran context, no query tokens or automated sending');
