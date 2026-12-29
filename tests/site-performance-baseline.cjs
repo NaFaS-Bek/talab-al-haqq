@@ -11,8 +11,8 @@ const bytes={
   caliphs:fs.statSync('data/caliph_history.json').size,
   app:fs.statSync('app.js').size,
   css:fs.statSync('style.css').size,
-  mainFont:fs.statSync('fonts/NotoSans-Regular.ttf').size,
-  arabicFont:fs.statSync('fonts/Amiri-Regular.ttf').size
+  mainFont:fs.statSync('fonts/NotoSans-Regular.woff2').size,
+  arabicFont:fs.statSync('fonts/Amiri-Regular.woff2').size
 };
 const bytesKiB=v=>Math.round(v/1024);
 const css=fs.readFileSync('style.css','utf8');
@@ -48,7 +48,7 @@ assert(bytes.content<4*1024*1024,'Content payload increased past the 4MiB source
    const metrics=await page.evaluate(()=>{
     const n=performance.getEntriesByType('navigation')[0];
     const top=performance.getEntriesByType('resource')
-     .filter(e=>/\/(data\/content\.json|data\/caliph_history\.json|app\.js|style\.css|fonts\/.*\.ttf)$/.test(new URL(e.name).pathname))
+     .filter(e=>/\/(data\/content\.json|data\/caliph_history\.json|app\.js|style\.css|fonts\/.*\.woff2)$/.test(new URL(e.name).pathname))
      .map(e=>({
       asset:new URL(e.name).pathname.replace(/^\//,''),
       durationMs:Math.round(e.duration),
