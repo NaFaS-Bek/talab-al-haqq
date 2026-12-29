@@ -1,0 +1,678 @@
+[
+  {
+    "surah": 69,
+    "ayah": 1,
+    "ru": "Ал-х̣аа⁶к̣к̣ах",
+    "tg": "Ал-ҳ̣о⁶ққаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/1",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=1",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069001.mp3"
+    },
+    "notes": "После ح шесть счётов перед удвоенным ق. При остановке ة звучит как ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 2,
+    "ru": "Ма-л-х̣аа⁶к̣к̣ах",
+    "tg": "Ма-л-ҳ̣о⁶ққаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/2",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=2",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069002.mp3"
+    },
+    "notes": "В مَا перед артиклем краткое а. После ح шесть счётов. В конце ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 3,
+    "ru": "Уа-маа⁴ ʼадраака ма-л-х̣аа⁶к̣к̣ах",
+    "tg": "Ва-мо⁴ ʼадрока ма-л-ҳ̣о⁶ққаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/3",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=3",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069003.mp3"
+    },
+    "notes": "В первом مَا четыре счёта, во втором краткое а. Калькаля на д. Перед قّ шесть счётов. В конце ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 4,
+    "ru": "Каз̱з̱абат с̱амууду уа-‘аадум би-л-к̣аари‘ах",
+    "tg": "Каз̱з̱абат с̱амууду ва-‘одум би-л-қори‘аҳ",
+    "links": {
+      "ayah": "https://quran.com/69/4",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=4",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069004.mp3"
+    },
+    "notes": "Удвоить ذ. В ثَمُودُ глухое межзубное ث. Танвин перед б переходит в скрытый м. В конце ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 5,
+    "ru": "Фа-ʼаммаа с̱амууду фа-ʼухликуу би-т̣-т̣ааг̣и-йах",
+    "tg": "Фа-ʼаммо с̱амууду фа-ʼуҳликуу би-т̣-т̣оғи-йаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/5",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=5",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069005.mp3"
+    },
+    "notes": "Удвоенное м с гунной. В أُهْلِكُوا лёгкое ه. Удвоить ط. В конце ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 6,
+    "ru": "Уа-ʼаммаа ‘аадун фа-ʼухликуу би-риих̣ин с̣арс̣арин ‘аати-йах",
+    "tg": "Ва-ʼаммо ‘одун фа-ʼуҳликуу би-рииҳ̣ин с̣арс̣арин ‘оти-йаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/6",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=6",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069006.mp3"
+    },
+    "notes": "Танвин перед ф и ص скрывается, перед айн произносится ясно. В конце ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 7,
+    "ru": "Сах̱х̱арахаа ‘алайхим саб‘а лайаалиⁿ-уа-с̱амаани-йата ʼаййаамин х̣усууман фа-тара-л-к̣аума фиихаа с̣ар‘аа ка-ʼаннахум ʼа‘джаазу нах̱лин х̱аауи-йах",
+    "tg": "Саххараҳо ‘алайҳим саб‘а лайолиⁿ-ва-с̱амони-йата ʼаййомин ҳ̣усууман фа-тара-л-қавма фииҳо с̣ар‘о ка-ʼаннаҳум ʼа‘ҷозу нахлин хови-йаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/7",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=7",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069007.mp3"
+    },
+    "notes": "На б калькаля. Танвин перед و сливается, перед ح и خ ясен, перед ф скрывается. В تَرَى перед артиклем краткое а. В конце ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 8,
+    "ru": "Фа-хал тараа лаху-м-мим баак̣ы-йах",
+    "tg": "Фа-ҳал таро лаҳу-м-мим боқи-йаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/8",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=8",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069008.mp3"
+    },
+    "notes": "М сливается с м с гунной. Затем н перед б переходит в скрытый м. В конце ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 9,
+    "ru": "Уа-джаа⁴ʼа фир‘ауну уа-ман к̣аблахуу уа-л-муʼтафикаату би-л-х̱аат̣ыʼах",
+    "tg": "Ва-ҷо⁴ʼа фир‘авну ва-ман қаблаҳуу ва-л-муʼтафикоту би-л-хот̣иʼаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/9",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=9",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069009.mp3"
+    },
+    "notes": "Н перед ق скрывается. На б калькаля. После ه два счёта. В конце хамза с а и ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 10,
+    "ru": "Фа-‘ас̣ау расуула раббихим фа-ʼах̱аз̱ахум ʼах̱з̱ата-р-рааби-йах",
+    "tg": "Фа-‘ас̣ав расуула раббиҳим фа-ʼахаз̱аҳум ʼахз̱ата-р-роби-йаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/10",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=10",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069010.mp3"
+    },
+    "notes": "В أَخْذَةً слышно т с а. Танвин перед р сливается без гунны. В конце ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 11,
+    "ru": "ʼИннаа ламмаа т̣аг̣а-л-маа⁴ʼу х̣амалнаакум фи-л-джаари-йах",
+    "tg": "ʼИнно ламмо т̣аға-л-мо⁴ʼу ҳ̣амалнокум фи-л-ҷори-йаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/11",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=11",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069011.mp3"
+    },
+    "notes": "Перед артиклем в طَغَا краткое а, в فِي краткое и. В конце ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 12,
+    "ru": "Ли-надж‘алахаа лакум таз̱киратаⁿ-уа-та‘и-йахаа⁴ ʼуз̱унуⁿ-уаа‘и-йах",
+    "tg": "Ли-наҷ‘алаҳо лакум таз̱киратаⁿ-ва-та‘и-йаҳо⁴ ʼуз̱унуⁿ-во‘и-йаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/12",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=12",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069012.mp3"
+    },
+    "notes": "Калькаля на ج. Оба танвина перед و сливаются. Перед хамзой четыре счёта. В конце ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 13,
+    "ru": "Фа-ʼиз̱аа нуфих̱а фи-с̣-с̣уури нафх̱атуⁿ-уаах̣идах",
+    "tg": "Фа-ʼиз̱о нуфиха фи-с̣-с̣уури нафхатуⁿ-воҳ̣идаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/13",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=13",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069013.mp3"
+    },
+    "notes": "В فِي перед удвоенным ص краткое и. Первая ة даёт т с у. В конце ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 14,
+    "ru": "Уа-х̣умилати-л-ʼард̣у уа-л-джибаалу фа-дуккатаа даккатаⁿ-уаах̣идах",
+    "tg": "Ва-ҳ̣умилати-л-ʼард̣у ва-л-ҷиболу фа-дуккато даккатаⁿ-воҳ̣идаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/14",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=14",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069014.mp3"
+    },
+    "notes": "В обоих словах с كّ удвоить к. Танвин перед و сливается. В конце ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 15,
+    "ru": "Фа-йаумаʼиз̱иⁿ-уак̣а‘ати-л-уаак̣ы‘ах",
+    "tg": "Фа-йавмаʼиз̱иⁿ-вақа‘ати-л-воқи‘аҳ",
+    "links": {
+      "ayah": "https://quran.com/69/15",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=15",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069015.mp3"
+    },
+    "notes": "Танвин перед و сливается. После т краткое и. Сохранить оба айн. В конце ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 16,
+    "ru": "Уа-ншак̣к̣ати-с-самаа⁴ʼу фа-хи-йа йаумаʼиз̱иⁿ-уаахи-йах",
+    "tg": "Ва-ншаққати-с-само⁴ʼу фа-ҳи-йа йавмаʼиз̱иⁿ-воҳи-йаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/16",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=16",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069016.mp3"
+    },
+    "notes": "После و сразу скрытое н. Удвоить ق и с. Танвин перед و сливается. В конце ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 17,
+    "ru": "Уа-л-малаку ‘алаа⁴ ʼарджаа⁴ʼихаа уа-йах̣милу ‘арша раббика фаук̣ахум йаумаʼиз̱ин с̱амаани-йах",
+    "tg": "Ва-л-малаку ‘ало⁴ ʼарҷо⁴ʼиҳо ва-йаҳ̣милу ‘арша раббика фавқаҳум йавмаʼиз̱ин с̱амони-йаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/17",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=17",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069017.mp3"
+    },
+    "notes": "Два удлинения по четыре. После أَرْجَائِهَا выбрано продолжение. Танвин перед ث скрывается. В конце ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 18,
+    "ru": "Йаумаʼиз̱ин ту‘рад̣ууна лаа тах̱фаа минкум х̱аафи-йах",
+    "tg": "Йавмаʼиз̱ин ту‘рад̣ууна ло тахфо минкум хофи-йаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/18",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=18",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069018.mp3"
+    },
+    "notes": "Скрыть танвин перед т и н перед к. В конце ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 19,
+    "ru": "Фа-ʼаммаа ман ʼуути-йа китаабахуу би-йамиинихии фа-йак̣уулу хаа⁴ʼуму-к̣раʼуу китааби-йах",
+    "tg": "Фа-ʼаммо ман ʼуути-йа китобаҳуу би-йамииниҳии фа-йақуулу ҳо⁴ʼуму-қраʼуу китоби-йаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/19",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=19",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069019.mp3"
+    },
+    "notes": "После двух местоименных ه по два счёта. В هَاؤُمُ после м краткое у, затем калькаля на ق. Сохранить конечное ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 20,
+    "ru": "ʼИннии з̣ананту ʼаннии мулаак̣ын х̣исааби-йах",
+    "tg": "ʼИннии з̣ананту ʼаннии мулоқин ҳ̣исоби-йаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/20",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=20",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069020.mp3"
+    },
+    "notes": "Н перед т скрывается. Танвин перед ح ясен. В конце ه без гласной."
+  },
+  {
+    "surah": 69,
+    "ayah": 21,
+    "ru": "Фа-ху-уа фии ‘иишати-р-раад̣ы-йах",
+    "tg": "Фа-ҳува фии ‘иишати-р-род̣и-йаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/21",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=21",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069021.mp3"
+    },
+    "notes": "В عِيشَةٍ слышно т с и. Танвин перед р сливается без гунны. В конце ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 22,
+    "ru": "Фии джаннатин ‘аали-йах",
+    "tg": "Фии ҷаннатин ‘оли-йаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/22",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=22",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069022.mp3"
+    },
+    "notes": "Удвоить н с гунной. Танвин перед айн ясен. В конце ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 23,
+    "ru": "К̣ут̣ууфухаа даани-йах",
+    "tg": "Қут̣ууфуҳо дони-йаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/23",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=23",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069023.mp3"
+    },
+    "notes": "После ط долгий ū. В دَانِيَةٌ после н краткое и. В конце ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 24,
+    "ru": "Кулуу уа-шрабуу хании⁴ʼам би-маа⁴ ʼаслафтум фи-л-ʼаййаами-л-х̱аали-йах",
+    "tg": "Кулуу ва-шрабуу ҳании⁴ʼам би-мо⁴ ʼаслафтум фи-л-ʼаййоми-л-холи-йаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/24",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=24",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069024.mp3"
+    },
+    "notes": "Танвин перед б переходит в скрытый м. В فِي перед артиклем краткое и. Удвоить й. В конце ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 25,
+    "ru": "Уа-ʼаммаа ман ʼуути-йа китаабахуу би-шимаалихии фа-йак̣уулу йаа лайтании лам ʼуута китааби-йах",
+    "tg": "Ва-ʼаммо ман ʼуути-йа китобаҳуу би-шимолиҳии фа-йақуулу йо лайтании лам ʼуута китоби-йаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/25",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=25",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069025.mp3"
+    },
+    "notes": "Различать أُوتِيَ и أُوتَ. После двух местоименных ه по два счёта. В конце ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 26,
+    "ru": "Уа-лам ʼадри маа х̣исааби-йах",
+    "tg": "Ва-лам ʼадри мо ҳ̣исоби-йаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/26",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=26",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069026.mp3"
+    },
+    "notes": "Малая калькаля на д перед р. Сохранить конечное ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 27,
+    "ru": "Йаа лайтахаа каанати-л-к̣аад̣ы-йах",
+    "tg": "Йо лайтаҳо конати-л-қод̣и-йаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/27",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=27",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069027.mp3"
+    },
+    "notes": "После т в كَانَتِ краткое и. В конце ة даёт ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 28,
+    "ru": "Маа⁴ ʼаг̣наа ‘аннии маали-йах",
+    "tg": "Мо⁴ ʼағно ‘аннии моли-йаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/28",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=28",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069028.mp3"
+    },
+    "notes": "После ن с гунной долгий ī. Выбрана полная остановка на ه перед 29."
+  },
+  {
+    "surah": 69,
+    "ayah": 29,
+    "ru": "Халака ‘аннии султ̣аани-йах",
+    "tg": "Ҳалака ‘аннии султ̣они-йаҳ",
+    "links": {
+      "ayah": "https://quran.com/69/29",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=29",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069029.mp3"
+    },
+    "notes": "Начать с отдельного ه после остановки. Н с гунной. Конечное ه сохранить."
+  },
+  {
+    "surah": 69,
+    "ayah": 30,
+    "ru": "Х̱уз̱ууху фа-г̣уллуух",
+    "tg": "Хуз̱ууҳу фа-ғуллууҳ",
+    "links": {
+      "ayah": "https://quran.com/69/30",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=30",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069030.mp3"
+    },
+    "notes": "В первом слове после ه краткое у. Удвоить л. В конце ū и ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 31,
+    "ru": "С̱умма-л-джах̣иима с̣аллуух",
+    "tg": "С̱умма-л-ҷаҳ̣иима с̣аллууҳ",
+    "links": {
+      "ayah": "https://quran.com/69/31",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=31",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069031.mp3"
+    },
+    "notes": "М с гунной. В صَلُّوهُ удвоить л. В конце ū и ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 32,
+    "ru": "С̱умма фии силсилатин з̱ар‘ухаа саб‘ууна з̱ираа‘ан фа-слукуух",
+    "tg": "С̱умма фии силсилатин з̱ар‘уҳо саб‘ууна з̱иро‘ан фа-слукууҳ",
+    "links": {
+      "ayah": "https://quran.com/69/32",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=32",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069032.mp3"
+    },
+    "notes": "Танвин перед ذ и ф скрывается. На б калькаля. После фа сразу с. В конце ū и ه."
+  },
+  {
+    "surah": 69,
+    "ayah": 33,
+    "ru": "ʼИннахуу каана лаа йуʼмину би-ллаахи-л-‘аз̣ыым",
+    "tg": "ʼИннаҳуу кона ло йуʼмину би-ллоҳи-л-‘аз̣иим",
+    "links": {
+      "ayah": "https://quran.com/69/33",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=33",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069033.mp3"
+    },
+    "notes": "После первого ه два счёта. В بِاللَّهِ лям тонкое. В конце ī и м."
+  },
+  {
+    "surah": 69,
+    "ayah": 34,
+    "ru": "Уа-лаа йах̣уд̣д̣у ‘алаа т̣а‘аами-л-мискиин",
+    "tg": "Ва-ло йаҳ̣уд̣д̣у ‘ало т̣а‘оми-л-мискиин",
+    "links": {
+      "ayah": "https://quran.com/69/34",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=34",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069034.mp3"
+    },
+    "notes": "Удвоить ض. В طَعَامِ сохранить айн. В конце ī и н."
+  },
+  {
+    "surah": 69,
+    "ayah": 35,
+    "ru": "Фа-лайса лаху-л-йаума хаахунаа х̣амиим",
+    "tg": "Фа-лайса лаҳу-л-йавма ҳоҳуно ҳ̣амиим",
+    "links": {
+      "ayah": "https://quran.com/69/35",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=35",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069035.mp3"
+    },
+    "notes": "В لَهُ перед артиклем краткое у. В هَاهُنَا лёгкие ه, затем ح в حَمِيمٌ. В конце м."
+  },
+  {
+    "surah": 69,
+    "ayah": 36,
+    "ru": "Уа-лаа т̣а‘аамун ʼиллаа мин г̣ислиин",
+    "tg": "Ва-ло т̣а‘омун ʼилло мин ғислиин",
+    "links": {
+      "ayah": "https://quran.com/69/36",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=36",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069036.mp3"
+    },
+    "notes": "Танвин перед хамзой и н перед غ ясны. В конце ī и н."
+  },
+  {
+    "surah": 69,
+    "ayah": 37,
+    "ru": "Лаа йаʼкулухуу⁴ ʼилла-л-х̱аат̣ыʼуун",
+    "tg": "Ло йаʼкулуҳуу⁴ ʼилла-л-хот̣иʼуун",
+    "links": {
+      "ayah": "https://quran.com/69/37",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=37",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069037.mp3"
+    },
+    "notes": "Начальное л одиночное. После ه перед хамзой четыре счёта. В إِلَّا при связи краткое а. В конце ū и н."
+  },
+  {
+    "surah": 69,
+    "ayah": 38,
+    "ru": "Фа-лаа⁴ ʼук̣симу би-маа тубс̣ыруун",
+    "tg": "Фа-ло⁴ ʼуқсиму би-мо тубс̣ируун",
+    "links": {
+      "ayah": "https://quran.com/69/38",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=38",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069038.mp3"
+    },
+    "notes": "На ق и б малая калькаля. После ص краткая касра. В конце ū и н."
+  },
+  {
+    "surah": 69,
+    "ayah": 39,
+    "ru": "Уа-маа лаа тубс̣ыруун",
+    "tg": "Ва-мо ло тубс̣ируун",
+    "links": {
+      "ayah": "https://quran.com/69/39",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=39",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069039.mp3"
+    },
+    "notes": "На б малая калькаля перед ص. В конце ū и н."
+  },
+  {
+    "surah": 69,
+    "ayah": 40,
+    "ru": "ʼИннахуу лак̣аулу расуулин кариим",
+    "tg": "ʼИннаҳуу лақавлу расуулин кариим",
+    "links": {
+      "ayah": "https://quran.com/69/40",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=40",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069040.mp3"
+    },
+    "notes": "После ه два счёта. Танвин перед к скрывается. В конце ī и м."
+  },
+  {
+    "surah": 69,
+    "ayah": 41,
+    "ru": "Уа-маа ху-уа би-к̣аули шаа‘ирин к̣алиила-м-маа туʼминуун",
+    "tg": "Ва-мо ҳува би-қавли шо‘ирин қалиила-м-мо туʼминуун",
+    "links": {
+      "ayah": "https://quran.com/69/41",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=41",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069041.mp3"
+    },
+    "notes": "При продолжении танвин перед ق скрывается, перед м сливается. Сохранить хамзу в تُؤْمِنُونَ. В конце н."
+  },
+  {
+    "surah": 69,
+    "ayah": 42,
+    "ru": "Уа-лаа би-к̣аули каахинин к̣алиила-м-маа таз̱аккаруун",
+    "tg": "Ва-ло би-қавли коҳинин қалиила-м-мо таз̱аккаруун",
+    "links": {
+      "ayah": "https://quran.com/69/42",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=42",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069042.mp3"
+    },
+    "notes": "В كَاهِنٍ сохранить н слова с и и скрыть н танвина перед ق. Удвоить к в تَذَكَّرُونَ. В конце н."
+  },
+  {
+    "surah": 69,
+    "ayah": 43,
+    "ru": "Танзиилу-м-ми-р-рабби-л-‘ааламиин",
+    "tg": "Танзиилу-м-ми-р-рабби-л-‘оламиин",
+    "links": {
+      "ayah": "https://quran.com/69/43",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=43",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069043.mp3"
+    },
+    "notes": "Н перед з скрывается. Танвин перед м сливается с гунной, н перед р без гунны. В конце ī и н."
+  },
+  {
+    "surah": 69,
+    "ayah": 44,
+    "ru": "Уа-лау так̣ау-уала ‘алайнаа ба‘д̣а-л-ʼак̣аауиил",
+    "tg": "Ва-лав тақаввала ‘алайно ба‘д̣а-л-ʼақовиил",
+    "links": {
+      "ayah": "https://quran.com/69/44",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=44",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069044.mp3"
+    },
+    "notes": "В تَقَوَّلَ удвоить губной و. После артикля сохранить хамзу. В конце ī и л."
+  },
+  {
+    "surah": 69,
+    "ayah": 45,
+    "ru": "Ла-ʼах̱аз̱наа минху би-л-йамиин",
+    "tg": "Ла-ʼахаз̱но минҳу би-л-йамиин",
+    "links": {
+      "ayah": "https://quran.com/69/45",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=45",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069045.mp3"
+    },
+    "notes": "Н перед ه ясно. Лям артикля слышно. В конце ī и н."
+  },
+  {
+    "surah": 69,
+    "ayah": 46,
+    "ru": "С̱умма лак̣ат̣а‘наа минху-л-уатиин",
+    "tg": "С̱умма лақат̣а‘но минҳу-л-ватиин",
+    "links": {
+      "ayah": "https://quran.com/69/46",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=46",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069046.mp3"
+    },
+    "notes": "В لَقَطَعْنَا после айн сразу н. В مِنْهُ краткое у. В конце ī и н."
+  },
+  {
+    "surah": 69,
+    "ayah": 47,
+    "ru": "Фа-маа минку-м-мин ʼах̣адин ‘анху х̣ааджизиин",
+    "tg": "Фа-мо минку-м-мин ʼаҳ̣адин ‘анҳу ҳ̣оҷизиин",
+    "links": {
+      "ayah": "https://quran.com/69/47",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=47",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069047.mp3"
+    },
+    "notes": "Н перед к скрывается, два м сливаются. Н перед хамзой и танвин перед айн ясны. В конце н."
+  },
+  {
+    "surah": 69,
+    "ayah": 48,
+    "ru": "Уа-ʼиннахуу ла-таз̱кирату-л-ли-л-муттак̣ыын",
+    "tg": "Ва-ʼиннаҳуу ла-таз̱кирату-л-ли-л-муттақиин",
+    "links": {
+      "ayah": "https://quran.com/69/48",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=48",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069048.mp3"
+    },
+    "notes": "После ه два счёта. Танвин перед л сливается без гунны. В конце ī и н."
+  },
+  {
+    "surah": 69,
+    "ayah": 49,
+    "ru": "Уа-ʼиннаа ла-на‘ламу ʼанна минку-м-муказ̱з̱ибиин",
+    "tg": "Ва-ʼинно ла-на‘ламу ʼанна минку-м-муказ̱з̱ибиин",
+    "links": {
+      "ayah": "https://quran.com/69/49",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=49",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069049.mp3"
+    },
+    "notes": "Н перед к скрывается, м сливается с м. Удвоить ذ. В конце ī и н."
+  },
+  {
+    "surah": 69,
+    "ayah": 50,
+    "ru": "Уа-ʼиннахуу ла-х̣асратун ‘ала-л-каафириин",
+    "tg": "Ва-ʼиннаҳуу ла-ҳ̣асратун ‘ала-л-кофириин",
+    "links": {
+      "ayah": "https://quran.com/69/50",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=50",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069050.mp3"
+    },
+    "notes": "После ه два счёта. Танвин перед айн ясен. В عَلَى при связи краткое а. В конце н."
+  },
+  {
+    "surah": 69,
+    "ayah": 51,
+    "ru": "Уа-ʼиннахуу ла-х̣ак̣к̣у-л-йак̣ыын",
+    "tg": "Ва-ʼиннаҳуу ла-ҳ̣аққу-л-йақиин",
+    "links": {
+      "ayah": "https://quran.com/69/51",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=51",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069051.mp3"
+    },
+    "notes": "Удвоить ق в حَقُّ. В конце ī и н."
+  },
+  {
+    "surah": 69,
+    "ayah": 52,
+    "ru": "Фа-саббих̣ би-сми раббика-л-‘аз̣ыым",
+    "tg": "Фа-саббиҳ̣ би-сми раббика-л-‘аз̣иим",
+    "links": {
+      "ayah": "https://quran.com/69/52",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=69&verse=52",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=69",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/069052.mp3"
+    },
+    "notes": "Удвоить б в первом слове и в رَبِّكَ. После ح нет гласной. В конце ī и м."
+  }
+]
