@@ -253,5 +253,18 @@ console.log('PASS site-wide static integrity; NOT CERTIFIED: external URLs, runt
  const tg=ctx.sourceCard(source);assert(tg.includes('Нашр')&&tg.includes('Ҷой дар сарчашма')&&tg.includes('Матни аслӣ дар сомонаи сарчашма'));
  ctx.language='ru';const ru=ctx.sourceCard(source);assert(ru.includes('Издание')&&ru.includes('Оригинал на сайте источника'));
  for(const h of [tg,ru]){assert(h.includes(source.reference)&&h.includes(source.locationRu)&&h.includes(source.arabicText)&&h.includes(source.url));assert(h.includes('lang="ar" dir="rtl"'));}
+ const historicalCards={
+  'https://www.emaanlibrary.com/wp-content/uploads/2016/08/Tabari_Volume_15.pdf':'https://www.jstor.org/stable/jj.18254627',
+  'https://www.emaanlibrary.com/wp-content/uploads/2016/08/Tabari_Volume_16.pdf':'https://www.jstor.org/stable/jj.18255430',
+  'https://www.emaanlibrary.com/wp-content/uploads/2016/08/Tabari_Volume_17.pdf':'https://www.jstor.org/stable/jj.18252726',
+  'https://www.emaanlibrary.com/wp-content/uploads/2016/08/Tabari_Volume_19.pdf':'https://www.jstor.org/stable/jj.18253447',
+  'https://era.ed.ac.uk/bitstream/handle/1842/20487/AlUthayminAAS_1972redux.pdf?isAllowed=y&sequence=1':'https://era.ed.ac.uk/items/d795ec6f-572c-4825-bad5-a154a503c12c/full'
+ };
+ for(const [url,card] of Object.entries(historicalCards)) for(const lang of ['ru','tg']){
+   ctx.language=lang;const result=ctx.sourceCard({reference:'original',location:'exact locator',url});
+   assert(result.includes('href="'+url+'"')&&result.includes('href="'+card+'"')&&result.includes('data-historical-catalog-link lang="'+lang+'"')&&result.includes('exact locator'));
+   if(url.includes('emaanlibrary'))assert(result.includes(lang==='ru'?'полная постраничная сверка ещё не выполнена':'саҳифаҳои пурра ҳанӯз аз нав санҷида нашудаанд'));
+ }
+ assert(!ctx.sourceCard(source).includes('data-historical-catalog-link'));
  console.log('PASS: localized source labels, preserved Arabic and citation URL');
 }
