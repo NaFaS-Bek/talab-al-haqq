@@ -16,12 +16,20 @@ const gate=()=>{ let release; const wait=new Promise(resolve=>{release=resolve})
       const app=gate(),data=gate(),i18n=gate();
       if(route==='home') await page.route('**/i18n.js',async r=>{await i18n.wait; await r.continue()});
       await page.route('**/app.js',async r=>{await app.wait; await r.continue()});
+      let catalogRequests=0;
       await page.route('**/data/content.json',async r=>{
+        catalogRequests++;
         await data.wait;
         if(route==='error') await r.fulfill({status:503,body:'Unavailable'});
         else await r.continue();
       });
       await page.addInitScript(()=>{
+        new MutationObserver((_,observer)=>{
+          if(document.querySelector('link[rel="preload"][href="data/content.json"]')) {
+            window.catalogPreloadAt=performance.now();
+            observer.disconnect();
+          }
+        }).observe(document,{childList:true,subtree:true});
         localStorage.setItem('nfs_lang','"tg"');
         localStorage.setItem('nfs_theme','"light"');
       });
@@ -53,6 +61,19 @@ const gate=()=>{ let release; const wait=new Promise(resolve=>{release=resolve})
         if(route==='beginner') await el('#homeHero [data-beginner]').click();
         if(route==='home') await el('#homeHero [data-tab=quran]').focus();
       }
+      if(route==='home') {
+        // app.js is still gated. Only the post-paint preload can start this request.
+        await page.waitForFunction(()=>window.catalogPreloadAt);
+        assert(await page.evaluate(()=>window.catalogPreloadAt>=1995),'Preload started before the two-second window');
+        assert(await page.evaluate(()=>performance.getEntriesByName('first-contentful-paint').length>0));
+      }
+      if(route==='quran' || route==='beginner') {
+        // Keep app.js gated beyond the timer while the hero action is queued.
+        await page.waitForFunction(()=>performance.now()>2200);
+        assert.equal(await page.evaluate(()=>window.catalogPreloadAt),undefined);
+        assert.equal(catalogRequests,0);
+      }
+      if(route.startsWith('#')) assert.equal(catalogRequests,0);
       app.release();
       await page.waitForLoadState('domcontentloaded');
       if(route==='quran') {
@@ -74,6 +95,7 @@ const gate=()=>{ let release; const wait=new Promise(resolve=>{release=resolve})
       }
       if(route==='ayah') await el('[data-await-catalog]').waitFor();
       if(route==='home') {
+        assert.equal(catalogRequests,1,'Catalog preload must be reused');
         await el('.home-feature-grid').waitFor();
         assert(await page.evaluate(()=>document.activeElement===document.querySelector('#homeHero [data-tab=quran]')));
         await el('[data-language="tg"]').click();

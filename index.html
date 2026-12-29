@@ -109,7 +109,29 @@ window.homeShell = (() => {
   localize(document.documentElement.lang);
   document.addEventListener('talab-language-change', e=>localize(e.detail.lang));
   document.addEventListener('click',earlyClick);
+  // Leave the first two seconds to the hero and early navigation.
+  // app.js still owns the normal fetch, including on a fast cache hit.
+  let paintObserver, catalogTimer;
+  if (!direct && window.PerformanceObserver?.supportedEntryTypes?.includes('paint')) {
+    paintObserver = new PerformanceObserver(list => {
+      if (!list.getEntriesByName('first-contentful-paint').length) return;
+      paintObserver.disconnect();
+      catalogTimer = setTimeout(() => {
+        if (pending) return;
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'fetch';
+        link.crossOrigin = 'anonymous';
+        link.fetchPriority = 'low';
+        link.href = 'data/content.json';
+        document.head.append(link);
+      }, Math.max(0, 2000 - performance.now()));
+    });
+    paintObserver.observe({type:'paint', buffered:true});
+  }
   return {hero,more,status,connect() {
+    clearTimeout(catalogTimer);
+    paintObserver?.disconnect();
     document.removeEventListener('click',earlyClick);
     const button = pending;
     pending = null;
