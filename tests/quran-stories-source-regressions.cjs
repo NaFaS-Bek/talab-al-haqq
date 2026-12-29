@@ -91,10 +91,15 @@ assert(index.includes('<a href="stories.html">'),'No-JS fallback link must remai
 const releaseMatch=sw.match(/^const RELEASE = (\{[^\r\n]+\});/m);
 assert(releaseMatch,'Offline PWA release must be prepared');
 const release=JSON.parse(releaseMatch[1]);
-assert.equal(Object.keys(release.resources).length,573,'573 offline assets expected');
+assert.equal(Object.keys(release.resources).length,575,'575 offline assets expected, including both font licenses');
+for(const stem of ['Amiri','NotoSans']){
+ assert(/^[0-9a-f]{64}$/.test(release.resources['fonts/'+stem+'-Regular.woff2']||''),'Missing WOFF2 SHA-256: '+stem);
+ assert(/^[0-9a-f]{64}$/.test(release.resources['fonts/'+stem+'-OFL.txt']||''),'Missing font license SHA-256: '+stem);
+ assert(!release.resources['fonts/'+stem+'-Regular.ttf'],'Obsolete TTF must not bloat offline release: '+stem);
+}
 for(const p of ['family-rights-tg.html','family-nikah-tg.html','family-mahr-tg.html','family-children-tg.html','family-child-rights-tg.html','family-parent-duties-tg.html','family-custody-tg.html','family-child-safety-tg.html','family-teen-dialogue-tg.html','family-filial-duties-tg.html','family-prophetic-example-tg.html','family-difficult-passages-tg.html']) assert(/^[0-9a-f]{64}$/.test(release.resources[p]||''),'Missing family translation SHA-256: '+p);
 for(const p of ['stories.html','app.js','index.html']){
  assert(/^[0-9a-f]{64}$/.test(release.resources[p]||''),'Missing SHA-256 for '+p);
 }
-console.log('PASS: eighteen source-grounded stories, Quran/hadith distinction, source URLs, filters, navigation and 573-asset PWA');
+console.log('PASS: eighteen source-grounded stories, Quran/hadith distinction, source URLs, filters, navigation and 575-asset PWA');
 console.log('NOT CERTIFIED: independent exegetical, isnad, Arabic, translation or theological review');
