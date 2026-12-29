@@ -143,7 +143,7 @@ const source=fs.readFileSync('quran.js','utf8');
           // Visit and assert EVERY range, not just the first one; do not assume one range per surah.
           const study=Object.values(catalog).find(s=>s.first.startsWith(surah+':'));
           const size=study.readingPageSize;
-          const ranges=study.ranges.flatMap(({from,to})=>Number.isInteger(size)&&size>0?
+          const ranges=Array.from(study.ranges).flatMap(({from,to})=>Number.isInteger(size)&&size>0?
             Array.from({length:Math.ceil((to-from+1)/size)},(_,i)=>({from:from+i*size,to:Math.min(to,from+(i+1)*size-1)})):[{from,to}]);
           assert.equal(ranges.reduce((total,r)=>total+r.to-r.from+1,0),n);
           assert.deepEqual(await el('[data-range-start]').allTextContents(),ranges.map(r=>r.from+'–'+r.to));
