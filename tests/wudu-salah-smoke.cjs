@@ -77,6 +77,12 @@ const assert = require('node:assert/strict');
             assert(await section.locator('a[href^="https://"]').count()>0,'School-specific sources');
           }
         }
+        assert.equal(await page.locator('#nizari-scope').count(),1);
+        assert.equal(await page.locator('nav a[href="#nizari-scope"]').count(),1);
+        assert.equal(await page.locator('#nizari-scope a[href^="https://"]').count(),2);
+        assert.equal(await page.locator('#nizari-scope [data-source-url]').count(),2);
+        const prayerLink=page.locator('#nizari-scope a[href="salah-comparison'+(path.includes('-tg')?'-tg':'')+'.html#nizari"]');
+        assert.equal(await prayerLink.count(),1);
         assert.equal(await page.locator('#self-check details').count(),6);
         for (const el of await page.locator('#self-check details').all()) {
           await el.locator('summary').click();

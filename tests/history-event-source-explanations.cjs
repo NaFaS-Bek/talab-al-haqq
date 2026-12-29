@@ -23,6 +23,18 @@ const events=db.history.events.filter(x=>refs(x).length);
    for(const r of refs(event)){
     const v=map[r.url+'\n'+r.noteRu+'\n'+r.location];const rec=panel.locator('.source-record').filter({has:page.locator('a[href="'+r.url+'"]')}).filter({hasText:(lang==='tg'?v.fields.noteRu.tg:r.noteRu).replace(/\n/g,' ')});
     assert.equal(await rec.count(),1,r.id);
+    const catalog=rec.locator('[data-historical-catalog-link]');
+    const fallback={
+      'Tabari_Volume_15.pdf':'https://www.jstor.org/stable/jj.18254627',
+      'Tabari_Volume_16.pdf':'https://www.jstor.org/stable/jj.18255430',
+      'Tabari_Volume_17.pdf':'https://www.jstor.org/stable/jj.18252726',
+      'Tabari_Volume_19.pdf':'https://www.jstor.org/stable/jj.18253447',
+      'AlUthayminAAS_1972redux.pdf':'https://era.ed.ac.uk/items/d795ec6f-572c-4825-bad5-a154a503c12c/full'
+    };
+    const target=Object.entries(fallback).find(([key])=>r.url.includes(key))?.[1];
+    assert.equal(await catalog.count(),target?1:0,r.id+' bibliographic fallback');
+    if(target){assert.equal(await catalog.locator('a').getAttribute('href'),target);assert.equal(await catalog.getAttribute('lang'),lang);assert.equal(await rec.locator('a[href="'+r.url+'"]').count(),1);}
+
     if(lang==='tg')for(const [k,f] of Object.entries(v.fields)){
      const el=rec.locator('[data-library-source-tg="'+k+'"]');assert.equal(await el.count(),1,r.id+' '+k);assert.equal(await el.getAttribute('lang'),'tg');assert.equal(await el.textContent(),f.tg);
     }else assert((await rec.textContent()).includes(r.excerptRu),r.id);

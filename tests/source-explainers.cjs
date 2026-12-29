@@ -12,7 +12,7 @@ const base='http://127.0.0.1:8765/';
     const page=await context.newPage();
     await page.goto(base+file+'#doubts');
     const panels=page.locator('details.source-explainer');
-    assert.equal(await panels.count(),29);
+    assert.equal(await panels.count(),30);
     const info=await panels.evaluateAll(nodes=>nodes.map(node=>({
      key:node.dataset.sourceExplainer,urls:[...node.querySelectorAll('[data-source-url]')].map(li=>li.dataset.sourceUrl),
      links:[...(node.dataset.sourceExplainer.startsWith('doubts-')||node.dataset.sourceExplainer.startsWith('guide-')?node.previousElementSibling:node.closest('section')).querySelectorAll('a[href^="http"]')].map(a=>a.href).filter(url=>!url.startsWith('https://quran.com/')),open:node.open
@@ -98,6 +98,6 @@ const base='http://127.0.0.1:8765/';
    }
    await context.close();
   }
-  console.log('PASS source explainers: 84/84 wudu panels + one existing self-check explanation; 11/11 salah references; 12/12 pillars references; 87/87 family references; 10/10 reading/story references, identical RU/TG mapping, keyboard expansion, widths 320–1920');
+  console.log('PASS source explainers: wudu panels including separate Nizari scope + existing self-check explanation; 11/11 salah references; 12/12 pillars references; 87/87 family references; 10/10 reading/story references, identical RU/TG mapping, keyboard expansion, widths 320–1920');
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exit(1)});
