@@ -22,7 +22,7 @@ REQUIRED = [
     "quran.js", "data/dua-tg.js", "data/content.json", "data/caliph_history.json",
     "TANZIL-LICENSE.txt",
 ]
-ASSET_DIRS = ("fonts", "icons", "data/quran")
+ASSET_DIRS = ("fonts", "icons", "data/quran", "data/pronunciation")
 MAX_OTHER_ASSETS = 120
 MAX_QURAN_FILES = 512
 

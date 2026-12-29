@@ -30,6 +30,7 @@ jobs:
       - run: node tests/content-audit.cjs
       - run: python3 tool/render_salah_comparison.py --check
       - run: node tests/quran-stories-source-regressions.cjs
+      - run: SHORT_READING_STATIC=1 node tests/quran-short-reading.cjs
       - run: node tests/tajik-stories-source-regressions.cjs
       - run: node tests/tajik-prophet-profiles.cjs
       - run: node tests/tajik-caliph-profiles.cjs
@@ -44,6 +45,7 @@ jobs:
           node tests/personal-progress.cjs
           node tests/quran-reader-tools.cjs
           node tests/quran-fatiha-pilot.cjs
+          node tests/quran-short-reading.cjs
           node tests/quran-baqara-complete.cjs
           node tests/browser-smoke.cjs
           node tests/site-wide-browser-smoke.cjs
@@ -74,6 +76,7 @@ jobs:
           python3 -m http.server 8767 --bind 127.0.0.1 --directory build/tampered >/tmp/talab-tampered.log 2>&1 &
           sleep 2
           PILOT_URL=http://127.0.0.1:8766/ PILOT_OFFLINE=1 node tests/quran-fatiha-pilot.cjs
+          PILOT_URL=http://127.0.0.1:8766/ PILOT_OFFLINE=1 node tests/quran-short-reading.cjs
           node tests/offline-pwa-smoke.cjs
       - uses: actions/upload-artifact@v4
         if: always()
