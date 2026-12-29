@@ -183,6 +183,6 @@ body{min-height:100dvh}
 .beginner-overview,.beginner-note,.beginner-phase{max-width:none;width:100%}
 
 .q-reader:not([data-fatiha-on]) .q-fatiha-hint,
-.q-reader[data-reader-mode=arabic] :is(.q-fatiha-toggle,.q-fatiha-hint){display:none}
-.q-fatiha-toggle[aria-pressed=true]{font-weight:700;text-decoration:underline}
+.q-reader[data-reader-mode=arabic] :is(.q-fatiha-control,.q-fatiha-hint){display:none}
+.q-fatiha-control{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0;color:var(--muted);font-size:.875rem}.q-fatiha-toggle{min-height:44px}.q-fatiha-toggle[aria-pressed=true]{font-weight:650}
 .q-fatiha-hint{overflow-wrap:anywhere}
