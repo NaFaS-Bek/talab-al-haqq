@@ -1,0 +1,392 @@
+[
+  {
+    "surah": 32,
+    "ayah": 1,
+    "ru": "ʼАлиф лаа⁶м-мии⁶м",
+    "tg": "ʼАлиф ло⁶м-мии⁶м",
+    "links": {
+      "ayah": "https://quran.com/32/1",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=1",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032001.mp3"
+    },
+    "notes": "Названия букв. На алиф нет мадда. На лям и мим по шесть, на стыке общий удвоенный м с гунной. Последний м без гласной."
+  },
+  {
+    "surah": 32,
+    "ayah": 2,
+    "ru": "Танзиилу-л-китааби лаа райба фиихи ми-р-рабби-л-‘ааламиин",
+    "tg": "Танзиилу-л-китоби ло райба фииҳи ми-р-рабби-л-‘оламиин",
+    "links": {
+      "ayah": "https://quran.com/32/2",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=2",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032002.mp3"
+    },
+    "notes": "При полной остановке окончание «ми-р-рабби-л-‘ааламиин» / «ми-р-рабби-л-‘оламиин». Скрытие перед ز. Слияние без гунны перед ر."
+  },
+  {
+    "surah": 32,
+    "ayah": 3,
+    "ru": "ʼАм йак̣уулууна-фтарааху бал ху-уа-л-х̣ак̣к̣у ми-р-раббика литунз̱ира к̣аума-м-маа⁴ ʼатааху-м-ми-н-наз̱иири-м-мин к̣аблика ла‘аллахум йахтадуун",
+    "tg": "ʼАм йақуулууна-фтароҳу бал ҳува-л-ҳ̣аққу ми-р-раббика литунз̱ира қавма-м-мо⁴ ʼатоҳу-м-ми-н-наз̱иири-м-мин қаблика ла‘аллаҳум йаҳтадуун",
+    "links": {
+      "ayah": "https://quran.com/32/3",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=3",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032003.mp3"
+    },
+    "notes": "При связи по четыре счёта в следующих местах — مَّآ. Отметки пауз — ٱفْتَرَىٰهُۚ. Калькаля на ب. Скрытие перед ذ, ق. Слияние с гунной перед م, ن, م. Слияние без гунны перед ر. Два м сливаются с гунной."
+  },
+  {
+    "surah": 32,
+    "ayah": 4,
+    "ru": "Аллааху-л-лаз̱ии х̱алак̣а-с-самаауаати уа-л-ʼард̣а уа-маа байнахумаа фии ситтати ʼаййаамин с̱умма-стауаа ‘ала-л-‘арши маа лаку-м-мин дуунихии миⁿ-уа-лиййиⁿ-уа-лаа шафии‘ин ʼафалаа татаз̱аккаруун",
+    "tg": "Аллоҳу-л-лаз̱ии халақа-с-самовоти ва-л-ʼард̣а ва-мо байнаҳумо фии ситтати ʼаййомин с̱умма-ставо ‘ала-л-‘арши мо лаку-м-мин дууниҳии миⁿ-ва-лиййиⁿ-ва-ло шафии‘ин ʼафало татаз̱аккаруун",
+    "links": {
+      "ayah": "https://quran.com/32/4",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=4",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032004.mp3"
+    },
+    "notes": "На شَفِيعٍ при паузе сохранить айн без танвина. Малая сыла при связи — دُونِهِۦ. Отметки пауз — ٱلْعَرْشِۖ, شَفِيعٍۚ. Скрытие перед ث, د. Слияние с гунной перед و, و. Два м сливаются с гунной. Гунна на م."
+  },
+  {
+    "surah": 32,
+    "ayah": 5,
+    "ru": "Йудаббиру-л-ʼамра мина-с-самаа⁴ʼи ʼила-л-ʼард̣ы с̱умма йа‘руджу ʼилайхи фии йаумин каана мик̣даарухуу⁴ ʼалфа санати-м-миммаа та‘уддуун",
+    "tg": "Йудаббиру-л-ʼамра мина-с-само⁴ʼи ʼила-л-ʼард̣и с̱умма йа‘руҷу ʼилайҳи фии йавмин кона миқдоруҳуу⁴ ʼалфа санати-м-миммо та‘уддуун",
+    "links": {
+      "ayah": "https://quran.com/32/5",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=5",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032005.mp3"
+    },
+    "notes": "В مِقْدَارُهُۥٓ أَلْفَ четыре на местоименном окончании при связи. При связи по четыре счёта в следующих местах — ٱلسَّمَآءِ, مِقْدَارُهُۥٓ. Калькаля на ق. Скрытие перед ك. Слияние с гунной перед م. Гунна на م."
+  },
+  {
+    "surah": 32,
+    "ayah": 6,
+    "ru": "З̱аалика ‘аалиму-л-г̣айби уа-ш-шахаадати-л-‘азиизу-р-рах̣иим",
+    "tg": "З̱олика ‘олиму-л-ғайби ва-ш-шаҳодати-л-‘азиизу-р-раҳ̣иим",
+    "links": {
+      "ayah": "https://quran.com/32/6",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=6",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032006.mp3"
+    },
+    "notes": "Сохранить удвоение в وَٱلشَّهَـٰدَةِ, ٱلرَّحِيمُ."
+  },
+  {
+    "surah": 32,
+    "ayah": 7,
+    "ru": "Ал-лаз̱ии⁴ ʼах̣сана кулла шайʼин х̱алак̣ахуу уа-бадаʼа х̱алк̣а-л-ʼинсаани мин т̣ыын",
+    "tg": "Ал-лаз̱ии⁴ ʼаҳ̣сана кулла шайʼин халақаҳуу ва-бадаʼа халқа-л-ʼинсони мин т̣иин",
+    "links": {
+      "ayah": "https://quran.com/32/7",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=7",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032007.mp3"
+    },
+    "notes": "При связи по четыре счёта в следующих местах — ٱلَّذِىٓ. Малая сыла при связи — خَلَقَهُۥ. Отметки пауз — خَلَقَهُۥۖ. Скрытие перед س, ط."
+  },
+  {
+    "surah": 32,
+    "ayah": 8,
+    "ru": "С̱умма джа‘ала наслахуу мин сулаалати-м-ми-м-маа⁴ʼи-м-махиин",
+    "tg": "С̱умма ҷа‘ала наслаҳуу мин сулолати-м-ми-м-мо⁴ʼи-м-маҳиин",
+    "links": {
+      "ayah": "https://quran.com/32/8",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=8",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032008.mp3"
+    },
+    "notes": "В سُلَالَةٍ مِّن مَّاءٍ مَّهِينٍ три перехода в м с гунной. При связи по четыре счёта в следующих местах — مَّآءٍ. Малая сыла при связи — نَسْلَهُۥ. Скрытие перед س. Слияние с гунной перед م, م, م. Гунна на م."
+  },
+  {
+    "surah": 32,
+    "ayah": 9,
+    "ru": "С̱умма сау-уааху уа-нафах̱а фиихи ми-р-руух̣ихии уа-джа‘ала лакуму-с-сам‘а уа-л-ʼабс̣аара уа-л-ʼафʼидата к̣алиила-м-маа ташкуруун",
+    "tg": "С̱умма саввоҳу ва-нафаха фииҳи ми-р-рууҳ̣иҳии ва-ҷа‘ала лакуму-с-сам‘а ва-л-ʼабс̣ора ва-л-ʼафʼидата қалиила-м-мо ташкуруун",
+    "links": {
+      "ayah": "https://quran.com/32/9",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=9",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032009.mp3"
+    },
+    "notes": "Малая сыла при связи — رُّوحِهِۦ. Отметки пауз — رُّوحِهِۦۖ, وَٱلْأَفْـِٔدَةَۚ. Калькаля на ب. Слияние с гунной перед م. Слияние без гунны перед ر. Гунна на م."
+  },
+  {
+    "surah": 32,
+    "ayah": 10,
+    "ru": "Уа-к̣аалуу⁴ ʼаʼиз̱аа д̣алалнаа фи-л-ʼард̣ы ʼаʼиннаа лафии х̱алк̣ын джадиидим бал хум билик̣аа⁴ʼи раббихим каафируун",
+    "tg": "Ва-қолуу⁴ ʼаʼиз̱о д̣алално фи-л-ʼард̣и ʼаʼинно лафии халқин ҷадиидим бал ҳум билиқо⁴ʼи раббиҳим кофируун",
+    "links": {
+      "ayah": "https://quran.com/32/10",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=10",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032010.mp3"
+    },
+    "notes": "В أَءِذَا и أَءِنَّا по две хамзы. При паузе на جَدِيدٍ дать калькаля на д. Икляб здесь только при связи. При связи по четыре счёта в следующих местах — وَقَالُوٓا۟, بِلِقَآءِ. Отметки пауз — جَدِيدٍۭۚ. Скрытие перед ج. Икляб перед ب. Скрыть м перед б с гунной. Гунна на ن."
+  },
+  {
+    "surah": 32,
+    "ayah": 11,
+    "ru": "К̣ул йатауаффааку-м-малаку-л-маути-л-лаз̱ии у-уккила бикум с̱умма ʼилаа раббикум турджа‘уун",
+    "tg": "Қул йатаваффоку-м-малаку-л-мавти-л-лаз̱ии вуккила бикум с̱умма ʼило раббикум турҷа‘уун",
+    "links": {
+      "ayah": "https://quran.com/32/11",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=11",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032011.mp3"
+    },
+    "notes": "Сохранить удвоение в يَتَوَفَّىٰكُم, ٱلَّذِى, وُكِّلَ, ثُمَّ, رَبِّكُمْ. Два м сливаются с гунной. Гунна на م."
+  },
+  {
+    "surah": 32,
+    "ayah": 12,
+    "ru": "Уа-лау тараа⁴ ʼиз̱и-л-муджримууна наакисуу руʼуусихим ‘инда раббихим раббанаа⁴ ʼабс̣арнаа уа-сами‘наа фа-рджи‘наа на‘мал с̣аалих̣ан ʼиннаа муук̣ынуун",
+    "tg": "Ва-лав таро⁴ ʼиз̱и-л-муҷримууна нокисуу руʼуусиҳим ‘инда раббиҳим раббано⁴ ʼабс̣арно ва-сами‘но фа-рҷи‘но на‘мал с̣олиҳ̣ан ʼинно мууқинуун",
+    "links": {
+      "ayah": "https://quran.com/32/12",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=12",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032012.mp3"
+    },
+    "notes": "При связи по четыре счёта в следующих местах — تَرَىٰٓ, رَبَّنَآ. Калькаля на ج, ب. Скрытие перед د. Гунна на ن."
+  },
+  {
+    "surah": 32,
+    "ayah": 13,
+    "ru": "Уа-лау шиʼнаа лаʼаатайнаа кулла нафсин худаахаа уа-лаакин х̣ак̣к̣а-л-к̣аулу миннии лаʼамлаʼанна джаханнама мина-л-джиннати уа-н-нааси ʼаджма‘иин",
+    "tg": "Ва-лав шиʼно лаʼотайно кулла нафсин ҳудоҳо ва-локин ҳ̣аққа-л-қавлу миннии лаʼамлаʼанна ҷаҳаннама мина-л-ҷиннати ва-н-носи ʼаҷма‘иин",
+    "links": {
+      "ayah": "https://quran.com/32/13",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=13",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032013.mp3"
+    },
+    "notes": "Сохранить удвоение в كُلَّ, حَقَّ, مِنِّى, لَأَمْلَأَنَّ, جَهَنَّمَ, ٱلْجِنَّةِ, وَٱلنَّاسِ. Калькаля на ج. Гунна на ن."
+  },
+  {
+    "surah": 32,
+    "ayah": 14,
+    "ru": "Фа-з̱уук̣уу бимаа насиитум лик̣аа⁴ʼа йаумикум хааз̱аа⁴ ʼиннаа насиинаакум уа-з̱уук̣уу ‘аз̱ааба-л-х̱улди бимаа кунтум та‘малуун",
+    "tg": "Фа-з̱ууқуу бимо насиитум лиқо⁴ʼа йавмикум ҳоз̱о⁴ ʼинно насиинокум ва-з̱ууқуу ‘аз̱оба-л-хулди бимо кунтум та‘малуун",
+    "links": {
+      "ayah": "https://quran.com/32/14",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=14",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032014.mp3"
+    },
+    "notes": "При связи по четыре счёта в следующих местах — لِقَآءَ, هَـٰذَآ. Отметки пауз — نَسِينَـٰكُمْۖ. Скрытие перед ت. Гунна на ن."
+  },
+  {
+    "surah": 32,
+    "ayah": 15,
+    "ru": "ʼИннамаа йуʼмину би-ʼаайаатина-л-лаз̱иина ʼиз̱аа з̱уккируу бихаа х̱арруу суджджадаⁿ-уа-саббах̣уу бих̣амди раббихим уа-хум лаа йастакбируун",
+    "tg": "ʼИннамо йуʼмину би-ʼойотина-л-лаз̱иина ʼиз̱о з̱уккируу биҳо харруу суҷҷадаⁿ-ва-саббаҳ̣уу биҳ̣амди раббиҳим ва-ҳум ло йастакбируун",
+    "links": {
+      "ayah": "https://quran.com/32/15",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=15",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032015.mp3"
+    },
+    "notes": "В خَرُّوا и سُجَّدًا удержать удвоения. Конечный н без гласной. Знак ۩ не произносить. Слияние с гунной перед و. Гунна на ن."
+  },
+  {
+    "surah": 32,
+    "ayah": 16,
+    "ru": "Татаджаафаа джунуубухум ‘ани-л-мад̣ааджи‘и йад‘ууна раббахум х̱ауфаⁿ-уа-т̣ама‘аⁿ-уа-миммаа разак̣наахум йунфик̣уун",
+    "tg": "Татаҷофо ҷунуубуҳум ‘ани-л-мад̣оҷи‘и йад‘ууна раббаҳум хавфаⁿ-ва-т̣ама‘аⁿ-ва-миммо разақноҳум йунфиқуун",
+    "links": {
+      "ayah": "https://quran.com/32/16",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=16",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032016.mp3"
+    },
+    "notes": "Сохранить удвоение в رَبَّهُمْ, وَمِمَّا. Калькаля на د, ق. Скрытие перед ف. Слияние с гунной перед و, و. Гунна на م."
+  },
+  {
+    "surah": 32,
+    "ayah": 17,
+    "ru": "Фа-лаа та‘ламу нафсу-м-маа⁴ ʼух̱фи-йа лаху-м-мин к̣уррати ʼа‘йунин джазаа⁴ʼам бимаа каануу йа‘малуун",
+    "tg": "Фа-ло та‘ламу нафсу-м-мо⁴ ʼухфи-йа лаҳу-м-мин қуррати ʼа‘йунин ҷазо⁴ʼам бимо конуу йа‘малуун",
+    "links": {
+      "ayah": "https://quran.com/32/17",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=17",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032017.mp3"
+    },
+    "notes": "При связи по четыре счёта в следующих местах — مَّآ, جَزَآءًۢ. Скрытие перед ق, ج. Слияние с гунной перед م. Икляб перед ب. Два м сливаются с гунной."
+  },
+  {
+    "surah": 32,
+    "ayah": 18,
+    "ru": "ʼАфаман каана муʼминан каман каана фаасик̣а-л-лаа йастау-уун",
+    "tg": "ʼАфаман кона муʼминан каман кона фосиқа-л-ло йаставуун",
+    "links": {
+      "ayah": "https://quran.com/32/18",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=18",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032018.mp3"
+    },
+    "notes": "Отметки пауз — فَاسِقًاۚ. Скрытие перед ك, ك, ك. Слияние без гунны перед ل."
+  },
+  {
+    "surah": 32,
+    "ayah": 19,
+    "ru": "ʼАмма-л-лаз̱иина ʼаамануу уа-‘амилу-с̣-с̣аалих̣аати фа-лахум джаннаату-л-маʼуаа нузулам бимаа каануу йа‘малуун",
+    "tg": "ʼАмма-л-лаз̱иина ʼомануу ва-‘амилу-с̣-с̣олиҳ̣оти фа-лаҳум ҷанноту-л-маʼво нузулам бимо конуу йа‘малуун",
+    "links": {
+      "ayah": "https://quran.com/32/19",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=19",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032019.mp3"
+    },
+    "notes": "Сохранить удвоение в أَمَّا, ٱلَّذِينَ, ٱلصَّـٰلِحَـٰتِ, جَنَّـٰتُ. Икляб перед ب. Гунна на م, ن."
+  },
+  {
+    "surah": 32,
+    "ayah": 20,
+    "ru": "Уа-ʼамма-л-лаз̱иина фасак̣уу фа-маʼуаахуму-н-наару кулламаа⁴ ʼараадуу⁴ ʼаⁿ-йах̱руджуу минхаа⁴ ʼу‘иидуу фиихаа уа-к̣ыыла лахум з̱уук̣уу ‘аз̱ааба-н-наари-л-лаз̱ии кунтум бихии туказ̱з̱ибуун",
+    "tg": "Ва-ʼамма-л-лаз̱иина фасақуу фа-маʼвоҳуму-н-нору кулламо⁴ ʼародуу⁴ ʼаⁿ-йахруҷуу минҳо⁴ ʼу‘иидуу фииҳо ва-қиила лаҳум з̱ууқуу ‘аз̱оба-н-нори-л-лаз̱ии кунтум биҳии туказ̱з̱ибуун",
+    "links": {
+      "ayah": "https://quran.com/32/20",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=20",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032020.mp3"
+    },
+    "notes": "После ٱلنَّارُ при паузе оставить р без у. Перед ي в أَن يَخْرُجُوا слияние с гунной. При связи по четыре счёта в следующих местах — كُلَّمَآ, أَرَادُوٓا۟, مِنْهَآ. Малая сыла при связи — بِهِۦ. Отметки пауз — ٱلنَّارُۖ. Скрытие перед ت. Слияние с гунной перед ي. Скрыть м перед б с гунной. Гунна на م, ن."
+  },
+  {
+    "surah": 32,
+    "ayah": 21,
+    "ru": "Уа-лануз̱иик̣аннаху-м-мина-л-‘аз̱ааби-л-ʼаднаа дууна-л-‘аз̱ааби-л-ʼакбари ла‘аллахум йарджи‘уун",
+    "tg": "Ва-лануз̱ииқаннаҳу-м-мина-л-‘аз̱оби-л-ʼадно дууна-л-‘аз̱оби-л-ʼакбари ла‘аллаҳум йарҷи‘уун",
+    "links": {
+      "ayah": "https://quran.com/32/21",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=21",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032021.mp3"
+    },
+    "notes": "Сохранить удвоение в وَلَنُذِيقَنَّهُم, لَعَلَّهُمْ. Калькаля на د. Два м сливаются с гунной. Гунна на ن."
+  },
+  {
+    "surah": 32,
+    "ayah": 22,
+    "ru": "Уа-ман ʼаз̣ламу мимман з̱уккира би-ʼаайаати раббихии с̱умма ʼа‘рад̣а ‘анхаа⁴ ʼиннаа мина-л-муджримиина мунтак̣ымуун",
+    "tg": "Ва-ман ʼаз̣ламу мимман з̱уккира би-ʼойоти раббиҳии с̱умма ʼа‘рад̣а ‘анҳо⁴ ʼинно мина-л-муҷримиина мунтақимуун",
+    "links": {
+      "ayah": "https://quran.com/32/22",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=22",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032022.mp3"
+    },
+    "notes": "При связи по четыре счёта в следующих местах — عَنْهَآ. Малая сыла при связи — رَبِّهِۦ. Отметки пауз — عَنْهَآۚ. Калькаля на ج. Скрытие перед ذ, ت. Гунна на م, ن."
+  },
+  {
+    "surah": 32,
+    "ayah": 23,
+    "ru": "Уа-лак̣ад ʼаатайнаа мууса-л-китааба фа-лаа такун фии мирйати-м-ми-л-лик̣аа⁴ʼихии уа-джа‘алнааху худа-л-либании⁴ ʼисраа⁴ʼиил",
+    "tg": "Ва-лақад ʼотайно мууса-л-китоба фа-ло такун фии мирйати-м-ми-л-лиқо⁴ʼиҳии ва-ҷа‘алноҳу ҳуда-л-либании⁴ ʼисро⁴ʼиил",
+    "links": {
+      "ayah": "https://quran.com/32/23",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=23",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032023.mp3"
+    },
+    "notes": "В لِقَائِهِ при связи малая сыла после ه. При остановке сохранить ه без гласной. В конце оставить л. При связи по четыре счёта в следующих местах — لِّقَآئِهِۦ, لِّبَنِىٓ, إِسْرَٰٓءِيلَ. Отметки пауз — لِّقَآئِهِۦۖ. Калькаля на د. Скрытие перед ف. Слияние с гунной перед م. Слияние без гунны перед ل, ل."
+  },
+  {
+    "surah": 32,
+    "ayah": 24,
+    "ru": "Уа-джа‘алнаа минхум ʼаʼимматаⁿ-йахдууна би-ʼамринаа ламмаа с̣абаруу уа-каануу би-ʼаайаатинаа йуук̣ынуун",
+    "tg": "Ва-ҷа‘ално минҳум ʼаʼимматаⁿ-йаҳдууна би-ʼамрино ламмо с̣абаруу ва-конуу би-ʼойотино йууқинуун",
+    "links": {
+      "ayah": "https://quran.com/32/24",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=24",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032024.mp3"
+    },
+    "notes": "В أَئِمَّةً две хамзы, затем двойное м с гунной. Отметки пауз — صَبَرُوا۟ۖ. Слияние с гунной перед ي. Гунна на م."
+  },
+  {
+    "surah": 32,
+    "ayah": 25,
+    "ru": "ʼИнна раббака ху-уа йафс̣ылу байнахум йаума-л-к̣ы-йаамати фиимаа каануу фиихи йах̱талифуун",
+    "tg": "ʼИнна раббака ҳува йафс̣илу байнаҳум йавма-л-қи-йомати фиимо конуу фииҳи йахталифуун",
+    "links": {
+      "ayah": "https://quran.com/32/25",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=25",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032025.mp3"
+    },
+    "notes": "Сохранить удвоение в إِنَّ, رَبَّكَ. Гунна на ن."
+  },
+  {
+    "surah": 32,
+    "ayah": 26,
+    "ru": "ʼАуалам йахди лахум кам ʼахлакнаа мин к̣аблихи-м-мина-л-к̣урууни йамшууна фии масаакинихим ʼинна фии з̱аалика лаʼаайаатин ʼафалаа йасма‘уун",
+    "tg": "ʼАвалам йаҳди лаҳум кам ʼаҳлакно мин қаблиҳи-м-мина-л-қурууни йамшууна фии масокиниҳим ʼинна фии з̱олика лаʼойотин ʼафало йасма‘уун",
+    "links": {
+      "ayah": "https://quran.com/32/26",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=26",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032026.mp3"
+    },
+    "notes": "Отметки пауз — مَسَـٰكِنِهِمْۚ, لَـَٔايَـٰتٍۖ. Калькаля на ب. Скрытие перед ق. Два м сливаются с гунной. Гунна на ن."
+  },
+  {
+    "surah": 32,
+    "ayah": 27,
+    "ru": "ʼАуалам йарау ʼаннаа насуук̣у-л-маа⁴ʼа ʼила-л-ʼард̣ы-л-джурузи фа-нух̱риджу бихии зар‘ан таʼкулу минху ʼан‘аамухум уа-ʼанфусухум ʼафалаа йубс̣ыруун",
+    "tg": "ʼАвалам йарав ʼанно насууқу-л-мо⁴ʼа ʼила-л-ʼард̣и-л-ҷурузи фа-нухриҷу биҳии зар‘ан таʼкулу минҳу ʼан‘омуҳум ва-ʼанфусуҳум ʼафало йубс̣ируун",
+    "links": {
+      "ayah": "https://quran.com/32/27",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=27",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032027.mp3"
+    },
+    "notes": "При связи по четыре счёта в следующих местах — ٱلْمَآءَ. Малая сыла при связи — بِهِۦ. Отметки пауз — وَأَنفُسُهُمْۖ. Калькаля на ب. Скрытие перед ت, ف. Гунна на ن."
+  },
+  {
+    "surah": 32,
+    "ayah": 28,
+    "ru": "Уа-йак̣уулууна матаа хааз̱а-л-фатх̣у ʼин кунтум с̣аадик̣ыын",
+    "tg": "Ва-йақуулууна мато ҳоз̱а-л-фатҳ̣у ʼин кунтум с̣одиқиин",
+    "links": {
+      "ayah": "https://quran.com/32/28",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=28",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032028.mp3"
+    },
+    "notes": "При полной остановке окончание «с̣аадик̣ыын» / «с̣одиқиин». Скрытие перед ك, ت."
+  },
+  {
+    "surah": 32,
+    "ayah": 29,
+    "ru": "К̣ул йаума-л-фатх̣и лаа йанфа‘у-л-лаз̱иина кафаруу⁴ ʼиимаанухум уа-лаа хум йунз̣аруун",
+    "tg": "Қул йавма-л-фатҳ̣и ло йанфа‘у-л-лаз̱иина кафаруу⁴ ʼиимонуҳум ва-ло ҳум йунз̣аруун",
+    "links": {
+      "ayah": "https://quran.com/32/29",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=29",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032029.mp3"
+    },
+    "notes": "При связи по четыре счёта в следующих местах — كَفَرُوٓا۟. Скрытие перед ف, ظ."
+  },
+  {
+    "surah": 32,
+    "ayah": 30,
+    "ru": "Фа-ʼа‘рид̣ ‘анхум уа-нтаз̣ыр ʼиннаху-м-мунтаз̣ыруун",
+    "tg": "Фа-ʼа‘рид̣ ‘анҳум ва-нтаз̣ир ʼиннаҳу-м-мунтаз̣ируун",
+    "links": {
+      "ayah": "https://quran.com/32/30",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=32&verse=30",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=32",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/032030.mp3"
+    },
+    "notes": "Сохранить удвоение в إِنَّهُم. Скрытие перед ت, ت. Два м сливаются с гунной. Гунна на ن."
+  }
+]

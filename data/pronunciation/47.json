@@ -1,0 +1,496 @@
+[
+  {
+    "surah": 47,
+    "ayah": 1,
+    "ru": "Ал-лаз̱иина кафаруу уа-с̣аддуу ‘ан сабиили-ллаахи ʼад̣алла ʼа‘маалахум",
+    "tg": "Ал-лаз̱иина кафаруу ва-с̣аддуу ‘ан сабиили-ллоҳи ʼад̣алла ʼа‘молаҳум",
+    "links": {
+      "ayah": "https://quran.com/47/1",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=1",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047001.mp3"
+    },
+    "notes": "В صدوا и أضل удержать д и л. На конце м без гласной. Скрытие перед س."
+  },
+  {
+    "surah": 47,
+    "ayah": 2,
+    "ru": "Уа-л-лаз̱иина ʼаамануу уа-‘амилу-с̣-с̣аалих̣аати уа-ʼаамануу бимаа нуззила ‘алаа мух̣аммадиⁿ-уа-ху-уа-л-х̣ак̣к̣у ми-р-раббихим каффара ‘анхум саййиʼаатихим уа-ʼас̣лах̣а баалахум",
+    "tg": "Ва-л-лаз̱иина ʼомануу ва-‘амилу-с̣-с̣олиҳ̣оти ва-ʼомануу бимо нуззила ‘ало муҳ̣аммадиⁿ-ва-ҳува-л-ҳ̣аққу ми-р-раббиҳим каффара ‘анҳум саййиʼотиҳим ва-ʼас̣лаҳ̣а болаҳум",
+    "links": {
+      "ayah": "https://quran.com/47/2",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=2",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047002.mp3"
+    },
+    "notes": "В عملوا перед артиклем краткое у. После ربهم у ۙ сохранить связь. В سيئاتهم слышна хамза. Слияние с гунной перед و. Слияние без гунны перед ر. Гунна на م."
+  },
+  {
+    "surah": 47,
+    "ayah": 3,
+    "ru": "З̱аалика би-ʼанна-л-лаз̱иина кафару-т-таба‘у-л-баат̣ыла уа-ʼанна-л-лаз̱иина ʼааману-т-таба‘у-л-х̣ак̣к̣а ми-р-раббихим каз̱аалика йад̣рибу-ллааху ли-н-нааси ʼамс̱аалахум",
+    "tg": "З̱олика би-ʼанна-л-лаз̱иина кафару-т-таба‘у-л-бот̣ила ва-ʼанна-л-лаз̱иина ʼоману-т-таба‘у-л-ҳ̣аққа ми-р-раббиҳим каз̱олика йад̣рибу-ллоҳу ли-н-носи ʼамс̱олаҳум",
+    "links": {
+      "ayah": "https://quran.com/47/3",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=3",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047003.mp3"
+    },
+    "notes": "Дважды в اتبعوا перед артиклем последнее у краткое. В للناس удержать нн. Слияние без гунны перед ر. Гунна на ن."
+  },
+  {
+    "surah": 47,
+    "ayah": 4,
+    "ru": "Фа-ʼиз̱аа лак̣ыытуму-л-лаз̱иина кафаруу фа-д̣арба-р-рик̣ааби х̣аттаа⁴ ʼиз̱аа⁴ ʼас̱х̱антумуухум фа-шудду-л-уас̱аак̣а фа-ʼиммаа маннам ба‘ду уа-ʼиммаа фидаа⁴ʼан х̣аттаа тад̣а‘а-л-х̣арбу ʼаузаарахаа з̱аалика уа-лау йашаа⁴ʼу-ллааху ла-нтас̣ара минхум уа-лааки-л-ли-йаблу-уа ба‘д̣акум биба‘д̣ыⁿ-уа-л-лаз̱иина к̣утилуу фии сабиили-ллаахи фа-лаⁿ-йуд̣ылла ʼа‘маалахум",
+    "tg": "Фа-ʼиз̱о лақиитуму-л-лаз̱иина кафаруу фа-д̣арба-р-риқоби ҳ̣атто⁴ ʼиз̱о⁴ ʼас̱хантумууҳум фа-шудду-л-вас̱оқа фа-ʼиммо маннам ба‘ду ва-ʼиммо фидо⁴ʼан ҳ̣атто тад̣а‘а-л-ҳ̣арбу ʼавзораҳо з̱олика ва-лав йашо⁴ʼу-ллоҳу ла-нтас̣ара минҳум ва-локи-л-ли-йаблува ба‘д̣акум биба‘д̣иⁿ-ва-л-лаз̱иина қутилуу фии сабиили-ллоҳи фа-лаⁿ-йуд̣илла ʼа‘молаҳум",
+    "links": {
+      "ayah": "https://quran.com/47/4",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=4",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047004.mp3"
+    },
+    "notes": "В حتى إذا أثخنتموهم две долготы на стыках. В منّا перед б икляб. В ليبلو после краткого у вав с а. Калькаля на ب. Скрытие перед ت, ت. Слияние с гунной перед و, ي. Слияние без гунны перед ل. Икляб перед ب. Скрыть м перед б с гунной. Гунна на م, ن."
+  },
+  {
+    "surah": 47,
+    "ayah": 5,
+    "ru": "Сайахдиихим уа-йус̣лих̣у баалахум",
+    "tg": "Сайаҳдииҳим ва-йус̣лиҳ̣у болаҳум",
+    "links": {
+      "ayah": "https://quran.com/47/5",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=5",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047005.mp3"
+    },
+    "notes": "В سيهديهم после д долгий и. В بالهم после л краткое а."
+  },
+  {
+    "surah": 47,
+    "ayah": 6,
+    "ru": "Уа-йудх̱илухуму-л-джанната ‘аррафахаа лахум",
+    "tg": "Ва-йудхилуҳуму-л-ҷанната ‘аррафаҳо лаҳум",
+    "links": {
+      "ayah": "https://quran.com/47/6",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=6",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047006.mp3"
+    },
+    "notes": "В يدخلهم перед артиклем краткое у после м. В عرفها удержать рр. Калькаля на د. Гунна на ن."
+  },
+  {
+    "surah": 47,
+    "ayah": 7,
+    "ru": "Йаа⁴ ʼаййуха-л-лаз̱иина ʼаамануу⁴ ʼин танс̣уру-ллааха йанс̣уркум уа-йус̱аббит ʼак̣даамакум",
+    "tg": "Йо⁴ ʼаййуҳа-л-лаз̱иина ʼомануу⁴ ʼин танс̣уру-ллоҳа йанс̣уркум ва-йус̱аббит ʼақдомакум",
+    "links": {
+      "ayah": "https://quran.com/47/7",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=7",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047007.mp3"
+    },
+    "notes": "В آمنوا перед إن четыре. В تنصروا перед именем Аллаха у краткое. Калькаля на ق. Скрытие перед ت, ص, ص."
+  },
+  {
+    "surah": 47,
+    "ayah": 8,
+    "ru": "Уа-л-лаз̱иина кафаруу фа-та‘са-л-лахум уа-ʼад̣алла ʼа‘маалахум",
+    "tg": "Ва-л-лаз̱иина кафаруу фа-та‘са-л-лаҳум ва-ʼад̣алла ʼа‘молаҳум",
+    "links": {
+      "ayah": "https://quran.com/47/8",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=8",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047008.mp3"
+    },
+    "notes": "В تعسا при переходе к ل краткое а. В أضل удвоить л. Слияние без гунны перед ل."
+  },
+  {
+    "surah": 47,
+    "ayah": 9,
+    "ru": "З̱аалика би-ʼаннахум карихуу маа⁴ ʼанзала-ллааху фа-ʼах̣бат̣а ʼа‘маалахум",
+    "tg": "З̱олика би-ʼаннаҳум кариҳуу мо⁴ ʼанзала-ллоҳу фа-ʼаҳ̣бат̣а ʼа‘молаҳум",
+    "links": {
+      "ayah": "https://quran.com/47/9",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=9",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047009.mp3"
+    },
+    "notes": "В ما перед أنزل четыре. Сохранить хамзы в أحبط и أعمالهم. Скрытие перед ز. Гунна на ن."
+  },
+  {
+    "surah": 47,
+    "ayah": 10,
+    "ru": "ʼАфалам йасиируу фи-л-ʼард̣ы фа-йанз̣уруу кайфа каана ‘аак̣ыбату-л-лаз̱иина мин к̣аблихим даммара-ллааху ‘алайхим уа-лил-каафириина ʼамс̱аалухаа",
+    "tg": "ʼАфалам йасиируу фи-л-ʼард̣и фа-йанз̣уруу кайфа кона ‘оқибату-л-лаз̱иина мин қаблиҳим даммара-ллоҳу ‘алайҳим ва-лил-кофириина ʼамс̱олуҳо",
+    "links": {
+      "ayah": "https://quran.com/47/10",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=10",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047010.mp3"
+    },
+    "notes": "В عاقبة при связи слышно ту, в أمثالها на конце долгий а. Калькаля на ب. Скрытие перед ظ, ق. Гунна на م."
+  },
+  {
+    "surah": 47,
+    "ayah": 11,
+    "ru": "З̱аалика би-ʼанна-ллааха маула-л-лаз̱иина ʼаамануу уа-ʼанна-л-каафириина лаа маулаа лахум",
+    "tg": "З̱олика би-ʼанна-ллоҳа мавла-л-лаз̱иина ʼомануу ва-ʼанна-л-кофириина ло мавло лаҳум",
+    "links": {
+      "ayah": "https://quran.com/47/11",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=11",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047011.mp3"
+    },
+    "notes": "В первом مولى а краткое перед артиклем, во втором долгое. Гунна на ن."
+  },
+  {
+    "surah": 47,
+    "ayah": 12,
+    "ru": "ʼИнна-ллааха йудх̱илу-л-лаз̱иина ʼаамануу уа-‘амилу-с̣-с̣аалих̣аати джаннаатин таджрии мин тах̣тиха-л-ʼанхаару уа-л-лаз̱иина кафаруу йатаматта‘ууна уа-йаʼкулууна камаа таʼкулу-л-ʼан‘ааму уа-н-наару мас̱уа-л-лахум",
+    "tg": "ʼИнна-ллоҳа йудхилу-л-лаз̱иина ʼомануу ва-‘амилу-с̣-с̣олиҳ̣оти ҷаннотин таҷрии мин таҳ̣тиҳа-л-ʼанҳору ва-л-лаз̱иина кафаруу йатаматта‘ууна ва-йаʼкулууна камо таʼкулу-л-ʼан‘ому ва-н-нору мас̱ва-л-лаҳум",
+    "links": {
+      "ayah": "https://quran.com/47/12",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=12",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047012.mp3"
+    },
+    "notes": "В يأكلون и تأكل сохранить хамзу без гласной. В مثوى перед ل краткое а. Калькаля на د, ج. Скрытие перед ت, ت. Слияние без гунны перед ل. Гунна на ن."
+  },
+  {
+    "surah": 47,
+    "ayah": 13,
+    "ru": "Уа-каʼаййи-м-мин к̣арйатин хи-йа ʼашадду к̣у-у-уата-м-мин к̣арйатика-л-латии⁴ ʼах̱раджатка ʼахлакнаахум фа-лаа наас̣ыра лахум",
+    "tg": "Ва-каʼаййи-м-мин қарйатин ҳи-йа ʼашадду қуввата-м-мин қарйатика-л-латии⁴ ʼахраҷатка ʼаҳлакноҳум фа-ло нос̣ира лаҳум",
+    "links": {
+      "ayah": "https://quran.com/47/13",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=13",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047013.mp3"
+    },
+    "notes": "В كأين удвоить й, в قوة удвоить вав после краткого у. В التي перед хамзой четыре. Скрытие перед ق, ق. Слияние с гунной перед م, م."
+  },
+  {
+    "surah": 47,
+    "ayah": 14,
+    "ru": "ʼАфаман каана ‘алаа баййинати-м-ми-р-раббихии каман зуййина лахуу суу⁴ʼу ‘амалихии уа-т-таба‘уу⁴ ʼахуаа⁴ʼахум",
+    "tg": "ʼАфаман кона ‘ало баййинати-м-ми-р-раббиҳии каман зуййина лаҳуу суу⁴ʼу ‘амалиҳии ва-т-таба‘уу⁴ ʼаҳво⁴ʼаҳум",
+    "links": {
+      "ayah": "https://quran.com/47/14",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=14",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047014.mp3"
+    },
+    "notes": "В ربه, له и عمله три малые сылы. В سوء после долгого у хамза с кратким у. Скрытие перед ك, ز. Слияние с гунной перед م. Слияние без гунны перед ر."
+  },
+  {
+    "surah": 47,
+    "ayah": 15,
+    "ru": "Мас̱алу-л-джаннати-л-латии у-у‘ида-л-муттак̣ууна фиихаа⁴ ʼанхаару-м-ми-м-маа⁴ʼин г̣айри ʼаасиниⁿ-уа-ʼанхаару-м-ми-л-лабани-л-лам йатаг̣аййар т̣а‘мухуу уа-ʼанхаару-м-мин х̱амри-л-лаз̱з̱ати-л-ли-ш-шаарибиина уа-ʼанхаару-м-мин ‘асали-м-мус̣аффаⁿ-уа-лахум фиихаа мин кулли-с̱-с̱амараати уа-маг̣фирату-м-ми-р-раббихим каман ху-уа х̱аалидун фи-н-наари уа-сук̣уу маа⁴ʼан х̣амииман фа-к̣ат̣т̣а‘а ʼам‘аа⁴ʼахум",
+    "tg": "Мас̱алу-л-ҷаннати-л-латии ву‘ида-л-муттақууна фииҳо⁴ ʼанҳору-м-ми-м-мо⁴ʼин ғайри ʼосиниⁿ-ва-ʼанҳору-м-ми-л-лабани-л-лам йатағаййар т̣а‘муҳуу ва-ʼанҳору-м-мин хамри-л-лаз̱з̱ати-л-ли-ш-шорибиина ва-ʼанҳору-м-мин ‘асали-м-мус̣аффаⁿ-ва-лаҳум фииҳо мин кулли-с̱-с̱амароти ва-мағфирату-м-ми-р-раббиҳим каман ҳува холидун фи-н-нори ва-суқуу мо⁴ʼан ҳ̣амииман фа-қат̣т̣а‘а ʼам‘о⁴ʼаҳум",
+    "links": {
+      "ayah": "https://quran.com/47/15",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=15",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047015.mp3"
+    },
+    "notes": "Начать с одного м. В طعمه малая сыла. В ماء حميما перед ح танвин ясен. В أمعاءهم после хамзы краткое а. Скрытие перед ك, ف, ف. Слияние с гунной перед م, م, و, م, م, م, م, و, م. Слияние без гунны перед ل, ل, ل, ل, ر. Гунна на ن."
+  },
+  {
+    "surah": 47,
+    "ayah": 16,
+    "ru": "Уа-минху-м-маⁿ-йастами‘у ʼилайка х̣аттаа⁴ ʼиз̱аа х̱араджуу мин ‘индика к̣аалуу лил-лаз̱иина ʼууту-л-‘илма мааз̱аа к̣аала ʼаанифан ʼулаа⁴ʼика-л-лаз̱иина т̣аба‘а-ллааху ‘алаа к̣улуубихим уа-т-таба‘уу⁴ ʼахуаа⁴ʼахум",
+    "tg": "Ва-минҳу-м-маⁿ-йастами‘у ʼилайка ҳ̣атто⁴ ʼиз̱о хараҷуу мин ‘индика қолуу лил-лаз̱иина ʼууту-л-‘илма моз̱о қола ʼонифан ʼуло⁴ʼика-л-лаз̱иина т̣аба‘а-ллоҳу ‘ало қулуубиҳим ва-т-таба‘уу⁴ ʼаҳво⁴ʼаҳум",
+    "links": {
+      "ayah": "https://quran.com/47/16",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=16",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047016.mp3"
+    },
+    "notes": "В أوتوا перед артиклем у краткое. В آنفا при остановке после ф два счёта. Скрытие перед د. Слияние с гунной перед ي. Два м сливаются с гунной."
+  },
+  {
+    "surah": 47,
+    "ayah": 17,
+    "ru": "Уа-л-лаз̱иина-хтадау заадахум худаⁿ-уа-ʼаатаахум так̣уаахум",
+    "tg": "Ва-л-лаз̱иина-ҳтадав зодаҳум ҳудаⁿ-ва-ʼотоҳум тақвоҳум",
+    "links": {
+      "ayah": "https://quran.com/47/17",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=17",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047017.mp3"
+    },
+    "notes": "В اهتدوا дифтонг ав. В هدى при связи с вав краткое а и гунна. Калькаля на ق. Слияние с гунной перед و."
+  },
+  {
+    "surah": 47,
+    "ayah": 18,
+    "ru": "Фа-хал йанз̣урууна ʼилла-с-саа‘ата ʼан таʼти-йахум баг̣татан фа-к̣ад джаа⁴ʼа ʼашраат̣ухаа фа-ʼаннаа лахум ʼиз̱аа джаа⁴ʼатхум з̱икраахум",
+    "tg": "Фа-ҳал йанз̣урууна ʼилла-с-со‘ата ʼан таʼти-йаҳум бағтатан фа-қад ҷо⁴ʼа ʼашрот̣уҳо фа-ʼанно лаҳум ʼиз̱о ҷо⁴ʼатҳум з̱икроҳум",
+    "links": {
+      "ayah": "https://quran.com/47/18",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=18",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047018.mp3"
+    },
+    "notes": "В تأتيهم после т краткое и перед й. В جاء أشراطها сохранить обе хамзы. Калькаля на د. Скрытие перед ظ, ت, ف. Скрыть м перед б с гунной. Гунна на ن."
+  },
+  {
+    "surah": 47,
+    "ayah": 19,
+    "ru": "Фа-‘лам ʼаннахуу лаа⁴ ʼилааха ʼилла-ллааху уа-стаг̣фир лиз̱амбика уа-лил-муʼминиина уа-л-муʼминаати уа-ллааху йа‘ламу мутак̣аллабакум уа-мас̱уаакум",
+    "tg": "Фа-‘лам ʼаннаҳуу ло⁴ ʼилоҳа ʼилла-ллоҳу ва-стағфир лиз̱амбика ва-лил-муʼминиина ва-л-муʼминоти ва-ллоҳу йа‘ламу мутақаллабакум ва-мас̱вокум",
+    "links": {
+      "ayah": "https://quran.com/47/19",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=19",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047019.mp3"
+    },
+    "notes": "В أنه перед ل малая сыла. В لذنبك вместо н скрытый м. Икляб перед ب. Гунна на ن."
+  },
+  {
+    "surah": 47,
+    "ayah": 20,
+    "ru": "Уа-йак̣уулу-л-лаз̱иина ʼаамануу лаулаа нуззилат сууратун фа-ʼиз̱аа⁴ ʼунзилат суурату-м-мух̣каматуⁿ-уа-з̱укира фииха-л-к̣ытаалу раʼайта-л-лаз̱иина фии к̣улуубихи-м-марад̣уⁿ-йанз̣урууна ʼилайка наз̣ара-л-маг̣шиййи ‘алайхи мина-л-маути фа-ʼаулаа лахум",
+    "tg": "Ва-йақуулу-л-лаз̱иина ʼомануу лавло нуззилат сууратун фа-ʼиз̱о⁴ ʼунзилат суурату-м-муҳ̣каматуⁿ-ва-з̱укира фииҳа-л-қитолу раʼайта-л-лаз̱иина фии қулуубиҳи-м-марад̣уⁿ-йанз̣урууна ʼилайка наз̣ара-л-мағшиййи ‘алайҳи мина-л-мавти фа-ʼавло лаҳум",
+    "links": {
+      "ayah": "https://quran.com/47/20",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=20",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047020.mp3"
+    },
+    "notes": "В نزلت удвоить з, в أنزلت з одиночный. В عليه после ай краткое и. Скрытие перед ف, ز, ظ. Слияние с гунной перед م, و, ي. Два м сливаются с гунной."
+  },
+  {
+    "surah": 47,
+    "ayah": 21,
+    "ru": "Т̣аа‘атуⁿ-уа-к̣аулу-м-ма‘рууфун фа-ʼиз̱аа ‘азама-л-ʼамру фа-лау с̣адак̣у-ллааха лакаана х̱айра-л-лахум",
+    "tg": "Т̣о‘атуⁿ-ва-қавлу-м-ма‘рууфун фа-ʼиз̱о ‘азама-л-ʼамру фа-лав с̣адақу-ллоҳа лакона хайра-л-лаҳум",
+    "links": {
+      "ayah": "https://quran.com/47/21",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=21",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047021.mp3"
+    },
+    "notes": "При остановке на معروف снять танвин. В صدقوا перед именем Аллаха краткое у. Скрытие перед ف. Слияние с гунной перед و, م. Слияние без гунны перед ل."
+  },
+  {
+    "surah": 47,
+    "ayah": 22,
+    "ru": "Фа-хал ‘асайтум ʼин тауаллайтум ʼан туфсидуу фи-л-ʼард̣ы уа-тук̣ат̣т̣ы‘уу⁴ ʼарх̣аамакум",
+    "tg": "Фа-ҳал ‘асайтум ʼин таваллайтум ʼан туфсидуу фи-л-ʼард̣и ва-туқат̣т̣и‘уу⁴ ʼарҳ̣омакум",
+    "links": {
+      "ayah": "https://quran.com/47/22",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=22",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047022.mp3"
+    },
+    "notes": "В تقطعوا удвоить ط. Перед أرحامكم продлить у на четыре. Скрытие перед ت, ت."
+  },
+  {
+    "surah": 47,
+    "ayah": 23,
+    "ru": "ʼУлаа⁴ʼика-л-лаз̱иина ла‘анахуму-ллааху фа-ʼас̣аммахум уа-ʼа‘маа⁴ ʼабс̣аарахум",
+    "tg": "ʼУло⁴ʼика-л-лаз̱иина ла‘анаҳуму-ллоҳу фа-ʼас̣аммаҳум ва-ʼа‘мо⁴ ʼабс̣ораҳум",
+    "links": {
+      "ayah": "https://quran.com/47/23",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=23",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047023.mp3"
+    },
+    "notes": "В لعنهم перед артиклем у после м краткое. В أعمى перед хамзой четыре. Калькаля на ب. Гунна на م."
+  },
+  {
+    "surah": 47,
+    "ayah": 24,
+    "ru": "ʼАфалаа йатадаббарууна-л-к̣урʼаана ʼам ‘алаа к̣улуубин ʼак̣фаалухаа",
+    "tg": "ʼАфало йатадаббарууна-л-қурʼона ʼам ‘ало қулуубин ʼақфолуҳо",
+    "links": {
+      "ayah": "https://quran.com/47/24",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=24",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047024.mp3"
+    },
+    "notes": "В يتدبرون удвоить б. На конце أقفالها при остановке два. Калькаля на ق."
+  },
+  {
+    "surah": 47,
+    "ayah": 25,
+    "ru": "ʼИнна-л-лаз̱иина-ртаддуу ‘алаа⁴ ʼадбаарихи-м-мим ба‘ди маа табаййана лахуму-л-худа-ш-шайт̣аану сау-уала лахум уа-ʼамлаа лахум",
+    "tg": "ʼИнна-л-лаз̱иина-ртаддуу ‘ало⁴ ʼадбориҳи-м-мим ба‘ди мо табаййана лаҳуму-л-ҳуда-ш-шайт̣ону саввала лаҳум ва-ʼамло лаҳум",
+    "links": {
+      "ayah": "https://quran.com/47/25",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=25",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047025.mp3"
+    },
+    "notes": "В أدبارهم من بعد слияние м и икляб. У ۙ после الهدى продолжить с кратким а. Калькаля на د. Икляб перед ب. Два м сливаются с гунной. Гунна на ن."
+  },
+  {
+    "surah": 47,
+    "ayah": 26,
+    "ru": "З̱аалика би-ʼаннахум к̣аалуу лил-лаз̱иина карихуу маа наззала-ллааху санут̣ыы‘укум фии ба‘д̣ы-л-ʼамри уа-ллааху йа‘ламу ʼисраарахум",
+    "tg": "З̱олика би-ʼаннаҳум қолуу лил-лаз̱иина кариҳуу мо наззала-ллоҳу санут̣ии‘укум фии ба‘д̣и-л-ʼамри ва-ллоҳу йа‘ламу ʼисрораҳум",
+    "links": {
+      "ayah": "https://quran.com/47/26",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=26",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047026.mp3"
+    },
+    "notes": "В نزل удвоить з. В إسرارهم начать с хамзы и краткого и. Гунна на ن."
+  },
+  {
+    "surah": 47,
+    "ayah": 27,
+    "ru": "Фа-кайфа ʼиз̱аа тауаффатхуму-л-малаа⁴ʼикату йад̣рибууна у-уджуухахум уа-ʼадбаарахум",
+    "tg": "Фа-кайфа ʼиз̱о таваффатҳуму-л-мало⁴ʼикату йад̣рибууна вуҷууҳаҳум ва-ʼадбораҳум",
+    "links": {
+      "ayah": "https://quran.com/47/27",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=27",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047027.mp3"
+    },
+    "notes": "В توفتهم удержать фф. В الملائكة четыре перед хамзой. В وجوههم различить два ه. Калькаля на د."
+  },
+  {
+    "surah": 47,
+    "ayah": 28,
+    "ru": "З̱аалика би-ʼаннахуму-т-таба‘уу маа⁴ ʼасх̱ат̣а-ллааха уа-карихуу рид̣уаанахуу фа-ʼах̣бат̣а ʼа‘маалахум",
+    "tg": "З̱олика би-ʼаннаҳуму-т-таба‘уу мо⁴ ʼасхат̣а-ллоҳа ва-кариҳуу рид̣вонаҳуу фа-ʼаҳ̣бат̣а ʼа‘молаҳум",
+    "links": {
+      "ayah": "https://quran.com/47/28",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=28",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047028.mp3"
+    },
+    "notes": "В ما перед أسخط четыре. В رضوانه перед ф малая сыла. Гунна на ن."
+  },
+  {
+    "surah": 47,
+    "ayah": 29,
+    "ru": "ʼАм х̣асиба-л-лаз̱иина фии к̣улуубихи-м-марад̣ун ʼа-л-лаⁿ-йух̱риджа-ллааху ʼад̣г̣аанахум",
+    "tg": "ʼАм ҳ̣асиба-л-лаз̱иина фии қулуубиҳи-м-марад̣ун ʼа-л-лаⁿ-йухриҷа-ллоҳу ʼад̣ғонаҳум",
+    "links": {
+      "ayah": "https://quran.com/47/29",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=29",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047029.mp3"
+    },
+    "notes": "После مرض перед хамзой танвин ясен. В أضغانهم нет гласной между ض и غ. Слияние с гунной перед ي. Слияние без гунны перед ل. Два м сливаются с гунной."
+  },
+  {
+    "surah": 47,
+    "ayah": 30,
+    "ru": "Уа-лау нашаа⁴ʼу лаʼарайнаакахум фа-ла‘арафтахум бисиимаахум уа-лата‘рифаннахум фии лах̣ни-л-к̣аули уа-ллааху йа‘ламу ʼа‘маалакум",
+    "tg": "Ва-лав нашо⁴ʼу лаʼарайнокаҳум фа-ла‘арафтаҳум бисиимоҳум ва-лата‘рифаннаҳум фии лаҳ̣ни-л-қавли ва-ллоҳу йа‘ламу ʼа‘молакум",
+    "links": {
+      "ayah": "https://quran.com/47/30",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=30",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047030.mp3"
+    },
+    "notes": "В نشاء четыре до хамзы. В لتعرفنهم удержать нн. Скрыть м перед б с гунной. Гунна на ن."
+  },
+  {
+    "surah": 47,
+    "ayah": 31,
+    "ru": "Уа-ланаблу-уаннакум х̣аттаа на‘лама-л-муджаахидиина минкум уа-с̣-с̣аабириина уа-наблу-уа ʼах̱бааракум",
+    "tg": "Ва-ланаблуваннакум ҳ̣атто на‘лама-л-муҷоҳидиина минкум ва-с̣-с̣обириина ва-наблува ʼахборакум",
+    "links": {
+      "ayah": "https://quran.com/47/31",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=31",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047031.mp3"
+    },
+    "notes": "В обоих глаголах с نبلو после л краткое у и вав с а. Калькаля на ب, ب. Скрытие перед ك. Гунна на ن."
+  },
+  {
+    "surah": 47,
+    "ayah": 32,
+    "ru": "ʼИнна-л-лаз̱иина кафаруу уа-с̣аддуу ‘ан сабиили-ллаахи уа-шаа⁶к̣к̣у-р-расуула мим ба‘ди маа табаййана лахуму-л-худаа лаⁿ-йад̣урру-ллааха шайʼаⁿ-уа-сайух̣бит̣у ʼа‘маалахум",
+    "tg": "ʼИнна-л-лаз̱иина кафаруу ва-с̣аддуу ‘ан сабиили-ллоҳи ва-шо⁶ққу-р-расуула мим ба‘ди мо табаййана лаҳуму-л-ҳудо лаⁿ-йад̣урру-ллоҳа шайʼаⁿ-ва-сайуҳ̣бит̣у ʼа‘молаҳум",
+    "links": {
+      "ayah": "https://quran.com/47/32",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=32",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047032.mp3"
+    },
+    "notes": "В شاقوا шесть перед قّ. Перед артиклем у краткое, в يضروا также. Скрытие перед س. Слияние с гунной перед ي, و. Икляб перед ب. Гунна на ن."
+  },
+  {
+    "surah": 47,
+    "ayah": 33,
+    "ru": "Йаа⁴ ʼаййуха-л-лаз̱иина ʼаамануу⁴ ʼат̣ыы‘у-ллааха уа-ʼат̣ыы‘у-р-расуула уа-лаа тубт̣ылуу⁴ ʼа‘маалакум",
+    "tg": "Йо⁴ ʼаййуҳа-л-лаз̱иина ʼомануу⁴ ʼат̣ии‘у-ллоҳа ва-ʼат̣ии‘у-р-расуула ва-ло тубт̣илуу⁴ ʼа‘молакум",
+    "links": {
+      "ayah": "https://quran.com/47/33",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=33",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047033.mp3"
+    },
+    "notes": "Дважды в أطيعوا перед артиклем краткое у. В تبطلوا перед хамзой четыре. Калькаля на ب."
+  },
+  {
+    "surah": 47,
+    "ayah": 34,
+    "ru": "ʼИнна-л-лаз̱иина кафаруу уа-с̣аддуу ‘ан сабиили-ллаахи с̱умма маатуу уа-хум куффаарун фа-лаⁿ-йаг̣фира-ллааху лахум",
+    "tg": "ʼИнна-л-лаз̱иина кафаруу ва-с̣аддуу ‘ан сабиили-ллоҳи с̱умма мотуу ва-ҳум куффорун фа-лаⁿ-йағфира-ллоҳу лаҳум",
+    "links": {
+      "ayah": "https://quran.com/47/34",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=34",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047034.mp3"
+    },
+    "notes": "В كفار удержать фф. Перед следующим ф танвин скрыт. Скрытие перед س, ف. Слияние с гунной перед ي. Гунна на ن, م."
+  },
+  {
+    "surah": 47,
+    "ayah": 35,
+    "ru": "Фа-лаа тахинуу уа-тад‘уу⁴ ʼила-с-салми уа-ʼантуму-л-ʼа‘лауна уа-ллааху ма‘акум уа-лаⁿ-йатиракум ʼа‘маалакум",
+    "tg": "Фа-ло таҳинуу ва-тад‘уу⁴ ʼила-с-салми ва-ʼантуму-л-ʼа‘лавна ва-ллоҳу ма‘акум ва-лаⁿ-йатиракум ʼа‘молакум",
+    "links": {
+      "ayah": "https://quran.com/47/35",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=35",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047035.mp3"
+    },
+    "notes": "В تدعوا перед إلى четыре. В السلم удвоить с. В أنتم перед артиклем после м краткое у. Калькаля на د. Скрытие перед ت. Слияние с гунной перед ي."
+  },
+  {
+    "surah": 47,
+    "ayah": 36,
+    "ru": "ʼИннама-л-х̣айаату-д-дунйаа ла‘ибуⁿ-уа-лаху-уⁿ-уа-ʼин туʼминуу уа-таттак̣уу йуʼтикум ʼуджууракум уа-лаа йасʼалкум ʼамуаалакум",
+    "tg": "ʼИннама-л-ҳ̣айоту-д-дунйо ла‘ибуⁿ-ва-лаҳвуⁿ-ва-ʼин туʼминуу ва-таттақуу йуʼтикум ʼуҷууракум ва-ло йасʼалкум ʼамволакум",
+    "links": {
+      "ayah": "https://quran.com/47/36",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=36",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047036.mp3"
+    },
+    "notes": "В الدنيا внутри слова н перед й произнести ясно. В يسألكم сохранить хамзу. Скрытие перед ت. Слияние с гунной перед و, و. Гунна на ن."
+  },
+  {
+    "surah": 47,
+    "ayah": 37,
+    "ru": "ʼИⁿ-йасʼалкумуухаа фа-йух̣фикум табх̱алуу уа-йух̱ридж ʼад̣г̣аанакум",
+    "tg": "ʼИⁿ-йасʼалкумууҳо фа-йуҳ̣фикум табхалуу ва-йухриҷ ʼад̣ғонакум",
+    "links": {
+      "ayah": "https://quran.com/47/37",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=37",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047037.mp3"
+    },
+    "notes": "В يسألكموها долгие у и а. В يخرج перед хамзой ج без гласной. Калькаля на ب, ج. Слияние с гунной перед ي."
+  },
+  {
+    "surah": 47,
+    "ayah": 38,
+    "ru": "Хаа⁴ʼантум хаа⁴ʼулаа⁴ʼи туд‘ауна литунфик̣уу фии сабиили-ллаахи фа-минку-м-маⁿ-йабх̱алу уа-маⁿ-йабх̱ал фа-ʼиннамаа йабх̱алу ‘а-н-нафсихии уа-ллааху-л-г̣аниййу уа-ʼантуму-л-фук̣араа⁴ʼу уа-ʼин татауаллау йастабдил к̣ауман г̣айракум с̱умма лаа йакуунуу⁴ ʼамс̱аалакум",
+    "tg": "Ҳо⁴ʼантум ҳо⁴ʼуло⁴ʼи туд‘авна литунфиқуу фии сабиили-ллоҳи фа-минку-м-маⁿ-йабхалу ва-маⁿ-йабхал фа-ʼиннамо йабхалу ‘а-н-нафсиҳии ва-ллоҳу-л-ғаниййу ва-ʼантуму-л-фуқаро⁴ʼу ва-ʼин татаваллав йастабдил қавман ғайракум с̱умма ло йакуунуу⁴ ʼамс̱олакум",
+    "links": {
+      "ayah": "https://quran.com/47/38",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=47&verse=38",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=47",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/047038.mp3"
+    },
+    "notes": "В هأنتم هؤلاء три долготы по четыре. В نفسه малая сыла только при продолжении. Перед أمثالكم четыре. Калькаля на د, ب, ب, ب, ب. Скрытие перед ت, ف, ك, ت, ت. Слияние с гунной перед ي, ي, ن. Два м сливаются с гунной. Гунна на ن, م."
+  }
+]
