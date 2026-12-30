@@ -226,3 +226,13 @@ body{min-height:100dvh}
 .q-guide-signs dt{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap}
 .q-guide-signs dt strong{border-radius:5px;padding:1px 5px;background:var(--soft-surface)}
 .q-guide-signs dd{font-size:.89rem;overflow-wrap:anywhere}
+
+/* One surah audio player, independent of the current ayah. */
+.q-audio-panel{margin:12px 0;padding:13px 15px;border:1px solid var(--border);border-radius:12px;background:var(--panel2);min-width:0}
+.q-audio-panel h3{margin:0 0 5px;font-size:1rem}
+.q-audio-panel p{margin:5px 0;overflow-wrap:anywhere}
+.q-audio-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:9px 0}
+.q-audio-controls .action{min-height:44px}
+.q-audio-controls output{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.88rem}
+.q-audio-panel input[type=range]{display:block;width:100%;margin:7px 0;accent-color:var(--gold);min-height:28px}
+.q-audio-panel [hidden]{display:none}

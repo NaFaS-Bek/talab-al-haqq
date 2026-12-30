@@ -19,6 +19,17 @@ for(const card of cards){
     const page=await context.newPage();
     const errors=[];page.on('pageerror',err=>errors.push(err.message));
     let guideRequests=0;page.on('request',req=>{if(req.url().endsWith('/quran-reading-guide.js'))guideRequests++;});
+    let audioRequests=0;
+    const audioUrl='https://download.quranicaudio.com/quran/mishaari_raashid_al_3afaasee/001.mp3';
+    if(!offline){
+      // A silent test WAV avoids external network and verifies actual browser media playback.
+      const sampleRate=8000, length=sampleRate*20*2, sample=Buffer.alloc(44+length);
+      sample.write('RIFF',0);sample.writeUInt32LE(36+length,4);sample.write('WAVEfmt ',8);
+      sample.writeUInt32LE(16,16);sample.writeUInt16LE(1,20);sample.writeUInt16LE(1,22);
+      sample.writeUInt32LE(sampleRate,24);sample.writeUInt32LE(sampleRate*2,28);
+      sample.writeUInt16LE(2,32);sample.writeUInt16LE(16,34);sample.write('data',36);sample.writeUInt32LE(length,40);
+      await page.route(audioUrl,route=>{audioRequests++;return route.fulfill({status:200,contentType:'audio/wav',body:sample});});
+    }
     page.setDefaultTimeout(5000);
     const el=s=>page.locator(s);
     await page.goto(process.env.PILOT_URL||'http://127.0.0.1:8765/');
@@ -38,6 +49,29 @@ for(const card of cards){
     const open=async()=>{if(!await tools.evaluate(t=>t.open))await tools.locator('summary').click()};
     const line=el('[data-current-ayah] .q-fatiha-hint');
     const original=()=>el('[data-current-ayah] .arabic, [data-current-ayah] .verse-translation').allTextContents();
+    const player=el('[data-q-surah-audio="1"]');
+    assert(await player.isVisible());
+    assert.equal(audioRequests,0,'No audio request on initial page or surah load');
+    assert.equal(await page.evaluate(()=>fatihaAudio),null);
+    if(offline){
+      await player.locator('[data-q-audio-play]').click();
+      assert.match(await player.locator('[data-q-audio-status]').textContent(),/интернет/);
+      assert.equal(await page.evaluate(()=>fatihaAudio),null,'No offline stream attempt');
+    }else{
+      await player.locator('[data-q-audio-play]').click();
+      await page.waitForFunction(()=>fatihaAudio&&!fatihaAudio.paused&&fatihaAudio.currentTime>0.15);
+      const first=await page.evaluate(()=>{window.__testSurahAudio=fatihaAudio;return fatihaAudio.currentTime;});
+      await el('.q-topics [data-ayah="1:2"]').click();
+      await el('[data-current-ayah="1:2"]').waitFor();
+      assert(await page.evaluate(t=>fatihaAudio===window.__testSurahAudio&&!fatihaAudio.paused&&fatihaAudio.currentTime>=t,first),'Same playing media and position after changing ayah');
+      await el('.q-topics [data-ayah="1:7"]').click();
+      assert(await page.evaluate(()=>fatihaAudio===window.__testSurahAudio&&!fatihaAudio.paused),'Changing back does not restart playback');
+      await player.locator('[data-q-audio-play]').click();
+      assert(await page.evaluate(()=>fatihaAudio.paused),'Explicit pause');
+      assert.equal(audioRequests,1,'One source request for same surah across ayahs');
+      await player.locator('[data-q-audio-play]').click();
+      await page.waitForFunction(()=>fatihaAudio&&!fatihaAudio.paused);
+    }
     const before=await original();
     if(!offline)assert.equal(guideRequests,0,'Fatiha reads without loading the common guide');
     const checkGuide=async (language)=>{
@@ -133,12 +167,21 @@ for(const card of cards){
     await open();
     await toggle.click();
     assert(!await line.isVisible() && !await lines.count());
+    assert(await player.isVisible(),'Player persists after RU/TG switch');
+    if(!offline){
+      assert(await page.evaluate(()=>fatihaAudio===window.__testSurahAudio),'Same Audio object after language switch');
+      if(await page.evaluate(()=>fatihaAudio.paused))await player.locator('[data-q-audio-play]').click();
+      await page.waitForFunction(()=>fatihaAudio&&!fatihaAudio.paused);
+    }
     // The full release includes separate, bilingual packs for surahs 2–4.
     for(const n of [2,3,4]){
       await open();
       await el('#q-jump-surah').selectOption(String(n));
       await el('#q-jump-form button').click();
       await el('[data-current-ayah="'+n+':1"]').waitFor();
+      assert.equal(await player.count(),0,'Player stops on leaving Fatiha');
+      if(n===2&&!offline)await page.waitForFunction(()=>fatihaAudio===null&&window.__testSurahAudio.paused);
+
       await toggle.waitFor({state:'attached'});
       assert.equal(await toggle.getAttribute('aria-pressed'),'false');
       await toggle.click();
@@ -165,6 +208,8 @@ for(const card of cards){
     await line.waitFor({state:'visible'});
     const row9=require('../data/pronunciation/9.json')[0];
     assert.equal(await line.textContent(),row9.tg);
+    assert.equal(await player.count(),0,'No Fatiha player outside its surah');
+    if(!offline){await page.waitForFunction(()=>fatihaAudio===null&&window.__testSurahAudio.paused);}
     const guide9=el('.q-fatiha-hint details');
     assert.match(await guide9.textContent(),/бе басмалаи муқаддимавӣ/);
     assert.equal(await guide9.locator('.q-sign-group').count(),5);
