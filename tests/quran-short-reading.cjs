@@ -134,7 +134,7 @@ const originalArabic=Object.fromEntries(rows.map(({surah,ayah})=>{
  const chunk=require('../data/quran/'+range.file+'.json');
  return [key,core[key]?.ar||chunk.verses[key].ar];
 }));
-const source=fs.readFileSync('quran.js','utf8');
+const source=fs.readFileSync('quran.js','utf8')+'\n'+fs.readFileSync('quran-reading-guide.js','utf8');
 (async()=>{
   let requests=0,mode='bad',lang='ru';
   const context=vm.createContext({document:{addEventListener(){}},isTajik:()=>lang==='tg',clean:x=>String(x),fetch:async(url)=>{
