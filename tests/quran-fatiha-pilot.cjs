@@ -39,6 +39,14 @@ for(const card of cards){
       await context.setOffline(true);
       await page.reload({waitUntil:'domcontentloaded'});
       await el('#screen .hero h1').waitFor({timeout:30000});
+      for(const route of ['prayer-calendar','check-yourself']){
+        await el('#navMore').click();
+        await el('#nav [data-tab="'+route+'"]').click();
+        await el('[data-future-section="'+route+'"] [data-section-pending]').waitFor();
+        assert.equal(await el('[data-section-slot]').count(),3);
+      }
+      await el('#nav [data-tab="home"]').click();
+      await el('#screen .hero h1').waitFor();
     }
     if(!offline)assert.equal(guideRequests,0,'Reading guide must not load on the home page');
     await el('#qSearchBtn').click();

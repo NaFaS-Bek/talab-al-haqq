@@ -64,6 +64,24 @@ const assert=require('node:assert/strict');
    assert(await page.locator('[data-commentary]').isVisible());
    assert(await fit(),'Tajik reader overflow: '+width);
    if([390,1280].includes(width)) await page.screenshot({path:`navigation-redesign-quran-${width}-tg.png`,fullPage:true});
+   for(const [route,tg,ru] of [['prayer-calendar','Вақти намоз ва тақвим','Намаз и календарь'],['check-yourself','Худро бисанҷ','Проверь себя']]){
+     if(width<1000)await page.locator('#navMore').click();
+     await page.locator('#nav [data-tab="'+route+'"]').click();
+     await page.waitForURL('**/#'+route);
+     await page.locator('[data-future-section="'+route+'"] [data-section-pending]').waitFor();
+     assert.equal(await page.locator('[data-future-section] h1').innerText(),tg);
+     assert.equal(await page.locator('[data-section-slot]').count(),3);
+     await page.locator('[data-language="ru"]').click();
+     assert.equal(await page.locator('[data-future-section] h1').innerText(),ru);
+     assert(await fit(),'Section overflow: '+width);
+     await page.locator('[data-language="tg"]').click();
+     await page.reload({waitUntil:'domcontentloaded'});
+     await page.locator('[data-section-pending]').waitFor();
+     assert.equal(await page.locator('[data-future-section] h1').innerText(),tg);
+   }
+   await page.locator('#nav [data-tab="home"]').click();
+   await page.locator('.hero h1').waitFor();
+   assert(!await page.locator('[data-future-section]').count());
    assert.deepEqual(errors,[],'JS errors at '+width);await context.close();
   }
   console.log('PASS library redesign: 5 widths, 2 themes, RU/TG, mobile navigation, reader preferences, exact Arabic, and resume after reload');
