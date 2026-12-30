@@ -1,0 +1,769 @@
+[
+  {
+    "surah": 44,
+    "ayah": 1,
+    "ru": "Х̣аа мии⁶м",
+    "tg": "Ҳ̣о мии⁶м",
+    "links": {
+      "ayah": "https://quran.com/44/1",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=1",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044001.mp3"
+    },
+    "notes": "Названия букв. На ح два счёта, на م шесть без конечной гласной."
+  },
+  {
+    "surah": 44,
+    "ayah": 2,
+    "ru": "Уа-л-китааби-л-мубиин",
+    "tg": "Ва-л-китоби-л-мубиин",
+    "links": {
+      "ayah": "https://quran.com/44/2",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=2",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044002.mp3"
+    },
+    "notes": "При полной остановке окончание «Уа-л-китааби-л-мубиин» / «Ва-л-китоби-л-мубиин»."
+  },
+  {
+    "surah": 44,
+    "ayah": 3,
+    "ru": "ʼИннаа⁴ ʼанзалнааху фии лайлати-м-мубааракатин ʼиннаа куннаа мунз̱ириин",
+    "tg": "ʼИнно⁴ ʼанзалноҳу фии лайлати-м-муборакатин ʼинно кунно мунз̱ириин",
+    "links": {
+      "ayah": "https://quran.com/44/3",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=3",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044003.mp3"
+    },
+    "notes": "При паузе на مُبَارَكَةٍ закончить на ах / аҳ. При связи по четыре счёта в следующих местах — إِنَّآ. Отметки пауз — مُّبَـٰرَكَةٍۚ. Скрытие перед ز, ذ. Слияние с гунной перед م. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 4,
+    "ru": "Фиихаа йуфрак̣у куллу ʼамрин х̣акиим",
+    "tg": "Фииҳо йуфрақу куллу ʼамрин ҳ̣акиим",
+    "links": {
+      "ayah": "https://quran.com/44/4",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=4",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044004.mp3"
+    },
+    "notes": "Сохранить удвоение в كُلُّ."
+  },
+  {
+    "surah": 44,
+    "ayah": 5,
+    "ru": "ʼАмра-м-мин ‘индинаа⁴ ʼиннаа куннаа мурсилиин",
+    "tg": "ʼАмра-м-мин ‘индино⁴ ʼинно кунно мурсилиин",
+    "links": {
+      "ayah": "https://quran.com/44/5",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=5",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044005.mp3"
+    },
+    "notes": "На عِندِنَا при паузе оставить два счёта. При связи по четыре счёта в следующих местах — عِندِنَآ. Отметки пауз — عِندِنَآۚ. Скрытие перед د. Слияние с гунной перед م. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 6,
+    "ru": "Рах̣мата-м-ми-р-раббика ʼиннахуу ху-уа-с-самии‘у-л-‘алиим",
+    "tg": "Раҳ̣мата-м-ми-р-раббика ʼиннаҳуу ҳува-с-самии‘у-л-‘алиим",
+    "links": {
+      "ayah": "https://quran.com/44/6",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=6",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044006.mp3"
+    },
+    "notes": "Малая сыла при связи — إِنَّهُۥ. Отметки пауз — رَّبِّكَۚ. Слияние с гунной перед م. Слияние без гунны перед ر. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 7,
+    "ru": "Рабби-с-самаауаати уа-л-ʼард̣ы уа-маа байнахумаа⁴ ʼин кунту-м-муук̣ыниин",
+    "tg": "Рабби-с-самовоти ва-л-ʼард̣и ва-мо байнаҳумо⁴ ʼин кунту-м-мууқиниин",
+    "links": {
+      "ayah": "https://quran.com/44/7",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=7",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044007.mp3"
+    },
+    "notes": "При связи по четыре счёта в следующих местах — بَيْنَهُمَآ. Отметки пауз — بَيْنَهُمَآۖ. Скрытие перед ك, ت. Два м сливаются с гунной."
+  },
+  {
+    "surah": 44,
+    "ayah": 8,
+    "ru": "Лаа⁴ ʼилааха ʼиллаа ху-уа йух̣йии уа-йумииту раббукум уа-раббу ʼаабаа⁴ʼикуму-л-ʼау-уалиин",
+    "tg": "Ло⁴ ʼилоҳа ʼилло ҳува йуҳ̣йии ва-йумииту раббукум ва-раббу ʼобо⁴ʼикуму-л-ʼаввалиин",
+    "links": {
+      "ayah": "https://quran.com/44/8",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=8",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044008.mp3"
+    },
+    "notes": "В يُحْيِي после ح согласный й и долгий и. Перед артиклем в آبَائِكُمُ краткое у. При связи по четыре счёта в следующих местах — لَآ, ءَابَآئِكُمُ. Отметки пауз — وَيُمِيتُۖ."
+  },
+  {
+    "surah": 44,
+    "ayah": 9,
+    "ru": "Бал хум фии шаккиⁿ-йал‘абуун",
+    "tg": "Бал ҳум фии шаккиⁿ-йал‘абуун",
+    "links": {
+      "ayah": "https://quran.com/44/9",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=9",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044009.mp3"
+    },
+    "notes": "Сохранить удвоение в شَكٍّ. Слияние с гунной перед ي."
+  },
+  {
+    "surah": 44,
+    "ayah": 10,
+    "ru": "Фа-ртак̣ыб йаума таʼти-с-самаа⁴ʼу бидух̱аани-м-мубиин",
+    "tg": "Фа-ртақиб йавма таʼти-с-само⁴ʼу бидухони-м-мубиин",
+    "links": {
+      "ayah": "https://quran.com/44/10",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=10",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044010.mp3"
+    },
+    "notes": "На ب в فَارْتَقِبْ не вставлять гласную. В تَأْتِي перед артиклем краткое и. При связи по четыре счёта в следующих местах — ٱلسَّمَآءُ. Калькаля на ب. Слияние с гунной перед م."
+  },
+  {
+    "surah": 44,
+    "ayah": 11,
+    "ru": "Йаг̣ша-н-нааса хааз̱аа ‘аз̱аабун ʼалиим",
+    "tg": "Йағша-н-носа ҳоз̱о ‘аз̱обун ʼалиим",
+    "links": {
+      "ayah": "https://quran.com/44/11",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=11",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044011.mp3"
+    },
+    "notes": "Отметки пауз — ٱلنَّاسَۖ. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 12,
+    "ru": "Раббана-кшиф ‘анна-л-‘аз̱ааба ʼиннаа муʼминуун",
+    "tg": "Раббана-кшиф ‘анна-л-‘аз̱оба ʼинно муʼминуун",
+    "links": {
+      "ayah": "https://quran.com/44/12",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=12",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044012.mp3"
+    },
+    "notes": "В начале одна р. В رَبَّنَا ٱكْشِفْ при связи краткое а перед к. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 13,
+    "ru": "ʼАннаа лахуму-з̱-з̱икраа уа-к̣ад джаа⁴ʼахум расуулу-м-мубиин",
+    "tg": "ʼАнно лаҳуму-з̱-з̱икро ва-қад ҷо⁴ʼаҳум расуулу-м-мубиин",
+    "links": {
+      "ayah": "https://quran.com/44/13",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=13",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044013.mp3"
+    },
+    "notes": "При связи по четыре счёта в следующих местах — جَآءَهُمْ. Калькаля на د. Слияние с гунной перед م. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 14,
+    "ru": "С̱умма тауаллау ‘анху уа-к̣аалуу му‘алламу-м-маджнуун",
+    "tg": "С̱умма таваллав ‘анҳу ва-қолуу му‘алламу-м-маҷнуун",
+    "links": {
+      "ayah": "https://quran.com/44/14",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=14",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044014.mp3"
+    },
+    "notes": "Сохранить удвоение в ثُمَّ, تَوَلَّوْا۟, مُعَلَّمٌ. Калькаля на ج. Слияние с гунной перед م. Гунна на م."
+  },
+  {
+    "surah": 44,
+    "ayah": 15,
+    "ru": "ʼИннаа каашифу-л-‘аз̱ааби к̣алиилан ʼиннакум ‘аа⁴ʼидуун",
+    "tg": "ʼИнно кошифу-л-‘аз̱оби қалиилан ʼиннакум ‘о⁴ʼидуун",
+    "links": {
+      "ayah": "https://quran.com/44/15",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=15",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044015.mp3"
+    },
+    "notes": "В قَلِيلًا при остановке убрать н и оставить долгий а. При связи по четыре счёта в следующих местах — عَآئِدُونَ. Отметки пауз — قَلِيلًاۚ. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 16,
+    "ru": "Йаума набт̣ышу-л-бат̣шата-л-кубраа⁴ ʼиннаа мунтак̣ымуун",
+    "tg": "Йавма набт̣ишу-л-бат̣шата-л-кубро⁴ ʼинно мунтақимуун",
+    "links": {
+      "ayah": "https://quran.com/44/16",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=16",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044016.mp3"
+    },
+    "notes": "При связи по четыре счёта в следующих местах — ٱلْكُبْرَىٰٓ. Калькаля на ب, ط, ب. Скрытие перед ت. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 17,
+    "ru": "Уа-лак̣ад фатаннаа к̣аблахум к̣аума фир‘ауна уа-джаа⁴ʼахум расуулун кариим",
+    "tg": "Ва-лақад фатанно қаблаҳум қавма фир‘авна ва-ҷо⁴ʼаҳум расуулун кариим",
+    "links": {
+      "ayah": "https://quran.com/44/17",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=17",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044017.mp3"
+    },
+    "notes": "При связи по четыре счёта в следующих местах — وَجَآءَهُمْ. Калькаля на د, ب. Скрытие перед ك. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 18,
+    "ru": "ʼАн ʼаддуу⁴ ʼилаййа ‘ибаада-ллаахи ʼиннии лакум расуулун ʼамиин",
+    "tg": "ʼАн ʼаддуу⁴ ʼилаййа ‘ибода-ллоҳи ʼиннии лакум расуулун ʼамиин",
+    "links": {
+      "ayah": "https://quran.com/44/18",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=18",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044018.mp3"
+    },
+    "notes": "В إِلَيَّ удвоить й, в عِبَادَ сохранить айн. При связи по четыре счёта в следующих местах — أَدُّوٓا۟. Отметки пауз — ٱللَّهِۖ. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 19,
+    "ru": "Уа-ʼа-л-лаа та‘луу ‘ала-ллаахи ʼиннии⁴ ʼаатиикум бисулт̣аани-м-мубиин",
+    "tg": "Ва-ʼа-л-ло та‘луу ‘ала-ллоҳи ʼиннии⁴ ʼотиикум бисулт̣они-м-мубиин",
+    "links": {
+      "ayah": "https://quran.com/44/19",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=19",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044019.mp3"
+    },
+    "notes": "При связи по четыре счёта в следующих местах — إِنِّىٓ. Отметки пауз — ٱللَّهِۖ. Слияние с гунной перед م. Слияние без гунны перед ل. Скрыть м перед б с гунной. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 20,
+    "ru": "Уа-ʼиннии ‘уз̱ту бираббии уа-раббикум ʼан тарджумуун",
+    "tg": "Ва-ʼиннии ‘уз̱ту бираббии ва-раббикум ʼан тарҷумуун",
+    "links": {
+      "ayah": "https://quran.com/44/20",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=20",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044020.mp3"
+    },
+    "notes": "В عُذْتُ не сливать ذ с ت. В конце остановиться на н. Скрытие перед ت. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 21,
+    "ru": "Уа-ʼи-л-лам туʼминуу лии фа-‘тазилуун",
+    "tg": "Ва-ʼи-л-лам туʼминуу лии фа-‘тазилуун",
+    "links": {
+      "ayah": "https://quran.com/44/21",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=21",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044021.mp3"
+    },
+    "notes": "В فَاعْتَزِلُونِ при остановке убрать только конечную касру. Слияние без гунны перед ل."
+  },
+  {
+    "surah": 44,
+    "ayah": 22,
+    "ru": "Фа-да‘аа раббахуу⁴ ʼанна хаа⁴ʼулаа⁴ʼи к̣ауму-м-муджримуун",
+    "tg": "Фа-да‘о раббаҳуу⁴ ʼанна ҳо⁴ʼуло⁴ʼи қавму-м-муҷримуун",
+    "links": {
+      "ayah": "https://quran.com/44/22",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=22",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044022.mp3"
+    },
+    "notes": "В رَبَّهُۥٓ большая сыла. В هَؤُلَاءِ два отдельных удлинения. При связи по четыре счёта в следующих местах — رَبَّهُۥٓ, هَـٰٓؤُلَآءِ. Калькаля на ج. Слияние с гунной перед م. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 23,
+    "ru": "Фа-ʼасри би-‘ибаадии лайлан ʼиннаку-м-муттаба‘уун",
+    "tg": "Фа-ʼасри би-‘ибодии лайлан ʼиннаку-м-муттаба‘уун",
+    "links": {
+      "ayah": "https://quran.com/44/23",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=23",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044023.mp3"
+    },
+    "notes": "Сохранить удвоение в إِنَّكُم. Два м сливаются с гунной. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 24,
+    "ru": "Уа-труки-л-бах̣ра рахуан ʼиннахум джунду-м-муг̣рак̣уун",
+    "tg": "Ва-труки-л-баҳ̣ра раҳван ʼиннаҳум ҷунду-м-муғрақуун",
+    "links": {
+      "ayah": "https://quran.com/44/24",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=24",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044024.mp3"
+    },
+    "notes": "При остановке на رَهْوًا сохранить согласный вав, за ним долгий а. Отметки пауз — رَهْوًاۖ. Слияние с гунной перед م. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 25,
+    "ru": "Кам таракуу мин джаннаатиⁿ-уа-‘уйуун",
+    "tg": "Кам таракуу мин ҷаннотиⁿ-ва-‘уйуун",
+    "links": {
+      "ayah": "https://quran.com/44/25",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=25",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044025.mp3"
+    },
+    "notes": "Сохранить удвоение в جَنَّـٰتٍ. Скрытие перед ج. Слияние с гунной перед و. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 26,
+    "ru": "Уа-зуруу‘иⁿ-уа-мак̣аамин кариим",
+    "tg": "Ва-зуруу‘иⁿ-ва-мақомин кариим",
+    "links": {
+      "ayah": "https://quran.com/44/26",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=26",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044026.mp3"
+    },
+    "notes": "При полной остановке окончание «кариим» / «кариим». Скрытие перед ك. Слияние с гунной перед و."
+  },
+  {
+    "surah": 44,
+    "ayah": 27,
+    "ru": "Уа-на‘матин каануу фиихаа фаакихиин",
+    "tg": "Ва-на‘матин конуу фииҳо фокиҳиин",
+    "links": {
+      "ayah": "https://quran.com/44/27",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=27",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044027.mp3"
+    },
+    "notes": "В نَعْمَةٍ после н краткое а. Скрытие перед ك."
+  },
+  {
+    "surah": 44,
+    "ayah": 28,
+    "ru": "Каз̱аалика уа-ʼаурас̱наахаа к̣ауман ʼаах̱ариин",
+    "tg": "Каз̱олика ва-ʼаврас̱ноҳо қавман ʼохариин",
+    "links": {
+      "ayah": "https://quran.com/44/28",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=28",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044028.mp3"
+    },
+    "notes": "Отметки пауз — كَذَٰلِكَۖ."
+  },
+  {
+    "surah": 44,
+    "ayah": 29,
+    "ru": "Фа-маа бакат ‘алайхиму-с-самаа⁴ʼу уа-л-ʼард̣у уа-маа каануу мунз̣ариин",
+    "tg": "Фа-мо бакат ‘алайҳиму-с-само⁴ʼу ва-л-ʼард̣у ва-мо конуу мунз̣ариин",
+    "links": {
+      "ayah": "https://quran.com/44/29",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=29",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044029.mp3"
+    },
+    "notes": "При связи по четыре счёта в следующих местах — ٱلسَّمَآءُ. Скрытие перед ظ."
+  },
+  {
+    "surah": 44,
+    "ayah": 30,
+    "ru": "Уа-лак̣ад наджджайнаа бании⁴ ʼисраа⁴ʼиила мина-л-‘аз̱ааби-л-мухиин",
+    "tg": "Ва-лақад наҷҷайно бании⁴ ʼисро⁴ʼиила мина-л-‘аз̱оби-л-муҳиин",
+    "links": {
+      "ayah": "https://quran.com/44/30",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=30",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044030.mp3"
+    },
+    "notes": "При связи по четыре счёта в следующих местах — بَنِىٓ, إِسْرَٰٓءِيلَ. Калькаля на د."
+  },
+  {
+    "surah": 44,
+    "ayah": 31,
+    "ru": "Мин фир‘ауна ʼиннахуу каана ‘аали-йа-м-мина-л-мусрифиин",
+    "tg": "Мин фир‘авна ʼиннаҳуу кона ‘оли-йа-м-мина-л-мусрифиин",
+    "links": {
+      "ayah": "https://quran.com/44/31",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=31",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044031.mp3"
+    },
+    "notes": "В عَالِيًا после л краткое и, далее й с а перед слиянием. Малая сыла при связи — إِنَّهُۥ. Отметки пауз — فِرْعَوْنَۚ. Скрытие перед ف. Слияние с гунной перед م. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 32,
+    "ru": "Уа-лак̣ади-х̱тарнаахум ‘алаа ‘илмин ‘ала-л-‘ааламиин",
+    "tg": "Ва-лақади-хтарноҳум ‘ало ‘илмин ‘ала-л-‘оламиин",
+    "links": {
+      "ayah": "https://quran.com/44/32",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=32",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044032.mp3"
+    },
+    "notes": "При полной остановке окончание «‘ала-л-‘ааламиин» / «‘ала-л-‘оламиин»."
+  },
+  {
+    "surah": 44,
+    "ayah": 33,
+    "ru": "Уа-ʼаатайнааху-м-мина-л-ʼаайаати маа фиихи балаа⁴ʼу-м-мубиин",
+    "tg": "Ва-ʼотайноҳу-м-мина-л-ʼойоти мо фииҳи бало⁴ʼу-м-мубиин",
+    "links": {
+      "ayah": "https://quran.com/44/33",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=33",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044033.mp3"
+    },
+    "notes": "В بَلَاءٌ после долготы хамза, конечный алиф не добавляет звука. При связи по четыре счёта в следующих местах — بَلَـٰٓؤٌا۟. Слияние с гунной перед م. Два м сливаются с гунной."
+  },
+  {
+    "surah": 44,
+    "ayah": 34,
+    "ru": "ʼИнна хаа⁴ʼулаа⁴ʼи лайак̣уулуун",
+    "tg": "ʼИнна ҳо⁴ʼуло⁴ʼи лайақуулуун",
+    "links": {
+      "ayah": "https://quran.com/44/34",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=34",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044034.mp3"
+    },
+    "notes": "В هَؤُلَاءِ четыре до каждой из двух хамз. При связи по четыре счёта в следующих местах — هَـٰٓؤُلَآءِ. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 35,
+    "ru": "ʼИн хи-йа ʼиллаа маутатуна-л-ʼуулаа уа-маа нах̣ну бимуншариин",
+    "tg": "ʼИн ҳи-йа ʼилло мавтатуна-л-ʼууло ва-мо наҳ̣ну бимуншариин",
+    "links": {
+      "ayah": "https://quran.com/44/35",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=35",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044035.mp3"
+    },
+    "notes": "Сохранить удвоение в إِلَّا. Скрытие перед ش."
+  },
+  {
+    "surah": 44,
+    "ayah": 36,
+    "ru": "Фа-ʼтуу би-ʼаабаа⁴ʼинаа⁴ ʼин кунтум с̣аадик̣ыын",
+    "tg": "Фа-ʼтуу би-ʼобо⁴ʼино⁴ ʼин кунтум с̣одиқиин",
+    "links": {
+      "ayah": "https://quran.com/44/36",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=36",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044036.mp3"
+    },
+    "notes": "В فَأْتُوا хамза без гласной после фа. При связи по четыре счёта в следующих местах — بِـَٔابَآئِنَآ. Скрытие перед ك, ت."
+  },
+  {
+    "surah": 44,
+    "ayah": 37,
+    "ru": "ʼАхум х̱айрун ʼам к̣ауму тубба‘иⁿ-уа-л-лаз̱иина мин к̣аблихим ʼахлакнаахум ʼиннахум каануу муджримиин",
+    "tg": "ʼАҳум хайрун ʼам қавму тубба‘иⁿ-ва-л-лаз̱иина мин қаблиҳим ʼаҳлакноҳум ʼиннаҳум конуу муҷримиин",
+    "links": {
+      "ayah": "https://quran.com/44/37",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=37",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044037.mp3"
+    },
+    "notes": "Отметки пауз — قَبْلِهِمْۚ, أَهْلَكْنَـٰهُمْۖ. Калькаля на ب, ج. Скрытие перед ق. Слияние с гунной перед و. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 38,
+    "ru": "Уа-маа х̱алак̣на-с-самаауаати уа-л-ʼард̣а уа-маа байнахумаа лаа‘ибиин",
+    "tg": "Ва-мо халақна-с-самовоти ва-л-ʼард̣а ва-мо байнаҳумо ло‘ибиин",
+    "links": {
+      "ayah": "https://quran.com/44/38",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=38",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044038.mp3"
+    },
+    "notes": "Сохранить удвоение в ٱلسَّمَـٰوَٰتِ. Калькаля на ق."
+  },
+  {
+    "surah": 44,
+    "ayah": 39,
+    "ru": "Маа х̱алак̣наахумаа⁴ ʼиллаа би-л-х̣ак̣к̣ы уа-лаакинна ʼакс̱арахум лаа йа‘ламуун",
+    "tg": "Мо халақноҳумо⁴ ʼилло би-л-ҳ̣аққи ва-локинна ʼакс̱араҳум ло йа‘ламуун",
+    "links": {
+      "ayah": "https://quran.com/44/39",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=39",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044039.mp3"
+    },
+    "notes": "При связи по четыре счёта в следующих местах — خَلَقْنَـٰهُمَآ. Калькаля на ق. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 40,
+    "ru": "ʼИнна йаума-л-фас̣ли миик̣аатухум ʼаджма‘иин",
+    "tg": "ʼИнна йавма-л-фас̣ли мииқотуҳум ʼаҷма‘иин",
+    "links": {
+      "ayah": "https://quran.com/44/40",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=40",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044040.mp3"
+    },
+    "notes": "Сохранить удвоение в إِنَّ. Калькаля на ج. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 41,
+    "ru": "Йаума лаа йуг̣нии маулан ‘а-м-маулан шайʼаⁿ-уа-лаа хум йунс̣аруун",
+    "tg": "Йавма ло йуғнии мавлан ‘а-м-мавлан шайʼаⁿ-ва-ло ҳум йунс̣аруун",
+    "links": {
+      "ayah": "https://quran.com/44/41",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=41",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044041.mp3"
+    },
+    "notes": "В обоих مَوْلًى при связи танвин звучит перед айн и шин по-разному. Скрытие перед ش, ص. Слияние с гунной перед م, و."
+  },
+  {
+    "surah": 44,
+    "ayah": 42,
+    "ru": "ʼИллаа ма-р-рах̣има-ллааху ʼиннахуу ху-уа-л-‘азиизу-р-рах̣иим",
+    "tg": "ʼИлло ма-р-раҳ̣има-ллоҳу ʼиннаҳуу ҳува-л-‘азиизу-р-раҳ̣иим",
+    "links": {
+      "ayah": "https://quran.com/44/42",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=42",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044042.mp3"
+    },
+    "notes": "Малая сыла при связи — إِنَّهُۥ. Отметки пауз — ٱللَّهُۚ. Слияние без гунны перед ر. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 43,
+    "ru": "ʼИнна шаджарата-з-зак̣к̣уум",
+    "tg": "ʼИнна шаҷарата-з-заққуум",
+    "links": {
+      "ayah": "https://quran.com/44/43",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=43",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044043.mp3"
+    },
+    "notes": "В شَجَرَتَ произнести т с а перед удвоенным з. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 44,
+    "ru": "Т̣а‘ааму-л-ʼас̱иим",
+    "tg": "Т̣а‘ому-л-ʼас̱иим",
+    "links": {
+      "ayah": "https://quran.com/44/44",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=44",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044044.mp3"
+    },
+    "notes": "При полной остановке окончание «Т̣а‘ааму-л-ʼас̱иим» / «Т̣а‘ому-л-ʼас̱иим»."
+  },
+  {
+    "surah": 44,
+    "ayah": 45,
+    "ru": "Ка-л-мухли йаг̣лии фи-л-бут̣уун",
+    "tg": "Ка-л-муҳли йағлии фи-л-бут̣уун",
+    "links": {
+      "ayah": "https://quran.com/44/45",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=45",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044045.mp3"
+    },
+    "notes": "При полной остановке окончание «фи-л-бут̣уун» / «фи-л-бут̣уун»."
+  },
+  {
+    "surah": 44,
+    "ayah": 46,
+    "ru": "Каг̣алйи-л-х̣амиим",
+    "tg": "Кағалйи-л-ҳ̣амиим",
+    "links": {
+      "ayah": "https://quran.com/44/46",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=46",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044046.mp3"
+    },
+    "notes": "При полной остановке окончание «Каг̣алйи-л-х̣амиим» / «Кағалйи-л-ҳ̣амиим»."
+  },
+  {
+    "surah": 44,
+    "ayah": 47,
+    "ru": "Х̱уз̱ууху фа-‘тилууху ʼилаа сауаа⁴ʼи-л-джах̣иим",
+    "tg": "Хуз̱ууҳу фа-‘тилууҳу ʼило саво⁴ʼи-л-ҷаҳ̣иим",
+    "links": {
+      "ayah": "https://quran.com/44/47",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=47",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044047.mp3"
+    },
+    "notes": "В обоих окончаниях ـُوهُ нет сылы. В فَاعْتِلُوهُ после фа сразу айн. При связи по четыре счёта в следующих местах — سَوَآءِ."
+  },
+  {
+    "surah": 44,
+    "ayah": 48,
+    "ru": "С̱умма с̣уббуу фаук̣а раʼсихии мин ‘аз̱ааби-л-х̣амиим",
+    "tg": "С̱умма с̣уббуу фавқа раʼсиҳии мин ‘аз̱оби-л-ҳ̣амиим",
+    "links": {
+      "ayah": "https://quran.com/44/48",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=48",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044048.mp3"
+    },
+    "notes": "Сохранить хамзу в رَأْسِهِ и удвоенную б в صُبُّوا. Малая сыла при связи — رَأْسِهِۦ. Гунна на م."
+  },
+  {
+    "surah": 44,
+    "ayah": 49,
+    "ru": "З̱ук̣ ʼиннака ʼанта-л-‘азиизу-л-кариим",
+    "tg": "З̱уқ ʼиннака ʼанта-л-‘азиизу-л-кариим",
+    "links": {
+      "ayah": "https://quran.com/44/49",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=49",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044049.mp3"
+    },
+    "notes": "В ذُقْ после ق нет гласной. Калькаля на ق. Скрытие перед ت. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 50,
+    "ru": "ʼИнна хааз̱аа маа кунтум бихии тамтаруун",
+    "tg": "ʼИнна ҳоз̱о мо кунтум биҳии тамтаруун",
+    "links": {
+      "ayah": "https://quran.com/44/50",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=50",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044050.mp3"
+    },
+    "notes": "Малая сыла при связи — بِهِۦ. Скрытие перед ت. Скрыть м перед б с гунной. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 51,
+    "ru": "ʼИнна-л-муттак̣ыына фии мак̣аамин ʼамиин",
+    "tg": "ʼИнна-л-муттақиина фии мақомин ʼамиин",
+    "links": {
+      "ayah": "https://quran.com/44/51",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=51",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044051.mp3"
+    },
+    "notes": "Сохранить удвоение в إِنَّ, ٱلْمُتَّقِينَ. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 52,
+    "ru": "Фии джаннаатиⁿ-уа-‘уйуун",
+    "tg": "Фии ҷаннотиⁿ-ва-‘уйуун",
+    "links": {
+      "ayah": "https://quran.com/44/52",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=52",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044052.mp3"
+    },
+    "notes": "Сохранить удвоение в جَنَّـٰتٍ. Слияние с гунной перед و. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 53,
+    "ru": "Йалбасууна мин сундусиⁿ-уа-ʼистабрак̣ы-м-мутак̣аабилиин",
+    "tg": "Йалбасууна мин сундусиⁿ-ва-ʼистабрақи-м-мутақобилиин",
+    "links": {
+      "ayah": "https://quran.com/44/53",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=53",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044053.mp3"
+    },
+    "notes": "При полной остановке окончание «сундусиⁿ-уа-ʼистабрак̣ы-м-мутак̣аабилиин» / «сундусиⁿ-ва-ʼистабрақи-м-мутақобилиин». Калькаля на ب. Скрытие перед س, د. Слияние с гунной перед و, م."
+  },
+  {
+    "surah": 44,
+    "ayah": 54,
+    "ru": "Каз̱аалика уа-зау-уаджнаахум бих̣уурин ‘иин",
+    "tg": "Каз̱олика ва-завваҷноҳум биҳ̣уурин ‘иин",
+    "links": {
+      "ayah": "https://quran.com/44/54",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=54",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044054.mp3"
+    },
+    "notes": "В زَوَّجْنَاهُم удвоить вав, у ج калькаля. Калькаля на ج. Скрыть м перед б с гунной."
+  },
+  {
+    "surah": 44,
+    "ayah": 55,
+    "ru": "Йад‘ууна фиихаа бикулли фаакихатин ʼааминиин",
+    "tg": "Йад‘ууна фииҳо бикулли фокиҳатин ʼоминиин",
+    "links": {
+      "ayah": "https://quran.com/44/55",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=55",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044055.mp3"
+    },
+    "notes": "Сохранить удвоение в بِكُلِّ. Калькаля на د."
+  },
+  {
+    "surah": 44,
+    "ayah": 56,
+    "ru": "Лаа йаз̱уук̣ууна фииха-л-маута ʼилла-л-маутата-л-ʼуулаа уа-уак̣аахум ‘аз̱ааба-л-джах̣иим",
+    "tg": "Ло йаз̱ууқууна фииҳа-л-мавта ʼилла-л-мавтата-л-ʼууло ва-вақоҳум ‘аз̱оба-л-ҷаҳ̣иим",
+    "links": {
+      "ayah": "https://quran.com/44/56",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=56",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044056.mp3"
+    },
+    "notes": "В فِيهَا и إِلَّا перед артиклем конечное а краткое. Отметки пауз — ٱلْأُولَىٰۖ."
+  },
+  {
+    "surah": 44,
+    "ayah": 57,
+    "ru": "Фад̣ла-м-ми-р-раббика з̱аалика ху-уа-л-фаузу-л-‘аз̣ыым",
+    "tg": "Фад̣ла-м-ми-р-раббика з̱олика ҳува-л-фавзу-л-‘аз̣иим",
+    "links": {
+      "ayah": "https://quran.com/44/57",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=57",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044057.mp3"
+    },
+    "notes": "Отметки пауз — رَّبِّكَۚ. Слияние с гунной перед م. Слияние без гунны перед ر."
+  },
+  {
+    "surah": 44,
+    "ayah": 58,
+    "ru": "Фа-ʼиннамаа йассарнааху билисааника ла‘аллахум йатаз̱аккаруун",
+    "tg": "Фа-ʼиннамо йассарноҳу билисоника ла‘аллаҳум йатаз̱аккаруун",
+    "links": {
+      "ayah": "https://quran.com/44/58",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=58",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044058.mp3"
+    },
+    "notes": "Сохранить удвоение в فَإِنَّمَا, يَسَّرْنَـٰهُ, لَعَلَّهُمْ, يَتَذَكَّرُونَ. Гунна на ن."
+  },
+  {
+    "surah": 44,
+    "ayah": 59,
+    "ru": "Фа-ртак̣ыб ʼиннаху-м-муртак̣ыбуун",
+    "tg": "Фа-ртақиб ʼиннаҳу-м-муртақибуун",
+    "links": {
+      "ayah": "https://quran.com/44/59",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=44&verse=59",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=44",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/044059.mp3"
+    },
+    "notes": "В فَارْتَقِبْ та же калькаля, что и в 44:10. Калькаля на ب. Два м сливаются с гунной. Гунна на ن."
+  }
+]
