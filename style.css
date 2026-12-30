@@ -226,3 +226,153 @@ body{min-height:100dvh}
 .q-guide-signs dt{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap}
 .q-guide-signs dt strong{border-radius:5px;padding:1px 5px;background:var(--soft-surface)}
 .q-guide-signs dd{font-size:.89rem;overflow-wrap:anywhere}
+
+/* One surah audio player, independent of the current ayah. */
+.q-audio-panel{margin:12px 0;padding:13px 15px;border:1px solid var(--border);border-radius:12px;background:var(--panel2);min-width:0}
+.q-audio-panel h3{margin:0 0 5px;font-size:1rem}
+.q-audio-panel p{margin:5px 0;overflow-wrap:anywhere}
+.q-audio-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:9px 0}
+.q-audio-controls .action{min-height:44px}
+.q-audio-controls output{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.88rem}
+.q-audio-panel input[type=range]{display:block;width:100%;margin:7px 0;accent-color:var(--gold);min-height:28px}
+.q-audio-panel [hidden]{display:none}
+
+/* Independent section shells. Extra mobile items form a second, nonoverlapping row. */
+.future-section{max-width:880px;margin-inline:auto;min-width:0}
+.future-slot-grid{display:grid;gap:12px}
+.future-slot-grid section{padding:12px;border:1px solid var(--border);border-radius:11px;background:var(--panel2)}
+.future-slot-grid h2{margin:0 0 5px;font-size:1.04rem}
+.future-slot-grid p{margin:0}
+@media(max-width:999px){
+ #nav.bottom.more-open .nav-secondary.nav-future{bottom:calc(100% + 82px);width:calc((100% - 32px)/2)}
+ #nav.bottom.more-open [data-tab=prayer-calendar]{right:calc(50% + 4px)}
+ #nav.bottom.more-open [data-tab=check-yourself]{right:12px}
+}
+
+/* The existing nine-stage route retains its original page flags. Mini-lessons are independently marked. */
+.course-panel{margin:14px auto;padding:16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--panel);overflow-wrap:anywhere;line-height:1.55}.course-panel h2{margin:0 0 8px;font-size:1.18rem}.course-count{margin:10px 0 3px;color:var(--muted)}.course-count strong{font-size:1.35rem;color:var(--fg)}.course-panel progress{width:100%;accent-color:var(--gold);height:10px;display:block;margin:0 0 12px}.course-pace{display:flex;flex-direction:column;gap:6px;color:var(--muted);max-width:320px}.course-pace select{width:100%;min-height:44px;background:var(--bg);color:var(--fg)}.course-recommend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:12px 0}.course-recommend>div{display:grid;gap:5px;padding:12px;border:1px solid var(--border);border-radius:10px;min-width:0}.course-recommend button,.course-recommend a{min-height:44px;text-align:start;white-space:normal;overflow-wrap:anywhere}.course-review-option{display:flex;gap:8px;align-items:center;min-height:44px}.course-review-option input{width:20px;height:20px;accent-color:var(--gold)}.course-review{padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--panel2)}.course-review h3{margin:0 0 8px}.course-review-item{border-top:1px solid var(--border);padding:10px 0}.course-review-item p{margin:5px 0;font-size:.88rem}.course-stage{grid-column:1/-1;min-width:0;border-top:1px solid var(--border);padding-top:6px}.course-stage summary,.course-sources summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:650}.course-stage summary::before{content:'＋';color:var(--gold)}.course-stage[open] summary::before{content:'−'}.course-time{color:var(--muted);font-size:.82rem;font-weight:400}.course-stage summary .course-time{margin-inline-start:auto}.course-lessons{display:grid;gap:8px}.course-lesson{border:1px solid var(--border);border-radius:11px;background:var(--panel2);padding:12px;min-width:0;scroll-margin-top:calc(var(--talab-header-height,92px) + 10px);overflow-wrap:anywhere}.course-lesson-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.course-lesson-heading h4{margin:0;font-size:.97rem}.course-lesson p{margin:8px 0;font-size:.88rem}.course-links{display:flex;flex-wrap:wrap;gap:6px}.course-material,.course-links button,.course-mark{min-height:44px;white-space:normal;text-align:start;max-width:100%;overflow-wrap:anywhere;display:inline-flex;align-items:center}.course-mark[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}.course-sources{margin:4px 0}.course-sources summary{font-size:.83rem;color:var(--muted)}
+@media(max-width:480px){.course-panel{padding:12px}.course-lesson{padding:10px}.course-links .course-material{width:100%}.course-lesson-heading{flex-wrap:wrap}}
+.course-recommend [data-course-jump]{border-color:var(--gold);color:var(--gold);font-weight:650}
+
+/* Motion is optional. Keep reading surfaces, layout and focus stationary. */
+#nav.bottom button:focus-visible,.sheet .close:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+@media (prefers-reduced-motion:no-preference){
+  .report-error,
+  #nav.bottom button:not(.nav-secondary){
+    transition:background-color 120ms ease,box-shadow 120ms ease;
+  }
+  :is(.hero-actions,.talab-lang-switch) button,.beginner-card,.close{transition:box-shadow 120ms ease}
+  .beginner-step,.progress-panel,:is(.source-info,.source-inline:not([data-quran-pause-guide])){
+    transition:border-color 150ms ease,box-shadow 150ms ease;
+  }
+  @starting-style{
+    .beginner-step,.progress-panel{border-color:var(--gold)}
+  }
+  :is(.source-info,.source-inline:not([data-quran-pause-guide]))[open]{box-shadow:inset 3px 0 var(--gold)}
+  @media (hover:hover) and (pointer:fine){
+    :is(.hero-actions,.talab-lang-switch) button:hover,.beginner-card:hover,.close:hover{
+      box-shadow:inset 0 0 0 1px currentColor;
+    }
+  }
+  :is(.hero-actions,.talab-lang-switch,#nav) button:active,.beginner-card:active,.close:active,.report-error:active{
+    box-shadow:inset 0 0 0 2px currentColor;
+  }
+  /* A closing layer must stop receiving focus and clicks immediately. */
+  @supports (transition-behavior:allow-discrete) and (interactivity:inert){
+    .modal{transition:display 130ms allow-discrete}
+    .modal.hidden{interactivity:inert;pointer-events:none}
+    /* Only the backdrop fades. Never move or fade the text inside the sheet. */
+    .modal.hidden .sheet{visibility:hidden}
+    .modal .shade{transition:opacity 130ms ease-out}
+    .modal.hidden .shade{opacity:0}
+    @starting-style{.modal:not(.hidden) .shade{opacity:0}}
+
+    @media (max-width:999px){
+      #nav.bottom .nav-secondary{
+        transition:translate 140ms ease-out,opacity 140ms ease-out,display 140ms allow-discrete;
+      }
+      /* Preserve the open layout during the discrete exit, outside the nav grid. */
+      #nav.bottom:not(.more-open) .nav-secondary{
+        interactivity:inert;pointer-events:none;translate:0 6px;opacity:0;
+        position:absolute;bottom:calc(100% + 10px);min-height:60px;width:calc((100% - 32px)/3);
+        background:var(--panel);border:1px solid var(--border);box-shadow:0 8px 26px #0005;padding:10px 8px;
+      }
+      #nav.bottom:not(.more-open) [data-tab=names]{right:calc((100% - 32px)/3*2 + 20px)}
+      #nav.bottom:not(.more-open) [data-tab=favorites]{right:calc((100% - 32px)/3 + 16px)}
+      #nav.bottom:not(.more-open) [data-tab=progress]{right:12px}
+      #nav.bottom:not(.more-open) .nav-secondary.nav-future{bottom:calc(100% + 82px);width:calc((100% - 32px)/2)}
+      #nav.bottom:not(.more-open) [data-tab=prayer-calendar]{right:calc(50% + 4px)}
+      #nav.bottom:not(.more-open) [data-tab=check-yourself]{right:12px}
+      @starting-style{#nav.bottom.more-open .nav-secondary{translate:0 6px;opacity:.85}}
+    }
+  }
+}
+
+/* Prayer calendar: the existing route owns its title and navigation. */
+[data-future-section="prayer-calendar"] [data-future-content]{padding:0;margin:16px 0;border:0;background:none}
+talab-prayer{display:block;font-variant-numeric:tabular-nums;--pc-gap:clamp(10px,2vw,18px)}
+talab-prayer :is(button,select){border-radius:11px;border:1px solid var(--border);color:var(--fg);background:var(--panel2);min-height:44px;padding:8px 12px;font:inherit;cursor:pointer;max-width:100%}
+talab-prayer :is(button,select,summary,a):focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+talab-prayer button:hover{border-color:var(--gold)}
+.pc-picks,.pc-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pc-gap);margin-bottom:var(--pc-gap)}
+.pc-picks{grid-template-columns:1fr 1.3fr 1.25fr}
+.pc-picks label{min-width:0;font-size:.86rem;color:var(--muted)}
+.pc-picks select{display:block;width:100%;margin-top:5px;font-weight:600}
+.pc-live,.pc-box{padding:clamp(14px,2vw,22px);border:1px solid var(--border);border-radius:var(--radius);background:var(--panel);min-width:0}
+.pc-live,.pc-bar,.pc-time{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pc-live{background:linear-gradient(115deg,#113a30,#1b5341);color:#e1f3ea;border-color:#487563}
+.pc-live strong{display:block;color:#fff4d8;font-size:clamp(1.3rem,3vw,1.8rem);line-height:1.35;margin:3px 0}
+.pc-live span,.pc-note,.pc-state{font-size:.875rem;line-height:1.5}
+.pc-live [role=timer]{letter-spacing:.04em}
+.pc-note,.pc-state,.pc-box small{color:var(--muted)}
+.pc-note{margin:10px 0 16px}
+.pc-box h2{margin:0 0 10px;font-size:1.2rem}
+.pc-bar{margin:10px 0}
+.pc-bar button{min-width:44px}
+.pc-bar [aria-label]:not([data-pc=today]){font-size:1.45rem;line-height:1}
+.pc-time{padding:10px;border-bottom:1px solid var(--border)}
+.pc-sun{font-size:.87rem;color:var(--muted);border-left:2px solid var(--gold)}
+.pc-soon{border-radius:10px;background:var(--panel2);color:var(--gold);font-weight:bold;box-shadow:inset 3px 0 var(--gold)}
+.pc-box details{border-top:1px solid var(--border);margin-top:8px}
+.pc-box summary{cursor:pointer;padding:12px 0;min-height:44px;color:var(--gold);font-weight:600}
+.pc-box small{display:block;font-weight:400}
+.pc-box p{font-size:.9rem}
+.pc-q{text-align:center}
+.pc-q details{text-align:start}
+.pc-q strong,.pc-q output,.pc-dial{color:var(--gold)}
+.pc-q strong{font-size:1.1rem}
+.pc-dial svg{max-width:100%;height:auto}
+.pc-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.pc-grid span{font-size:.8rem;color:var(--muted)}
+talab-prayer .pc-grid button{position:relative;padding:5px 0;min-width:0;font-size:.94rem;line-height:1.25;border-color:transparent;border-radius:8px}
+.pc-grid button[aria-current=date]{box-shadow:inset 0 0 0 2px var(--gold)}
+.pc-grid button[aria-pressed=true]{background:var(--gold);color:var(--bg);font-weight:bold}
+.pc-grid button[aria-pressed=true] small{color:inherit}
+.pc-grid button.pc-mark::after{content:"";position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:currentColor}
+talab-prayer .pc-grid button:hover{border-color:currentColor}
+@media(max-width:760px){
+ .pc-pair{grid-template-columns:minmax(0,1fr)}
+ .pc-picks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pc-picks label:last-child{grid-column:1/-1}
+ .pc-live>div:last-child{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+}
+@media(max-width:420px){
+ .pc-picks{grid-template-columns:minmax(0,1fr)}
+ .pc-picks label{display:flex;align-items:center;justify-content:space-between;gap:6px}
+ .pc-picks select{width:66%;margin:0;padding:6px 3px;flex:none}
+ .pc-grid{gap:2px}
+ .pc-month{padding:10px}
+ .pc-bar{gap:4px;font-size:.88rem}
+}
+
+[data-future-section="prayer-calendar"] .progress-header{padding:0;border:0;background:none}
+[data-future-section="prayer-calendar"] h1{margin:4px 0 12px}
+.pc-live{position:relative;isolation:isolate;overflow:hidden}
+.pc-live svg{position:absolute;bottom:-2px;left:55%;transform:translateX(-50%);opacity:.19;z-index:-1;pointer-events:none}
+@media(max-width:760px){.pc-live svg{left:auto;right:0;transform:none;opacity:.10}}
+/* Verified local prayer data is the default; calculated times require selection. */
+.pc-picks{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pc-picks select:disabled{opacity:.72;cursor:default}
+.pc-countdown[hidden]{display:none!important}
+@media(max-width:760px){.pc-picks label:last-child{grid-column:auto}}
+@media(max-width:420px){.pc-picks{grid-template-columns:minmax(0,1fr)}}

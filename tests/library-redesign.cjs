@@ -12,6 +12,12 @@ const assert=require('node:assert/strict');
    await page.locator('.hero h1').waitFor({state:'visible'});
    const fit=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2);
    assert(await fit(),'Home overflow: '+width);
+   await page.emulateMedia({reducedMotion:'reduce'});
+   const motion=()=>page.locator('#nav [data-tab="home"]').evaluate(el=>getComputedStyle(el).transitionDuration.split(',').map(x=>parseFloat(x)));
+   assert((await motion()).every(n=>n===0),'No new nav transition with reduced motion');
+   await page.emulateMedia({reducedMotion:'no-preference'});
+   assert((await motion()).some(n=>n>0&&n<=0.15),'Short nav transition in default mode');
+
    assert.equal(await page.locator('#navMore').isVisible(),width<1000);
    assert.equal(await page.locator('#nav [data-tab="names"]').isVisible(),width>=1000);
    if(width<1000){
@@ -64,8 +70,27 @@ const assert=require('node:assert/strict');
    assert(await page.locator('[data-commentary]').isVisible());
    assert(await fit(),'Tajik reader overflow: '+width);
    if([390,1280].includes(width)) await page.screenshot({path:`navigation-redesign-quran-${width}-tg.png`,fullPage:true});
+   for(const [route,tg,ru] of [['prayer-calendar','Вақти намоз ва тақвим','Намаз и календарь'],['check-yourself','Худро бисанҷ','Проверь себя']]){
+     if(width<1000)await page.locator('#navMore').click();
+     await page.locator('#nav [data-tab="'+route+'"]').click();
+     await page.waitForURL('**/#'+route);
+     await page.locator(route==='prayer-calendar'?'talab-prayer .pc-day':'[data-future-section="'+route+'"] [data-section-pending]').waitFor();
+     assert.equal(await page.locator('[data-future-section] h1').innerText(),tg);
+     if(route==='prayer-calendar'){assert.equal(await page.locator('talab-prayer .pc-time').count(),6);assert.equal(await page.locator('[data-choice=mode]').inputValue(),'official');}else assert.equal(await page.locator('[data-section-slot]').count(),3);
+     await page.locator('[data-language="ru"]').click();
+     assert.equal(await page.locator('[data-future-section] h1').innerText(),ru);
+     assert(await fit(),'Section overflow: '+width);
+     await page.locator('[data-language="tg"]').click();
+     await page.reload({waitUntil:'domcontentloaded'});
+     await page.locator(route==='prayer-calendar'?'talab-prayer .pc-day':'[data-section-pending]').waitFor();
+     assert.equal(await page.locator('[data-future-section] h1').innerText(),tg);
+   }
+   await page.locator('#nav [data-tab="home"]').click();
+   await page.locator('.hero h1').waitFor();
+   assert(!await page.locator('[data-future-section]').count());
    assert.deepEqual(errors,[],'JS errors at '+width);await context.close();
   }
   console.log('PASS library redesign: 5 widths, 2 themes, RU/TG, mobile navigation, reader preferences, exact Arabic, and resume after reload');
  }finally{await browser.close()}
+ require('node:child_process').execFileSync(process.execPath,['tests/prayer-calendar-browser.cjs'],{stdio:'inherit'});
 })().catch(err=>{console.error(err);process.exitCode=1;});
