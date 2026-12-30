@@ -97,7 +97,7 @@ async function workerStatus(page){
   await page.locator('.hero [data-beginner]').click();
   await page.locator('[data-beginner-mark="five-pillars"]').click();
   await page.locator('[data-course-count]').waitFor();
-  await page.locator('[data-course-stage="five-pillars"] summary').click();
+  await page.locator('[data-course-stage="five-pillars"] > summary').click();
   await page.locator('[data-course-mark="five-pillars-1"]').click();
   assert.equal(await page.locator('[data-course-count]').textContent(),'1 / 23');
   await page.locator('#nav [data-tab="home"]').click();

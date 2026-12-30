@@ -42,7 +42,7 @@ for(const card of cards){
       for(const route of ['prayer-calendar','check-yourself']){
         await el('#navMore').click();
         await el('#nav [data-tab="'+route+'"]').click();
-        await el(route==='prayer-calendar'?'talab-prayer .pc-day':'[data-future-section="'+route+'"] [data-section-pending]').waitFor();
+        await el(route==='prayer-calendar'?'talab-prayer .pc-day':'[data-future-section="'+route+'"] [data-quiz-start]').waitFor();
         if(route==='prayer-calendar')assert.equal(await el('talab-prayer .pc-time').count(),6);else assert.equal(await el('[data-section-slot]').count(),3);
       }
       await el('#nav [data-tab="home"]').click();

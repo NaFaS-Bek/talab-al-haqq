@@ -30,3 +30,5 @@ require("./beginner-course.cjs");
 
 // Validate dated prayer-table precedence, UTC offsets and calculation fallback separately.
 require("./prayer-calendar-calculations.cjs");
+
+execFileSync(process.execPath,['tests/check-yourself.cjs'],{stdio:'inherit'});
