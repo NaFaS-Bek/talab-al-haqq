@@ -18,6 +18,7 @@ for(const card of cards){
     const context=await browser.newContext({viewport:{width,height:844},serviceWorkers:offline?'allow':'block'});
     const page=await context.newPage();
     const errors=[];page.on('pageerror',err=>errors.push(err.message));
+    let guideRequests=0;page.on('request',req=>{if(req.url().endsWith('/quran-reading-guide.js'))guideRequests++;});
     page.setDefaultTimeout(5000);
     const el=s=>page.locator(s);
     await page.goto(process.env.PILOT_URL||'http://127.0.0.1:8765/');
@@ -28,6 +29,7 @@ for(const card of cards){
       await page.reload({waitUntil:'domcontentloaded'});
       await el('#screen .hero h1').waitFor({timeout:30000});
     }
+    if(!offline)assert.equal(guideRequests,0,'Reading guide must not load on the home page');
     await el('#qSearchBtn').click();
     await el('#search').fill('1:7');
     await el('#search').press('Enter');
@@ -37,6 +39,40 @@ for(const card of cards){
     const line=el('[data-current-ayah] .q-fatiha-hint');
     const original=()=>el('[data-current-ayah] .arabic, [data-current-ayah] .verse-translation').allTextContents();
     const before=await original();
+    if(!offline)assert.equal(guideRequests,0,'Fatiha reads without loading the common guide');
+    const checkGuide=async (language)=>{
+      const trigger=el('.q-guide-open:visible');
+      assert.equal(await trigger.count(),1);
+      await trigger.scrollIntoViewIfNeeded();
+      const position=await page.evaluate(()=>scrollY);
+      const ref=await el('[data-current-ayah]').getAttribute('data-current-ayah');
+      const mode=await el('.q-reader').getAttribute('data-reader-mode');
+      const size=await el('.q-reader').getAttribute('data-reader-size');
+      await trigger.click();
+      const dialog=el('.q-guide-dialog[open]');
+      await dialog.locator('.q-guide-rules').waitFor();
+      assert.equal(await dialog.locator('.q-guide-header h2').textContent(),language==='tg'?'Тарзи хондан':'Как читать');
+      assert.match(await dialog.locator('.q-guide-warning').textContent(),language==='tg'?/Санҷиши мустақили/:/Независимая экспертная/);
+      assert.equal(await dialog.locator('.q-guide-rules section').count(),4);
+      await dialog.locator('.q-guide-details summary').first().click();
+      assert.equal(await dialog.locator('.q-guide-signs>div').count(),16);
+      assert.equal(await dialog.locator('.q-sign-group').count(),5);
+      assert.equal(await dialog.locator('.q-sign-group h4').count(),5);
+      await dialog.locator('.q-guide-details summary').nth(1).click();
+      assert.match(await dialog.locator('.q-guide-examples').textContent(),/83:14/);
+      assert(await dialog.evaluate(d=>d.getBoundingClientRect().width<=innerWidth && d.getBoundingClientRect().height<=innerHeight));
+      if(language==='ru')await page.keyboard.press('Escape');
+      else await dialog.locator('[data-guide-close]').click();
+      await dialog.waitFor({state:'detached'});
+      assert.equal(await el('[data-current-ayah]').getAttribute('data-current-ayah'),ref);
+      assert.equal(await el('.q-reader').getAttribute('data-reader-mode'),mode);
+      assert.equal(await el('.q-reader').getAttribute('data-reader-size'),size);
+      assert(await trigger.evaluate(b=>document.activeElement===b));
+      assert(Math.abs((await page.evaluate(()=>scrollY))-position)<=2,'Scroll position restored');
+    };
+    await checkGuide('ru');
+    assert.equal(guideRequests,1,'One request for lazy guide');
+
     assert.equal(await toggle.getAttribute('aria-pressed'),'true');
     assert(await toggle.isVisible() && await line.isVisible());
     assert.equal(await toggle.textContent(),'Скрыть');
@@ -68,6 +104,8 @@ for(const card of cards){
     await el('[data-language="tg"]').click();
     await el('[data-commentary="1:7"] a').waitFor({state:'attached'});
     assert.match(await line.textContent(),/алайҳим ғайри.*д̣о⁶ллиин$/);
+    await checkGuide('tg');
+    assert.equal(guideRequests,1,'Changing language reuses loaded guide');
     assert.equal(await toggle.textContent(),'Пинҳон кардан');
     assert.equal(await el('[data-q-bookmark="1:7"]').getAttribute('aria-pressed'),'true');
     await el('[data-range] summary').click();
@@ -88,6 +126,7 @@ for(const card of cards){
     assert(ruTexts[5].includes('с̣ыраат̣а-л-мустак̣ыым'));
     assert(ruTexts[6].startsWith('С̣ыраат̣а'));
     assert((await el('.q-fatiha-hint details').textContent()).includes('о⁶'));
+    assert.equal(await el('.q-fatiha-hint details .q-sign-group').count(),4);
     assert.equal(await el('.q-fatiha-hint a[href="https://shuroiulamo.tj/tj/faq/ids/1066"]').count(),1);
 
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
@@ -128,6 +167,7 @@ for(const card of cards){
     assert.equal(await line.textContent(),row9.tg);
     const guide9=el('.q-fatiha-hint details');
     assert.match(await guide9.textContent(),/бе басмалаи муқаддимавӣ/);
+    assert.equal(await guide9.locator('.q-sign-group').count(),5);
     const before9=await original();
     await toggle.click();
     assert(!await line.isVisible());
