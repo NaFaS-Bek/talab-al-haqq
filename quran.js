@@ -264,6 +264,24 @@ const fatihaReading = {
 };
 let showFatihaReading=true;
 
+// Preserve the editorial sentences; present one idea per list row.
+function readingTipGroup(title, text) {
+  const sentences=text.split(/(?<=\.)\s+(?=[А-ЯЁҒҚҲҶӢӮ])/u).map(s=>s.trim()).filter(Boolean);
+  return `<section class="q-sign-group"><h4>${clean(title)}</h4><ul class="q-sign-tip-list">${sentences.map(t=>`<li>${clean(t)}</li>`).join('')}</ul></section>`;
+}
+function readingTipGroups(tips, fatiha=false) {
+  const headings=fatiha?[
+    qLabel('Звуки и буквы','Садоҳо ва ҳарфҳо'),
+    qLabel('Тяжёлые звуки и долгота','Садоҳои ғафс ва дарозӣ'),
+    qLabel('Удвоение и соединение','Дучандӣ ва пайвастшавӣ')
+  ]:[
+    qLabel('Звуки и буквы','Садоҳо ва ҳарфҳо'),
+    qLabel('Долгота и гласные','Дарозӣ ва садонокҳо'),
+    qLabel('Удвоение, гунна и дефисы','Дучандӣ, ғунна ва дефисҳо')
+  ];
+  return `<div class="q-sign-groups">${tips.map((t,i)=>readingTipGroup(headings[i],t)).join('')}</div>`;
+}
+
 function fatihaGuide() {
   const tips=isTajik() ? [
     'Аломати ‘ барои айн ва ʼ барои ҳамза аст. Ҳавои ҳ озодтар мебарояд, ҳ̣ аз миёнаи ҳалқ аст. Ғ ва қ чун дар ғайр ва қалам, в бо лабҳои гирд, бе расидани дандон ба лаб. З̱ бо нӯги забон миёни дандонҳо садо медиҳад.',
@@ -277,8 +295,9 @@ function fatihaGuide() {
   return `<div class="q-fatiha-hint">
     <p class="attribution">${qLabel('Хафс от Асима · приближённая запись с остановкой в конце аята. Она не заменяет арабский текст, слушание и занятия с преподавателем. Независимая экспертная и слуховая проверка ещё не проведена.','Ҳафс аз Осим · сабти тахминӣ бо ист дар охири оят. Он ҷойи матни арабӣ, шунидан ва омӯзиш бо устодро намегирад. Санҷиши мустақили коршиносон ва санҷиш аз рӯйи шунидани қироат ҳанӯз гузаронида нашудааст.')}</p>
     <details class="source-inline"><summary>${qLabel('Как читать обозначения','Тарзи хондани аломатҳо')}</summary>
-      ${tips.map(t=>`<p class="bodycopy">${clean(t)}</p>`).join('')}
-      <p class="bodycopy">${qLabel('Обычная долгота — 2 счёта. В 1:7 аа⁶ тянется 6 счётов перед двойным л. Во всех семи окончаниях при полной остановке тяните ии (в 1:6 — ыы) на 2, 4 или 6 счётов. После последней согласной гласной нет.','О, ии ва уу дарозии одӣ — 2 ҳаракат аст. Дар 1:7 о⁶ пеш аз л-и дучанд 6 ҳаракат аст. Дар охири ҳар ҳафт оят ҳангоми исти пурра ии-ро 2, 4 ё 6 ҳаракат кашед. Пас аз ҳамсадои охир садонок нест.')}</p>
+      ${readingTipGroups(tips,true)}
+      <div class="q-sign-groups">${readingTipGroup(qLabel('Особенности этой суры','Хусусиятҳои ин сура'),qLabel('Обычная долгота — 2 счёта. В 1:7 аа⁶ тянется 6 счётов перед двойным л. Во всех семи окончаниях при полной остановке тяните ии (в 1:6 — ыы) на 2, 4 или 6 счётов. После последней согласной гласной нет.','О, ии ва уу дарозии одӣ — 2 ҳаракат аст. Дар 1:7 о⁶ пеш аз л-и дучанд 6 ҳаракат аст. Дар охири ҳар ҳафт оят ҳангоми исти пурра ии-ро 2, 4 ё 6 ҳаракат кашед. Пас аз ҳамсадои охир садонок нест.'))}</div>
+    <h4 class="q-sign-heading">${qLabel('Источники','Манбаъҳо')}</h4>
     <p class="attribution">${isTajik()?'Намунаҳои қоидаи навишти тоҷикӣ (на тасдиқи мустақили ин сабт): <a href="https://shuroiulamo.tj/tj/faq/ids/1066" target="_blank" rel="noopener noreferrer">Маркази исломии Тоҷикистон</a> · <a href="https://quran.tj/surah/1" target="_blank" rel="noopener noreferrer">Quran.tj</a> · <a href="https://islamvoice.net/storage/contents/9067/tg_Education_prayer.pdf#page=8" target="_blank" rel="noopener noreferrer">Омӯзиши намоз</a>':'Пример русской передачи задних гласных, не экспертиза нашей записи: <a href="https://muslim.kz/ru/namaz/man/15" target="_blank" rel="noopener noreferrer">muslim.kz</a>'}</p>
     </details></div>`;
 }

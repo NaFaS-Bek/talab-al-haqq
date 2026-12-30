@@ -56,6 +56,8 @@ for(const card of cards){
       assert.equal(await dialog.locator('.q-guide-rules section').count(),4);
       await dialog.locator('.q-guide-details summary').first().click();
       assert.equal(await dialog.locator('.q-guide-signs>div').count(),16);
+      assert.equal(await dialog.locator('.q-sign-group').count(),5);
+      assert.equal(await dialog.locator('.q-sign-group h4').count(),5);
       await dialog.locator('.q-guide-details summary').nth(1).click();
       assert.match(await dialog.locator('.q-guide-examples').textContent(),/83:14/);
       assert(await dialog.evaluate(d=>d.getBoundingClientRect().width<=innerWidth && d.getBoundingClientRect().height<=innerHeight));
@@ -124,6 +126,7 @@ for(const card of cards){
     assert(ruTexts[5].includes('с̣ыраат̣а-л-мустак̣ыым'));
     assert(ruTexts[6].startsWith('С̣ыраат̣а'));
     assert((await el('.q-fatiha-hint details').textContent()).includes('о⁶'));
+    assert.equal(await el('.q-fatiha-hint details .q-sign-group').count(),4);
     assert.equal(await el('.q-fatiha-hint a[href="https://shuroiulamo.tj/tj/faq/ids/1066"]').count(),1);
 
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
@@ -164,6 +167,7 @@ for(const card of cards){
     assert.equal(await line.textContent(),row9.tg);
     const guide9=el('.q-fatiha-hint details');
     assert.match(await guide9.textContent(),/бе басмалаи муқаддимавӣ/);
+    assert.equal(await guide9.locator('.q-sign-group').count(),5);
     const before9=await original();
     await toggle.click();
     assert(!await line.isVisible());
