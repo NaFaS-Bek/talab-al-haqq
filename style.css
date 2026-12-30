@@ -248,3 +248,57 @@ body{min-height:100dvh}
  #nav.bottom.more-open [data-tab=prayer-calendar]{right:calc(50% + 4px)}
  #nav.bottom.more-open [data-tab=check-yourself]{right:12px}
 }
+
+/* Motion is optional. Keep reading surfaces, layout and focus stationary. */
+#nav.bottom button:focus-visible,.sheet .close:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+@media (prefers-reduced-motion:no-preference){
+  .report-error,
+  #nav.bottom button:not(.nav-secondary){
+    transition:background-color 120ms ease,box-shadow 120ms ease;
+  }
+  :is(.hero-actions,.talab-lang-switch) button,.beginner-card,.close{transition:box-shadow 120ms ease}
+  .beginner-step,.progress-panel,:is(.source-info,.source-inline:not([data-quran-pause-guide])){
+    transition:border-color 150ms ease,box-shadow 150ms ease;
+  }
+  @starting-style{
+    .beginner-step,.progress-panel{border-color:var(--gold)}
+  }
+  :is(.source-info,.source-inline:not([data-quran-pause-guide]))[open]{box-shadow:inset 3px 0 var(--gold)}
+  @media (hover:hover) and (pointer:fine){
+    :is(.hero-actions,.talab-lang-switch) button:hover,.beginner-card:hover,.close:hover{
+      box-shadow:inset 0 0 0 1px currentColor;
+    }
+  }
+  :is(.hero-actions,.talab-lang-switch,#nav) button:active,.beginner-card:active,.close:active,.report-error:active{
+    box-shadow:inset 0 0 0 2px currentColor;
+  }
+  /* A closing layer must stop receiving focus and clicks immediately. */
+  @supports (transition-behavior:allow-discrete) and (interactivity:inert){
+    .modal{transition:display 130ms allow-discrete}
+    .modal.hidden{interactivity:inert;pointer-events:none}
+    /* Only the backdrop fades. Never move or fade the text inside the sheet. */
+    .modal.hidden .sheet{visibility:hidden}
+    .modal .shade{transition:opacity 130ms ease-out}
+    .modal.hidden .shade{opacity:0}
+    @starting-style{.modal:not(.hidden) .shade{opacity:0}}
+
+    @media (max-width:999px){
+      #nav.bottom .nav-secondary{
+        transition:translate 140ms ease-out,opacity 140ms ease-out,display 140ms allow-discrete;
+      }
+      /* Preserve the open layout during the discrete exit, outside the nav grid. */
+      #nav.bottom:not(.more-open) .nav-secondary{
+        interactivity:inert;pointer-events:none;translate:0 6px;opacity:0;
+        position:absolute;bottom:calc(100% + 10px);min-height:60px;width:calc((100% - 32px)/3);
+        background:var(--panel);border:1px solid var(--border);box-shadow:0 8px 26px #0005;padding:10px 8px;
+      }
+      #nav.bottom:not(.more-open) [data-tab=names]{right:calc((100% - 32px)/3*2 + 20px)}
+      #nav.bottom:not(.more-open) [data-tab=favorites]{right:calc((100% - 32px)/3 + 16px)}
+      #nav.bottom:not(.more-open) [data-tab=progress]{right:12px}
+      #nav.bottom:not(.more-open) .nav-secondary.nav-future{bottom:calc(100% + 82px);width:calc((100% - 32px)/2)}
+      #nav.bottom:not(.more-open) [data-tab=prayer-calendar]{right:calc(50% + 4px)}
+      #nav.bottom:not(.more-open) [data-tab=check-yourself]{right:12px}
+      @starting-style{#nav.bottom.more-open .nav-secondary{translate:0 6px;opacity:.85}}
+    }
+  }
+}

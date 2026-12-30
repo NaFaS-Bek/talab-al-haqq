@@ -12,6 +12,12 @@ const assert=require('node:assert/strict');
    await page.locator('.hero h1').waitFor({state:'visible'});
    const fit=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2);
    assert(await fit(),'Home overflow: '+width);
+   await page.emulateMedia({reducedMotion:'reduce'});
+   const motion=()=>page.locator('#nav [data-tab="home"]').evaluate(el=>getComputedStyle(el).transitionDuration.split(',').map(x=>parseFloat(x)));
+   assert((await motion()).every(n=>n===0),'No new nav transition with reduced motion');
+   await page.emulateMedia({reducedMotion:'no-preference'});
+   assert((await motion()).some(n=>n>0&&n<=0.15),'Short nav transition in default mode');
+
    assert.equal(await page.locator('#navMore').isVisible(),width<1000);
    assert.equal(await page.locator('#nav [data-tab="names"]').isVisible(),width>=1000);
    if(width<1000){
