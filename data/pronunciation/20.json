@@ -1,0 +1,1757 @@
+[
+  {
+    "surah": 20,
+    "ayah": 1,
+    "ru": "Т̣аа хаа",
+    "tg": "Т̣о ҳо",
+    "links": {
+      "ayah": "https://quran.com/20/1",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=1",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020001.mp3"
+    },
+    "notes": "Названия ط и ه по два счёта. У второго нет конечной хамзы."
+  },
+  {
+    "surah": 20,
+    "ayah": 2,
+    "ru": "Маа⁴ ʼанзалнаа ‘алайка-л-к̣урʼаана литашк̣аа",
+    "tg": "Мо⁴ ʼанзално ‘алайка-л-қурʼона литашқо",
+    "links": {
+      "ayah": "https://quran.com/20/2",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=2",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020002.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — مَآ, لِتَشْقَىٰٓ. Скрытие перед ز."
+  },
+  {
+    "surah": 20,
+    "ayah": 3,
+    "ru": "ʼИллаа таз̱кирата-л-лимаⁿ-йах̱шаа",
+    "tg": "ʼИлло таз̱кирата-л-лимаⁿ-йахшо",
+    "links": {
+      "ayah": "https://quran.com/20/3",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=3",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020003.mp3"
+    },
+    "notes": "Сохранить удвоение в إِلَّا. Слияние с гунной перед ي. Слияние без гунны перед ل."
+  },
+  {
+    "surah": 20,
+    "ayah": 4,
+    "ru": "Танзиила-м-мимман х̱алак̣а-л-ʼард̣а уа-с-самаауаати-л-‘улаа",
+    "tg": "Танзиила-м-мимман халақа-л-ʼард̣а ва-с-самовоти-л-‘уло",
+    "links": {
+      "ayah": "https://quran.com/20/4",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=4",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020004.mp3"
+    },
+    "notes": "Сохранить удвоение в وَٱلسَّمَـٰوَٰتِ. Скрытие перед ز. Слияние с гунной перед م. Гунна на م."
+  },
+  {
+    "surah": 20,
+    "ayah": 5,
+    "ru": "Аррах̣маану ‘ала-л-‘арши-стауаа",
+    "tg": "Арраҳ̣мону ‘ала-л-‘арши-ставо",
+    "links": {
+      "ayah": "https://quran.com/20/5",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=5",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020005.mp3"
+    },
+    "notes": "Сохранить удвоение в ٱلرَّحْمَـٰنُ."
+  },
+  {
+    "surah": 20,
+    "ayah": 6,
+    "ru": "Лахуу маа фи-с-самаауаати уа-маа фи-л-ʼард̣ы уа-маа байнахумаа уа-маа тах̣та-с̱-с̱араа",
+    "tg": "Лаҳуу мо фи-с-самовоти ва-мо фи-л-ʼард̣и ва-мо байнаҳумо ва-мо таҳ̣та-с̱-с̱аро",
+    "links": {
+      "ayah": "https://quran.com/20/6",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=6",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020006.mp3"
+    },
+    "notes": "Сохранить удвоение в ٱلسَّمَـٰوَٰتِ, ٱلثَّرَىٰ."
+  },
+  {
+    "surah": 20,
+    "ayah": 7,
+    "ru": "Уа-ʼин таджхар би-л-к̣аули фа-ʼиннахуу йа‘ламу-с-сирра уа-ʼах̱фаа",
+    "tg": "Ва-ʼин таҷҳар би-л-қавли фа-ʼиннаҳуу йа‘ламу-с-сирра ва-ʼахфо",
+    "links": {
+      "ayah": "https://quran.com/20/7",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=7",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020007.mp3"
+    },
+    "notes": "Сохранить удвоение в فَإِنَّهُۥ, ٱلسِّرَّ. Калькаля на ج. Скрытие перед ت. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 8,
+    "ru": "Аллааху лаа⁴ ʼилааха ʼиллаа ху-уа лаху-л-ʼасмаа⁴ʼу-л-х̣уснаа",
+    "tg": "Аллоҳу ло⁴ ʼилоҳа ʼилло ҳува лаҳу-л-ʼасмо⁴ʼу-л-ҳ̣усно",
+    "links": {
+      "ayah": "https://quran.com/20/8",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=8",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020008.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — لَآ, ٱلْأَسْمَآءُ. Знаки остановки — هُوَۖ."
+  },
+  {
+    "surah": 20,
+    "ayah": 9,
+    "ru": "Уа-хал ʼатаака х̣адиис̱у муусаа",
+    "tg": "Ва-ҳал ʼатока ҳ̣адиис̱у муусо",
+    "links": {
+      "ayah": "https://quran.com/20/9",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=9",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020009.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — مُوسَىٰٓ."
+  },
+  {
+    "surah": 20,
+    "ayah": 10,
+    "ru": "ʼИз̱ раʼаа нааран фа-к̣аала ли-ʼахлихи-мкус̱уу⁴ ʼиннии⁴ ʼаанасту наара-л-ла‘аллии⁴ ʼаатиикумминхаа бик̣абасин ʼау ʼаджиду ‘ала-н-наари худаа",
+    "tg": "ʼИз̱ раʼо норан фа-қола ли-ʼаҳлиҳи-мкус̱уу⁴ ʼиннии⁴ ʼонасту нора-л-ла‘аллии⁴ ʼотиикумминҳо биқабасин ʼав ʼаҷиду ‘ала-н-нори ҳудо",
+    "links": {
+      "ayah": "https://quran.com/20/10",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=10",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020010.mp3"
+    },
+    "notes": "В конце هُدًى остановка на долгом а. Внутри различить три долготы перед хамзой. При связи по четыре счёта на каждом знаке мадда в словах — ٱمْكُثُوٓا۟, إِنِّىٓ, لَّعَلِّىٓ. Скрытие перед ف. Слияние без гунны перед ل. Два м сливаются с гунной. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 11,
+    "ru": "Фа-ламмаа⁴ ʼатаахаа нууди-йа йаамуусаа",
+    "tg": "Фа-ламмо⁴ ʼатоҳо нууди-йа йомуусо",
+    "links": {
+      "ayah": "https://quran.com/20/11",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=11",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020011.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — فَلَمَّآ, يَـٰمُوسَىٰٓ. Гунна на م."
+  },
+  {
+    "surah": 20,
+    "ayah": 12,
+    "ru": "ʼИннии⁴ ʼана раббука фа-х̱ла‘ на‘лайка ʼиннака би-л-уаади-л-мук̣аддаси т̣у-уаа",
+    "tg": "ʼИннии⁴ ʼана раббука фа-хла‘ на‘лайка ʼиннака би-л-води-л-муқаддаси т̣уво",
+    "links": {
+      "ayah": "https://quran.com/20/12",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=12",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020012.mp3"
+    },
+    "notes": "В طُوًى сохранить согласный و перед долгим а. У أَنَا۠ внутри фразы короткий а. При связи по четыре счёта на каждом знаке мадда в словах — إِنِّىٓ. Знаки остановки — نَعْلَيْكَۖ. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 13,
+    "ru": "Уа-ʼана-х̱тартука фа-стами‘ лимаа йуух̣аа",
+    "tg": "Ва-ʼана-хтартука фа-стами‘ лимо йууҳ̣о",
+    "links": {
+      "ayah": "https://quran.com/20/13",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=13",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020013.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — يُوحَىٰٓ."
+  },
+  {
+    "surah": 20,
+    "ayah": 14,
+    "ru": "ʼИннании⁴ ʼана-ллааху лаа⁴ ʼилааха ʼиллаа⁴ ʼана фа-‘буднии уа-ʼак̣ыми-с̣-с̣алаата лиз̱икрии",
+    "tg": "ʼИннании⁴ ʼана-ллоҳу ло⁴ ʼилоҳа ʼилло⁴ ʼана фа-‘буднии ва-ʼақими-с̣-с̣алота лиз̱икрии",
+    "links": {
+      "ayah": "https://quran.com/20/14",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=14",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020014.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — إِنَّنِىٓ, لَآ, إِلَّآ, لِذِكْرِىٓ. Калькаля на د. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 15,
+    "ru": "ʼИнна-с-саа‘ата ʼаати-йатун ʼакааду ʼух̱фиихаа литуджзаа куллу нафсим бимаа тас‘аа",
+    "tg": "ʼИнна-с-со‘ата ʼоти-йатун ʼакоду ʼухфииҳо литуҷзо куллу нафсим бимо тас‘о",
+    "links": {
+      "ayah": "https://quran.com/20/15",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=15",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020015.mp3"
+    },
+    "notes": "Сохранить удвоение в إِنَّ, ٱلسَّاعَةَ, كُلُّ. Калькаля на ج. Икляб перед ب. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 16,
+    "ru": "Фа-лаа йас̣удданнака ‘анхаа ма-л-лаа йуʼмину бихаа уа-т-таба‘а хауааху фа-тардаа",
+    "tg": "Фа-ло йас̣удданнака ‘анҳо ма-л-ло йуʼмину биҳо ва-т-таба‘а ҳавоҳу фа-тардо",
+    "links": {
+      "ayah": "https://quran.com/20/16",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=16",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020016.mp3"
+    },
+    "notes": "Сохранить удвоение в يَصُدَّنَّكَ, وَٱتَّبَعَ. Слияние без гунны перед ل. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 17,
+    "ru": "Уа-маа тилка би-йамииника йаамуусаа",
+    "tg": "Ва-мо тилка би-йамииника йомуусо",
+    "links": {
+      "ayah": "https://quran.com/20/17",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=17",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020017.mp3"
+    },
+    "notes": "При полной остановке окончание «йаамуусаа» / «йомуусо»."
+  },
+  {
+    "surah": 20,
+    "ayah": 18,
+    "ru": "К̣аала хи-йа ‘ас̣аайа ʼатауаккаʼу ‘алайхаа уа-ʼахушшу бихаа ‘алаа г̣анамии уа-ли-йа фиихаа маʼаарибу ʼух̱раа",
+    "tg": "Қола ҳи-йа ‘ас̣ойа ʼатаваккаʼу ‘алайҳо ва-ʼаҳушшу биҳо ‘ало ғанамии ва-ли-йа фииҳо маʼорибу ʼухро",
+    "links": {
+      "ayah": "https://quran.com/20/18",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=18",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020018.mp3"
+    },
+    "notes": "Сохранить удвоение в أَتَوَكَّؤُا۟, وَأَهُشُّ."
+  },
+  {
+    "surah": 20,
+    "ayah": 19,
+    "ru": "К̣аала ʼалк̣ыхаа йаамуусаа",
+    "tg": "Қола ʼалқиҳо йомуусо",
+    "links": {
+      "ayah": "https://quran.com/20/19",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=19",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020019.mp3"
+    },
+    "notes": "При полной остановке окончание «йаамуусаа» / «йомуусо»."
+  },
+  {
+    "surah": 20,
+    "ayah": 20,
+    "ru": "Фа-ʼалк̣аахаа фа-ʼиз̱аа хи-йа х̣аййатун тас‘аа",
+    "tg": "Фа-ʼалқоҳо фа-ʼиз̱о ҳи-йа ҳ̣аййатун тас‘о",
+    "links": {
+      "ayah": "https://quran.com/20/20",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=20",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020020.mp3"
+    },
+    "notes": "Сохранить удвоение в حَيَّةٌ. Скрытие перед ت."
+  },
+  {
+    "surah": 20,
+    "ayah": 21,
+    "ru": "К̣аала х̱уз̱хаа уа-лаа тах̱аф сану‘иидухаа сииратаха-л-ʼуулаа",
+    "tg": "Қола хуз̱ҳо ва-ло тахаф сану‘иидуҳо сииратаҳа-л-ʼууло",
+    "links": {
+      "ayah": "https://quran.com/20/21",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=21",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020021.mp3"
+    },
+    "notes": "Знаки остановки — تَخَفْۖ."
+  },
+  {
+    "surah": 20,
+    "ayah": 22,
+    "ru": "Уа-д̣мум йадака ʼилаа джанаах̣ика тах̱рудж байд̣аа⁴ʼа мин г̣айри суу⁴ʼин ʼаайатан ʼух̱раа",
+    "tg": "Ва-д̣мум йадака ʼило ҷаноҳ̣ика тахруҷ байд̣о⁴ʼа мин ғайри суу⁴ʼин ʼойатан ʼухро",
+    "links": {
+      "ayah": "https://quran.com/20/22",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=22",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020022.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — بَيْضَآءَ, سُوٓءٍ. Калькаля на ج."
+  },
+  {
+    "surah": 20,
+    "ayah": 23,
+    "ru": "Линури-йака мин ʼаайаатина-л-кубраа",
+    "tg": "Линури-йака мин ʼойотина-л-кубро",
+    "links": {
+      "ayah": "https://quran.com/20/23",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=23",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020023.mp3"
+    },
+    "notes": "При полной остановке окончание «ʼаайаатина-л-кубраа» / «ʼойотина-л-кубро». Калькаля на ب."
+  },
+  {
+    "surah": 20,
+    "ayah": 24,
+    "ru": "Из̱хаб ʼилаа фир‘ауна ʼиннахуу т̣аг̣аа",
+    "tg": "Из̱ҳаб ʼило фир‘авна ʼиннаҳуу т̣ағо",
+    "links": {
+      "ayah": "https://quran.com/20/24",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=24",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020024.mp3"
+    },
+    "notes": "Отдельное начало ٱذْهَبْ с и. На ب калькаля. Калькаля на ب. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 25,
+    "ru": "К̣аала рабби-шрах̣ лии с̣адрии",
+    "tg": "Қола рабби-шраҳ̣ лии с̣адрии",
+    "links": {
+      "ayah": "https://quran.com/20/25",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=25",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020025.mp3"
+    },
+    "notes": "Сохранить удвоение в رَبِّ. Калькаля на د."
+  },
+  {
+    "surah": 20,
+    "ayah": 26,
+    "ru": "Уа-йассир лии⁴ ʼамрии",
+    "tg": "Ва-йассир лии⁴ ʼамрии",
+    "links": {
+      "ayah": "https://quran.com/20/26",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=26",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020026.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — لِىٓ."
+  },
+  {
+    "surah": 20,
+    "ayah": 27,
+    "ru": "Уа-х̣лул ‘ук̣дата-м-ми-л-лисаании",
+    "tg": "Ва-ҳ̣лул ‘уқдата-м-ми-л-лисонии",
+    "links": {
+      "ayah": "https://quran.com/20/27",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=27",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020027.mp3"
+    },
+    "notes": "При полной остановке окончание «‘ук̣дата-м-ми-л-лисаании» / «‘уқдата-м-ми-л-лисонии». Калькаля на ق. Слияние с гунной перед م. Слияние без гунны перед ل."
+  },
+  {
+    "surah": 20,
+    "ayah": 28,
+    "ru": "Йафк̣ахуу к̣аулии",
+    "tg": "Йафқаҳуу қавлии",
+    "links": {
+      "ayah": "https://quran.com/20/28",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=28",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020028.mp3"
+    },
+    "notes": "При полной остановке окончание «к̣аулии» / «қавлии»."
+  },
+  {
+    "surah": 20,
+    "ayah": 29,
+    "ru": "Уа-дж‘аллии уа-зиира-м-мин ʼахлии",
+    "tg": "Ва-ҷ‘аллии ва-зиира-м-мин ʼаҳлии",
+    "links": {
+      "ayah": "https://quran.com/20/29",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=29",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020029.mp3"
+    },
+    "notes": "При полной остановке окончание «ʼахлии» / «ʼаҳлии». Калькаля на ج. Слияние с гунной перед م."
+  },
+  {
+    "surah": 20,
+    "ayah": 30,
+    "ru": "Хаарууна ʼах̱ии",
+    "tg": "Ҳорууна ʼахии",
+    "links": {
+      "ayah": "https://quran.com/20/30",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=30",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020030.mp3"
+    },
+    "notes": "При полной остановке окончание «ʼах̱ии» / «ʼахии»."
+  },
+  {
+    "surah": 20,
+    "ayah": 31,
+    "ru": "Ушдуд бихии⁴ ʼазрии",
+    "tg": "Ушдуд биҳии⁴ ʼазрии",
+    "links": {
+      "ayah": "https://quran.com/20/31",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=31",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020031.mp3"
+    },
+    "notes": "Начать с у. Два د разделены гласной у, второй без гласной. При связи по четыре счёта на каждом знаке мадда в словах — بِهِۦٓ. Калькаля на د."
+  },
+  {
+    "surah": 20,
+    "ayah": 32,
+    "ru": "Уа-ʼашрикху фии⁴ ʼамрии",
+    "tg": "Ва-ʼашрикҳу фии⁴ ʼамрии",
+    "links": {
+      "ayah": "https://quran.com/20/32",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=32",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020032.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — فِىٓ."
+  },
+  {
+    "surah": 20,
+    "ayah": 33,
+    "ru": "Кай нусаббих̣ака кас̱иираа",
+    "tg": "Кай нусаббиҳ̣ака кас̱ииро",
+    "links": {
+      "ayah": "https://quran.com/20/33",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=33",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020033.mp3"
+    },
+    "notes": "Сохранить удвоение в نُسَبِّحَكَ."
+  },
+  {
+    "surah": 20,
+    "ayah": 34,
+    "ru": "Уа-наз̱курака кас̱иираа",
+    "tg": "Ва-наз̱курака кас̱ииро",
+    "links": {
+      "ayah": "https://quran.com/20/34",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=34",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020034.mp3"
+    },
+    "notes": "При полной остановке окончание «кас̱иираа» / «кас̱ииро»."
+  },
+  {
+    "surah": 20,
+    "ayah": 35,
+    "ru": "ʼИннака кунта бинаа бас̣ыыраа",
+    "tg": "ʼИннака кунта бино бас̣ииро",
+    "links": {
+      "ayah": "https://quran.com/20/35",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=35",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020035.mp3"
+    },
+    "notes": "Сохранить удвоение в إِنَّكَ. Скрытие перед ت. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 36,
+    "ru": "К̣аала к̣ад ʼуутиита суʼлака йаамуусаа",
+    "tg": "Қола қад ʼуутиита суʼлака йомуусо",
+    "links": {
+      "ayah": "https://quran.com/20/36",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=36",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020036.mp3"
+    },
+    "notes": "При полной остановке окончание «йаамуусаа» / «йомуусо». Калькаля на د."
+  },
+  {
+    "surah": 20,
+    "ayah": 37,
+    "ru": "Уа-лак̣ад мананнаа ‘алайка марратан ʼух̱раа",
+    "tg": "Ва-лақад мананно ‘алайка марратан ʼухро",
+    "links": {
+      "ayah": "https://quran.com/20/37",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=37",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020037.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — أُخْرَىٰٓ. Калькаля на د. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 38,
+    "ru": "ʼИз̱ ʼаух̣айнаа⁴ ʼилаа⁴ ʼуммика маа йуух̣аа",
+    "tg": "ʼИз̱ ʼавҳ̣айно⁴ ʼило⁴ ʼуммика мо йууҳ̣о",
+    "links": {
+      "ayah": "https://quran.com/20/38",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=38",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020038.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — أَوْحَيْنَآ, إِلَىٰٓ, يُوحَىٰٓ. Гунна на م."
+  },
+  {
+    "surah": 20,
+    "ayah": 39,
+    "ru": "ʼАни-к̣з̱ифиихи фи-т-таабуути фа-к̣з̱ифиихи фи-л-йамми фа-лйулк̣ыхи-л-йамму би-с-саах̣или йаʼх̱уз̱ху ‘аду-у-у-у-л-лии уа-‘аду-у-у-у-л-лахуу уа-ʼалк̣айту ‘алайка мах̣аббата-м-миннии уа-литус̣на‘а ‘алаа ‘айнии",
+    "tg": "ʼАни-қз̱ифииҳи фи-т-тобуути фа-қз̱ифииҳи фи-л-йамми фа-лйулқиҳи-л-йамму би-с-соҳ̣или йаʼхуз̱ҳу ‘адувву-л-лии ва-‘адувву-л-лаҳуу ва-ʼалқайту ‘алайка маҳ̣аббата-м-миннии ва-литус̣на‘а ‘ало ‘айнии",
+    "links": {
+      "ayah": "https://quran.com/20/39",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=39",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020039.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — عَيْنِىٓ. Знаки остановки — لَّهُۥۚ. Калькаля на ق, ق. Слияние с гунной перед م. Слияние без гунны перед ل, ل. Гунна на م, ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 40,
+    "ru": "ʼИз̱ тамшии⁴ ʼух̱тука фа-так̣уулу хал ʼадуллукум ‘алаа маⁿ-йакфулухуу фа-раджа‘наака ʼилаа⁴ ʼуммика кай так̣арра ‘айнухаа уа-лаа тах̣зана уа-к̣аталта нафсан фа-наджджайнаака мина-л-г̣амми уа-фатаннаака футуунан фа-лабис̱та синиина фии⁴ ʼахли мадйана с̱умма джиʼта ‘алаа к̣адариⁿ-йаамуусаа",
+    "tg": "ʼИз̱ тамшии⁴ ʼухтука фа-тақуулу ҳал ʼадуллукум ‘ало маⁿ-йакфулуҳуу фа-раҷа‘нока ʼило⁴ ʼуммика кай тақарра ‘айнуҳо ва-ло таҳ̣зана ва-қаталта нафсан фа-наҷҷайнока мина-л-ғамми ва-фатаннока футуунан фа-лабис̱та синиина фии⁴ ʼаҳли мадйана с̱умма ҷиʼта ‘ало қадариⁿ-йомуусо",
+    "links": {
+      "ayah": "https://quran.com/20/40",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=40",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020040.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — تَمْشِىٓ, إِلَىٰٓ, فِىٓ. Знаки остановки — يَكْفُلُهُۥۖ, تَحْزَنَۚ, فُتُونًاۚ. Калькаля на د. Скрытие перед ف, ف. Слияние с гунной перед ي, ي. Гунна на م, ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 41,
+    "ru": "Уа-с̣т̣ана‘тука линафсии",
+    "tg": "Ва-с̣т̣ана‘тука линафсии",
+    "links": {
+      "ayah": "https://quran.com/20/41",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=41",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020041.mp3"
+    },
+    "notes": "При полной остановке окончание «линафсии» / «линафсии»."
+  },
+  {
+    "surah": 20,
+    "ayah": 42,
+    "ru": "Из̱хаб ʼанта уа-ʼах̱уука би-ʼаайаатии уа-лаа тани-йаа фии з̱икрии",
+    "tg": "Из̱ҳаб ʼанта ва-ʼахуука би-ʼойотии ва-ло тани-йо фии з̱икрии",
+    "links": {
+      "ayah": "https://quran.com/20/42",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=42",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020042.mp3"
+    },
+    "notes": "Начать ٱذْهَبْ с и. Калькаля на ب. Скрытие перед ت."
+  },
+  {
+    "surah": 20,
+    "ayah": 43,
+    "ru": "Из̱хабаа⁴ ʼилаа фир‘ауна ʼиннахуу т̣аг̣аа",
+    "tg": "Из̱ҳабо⁴ ʼило фир‘авна ʼиннаҳуу т̣ағо",
+    "links": {
+      "ayah": "https://quran.com/20/43",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=43",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020043.mp3"
+    },
+    "notes": "Начать с и, в ٱذْهَبَآ перед إِلَىٰ удлинить а. При связи по четыре счёта на каждом знаке мадда в словах — ٱذْهَبَآ. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 44,
+    "ru": "Фа-к̣уулаа лахуу к̣аула-л-лаййина-л-ла‘аллахуу йатаз̱аккару ʼау йах̱шаа",
+    "tg": "Фа-қууло лаҳуу қавла-л-лаййина-л-ла‘аллаҳуу йатаз̱аккару ʼав йахшо",
+    "links": {
+      "ayah": "https://quran.com/20/44",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=44",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020044.mp3"
+    },
+    "notes": "Сохранить удвоение в يَتَذَكَّرُ. Слияние без гунны перед ل, ل."
+  },
+  {
+    "surah": 20,
+    "ayah": 45,
+    "ru": "К̣аалаа раббанаа⁴ ʼиннанаа нах̱аафу ʼаⁿ-йафрут̣а ‘алайнаа⁴ ʼау ʼаⁿ-йат̣г̣аа",
+    "tg": "Қоло раббано⁴ ʼиннано нахофу ʼаⁿ-йафрут̣а ‘алайно⁴ ʼав ʼаⁿ-йат̣ғо",
+    "links": {
+      "ayah": "https://quran.com/20/45",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=45",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020045.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — رَبَّنَآ, عَلَيْنَآ. Калькаля на ط. Слияние с гунной перед ي, ي. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 46,
+    "ru": "К̣аала лаа тах̱аафаа⁴ ʼиннании ма‘акумаа⁴ ʼасма‘у уа-ʼараа",
+    "tg": "Қола ло тахофо⁴ ʼиннании ма‘акумо⁴ ʼасма‘у ва-ʼаро",
+    "links": {
+      "ayah": "https://quran.com/20/46",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=46",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020046.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — تَخَافَآ, مَعَكُمَآ. Знаки остановки — تَخَافَآۖ. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 47,
+    "ru": "Фа-ʼти-йааху фа-к̣уулаа⁴ ʼиннаа расуулаа раббика фа-ʼарсил ма‘анаа бании⁴ ʼисраа⁴ʼиила уа-лаа ту‘аз̱з̱ибхум к̣ад джиʼнаака би-ʼаайати-м-ми-р-раббика уа-с-салааму ‘алаа мани-т-таба‘а-л-худаа",
+    "tg": "Фа-ʼти-йоҳу фа-қууло⁴ ʼинно расууло раббика фа-ʼарсил ма‘ано бании⁴ ʼисро⁴ʼиила ва-ло ту‘аз̱з̱ибҳум қад ҷиʼнока би-ʼойати-м-ми-р-раббика ва-с-салому ‘ало мани-т-таба‘а-л-ҳудо",
+    "links": {
+      "ayah": "https://quran.com/20/47",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=47",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020047.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — فَقُولَآ, بَنِىٓ, إِسْرَٰٓءِيلَ, ٱلْهُدَىٰٓ. Знаки остановки — تُعَذِّبْهُمْۖ, رَّبِّكَۖ. Калькаля на ب, د. Слияние с гунной перед م. Слияние без гунны перед ر. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 48,
+    "ru": "ʼИннаа к̣ад ʼуух̣и-йа ʼилайнаа⁴ ʼанна-л-‘аз̱ааба ‘алаа ман каз̱з̱аба уа-тауаллаа",
+    "tg": "ʼИнно қад ʼууҳ̣и-йа ʼилайно⁴ ʼанна-л-‘аз̱оба ‘ало ман каз̱з̱аба ва-тавалло",
+    "links": {
+      "ayah": "https://quran.com/20/48",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=48",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020048.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — إِلَيْنَآ. Калькаля на د. Скрытие перед ك. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 49,
+    "ru": "К̣аала фа-ма-р-раббукумаа йаамуусаа",
+    "tg": "Қола фа-ма-р-раббукумо йомуусо",
+    "links": {
+      "ayah": "https://quran.com/20/49",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=49",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020049.mp3"
+    },
+    "notes": "При полной остановке окончание «йаамуусаа» / «йомуусо». Слияние без гунны перед ر."
+  },
+  {
+    "surah": 20,
+    "ayah": 50,
+    "ru": "К̣аала раббуна-л-лаз̱ии⁴ ʼа‘т̣аа кулла шайʼин х̱алк̣ахуу с̱умма хадаа",
+    "tg": "Қола раббуна-л-лаз̱ии⁴ ʼа‘т̣о кулла шайʼин халқаҳуу с̱умма ҳадо",
+    "links": {
+      "ayah": "https://quran.com/20/50",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=50",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020050.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — ٱلَّذِىٓ. Гунна на م."
+  },
+  {
+    "surah": 20,
+    "ayah": 51,
+    "ru": "К̣аала фа-маа баалу-л-к̣урууни-л-ʼуулаа",
+    "tg": "Қола фа-мо болу-л-қурууни-л-ʼууло",
+    "links": {
+      "ayah": "https://quran.com/20/51",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=51",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020051.mp3"
+    },
+    "notes": "При полной остановке окончание «баалу-л-к̣урууни-л-ʼуулаа» / «болу-л-қурууни-л-ʼууло»."
+  },
+  {
+    "surah": 20,
+    "ayah": 52,
+    "ru": "К̣аала ‘илмухаа ‘инда раббии фии китааби-л-лаа йад̣ыллу раббии уа-лаа йансаа",
+    "tg": "Қола ‘илмуҳо ‘инда раббии фии китоби-л-ло йад̣иллу раббии ва-ло йансо",
+    "links": {
+      "ayah": "https://quran.com/20/52",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=52",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020052.mp3"
+    },
+    "notes": "При связи كِتَـٰبٍ لَّا танвин переходит в удвоенный л без гунны. При паузе завершить на ب. Знаки остановки — كِتَـٰبٍۖ. Скрытие перед د, س. Слияние без гунны перед ل."
+  },
+  {
+    "surah": 20,
+    "ayah": 53,
+    "ru": "Ал-лаз̱ии джа‘ала лакуму-л-ʼард̣а махдаⁿ-уа-салака лакум фиихаа субулаⁿ-уа-ʼанзала мина-с-самаа⁴ʼи маа⁴ʼан фа-ʼах̱раджнаа бихии⁴ ʼазуааджа-м-ми-н-набаатин шаттаа",
+    "tg": "Ал-лаз̱ии ҷа‘ала лакуму-л-ʼард̣а маҳдаⁿ-ва-салака лакум фииҳо субулаⁿ-ва-ʼанзала мина-с-само⁴ʼи мо⁴ʼан фа-ʼахраҷно биҳии⁴ ʼазвоҷа-м-ми-н-наботин шатто",
+    "links": {
+      "ayah": "https://quran.com/20/53",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=53",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020053.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — ٱلسَّمَآءِ, مَآءً, بِهِۦٓ. Калькаля на ج. Скрытие перед ز, ف, ش. Слияние с гунной перед و, و, م, ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 54,
+    "ru": "Кулуу уа-р‘ау ʼан‘аамакум ʼинна фии з̱аалика лаʼаайаати-л-лиʼули-н-нухаа",
+    "tg": "Кулуу ва-р‘ав ʼан‘омакум ʼинна фии з̱олика лаʼойоти-л-лиʼули-н-нуҳо",
+    "links": {
+      "ayah": "https://quran.com/20/54",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=54",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020054.mp3"
+    },
+    "notes": "Знаки остановки — أَنْعَـٰمَكُمْۗ. Слияние без гунны перед ل. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 55,
+    "ru": "Минхаа х̱алак̣наакум уа-фиихаа ну‘иидукум уа-минхаа нух̱риджукум тааратан ʼух̱раа",
+    "tg": "Минҳо халақнокум ва-фииҳо ну‘иидукум ва-минҳо нухриҷукум торатан ʼухро",
+    "links": {
+      "ayah": "https://quran.com/20/55",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=55",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020055.mp3"
+    },
+    "notes": "При полной остановке окончание «ʼух̱раа» / «ʼухро». Калькаля на ق."
+  },
+  {
+    "surah": 20,
+    "ayah": 56,
+    "ru": "Уа-лак̣ад ʼарайнааху ʼаайаатинаа куллахаа фа-каз̱з̱аба уа-ʼабаа",
+    "tg": "Ва-лақад ʼарайноҳу ʼойотино куллаҳо фа-каз̱з̱аба ва-ʼабо",
+    "links": {
+      "ayah": "https://quran.com/20/56",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=56",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020056.mp3"
+    },
+    "notes": "Сохранить удвоение в كُلَّهَا, فَكَذَّبَ. Калькаля на د."
+  },
+  {
+    "surah": 20,
+    "ayah": 57,
+    "ru": "К̣аала ʼаджиʼтанаа литух̱риджанаа мин ʼард̣ынаа бисих̣рика йаамуусаа",
+    "tg": "Қола ʼаҷиʼтано литухриҷано мин ʼард̣ино бисиҳ̣рика йомуусо",
+    "links": {
+      "ayah": "https://quran.com/20/57",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=57",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020057.mp3"
+    },
+    "notes": "При полной остановке окончание «йаамуусаа» / «йомуусо»."
+  },
+  {
+    "surah": 20,
+    "ayah": 58,
+    "ru": "Фа-ланаʼти-йаннака бисих̣ри-м-мис̱лихии фа-дж‘ал байнанаа уа-байнака мау‘ида-л-лаа нух̱лифухуу нах̣ну уа-лаа⁴ ʼанта макаанан су-уаа",
+    "tg": "Фа-ланаʼти-йаннака бисиҳ̣ри-м-мис̱лиҳии фа-ҷ‘ал байнано ва-байнака мав‘ида-л-ло нухлифуҳуу наҳ̣ну ва-ло⁴ ʼанта маконан суво",
+    "links": {
+      "ayah": "https://quran.com/20/58",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=58",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020058.mp3"
+    },
+    "notes": "В سُوًى согласный و сохраняется. При связи по четыре счёта на каждом знаке мадда в словах — وَلَآ. Калькаля на ج. Скрытие перед ت, س. Слияние с гунной перед م. Слияние без гунны перед ل. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 59,
+    "ru": "К̣аала мау‘идукум йауму-з-зиинати уа-ʼаⁿ-йух̣шара-н-наасу д̣ух̣аа",
+    "tg": "Қола мав‘идукум йавму-з-зиинати ва-ʼаⁿ-йуҳ̣шара-н-носу д̣уҳ̣о",
+    "links": {
+      "ayah": "https://quran.com/20/59",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=59",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020059.mp3"
+    },
+    "notes": "Сохранить удвоение в ٱلزِّينَةِ, ٱلنَّاسُ. Слияние с гунной перед ي. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 60,
+    "ru": "Фа-тауаллаа фир‘ауну фа-джама‘а кайдахуу с̱умма ʼатаа",
+    "tg": "Фа-тавалло фир‘авну фа-ҷама‘а кайдаҳуу с̱умма ʼато",
+    "links": {
+      "ayah": "https://quran.com/20/60",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=60",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020060.mp3"
+    },
+    "notes": "Сохранить удвоение в فَتَوَلَّىٰ, ثُمَّ. Гунна на م."
+  },
+  {
+    "surah": 20,
+    "ayah": 61,
+    "ru": "К̣аала лахуммуусаа уа-йлакум лаа тафтаруу ‘ала-ллаахи каз̱ибан фа-йусх̣итакум би-‘аз̱аабиⁿ-уа-к̣ад х̱ааба мани-фтараа",
+    "tg": "Қола лаҳуммуусо ва-йлакум ло тафтаруу ‘ала-ллоҳи каз̱ибан фа-йусҳ̣итакум би-‘аз̱обиⁿ-ва-қад хоба мани-фтаро",
+    "links": {
+      "ayah": "https://quran.com/20/61",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=61",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020061.mp3"
+    },
+    "notes": "Знаки остановки — بِعَذَابٍۖ. Калькаля на د. Скрытие перед ف. Слияние с гунной перед و. Скрыть м перед б с гунной. Два м сливаются с гунной."
+  },
+  {
+    "surah": 20,
+    "ayah": 62,
+    "ru": "Фа-танааза‘уу⁴ ʼамрахум байнахум уа-ʼасарру-н-наджуаа",
+    "tg": "Фа-таноза‘уу⁴ ʼамраҳум байнаҳум ва-ʼасарру-н-наҷво",
+    "links": {
+      "ayah": "https://quran.com/20/62",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=62",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020062.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — فَتَنَـٰزَعُوٓا۟. Калькаля на ج. Скрыть м перед б с гунной. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 63,
+    "ru": "К̣аалуу⁴ ʼин хааз̱аани ласаах̣ираани йуриидаани ʼаⁿ-йух̱риджаакуммин ʼард̣ыкум бисих̣рихимаа уа-йаз̱хабаа бит̣ариик̣атикуму-л-мус̱лаа",
+    "tg": "Қолуу⁴ ʼин ҳоз̱они ласоҳ̣ирони йуриидони ʼаⁿ-йухриҷокуммин ʼард̣икум бисиҳ̣риҳимо ва-йаз̱ҳабо бит̣арииқатикуму-л-мус̱ло",
+    "links": {
+      "ayah": "https://quran.com/20/63",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=63",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020063.mp3"
+    },
+    "notes": "إِنْ هَـٰذَٰنِ لَسَـٰحِرَٰنِ — н без шадды перед ه произнести ясно. В هَـٰذَٰنِ два долгих а и краткое и. При связи по четыре счёта на каждом знаке мадда в словах — قَالُوٓا۟. Слияние с гунной перед ي. Скрыть м перед б с гунной. Два м сливаются с гунной."
+  },
+  {
+    "surah": 20,
+    "ayah": 64,
+    "ru": "Фа-ʼаджми‘уу кайдакум с̱умма-ʼтуу с̣аффаⁿ-уа-к̣ад ʼафлах̣а-л-йаума мани-ста‘лаа",
+    "tg": "Фа-ʼаҷми‘уу кайдакум с̱умма-ʼтуу с̣аффаⁿ-ва-қад ʼафлаҳ̣а-л-йавма мани-ста‘ло",
+    "links": {
+      "ayah": "https://quran.com/20/64",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=64",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020064.mp3"
+    },
+    "notes": "Знаки остановки — صَفًّاۚ. Калькаля на ج, د. Слияние с гунной перед و. Гунна на م."
+  },
+  {
+    "surah": 20,
+    "ayah": 65,
+    "ru": "К̣аалуу йаамуусаа⁴ ʼиммаа⁴ ʼан тулк̣ы-йа уа-ʼиммаа⁴ ʼа-н-накууна ʼау-уала ман ʼалк̣аа",
+    "tg": "Қолуу йомуусо⁴ ʼиммо⁴ ʼан тулқи-йа ва-ʼиммо⁴ ʼа-н-накууна ʼаввала ман ʼалқо",
+    "links": {
+      "ayah": "https://quran.com/20/65",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=65",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020065.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — يَـٰمُوسَىٰٓ, إِمَّآ, وَإِمَّآ. Скрытие перед ت. Слияние с гунной перед ن. Гунна на م."
+  },
+  {
+    "surah": 20,
+    "ayah": 66,
+    "ru": "К̣аала бал ʼалк̣уу фа-ʼиз̱аа х̣ибаалухум уа-‘ис̣ыййухум йух̱аййалу ʼилайхи мин сих̣рихим ʼаннахаа тас‘аа",
+    "tg": "Қола бал ʼалқуу фа-ʼиз̱о ҳ̣иболуҳум ва-‘ис̣иййуҳум йухаййалу ʼилайҳи мин сиҳ̣риҳим ʼаннаҳо тас‘о",
+    "links": {
+      "ayah": "https://quran.com/20/66",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=66",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020066.mp3"
+    },
+    "notes": "Знаки остановки — أَلْقُوا۟ۖ. Скрытие перед س. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 67,
+    "ru": "Фа-ʼауджаса фии нафсихии х̱иифата-м-муусаа",
+    "tg": "Фа-ʼавҷаса фии нафсиҳии хиифата-м-муусо",
+    "links": {
+      "ayah": "https://quran.com/20/67",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=67",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020067.mp3"
+    },
+    "notes": "При полной остановке окончание «х̱иифата-м-муусаа» / «хиифата-м-муусо». Слияние с гунной перед م."
+  },
+  {
+    "surah": 20,
+    "ayah": 68,
+    "ru": "К̣улнаа лаа тах̱аф ʼиннака ʼанта-л-ʼа‘лаа",
+    "tg": "Қулно ло тахаф ʼиннака ʼанта-л-ʼа‘ло",
+    "links": {
+      "ayah": "https://quran.com/20/68",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=68",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020068.mp3"
+    },
+    "notes": "Сохранить удвоение в إِنَّكَ. Скрытие перед ت. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 69,
+    "ru": "Уа-ʼалк̣ы маа фии йамииника талк̣аф маа с̣ана‘уу⁴ ʼиннамаа с̣ана‘уу кайду саах̣ириⁿ-уа-лаа йуфлих̣у-с-саах̣иру х̣айс̱у ʼатаа",
+    "tg": "Ва-ʼалқи мо фии йамииника талқаф мо с̣ана‘уу⁴ ʼиннамо с̣ана‘уу кайду соҳ̣ириⁿ-ва-ло йуфлиҳ̣у-с-соҳ̣иру ҳ̣айс̱у ʼато",
+    "links": {
+      "ayah": "https://quran.com/20/69",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=69",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020069.mp3"
+    },
+    "notes": "На первом صَنَعُوٓا۟ при паузе два счёта вместо четырёх. На втором перед كَيْدُ два. При связи по четыре счёта на каждом знаке мадда в словах — صَنَعُوٓا۟. Знаки остановки — صَنَعُوٓا۟ۖ, سَـٰحِرٍۖ. Слияние с гунной перед و. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 70,
+    "ru": "Фа-ʼулк̣ы-йа-с-сах̣арату суджджадан к̣аалуу⁴ ʼааманнаа бирабби хаарууна уа-муусаа",
+    "tg": "Фа-ʼулқи-йа-с-саҳ̣арату суҷҷадан қолуу⁴ ʼоманно бирабби ҳорууна ва-муусо",
+    "links": {
+      "ayah": "https://quran.com/20/70",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=70",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020070.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — قَالُوٓا۟. Скрытие перед ق. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 71,
+    "ru": "К̣аала ʼаамантум лахуу к̣абла ʼан ʼааз̱ана лакум ʼиннахуу лакабиирукуму-л-лаз̱ии ‘алламакуму-с-сих̣ра фа-лаʼук̣ат̣т̣ы‘анна ʼайди-йакум уа-ʼарджулакуммин х̱илаафиⁿ-уа-лаʼус̣аллибаннакум фии джуз̱уу‘и-н-нах̱ли уа-лата‘ламунна ʼаййунаа⁴ ʼашадду ‘аз̱аабаⁿ-уа-ʼабк̣аа",
+    "tg": "Қола ʼомантум лаҳуу қабла ʼан ʼоз̱ана лакум ʼиннаҳуу лакабиирукуму-л-лаз̱ии ‘алламакуму-с-сиҳ̣ра фа-лаʼуқат̣т̣и‘анна ʼайди-йакум ва-ʼарҷулакуммин хилофиⁿ-ва-лаʼус̣аллибаннакум фии ҷуз̱уу‘и-н-нахли ва-лата‘ламунна ʼаййуно⁴ ʼашадду ‘аз̱обаⁿ-ва-ʼабқо",
+    "links": {
+      "ayah": "https://quran.com/20/71",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=71",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020071.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — أَيُّنَآ. Знаки остановки — لَكُمْۖ, ٱلسِّحْرَۖ. Калькаля на ب, ب. Скрытие перед ت. Слияние с гунной перед و, و. Два м сливаются с гунной. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 72,
+    "ru": "К̣аалуу ла-н-нуʼс̱ирака ‘алаа маа джаа⁴ʼанаа мина-л-баййинаати уа-л-лаз̱ии фа-т̣аранаа фа-к̣д̣ы маа⁴ ʼанта к̣аад̣ын ʼиннамаа так̣д̣ыы хааз̱ихи-л-х̣айаата-д-дунйаа",
+    "tg": "Қолуу ла-н-нуʼс̱ирака ‘ало мо ҷо⁴ʼано мина-л-баййиноти ва-л-лаз̱ии фа-т̣арано фа-қд̣и мо⁴ ʼанта қод̣ин ʼиннамо тақд̣ии ҳоз̱иҳи-л-ҳ̣айота-д-дунйо",
+    "links": {
+      "ayah": "https://quran.com/20/72",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=72",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020072.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — جَآءَنَا, مَآ, ٱلدُّنْيَآ. Знаки остановки — فَطَرَنَاۖ, قَاضٍۖ. Калькаля на ق, ق. Скрытие перед ت. Слияние с гунной перед ن. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 73,
+    "ru": "ʼИннаа⁴ ʼааманнаа бираббинаа ли-йаг̣фира ланаа х̱ат̣аайаанаа уа-маа⁴ ʼакрахтанаа ‘алайхи мина-с-сих̣ри уа-ллааху х̱айруⁿ-уа-ʼабк̣аа",
+    "tg": "ʼИнно⁴ ʼоманно бираббино ли-йағфира лано хат̣ойоно ва-мо⁴ ʼакраҳтано ‘алайҳи мина-с-сиҳ̣ри ва-ллоҳу хайруⁿ-ва-ʼабқо",
+    "links": {
+      "ayah": "https://quran.com/20/73",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=73",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020073.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — إِنَّآ, وَمَآ, وَأَبْقَىٰٓ. Знаки остановки — ٱلسِّحْرِۗ. Калькаля на ب. Слияние с гунной перед و. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 74,
+    "ru": "ʼИннахуу маⁿ-йаʼти раббахуу муджриман фа-ʼинна лахуу джаханнама лаа йамууту фиихаа уа-лаа йах̣йаа",
+    "tg": "ʼИннаҳуу маⁿ-йаʼти раббаҳуу муҷриман фа-ʼинна лаҳуу ҷаҳаннама ло йамууту фииҳо ва-ло йаҳ̣йо",
+    "links": {
+      "ayah": "https://quran.com/20/74",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=74",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020074.mp3"
+    },
+    "notes": "Сохранить удвоение в إِنَّهُۥ, رَبَّهُۥ, فَإِنَّ, جَهَنَّمَ. Калькаля на ج. Скрытие перед ف. Слияние с гунной перед ي. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 75,
+    "ru": "Уа-маⁿ-йаʼтихии муʼминан к̣ад ‘амила-с̣-с̣аалих̣аати фа-ʼулаа⁴ʼика лахуму-д-дараджаату-л-‘улаа",
+    "tg": "Ва-маⁿ-йаʼтиҳии муʼминан қад ‘амила-с̣-с̣олиҳ̣оти фа-ʼуло⁴ʼика лаҳуму-д-дараҷоту-л-‘уло",
+    "links": {
+      "ayah": "https://quran.com/20/75",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=75",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020075.mp3"
+    },
+    "notes": "В يَأْتِهِۦ при связи сохранить малую сылу. При связи по четыре счёта на каждом знаке мадда в словах — فَأُو۟لَـٰٓئِكَ. Калькаля на د. Скрытие перед ق. Слияние с гунной перед ي."
+  },
+  {
+    "surah": 20,
+    "ayah": 76,
+    "ru": "Джаннаату ‘аднин таджрии мин тах̣тиха-л-ʼанхаару х̱аалидиина фиихаа уа-з̱аалика джазаа⁴ʼу ман тазаккаа",
+    "tg": "Ҷанноту ‘аднин таҷрии мин таҳ̣тиҳа-л-ʼанҳору холидиина фииҳо ва-з̱олика ҷазо⁴ʼу ман тазакко",
+    "links": {
+      "ayah": "https://quran.com/20/76",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=76",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020076.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — جَزَآءُ. Знаки остановки — فِيهَاۚ. Калькаля на د, ج. Скрытие перед ت, ت, ت. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 77,
+    "ru": "Уа-лак̣ад ʼаух̣айнаа⁴ ʼилаа муусаа⁴ ʼан ʼасри би-‘ибаадии фа-д̣риб лахум т̣ариик̣ан фи-л-бах̣ри йабаса-л-лаа тах̱аафу даракаⁿ-уа-лаа тах̱шаа",
+    "tg": "Ва-лақад ʼавҳ̣айно⁴ ʼило муусо⁴ ʼан ʼасри би-‘ибодии фа-д̣риб лаҳум т̣арииқан фи-л-баҳ̣ри йабаса-л-ло тахофу даракаⁿ-ва-ло тахшо",
+    "links": {
+      "ayah": "https://quran.com/20/77",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=77",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020077.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — أَوْحَيْنَآ, مُوسَىٰٓ. Калькаля на د, ب. Скрытие перед ف. Слияние с гунной перед و. Слияние без гунны перед ل."
+  },
+  {
+    "surah": 20,
+    "ayah": 78,
+    "ru": "Фа-ʼатба‘ахум фир‘ауну биджунуудихии фа-г̣аши-йахуммина-л-йамми маа г̣аши-йахум",
+    "tg": "Фа-ʼатба‘аҳум фир‘авну биҷунуудиҳии фа-ғаши-йаҳуммина-л-йамми мо ғаши-йаҳум",
+    "links": {
+      "ayah": "https://quran.com/20/78",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=78",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020078.mp3"
+    },
+    "notes": "Сохранить удвоение в ٱلْيَمِّ. Два м сливаются с гунной. Гунна на م."
+  },
+  {
+    "surah": 20,
+    "ayah": 79,
+    "ru": "Уа-ʼад̣алла фир‘ауну к̣аумахуу уа-маа хадаа",
+    "tg": "Ва-ʼад̣алла фир‘авну қавмаҳуу ва-мо ҳадо",
+    "links": {
+      "ayah": "https://quran.com/20/79",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=79",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020079.mp3"
+    },
+    "notes": "Сохранить удвоение в وَأَضَلَّ."
+  },
+  {
+    "surah": 20,
+    "ayah": 80,
+    "ru": "Йаабании⁴ ʼисраа⁴ʼиила к̣ад ʼанджайнаакуммин ‘аду-у-уикум уа-уаа‘аднаакум джааниба-т̣-т̣уури-л-ʼаймана уа-наззалнаа ‘алайкуму-л-манна уа-с-салуаа",
+    "tg": "Йобании⁴ ʼисро⁴ʼиила қад ʼанҷайнокуммин ‘адуввикум ва-во‘аднокум ҷониба-т̣-т̣уури-л-ʼаймана ва-наззално ‘алайкуму-л-манна ва-с-салво",
+    "links": {
+      "ayah": "https://quran.com/20/80",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=80",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020080.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — يَـٰبَنِىٓ, إِسْرَٰٓءِيلَ. Калькаля на د, د. Скрытие перед ج. Два м сливаются с гунной. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 81,
+    "ru": "Кулуу мин т̣аййибаати маа разак̣наакум уа-лаа тат̣г̣ау фиихи фа-йах̣илла ‘алайкум г̣ад̣абии уа-маⁿ-йах̣лил ‘алайхи г̣ад̣абии фа-к̣ад хауаа",
+    "tg": "Кулуу мин т̣аййиботи мо разақнокум ва-ло тат̣ғав фииҳи фа-йаҳ̣илла ‘алайкум ғад̣абии ва-маⁿ-йаҳ̣лил ‘алайҳи ғад̣абии фа-қад ҳаво",
+    "links": {
+      "ayah": "https://quran.com/20/81",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=81",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020081.mp3"
+    },
+    "notes": "Знаки остановки — غَضَبِىۖ. Калькаля на ق, ط, د. Скрытие перед ط. Слияние с гунной перед ي."
+  },
+  {
+    "surah": 20,
+    "ayah": 82,
+    "ru": "Уа-ʼиннии лаг̣аффаару-л-лиман тааба уа-ʼаамана уа-‘амила с̣аалих̣ан с̱умма-хтадаа",
+    "tg": "Ва-ʼиннии лағаффору-л-лиман тоба ва-ʼомана ва-‘амила с̣олиҳ̣ан с̱умма-ҳтадо",
+    "links": {
+      "ayah": "https://quran.com/20/82",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=82",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020082.mp3"
+    },
+    "notes": "Сохранить удвоение в وَإِنِّى, لَغَفَّارٌ, ثُمَّ. Скрытие перед ت, ث. Слияние без гунны перед ل. Гунна на ن, م."
+  },
+  {
+    "surah": 20,
+    "ayah": 83,
+    "ru": "Уа-маа⁴ ʼа‘джалака ‘ан к̣аумика йаамуусаа",
+    "tg": "Ва-мо⁴ ʼа‘ҷалака ‘ан қавмика йомуусо",
+    "links": {
+      "ayah": "https://quran.com/20/83",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=83",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020083.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — وَمَآ. Скрытие перед ق."
+  },
+  {
+    "surah": 20,
+    "ayah": 84,
+    "ru": "К̣аала хум ʼулаа⁴ʼи ‘алаа⁴ ʼас̱арии уа-‘аджилту ʼилайка рабби литард̣аа",
+    "tg": "Қола ҳум ʼуло⁴ʼи ‘ало⁴ ʼас̱арии ва-‘аҷилту ʼилайка рабби литард̣о",
+    "links": {
+      "ayah": "https://quran.com/20/84",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=84",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020084.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — أُو۟لَآءِ, عَلَىٰٓ."
+  },
+  {
+    "surah": 20,
+    "ayah": 85,
+    "ru": "К̣аала фа-ʼиннаа к̣ад фа-таннаа к̣аумака мим ба‘дика уа-ʼад̣аллахуму-с-саамирийй",
+    "tg": "Қола фа-ʼинно қад фа-танно қавмака мим ба‘дика ва-ʼад̣аллаҳуму-с-сомирийй",
+    "links": {
+      "ayah": "https://quran.com/20/85",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=85",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020085.mp3"
+    },
+    "notes": "Сохранить удвоение в فَإِنَّا, فَتَنَّا, وَأَضَلَّهُمُ, ٱلسَّامِرِىُّ. Калькаля на د. Икляб перед ب. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 86,
+    "ru": "Фа-раджа‘а муусаа⁴ ʼилаа к̣аумихии г̣ад̣баана ʼасифан к̣аала йаак̣ауми ʼалам йа‘идкум раббукум уа-‘дан х̣асанан ʼафат̣аала ‘алайкуму-л-‘ахду ʼам ʼараттум ʼаⁿ-йах̣илла ‘алайкум г̣ад̣абу-м-ми-р-раббикум фа-ʼах̱лафтуммау‘идии",
+    "tg": "Фа-раҷа‘а муусо⁴ ʼило қавмиҳии ғад̣бона ʼасифан қола йоқавми ʼалам йа‘идкум раббукум ва-‘дан ҳ̣асанан ʼафат̣ола ‘алайкуму-л-‘аҳду ʼам ʼараттум ʼаⁿ-йаҳ̣илла ‘алайкум ғад̣абу-м-ми-р-раббикум фа-ʼахлафтуммав‘идии",
+    "links": {
+      "ayah": "https://quran.com/20/86",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=86",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020086.mp3"
+    },
+    "notes": "В أَرَدتُّمْ د полностью сливается с ت. При остановке на أَسِفًا или حَسَنًا долгий а. При связи по четыре счёта на каждом знаке мадда в словах — مُوسَىٰٓ. Знаки остановки — أَسِفًاۚ, حَسَنًاۚ. Калькаля на د. Скрытие перед ق. Слияние с гунной перед ي, م. Слияние без гунны перед ر. Два м сливаются с гунной."
+  },
+  {
+    "surah": 20,
+    "ayah": 87,
+    "ru": "К̣аалуу маа⁴ ʼах̱лафнаа мау‘идака бималкинаа уа-лаакиннаа х̣уммилнаа⁴ ʼаузаара-м-мин зиинати-л-к̣ауми фа-к̣аз̱афнаахаа фа-каз̱аалика ʼалк̣а-с-саамирийй",
+    "tg": "Қолуу мо⁴ ʼахлафно мав‘идака бималкино ва-локинно ҳ̣уммилно⁴ ʼавзора-м-мин зиинати-л-қавми фа-қаз̱афноҳо фа-каз̱олика ʼалқа-с-сомирийй",
+    "links": {
+      "ayah": "https://quran.com/20/87",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=87",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020087.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — مَآ, حُمِّلْنَآ. Скрытие перед ز. Слияние с гунной перед م. Гунна на ن, م."
+  },
+  {
+    "surah": 20,
+    "ayah": 88,
+    "ru": "Фа-ʼах̱раджа лахум ‘иджлан джасада-л-лахуу х̱у-уаарун фа-к̣аалуу хааз̱аа⁴ ʼилаахукум уа-ʼилааху муусаа фа-насии",
+    "tg": "Фа-ʼахраҷа лаҳум ‘иҷлан ҷасада-л-лаҳуу хуворун фа-қолуу ҳоз̱о⁴ ʼилоҳукум ва-ʼилоҳу муусо фа-насии",
+    "links": {
+      "ayah": "https://quran.com/20/88",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=88",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020088.mp3"
+    },
+    "notes": "Остановиться на فَنَسِىَ без фатхи последней буквы. При связи по четыре счёта на каждом знаке мадда в словах — هَـٰذَآ. Калькаля на ج. Скрытие перед ج, ف. Слияние без гунны перед ل."
+  },
+  {
+    "surah": 20,
+    "ayah": 89,
+    "ru": "ʼАфалаа йарауна ʼаллаа йарджи‘у ʼилайхим к̣аулаⁿ-уа-лаа йамлику лахум д̣арраⁿ-уа-лаа наф‘аа",
+    "tg": "ʼАфало йаравна ʼалло йарҷи‘у ʼилайҳим қавлаⁿ-ва-ло йамлику лаҳум д̣арраⁿ-ва-ло наф‘о",
+    "links": {
+      "ayah": "https://quran.com/20/89",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=89",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020089.mp3"
+    },
+    "notes": "Сохранить удвоение в أَلَّا, ضَرًّا. Слияние с гунной перед و, و."
+  },
+  {
+    "surah": 20,
+    "ayah": 90,
+    "ru": "Уа-лак̣ад к̣аала лахум хаарууну мин к̣аблу йаак̣ауми ʼиннамаа футинтум бихии уа-ʼинна раббакуму-р-рах̣маану фа-т-таби‘уунии уа-ʼат̣ыы‘уу⁴ ʼамрии",
+    "tg": "Ва-лақад қола лаҳум ҳорууну мин қаблу йоқавми ʼиннамо футинтум биҳии ва-ʼинна раббакуму-р-раҳ̣мону фа-т-таби‘уунии ва-ʼат̣ии‘уу⁴ ʼамрии",
+    "links": {
+      "ayah": "https://quran.com/20/90",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=90",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020090.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — وَأَطِيعُوٓا۟. Знаки остановки — بِهِۦۖ. Калькаля на د, ب. Скрытие перед ق, ت. Скрыть м перед б с гунной. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 91,
+    "ru": "К̣аалуу ла-н-набрах̣а ‘алайхи ‘аакифиина х̣аттаа йарджи‘а ʼилайнаа муусаа",
+    "tg": "Қолуу ла-н-набраҳ̣а ‘алайҳи ‘окифиина ҳ̣атто йарҷи‘а ʼилайно муусо",
+    "links": {
+      "ayah": "https://quran.com/20/91",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=91",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020091.mp3"
+    },
+    "notes": "Сохранить удвоение в نَّبْرَحَ, حَتَّىٰ. Калькаля на ب. Слияние с гунной перед ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 92,
+    "ru": "К̣аала йаахаарууну маа мана‘ака ʼиз̱ раʼайтахум д̣аллуу",
+    "tg": "Қола йоҳорууну мо мана‘ака ʼиз̱ раʼайтаҳум д̣аллуу",
+    "links": {
+      "ayah": "https://quran.com/20/92",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=92",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020092.mp3"
+    },
+    "notes": "Полная остановка на ضَلُّوٓا۟ с долгим у в два счёта. Четыре только при связи с 20:93."
+  },
+  {
+    "surah": 20,
+    "ayah": 93,
+    "ru": "ʼАллаа таттаби‘ани ʼафа‘ас̣айта ʼамрии",
+    "tg": "ʼАлло таттаби‘ани ʼафа‘ас̣айта ʼамрии",
+    "links": {
+      "ayah": "https://quran.com/20/93",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=93",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020093.mp3"
+    },
+    "notes": "Знаки остановки — تَتَّبِعَنِۖ."
+  },
+  {
+    "surah": 20,
+    "ayah": 94,
+    "ru": "К̣аала йабнаʼумма лаа таʼх̱уз̱ билих̣йатии уа-лаа бираʼсии⁴ ʼиннии х̱ашииту ʼан так̣уула фа-р-рак̣та байна бании⁴ ʼисраа⁴ʼиила уа-лам тарк̣уб к̣аулии",
+    "tg": "Қола йабнаʼумма ло таʼхуз̱ билиҳ̣йатии ва-ло бираʼсии⁴ ʼиннии хашииту ʼан тақуула фа-р-рақта байна бании⁴ ʼисро⁴ʼиила ва-лам тарқуб қавлии",
+    "links": {
+      "ayah": "https://quran.com/20/94",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=94",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020094.mp3"
+    },
+    "notes": "В يَبْنَؤُمَّ не вставлять долгий а. При паузе на بِرَأْسِىٓ оставить два счёта. При связи по четыре счёта на каждом знаке мадда в словах — بِرَأْسِىٓ, بَنِىٓ, إِسْرَٰٓءِيلَ. Знаки остановки — بِرَأْسِىٓۖ. Калькаля на ب, ق, ب. Скрытие перед ت. Гунна на م, ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 95,
+    "ru": "К̣аала фа-маа х̱ат̣бука йаасаамирийй",
+    "tg": "Қола фа-мо хат̣бука йосомирийй",
+    "links": {
+      "ayah": "https://quran.com/20/95",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=95",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020095.mp3"
+    },
+    "notes": "Сохранить удвоение в يَـٰسَـٰمِرِىُّ. Калькаля на ط."
+  },
+  {
+    "surah": 20,
+    "ayah": 96,
+    "ru": "К̣аала бас̣урту бимаа лам йабс̣уруу бихии фа-к̣абад̣ту к̣абд̣ата-м-мин ʼас̱ари-р-расуули фа-набаз̱тухаа уа-каз̱аалика сау-уалат лии нафсии",
+    "tg": "Қола бас̣урту бимо лам йабс̣уруу биҳии фа-қабад̣ту қабд̣ата-м-мин ʼас̱ари-р-расуули фа-набаз̱туҳо ва-каз̱олика саввалат лии нафсии",
+    "links": {
+      "ayah": "https://quran.com/20/96",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=96",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020096.mp3"
+    },
+    "notes": "Сохранить удвоение в ٱلرَّسُولِ, سَوَّلَتْ. Калькаля на ب, ب. Слияние с гунной перед م."
+  },
+  {
+    "surah": 20,
+    "ayah": 97,
+    "ru": "К̣аала фа-з̱хаб фа-ʼинна лака фи-л-х̣айаати ʼан так̣уула лаа мисааса уа-ʼинна лака мау‘ида-л-лан тух̱лафахуу уа-нз̣ур ʼилаа⁴ ʼилаахика-л-лаз̱ии з̣алта ‘алайхи ‘аакифа-л-ланух̣аррик̣аннахуу с̱умма ланансифаннахуу фи-л-йамми насфаа",
+    "tg": "Қола фа-з̱ҳаб фа-ʼинна лака фи-л-ҳ̣айоти ʼан тақуула ло мисоса ва-ʼинна лака мав‘ида-л-лан тухлафаҳуу ва-нз̣ур ʼило⁴ ʼилоҳика-л-лаз̱ии з̣алта ‘алайҳи ‘окифа-л-лануҳ̣арриқаннаҳуу с̱умма ланансифаннаҳуу фи-л-йамми насфо",
+    "links": {
+      "ayah": "https://quran.com/20/97",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=97",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020097.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — إِلَىٰٓ. Знаки остановки — مِسَاسَۖ, تُخْلَفَهُۥۖ, عَاكِفًاۖ. Калькаля на ب. Скрытие перед ت, ت, ظ, س. Слияние без гунны перед ل, ل. Гунна на ن, م."
+  },
+  {
+    "surah": 20,
+    "ayah": 98,
+    "ru": "ʼИннамаа⁴ ʼилаахукуму-ллааху-л-лаз̱ии лаа⁴ ʼилааха ʼиллаа ху-уа уа-си‘а кулла шайʼин ‘илмаа",
+    "tg": "ʼИннамо⁴ ʼилоҳукуму-ллоҳу-л-лаз̱ии ло⁴ ʼилоҳа ʼилло ҳува ва-си‘а кулла шайʼин ‘илмо",
+    "links": {
+      "ayah": "https://quran.com/20/98",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=98",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020098.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — إِنَّمَآ, لَآ. Знаки остановки — هُوَۚ. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 99,
+    "ru": "Каз̱аалика нак̣ус̣с̣у ‘алайка мин ʼамбаа⁴ʼи маа к̣ад сабак̣а уа-к̣ад ʼаатайнаака ми-л-ладуннаа з̱икраа",
+    "tg": "Каз̱олика нақус̣с̣у ‘алайка мин ʼамбо⁴ʼи мо қад сабақа ва-қад ʼотайнока ми-л-ладунно з̱икро",
+    "links": {
+      "ayah": "https://quran.com/20/99",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=99",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020099.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — أَنۢبَآءِ. Знаки остановки — سَبَقَۚ. Калькаля на د, د. Слияние без гунны перед ل. Икляб перед ب. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 100,
+    "ru": "Ман ʼа‘рад̣а ‘анху фа-ʼиннахуу йах̣милу йаума-л-к̣ы-йаамати уизраа",
+    "tg": "Ман ʼа‘рад̣а ‘анҳу фа-ʼиннаҳуу йаҳ̣милу йавма-л-қи-йомати визро",
+    "links": {
+      "ayah": "https://quran.com/20/100",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=100",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020100.mp3"
+    },
+    "notes": "Сохранить удвоение в فَإِنَّهُۥ. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 101,
+    "ru": "Х̱аалидиина фиихи уа-саа⁴ʼа лахум йаума-л-к̣ы-йаамати х̣имлаа",
+    "tg": "Холидиина фииҳи ва-со⁴ʼа лаҳум йавма-л-қи-йомати ҳ̣имло",
+    "links": {
+      "ayah": "https://quran.com/20/101",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=101",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020101.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — وَسَآءَ. Знаки остановки — فِيهِۖ."
+  },
+  {
+    "surah": 20,
+    "ayah": 102,
+    "ru": "Йаума йунфах̱у фи-с̣-с̣уури уа-нах̣шуру-л-муджримиина йаумаʼиз̱ин зурк̣аа",
+    "tg": "Йавма йунфаху фи-с̣-с̣уури ва-наҳ̣шуру-л-муҷримиина йавмаʼиз̱ин зурқо",
+    "links": {
+      "ayah": "https://quran.com/20/102",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=102",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020102.mp3"
+    },
+    "notes": "Знаки остановки — ٱلصُّورِۚ. Калькаля на ج. Скрытие перед ف, ز."
+  },
+  {
+    "surah": 20,
+    "ayah": 103,
+    "ru": "Йатах̱аафатууна байнахум ʼи-л-лабис̱тум ʼиллаа ‘ашраа",
+    "tg": "Йатахофатууна байнаҳум ʼи-л-лабис̱тум ʼилло ‘ашро",
+    "links": {
+      "ayah": "https://quran.com/20/103",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=103",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020103.mp3"
+    },
+    "notes": "Сохранить удвоение в إِلَّا. Слияние без гунны перед ل."
+  },
+  {
+    "surah": 20,
+    "ayah": 104,
+    "ru": "Нах̣ну ʼа‘ламу бимаа йак̣уулууна ʼиз̱ йак̣уулу ʼамс̱алухум т̣ариик̣атан ʼи-л-лабис̱тум ʼиллаа йаумаа",
+    "tg": "Наҳ̣ну ʼа‘ламу бимо йақуулууна ʼиз̱ йақуулу ʼамс̱алуҳум т̣арииқатан ʼи-л-лабис̱тум ʼилло йавмо",
+    "links": {
+      "ayah": "https://quran.com/20/104",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=104",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020104.mp3"
+    },
+    "notes": "Сохранить удвоение в نَّحْنُ, إِلَّا. Слияние без гунны перед ل."
+  },
+  {
+    "surah": 20,
+    "ayah": 105,
+    "ru": "Уа-йасʼалуунака ‘ани-л-джибаали фа-к̣ул йансифухаа раббии насфаа",
+    "tg": "Ва-йасʼалуунака ‘ани-л-ҷиболи фа-қул йансифуҳо раббии насфо",
+    "links": {
+      "ayah": "https://quran.com/20/105",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=105",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020105.mp3"
+    },
+    "notes": "Сохранить удвоение в رَبِّى. Скрытие перед س."
+  },
+  {
+    "surah": 20,
+    "ayah": 106,
+    "ru": "Фа-йаз̱арухаа к̣аа‘ан с̣афс̣афаа",
+    "tg": "Фа-йаз̱аруҳо қо‘ан с̣афс̣афо",
+    "links": {
+      "ayah": "https://quran.com/20/106",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=106",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020106.mp3"
+    },
+    "notes": "При полной остановке окончание «с̣афс̣афаа» / «с̣афс̣афо». Скрытие перед ص."
+  },
+  {
+    "surah": 20,
+    "ayah": 107,
+    "ru": "Лаа тараа фиихаа ‘иуаджаⁿ-уа-лаа⁴ ʼамтаа",
+    "tg": "Ло таро фииҳо ‘иваҷаⁿ-ва-ло⁴ ʼамто",
+    "links": {
+      "ayah": "https://quran.com/20/107",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=107",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020107.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — وَلَآ. Слияние с гунной перед و."
+  },
+  {
+    "surah": 20,
+    "ayah": 108,
+    "ru": "Йаумаʼиз̱иⁿ-йаттаби‘ууна-д-даа‘и-йа лаа ‘иуаджа лахуу уа-х̱аша‘ати-л-ʼас̣уаату лиррах̣маани фа-лаа тасма‘у ʼиллаа хамсаа",
+    "tg": "Йавмаʼиз̱иⁿ-йаттаби‘ууна-д-до‘и-йа ло ‘иваҷа лаҳуу ва-хаша‘ати-л-ʼас̣воту лирраҳ̣мони фа-ло тасма‘у ʼилло ҳамсо",
+    "links": {
+      "ayah": "https://quran.com/20/108",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=108",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020108.mp3"
+    },
+    "notes": "Знаки остановки — لَهُۥۖ. Слияние с гунной перед ي."
+  },
+  {
+    "surah": 20,
+    "ayah": 109,
+    "ru": "Йаумаʼиз̱и-л-лаа танфа‘у-ш-шафаа‘ату ʼиллаа ман ʼаз̱ина лаху-р-рах̣маану уа-рад̣ы-йа лахуу к̣аулаа",
+    "tg": "Йавмаʼиз̱и-л-ло танфа‘у-ш-шафо‘ату ʼилло ман ʼаз̱ина лаҳу-р-раҳ̣мону ва-рад̣и-йа лаҳуу қавло",
+    "links": {
+      "ayah": "https://quran.com/20/109",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=109",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020109.mp3"
+    },
+    "notes": "Сохранить удвоение в ٱلشَّفَـٰعَةُ, إِلَّا, ٱلرَّحْمَـٰنُ. Скрытие перед ف. Слияние без гунны перед ل."
+  },
+  {
+    "surah": 20,
+    "ayah": 110,
+    "ru": "Йа‘ламу маа байна ʼайдиихим уа-маа х̱алфахум уа-лаа йух̣иит̣ууна бихии ‘илмаа",
+    "tg": "Йа‘ламу мо байна ʼайдииҳим ва-мо халфаҳум ва-ло йуҳ̣иит̣ууна биҳии ‘илмо",
+    "links": {
+      "ayah": "https://quran.com/20/110",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=110",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020110.mp3"
+    },
+    "notes": "При полной остановке окончание «‘илмаа» / «‘илмо»."
+  },
+  {
+    "surah": 20,
+    "ayah": 111,
+    "ru": "Уа-‘анати-л-у-уджууху лилх̣аййи-л-к̣аййууми уа-к̣ад х̱ааба ман х̣амала з̣улмаа",
+    "tg": "Ва-‘анати-л-вуҷууҳу лилҳ̣аййи-л-қаййууми ва-қад хоба ман ҳ̣амала з̣улмо",
+    "links": {
+      "ayah": "https://quran.com/20/111",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=111",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020111.mp3"
+    },
+    "notes": "Знаки остановки — ٱلْقَيُّومِۖ. Калькаля на د."
+  },
+  {
+    "surah": 20,
+    "ayah": 112,
+    "ru": "Уа-маⁿ-йа‘мал мина-с̣-с̣аалих̣аати уа-ху-уа муʼминун фа-лаа йах̱аафу з̣улмаⁿ-уа-лаа хад̣маа",
+    "tg": "Ва-маⁿ-йа‘мал мина-с̣-с̣олиҳ̣оти ва-ҳува муʼминун фа-ло йахофу з̣улмаⁿ-ва-ло ҳад̣мо",
+    "links": {
+      "ayah": "https://quran.com/20/112",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=112",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020112.mp3"
+    },
+    "notes": "Сохранить удвоение в ٱلصَّـٰلِحَـٰتِ. Скрытие перед ف. Слияние с гунной перед ي, و."
+  },
+  {
+    "surah": 20,
+    "ayah": 113,
+    "ru": "Уа-каз̱аалика ʼанзалнааху к̣урʼаанан ‘арабиййаⁿ-уа-с̣аррафнаа фиихи мина-л-уа‘ииди ла‘аллахум йаттак̣ууна ʼау йух̣дис̱у лахум з̱икраа",
+    "tg": "Ва-каз̱олика ʼанзалноҳу қурʼонан ‘арабиййаⁿ-ва-с̣аррафно фииҳи мина-л-ва‘ииди ла‘аллаҳум йаттақууна ʼав йуҳ̣дис̱у лаҳум з̱икро",
+    "links": {
+      "ayah": "https://quran.com/20/113",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=113",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020113.mp3"
+    },
+    "notes": "Сохранить удвоение в عَرَبِيًّا, وَصَرَّفْنَا, لَعَلَّهُمْ, يَتَّقُونَ. Скрытие перед ز. Слияние с гунной перед و."
+  },
+  {
+    "surah": 20,
+    "ayah": 114,
+    "ru": "Фа-та‘аала-ллааху-л-малику-л-х̣ак̣к̣у уа-лаа та‘джал би-л-к̣урʼаани мин к̣абли ʼаⁿ-йук̣д̣аа⁴ ʼилайка уа-х̣йухуу уа-к̣у-р-рабби зиднии ‘илмаа",
+    "tg": "Фа-та‘ола-ллоҳу-л-малику-л-ҳ̣аққу ва-ло та‘ҷал би-л-қурʼони мин қабли ʼаⁿ-йуқд̣о⁴ ʼилайка ва-ҳ̣йуҳуу ва-қу-р-рабби зиднии ‘илмо",
+    "links": {
+      "ayah": "https://quran.com/20/114",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=114",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020114.mp3"
+    },
+    "notes": "При связи قُل رَّبِّ л переходит в р без гунны. При связи по четыре счёта на каждом знаке мадда в словах — يُقْضَىٰٓ. Знаки остановки — ٱلْحَقُّۗ, وَحْيُهُۥۖ. Калькаля на ب, ق, د. Скрытие перед ق. Слияние с гунной перед ي."
+  },
+  {
+    "surah": 20,
+    "ayah": 115,
+    "ru": "Уа-лак̣ад ‘ахиднаа⁴ ʼилаа⁴ ʼаадама мин к̣аблу фа-наси-йа уа-лам наджид лахуу ‘азмаа",
+    "tg": "Ва-лақад ‘аҳидно⁴ ʼило⁴ ʼодама мин қаблу фа-наси-йа ва-лам наҷид лаҳуу ‘азмо",
+    "links": {
+      "ayah": "https://quran.com/20/115",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=115",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020115.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — عَهِدْنَآ, إِلَىٰٓ. Калькаля на د, د, ب, د. Скрытие перед ق."
+  },
+  {
+    "surah": 20,
+    "ayah": 116,
+    "ru": "Уа-ʼиз̱ к̣улнаа лил-малаа⁴ʼикати-сджудуу ли-ʼаадама фа-саджадуу⁴ ʼиллаа⁴ ʼиблииса ʼабаа",
+    "tg": "Ва-ʼиз̱ қулно лил-мало⁴ʼикати-сҷудуу ли-ʼодама фа-саҷадуу⁴ ʼилло⁴ ʼиблииса ʼабо",
+    "links": {
+      "ayah": "https://quran.com/20/116",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=116",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020116.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — لِلْمَلَـٰٓئِكَةِ, فَسَجَدُوٓا۟, إِلَّآ. Калькаля на ب."
+  },
+  {
+    "surah": 20,
+    "ayah": 117,
+    "ru": "Фа-к̣улнаа йаа⁴ ʼаадаму ʼинна хааз̱аа ‘аду-у-у-у-л-лака уа-лизауджика фа-лаа йух̱риджаннакумаа мина-л-джаннати фа-ташк̣аа",
+    "tg": "Фа-қулно йо⁴ ʼодаму ʼинна ҳоз̱о ‘адувву-л-лака ва-лизавҷика фа-ло йухриҷаннакумо мина-л-ҷаннати фа-ташқо",
+    "links": {
+      "ayah": "https://quran.com/20/117",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=117",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020117.mp3"
+    },
+    "notes": "В обращении к Адаму не терять хамзу после долгого а. В конце нет связи с хамзой следующего аята. При связи по четыре счёта на каждом знаке мадда в словах — يَـٰٓـَٔادَمُ, فَتَشْقَىٰٓ. Слияние без гунны перед ل. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 118,
+    "ru": "ʼИнна лака ʼаллаа таджуу‘а фиихаа уа-лаа та‘раа",
+    "tg": "ʼИнна лака ʼалло таҷуу‘а фииҳо ва-ло та‘ро",
+    "links": {
+      "ayah": "https://quran.com/20/118",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=118",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020118.mp3"
+    },
+    "notes": "Сохранить удвоение в إِنَّ, أَلَّا. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 119,
+    "ru": "Уа-ʼаннака лаа таз̣маʼу фиихаа уа-лаа тад̣х̣аа",
+    "tg": "Ва-ʼаннака ло таз̣маʼу фииҳо ва-ло тад̣ҳ̣о",
+    "links": {
+      "ayah": "https://quran.com/20/119",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=119",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020119.mp3"
+    },
+    "notes": "Сохранить удвоение в وَأَنَّكَ. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 120,
+    "ru": "Фа-уасуаса ʼилайхи-ш-шайт̣аану к̣аала йаа⁴ ʼаадаму хал ʼадуллука ‘алаа шаджарати-л-х̱улди уа-мулки-л-лаа йаблаа",
+    "tg": "Фа-васваса ʼилайҳи-ш-шайт̣ону қола йо⁴ ʼодаму ҳал ʼадуллука ‘ало шаҷарати-л-хулди ва-мулки-л-ло йабло",
+    "links": {
+      "ayah": "https://quran.com/20/120",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=120",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020120.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — يَـٰٓـَٔادَمُ. Калькаля на ب. Слияние без гунны перед ل."
+  },
+  {
+    "surah": 20,
+    "ayah": 121,
+    "ru": "Фа-ʼакалаа минхаа фа-бадат лахумаа сауʼаатухумаа уа-т̣афик̣аа йах̱с̣ыфаани ‘алайхимаа миⁿ-уа-рак̣ы-л-джаннати уа-‘ас̣аа⁴ ʼаадаму раббахуу фа-г̣ауаа",
+    "tg": "Фа-ʼакало минҳо фа-бадат лаҳумо савʼотуҳумо ва-т̣афиқо йахс̣ифони ‘алайҳимо миⁿ-ва-рақи-л-ҷаннати ва-‘ас̣о⁴ ʼодаму раббаҳуу фа-ғаво",
+    "links": {
+      "ayah": "https://quran.com/20/121",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=121",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020121.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — وَعَصَىٰٓ. Знаки остановки — ٱلْجَنَّةِۚ. Слияние с гунной перед و. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 122,
+    "ru": "С̱умма-джтабааху раббухуу фа-тааба ‘алайхи уа-хадаа",
+    "tg": "С̱умма-ҷтабоҳу раббуҳуу фа-тоба ‘алайҳи ва-ҳадо",
+    "links": {
+      "ayah": "https://quran.com/20/122",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=122",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020122.mp3"
+    },
+    "notes": "Сохранить удвоение в ثُمَّ, رَبُّهُۥ. Калькаля на ج. Гунна на م."
+  },
+  {
+    "surah": 20,
+    "ayah": 123,
+    "ru": "К̣аала-хбит̣аа минхаа джамии‘ам ба‘д̣укум либа‘д̣ын ‘аду-у-у-ун фа-ʼиммаа йаʼти-йаннакумминнии худан фа-мани-т-таба‘а худаайа фа-лаа йад̣ыллу уа-лаа йашк̣аа",
+    "tg": "Қола-ҳбит̣о минҳо ҷамии‘ам ба‘д̣укум либа‘д̣ин ‘адуввун фа-ʼиммо йаʼти-йаннакумминнии ҳудан фа-мани-т-таба‘а ҳудойа фа-ло йад̣иллу ва-ло йашқо",
+    "links": {
+      "ayah": "https://quran.com/20/123",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=123",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020123.mp3"
+    },
+    "notes": "Знаки остановки — جَمِيعًۢاۖ, عَدُوٌّۖ. Скрытие перед ف, ف. Икляб перед ب. Два м сливаются с гунной. Гунна на م, ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 124,
+    "ru": "Уа-ман ʼа‘рад̣а ‘ан з̱икрии фа-ʼинна лахуу ма‘иишатан д̣анкаⁿ-уа-нах̣шурухуу йаума-л-к̣ы-йаамати ʼа‘маа",
+    "tg": "Ва-ман ʼа‘рад̣а ‘ан з̱икрии фа-ʼинна лаҳуу ма‘иишатан д̣анкаⁿ-ва-наҳ̣шуруҳуу йавма-л-қи-йомати ʼа‘мо",
+    "links": {
+      "ayah": "https://quran.com/20/124",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=124",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020124.mp3"
+    },
+    "notes": "Сохранить удвоение в فَإِنَّ. Скрытие перед ذ, ض. Слияние с гунной перед و. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 125,
+    "ru": "К̣аала рабби лима х̣ашартании⁴ ʼа‘маа уа-к̣ад кунту бас̣ыыраа",
+    "tg": "Қола рабби лима ҳ̣ашартании⁴ ʼа‘мо ва-қад кунту бас̣ииро",
+    "links": {
+      "ayah": "https://quran.com/20/125",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=125",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020125.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — حَشَرْتَنِىٓ. Калькаля на د. Скрытие перед ت."
+  },
+  {
+    "surah": 20,
+    "ayah": 126,
+    "ru": "К̣аала каз̱аалика ʼататка ʼаайаатунаа фа-насиитахаа уа-каз̱аалика-л-йаума тунсаа",
+    "tg": "Қола каз̱олика ʼататка ʼойотуно фа-насиитаҳо ва-каз̱олика-л-йавма тунсо",
+    "links": {
+      "ayah": "https://quran.com/20/126",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=126",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020126.mp3"
+    },
+    "notes": "Знаки остановки — فَنَسِيتَهَاۖ. Скрытие перед س."
+  },
+  {
+    "surah": 20,
+    "ayah": 127,
+    "ru": "Уа-каз̱аалика наджзии ман ʼасрафа уа-лам йуʼмим би-ʼаайаати раббихии уа-ла‘аз̱аабу-л-ʼаах̱ирати ʼашадду уа-ʼабк̣аа",
+    "tg": "Ва-каз̱олика наҷзии ман ʼасрафа ва-лам йуʼмим би-ʼойоти раббиҳии ва-ла‘аз̱обу-л-ʼохирати ʼашадду ва-ʼабқо",
+    "links": {
+      "ayah": "https://quran.com/20/127",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=127",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020127.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — وَأَبْقَىٰٓ. Знаки остановки — رَبِّهِۦۚ. Калькаля на ج, ب. Икляб перед ب."
+  },
+  {
+    "surah": 20,
+    "ayah": 128,
+    "ru": "ʼАфалам йахди лахум кам ʼахлакнаа к̣аблахуммина-л-к̣урууни йамшууна фии масаакинихим ʼинна фии з̱аалика лаʼаайаати-л-лиʼули-н-нухаа",
+    "tg": "ʼАфалам йаҳди лаҳум кам ʼаҳлакно қаблаҳуммина-л-қурууни йамшууна фии масокиниҳим ʼинна фии з̱олика лаʼойоти-л-лиʼули-н-нуҳо",
+    "links": {
+      "ayah": "https://quran.com/20/128",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=128",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020128.mp3"
+    },
+    "notes": "Знаки остановки — مَسَـٰكِنِهِمْۗ. Калькаля на ب. Слияние без гунны перед ل. Два м сливаются с гунной. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 129,
+    "ru": "Уа-лаулаа калиматун сабак̣ат ми-р-раббика лакаана лизаамаⁿ-уа-ʼаджалу-м-мусаммаа",
+    "tg": "Ва-лавло калиматун сабақат ми-р-раббика лакона лизомаⁿ-ва-ʼаҷалу-м-мусаммо",
+    "links": {
+      "ayah": "https://quran.com/20/129",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=129",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020129.mp3"
+    },
+    "notes": "При полной остановке окончание «лизаамаⁿ-уа-ʼаджалу-м-мусаммаа» / «лизомаⁿ-ва-ʼаҷалу-м-мусаммо». Скрытие перед س. Слияние с гунной перед و, م. Слияние без гунны перед ر. Гунна на م."
+  },
+  {
+    "surah": 20,
+    "ayah": 130,
+    "ru": "Фа-с̣бир ‘алаа маа йак̣уулууна уа-саббих̣ бих̣амди раббика к̣абла т̣улуу‘и-ш-шамси уа-к̣абла г̣уруубихаа уа-мин ʼаанаа⁴ʼи-л-лайли фа-саббих̣ уа-ʼат̣раафа-н-нахаари ла‘аллака тард̣аа",
+    "tg": "Фа-с̣бир ‘ало мо йақуулууна ва-саббиҳ̣ биҳ̣амди раббика қабла т̣улуу‘и-ш-шамси ва-қабла ғуруубиҳо ва-мин ʼоно⁴ʼи-л-лайли фа-саббиҳ̣ ва-ʼат̣рофа-н-наҳори ла‘аллака тард̣о",
+    "links": {
+      "ayah": "https://quran.com/20/130",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=130",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020130.mp3"
+    },
+    "notes": "В ءَانَآئِ отделить начальный обычный мадд от удлинения перед второй хамзой. При связи по четыре счёта на каждом знаке мадда в словах — ءَانَآئِ. Знаки остановки — غُرُوبِهَاۖ. Калькаля на ب, ب, ط. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 131,
+    "ru": "Уа-лаа тамудданна ‘айнайка ʼилаа маа матта‘наа бихии⁴ ʼазуааджа-м-минхум захрата-л-х̣айаати-д-дунйаа линафтинахум фиихи уа-ризк̣у раббика х̱айруⁿ-уа-ʼабк̣аа",
+    "tg": "Ва-ло тамудданна ‘айнайка ʼило мо матта‘но биҳии⁴ ʼазвоҷа-м-минҳум заҳрата-л-ҳ̣айоти-д-дунйо линафтинаҳум фииҳи ва-ризқу раббика хайруⁿ-ва-ʼабқо",
+    "links": {
+      "ayah": "https://quran.com/20/131",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=131",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020131.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — بِهِۦٓ. Знаки остановки — فِيهِۚ. Калькаля на ب. Слияние с гунной перед م, و. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 132,
+    "ru": "Уа-ʼмур ʼахлака би-с̣-с̣алаати уа-с̣т̣абир ‘алайхаа лаа насʼалука ризк̣а-н-нах̣ну нарзук̣ука уа-л-‘аак̣ыбату литтак̣уаа",
+    "tg": "Ва-ʼмур ʼаҳлака би-с̣-с̣алоти ва-с̣т̣абир ‘алайҳо ло насʼалука ризқа-н-наҳ̣ну нарзуқука ва-л-‘оқибату литтақво",
+    "links": {
+      "ayah": "https://quran.com/20/132",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=132",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020132.mp3"
+    },
+    "notes": "На стыке رِزْقًا نَّحْنُ при связи удвоенный н с гунной, при паузе долгий а. Знаки остановки — عَلَيْهَاۖ, رِزْقًاۖ, نَرْزُقُكَۗ. Калькаля на ق. Слияние с гунной перед ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 133,
+    "ru": "Уа-к̣аалуу лаулаа йаʼтиинаа би-ʼаайати-м-ми-р-раббихии⁴ ʼауалам таʼтихим баййинату маа фи-с̣-с̣ух̣уфи-л-ʼуулаа",
+    "tg": "Ва-қолуу лавло йаʼтиино би-ʼойати-м-ми-р-раббиҳии⁴ ʼавалам таʼтиҳим баййинату мо фи-с̣-с̣уҳ̣уфи-л-ʼууло",
+    "links": {
+      "ayah": "https://quran.com/20/133",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=133",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020133.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — رَّبِّهِۦٓ. Знаки остановки — رَّبِّهِۦٓۚ. Слияние с гунной перед م. Слияние без гунны перед ر. Скрыть м перед б с гунной."
+  },
+  {
+    "surah": 20,
+    "ayah": 134,
+    "ru": "Уа-лау ʼаннаа⁴ ʼахлакнаахум би-‘аз̱ааби-м-мин к̣аблихии лак̣аалуу раббанаа лаулаа⁴ ʼарсалта ʼилайнаа расуулан фа-наттаби‘а ʼаайаатика мин к̣абли ʼа-н-наз̱илла уа-нах̱заа",
+    "tg": "Ва-лав ʼанно⁴ ʼаҳлакноҳум би-‘аз̱оби-м-мин қаблиҳии лақолуу раббано лавло⁴ ʼарсалта ʼилайно расуулан фа-наттаби‘а ʼойотика мин қабли ʼа-н-наз̱илла ва-нахзо",
+    "links": {
+      "ayah": "https://quran.com/20/134",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=134",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020134.mp3"
+    },
+    "notes": "При связи по четыре счёта на каждом знаке мадда в словах — أَنَّآ, لَوْلَآ. Калькаля на ب, ب. Скрытие перед ق, ف, ق. Слияние с гунной перед م, ن. Скрыть м перед б с гунной. Гунна на ن."
+  },
+  {
+    "surah": 20,
+    "ayah": 135,
+    "ru": "К̣ул куллу-м-мутараббис̣ун фа-тараббас̣уу фа-сата‘ламууна ман ʼас̣х̣аабу-с̣-с̣ыраат̣ы-с-сауиййи уа-мани-хтадаа",
+    "tg": "Қул куллу-м-мутараббис̣ун фа-тараббас̣уу фа-сата‘ламууна ман ʼас̣ҳ̣обу-с̣-с̣ирот̣и-с-савиййи ва-мани-ҳтадо",
+    "links": {
+      "ayah": "https://quran.com/20/135",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=20&verse=135",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=20",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/020135.mp3"
+    },
+    "notes": "Знаки остановки — فَتَرَبَّصُوا۟ۖ. Скрытие перед ف. Слияние с гунной перед م."
+  }
+]
