@@ -96,6 +96,10 @@ async function workerStatus(page){
   await page.locator('#nav [data-tab="home"]').click();
   await page.locator('.hero [data-beginner]').click();
   await page.locator('[data-beginner-mark="five-pillars"]').click();
+  await page.locator('[data-course-count]').waitFor();
+  await page.locator('[data-course-stage="five-pillars"] summary').click();
+  await page.locator('[data-course-mark="five-pillars-1"]').click();
+  assert.equal(await page.locator('[data-course-count]').textContent(),'1 / 23');
   await page.locator('#nav [data-tab="home"]').click();
   await page.locator('#nav [data-tab="quran"]').click();
   await page.locator('#search').fill('113:4');await page.locator('#search').press('Enter');
@@ -115,6 +119,7 @@ async function workerStatus(page){
     theme:await stored(page,'nfs_theme'),
     reading:await stored(page,'nfs_reading'),
     beginner:await stored(page,'nfs_beginner_read_v1'),
+    course:await stored(page,'nfs_beginner_path_v1'),
     bookmarks:await stored(page,'nfs_quran_bookmarks_v1')
   };
   assert(baseline.favs?.includes('lib:prophet_adam'),'Favorite must be saved');
@@ -127,6 +132,8 @@ async function workerStatus(page){
   assert.deepEqual(await wisdomSnapshot(),wisdomBefore,'Migrated Wisdom strings must survive offline reload');
   await page.locator('.hero [data-beginner]').click();
   assert.equal(await page.locator('[data-beginner-count]').textContent(),'1 / 9');
+  await page.locator('[data-course-count]').waitFor();
+  assert.equal(await page.locator('[data-course-count]').textContent(),'1 / 23','Independent course progress offline');
   await page.locator('[data-beginner-next]').click();
   await page.waitForURL('**/pillar-shahada.html?from=beginner');
   await page.locator('#beginner-lesson-end a').click();
@@ -240,7 +247,7 @@ async function workerStatus(page){
   assert.deepEqual(await workerStatus(page),{state:'ready',version:initial.version,
     activeVersion:initial.activeVersion,total:initial.total},'Offline ready should remain verified');
   for(const [name,key] of Object.entries({
-    favs:'nfs_favs',counts:'nfs_counts',theme:'nfs_theme',reading:'nfs_reading',beginner:'nfs_beginner_read_v1',bookmarks:'nfs_quran_bookmarks_v1'
+    favs:'nfs_favs',counts:'nfs_counts',theme:'nfs_theme',reading:'nfs_reading',beginner:'nfs_beginner_read_v1',course:'nfs_beginner_path_v1',bookmarks:'nfs_quran_bookmarks_v1'
   }))assert.equal(await stored(page,key),baseline[name],
     'Offline navigation must not erase '+key);
   const offlineJson=await page.evaluate(async()=>{
@@ -304,7 +311,7 @@ async function workerStatus(page){
   assert.equal((await workerStatus(page)).state,'ready','A missing resource repairs on status check');
   assert.equal((await workerStatus(page)).version,v2,'Repair must not change the release');
   for(const [name,key] of Object.entries({
-    favs:'nfs_favs',counts:'nfs_counts',theme:'nfs_theme',reading:'nfs_reading',beginner:'nfs_beginner_read_v1',bookmarks:'nfs_quran_bookmarks_v1'
+    favs:'nfs_favs',counts:'nfs_counts',theme:'nfs_theme',reading:'nfs_reading',beginner:'nfs_beginner_read_v1',course:'nfs_beginner_path_v1',bookmarks:'nfs_quran_bookmarks_v1'
   }))assert.equal(await stored(page,key),baseline[name],
     'Update must preserve existing user data: '+key);
   await context.setOffline(true);

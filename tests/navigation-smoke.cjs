@@ -24,3 +24,6 @@ for (const category of categories) {
 assert(app.includes('data-home-knowledge'), 'Missing homepage knowledge shortcuts');
 assert(app.includes('data-back'), 'Missing category back navigation');
 console.log('PASS: JS syntax, '+library.length+' library items, '+events.length+' events, '+dua.length+' dua, '+categories.length+' dua categories');
+
+// Validate the independent extended beginner curriculum and repeat scheduling.
+require("./beginner-course.cjs");
