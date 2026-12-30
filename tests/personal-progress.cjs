@@ -15,7 +15,11 @@ const base='http://127.0.0.1:8765/';
      if(width<1000){
        const boxes=await page.locator('#nav.more-open .nav-secondary').evaluateAll(nodes=>nodes.map(el=>{const r=el.getBoundingClientRect();return [r.left,r.right,r.top,r.bottom]}));
        assert.equal(boxes.length,5); assert(boxes.every(([l,r,t,b])=>l>=0&&r<=width&&t>=0&&b<=844));
-       for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++)assert(boxes[i][1]<=boxes[j][0]||boxes[j][1]<=boxes[i][0],'No overlapping More menu');
+       for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){
+         const [al,ar,at,ab]=boxes[i], [bl,br,bt,bb]=boxes[j];
+         // The five secondary links wrap into two rows. Rectangles must be separated on at least one axis.
+         assert(ar<=bl||br<=al||ab<=bt||bb<=at,`Overlapping More menu at ${width}px: ${JSON.stringify([boxes[i],boxes[j]])}`);
+       }
      }
      await page.locator('#nav [data-tab="progress"]').click();
      await page.waitForURL('**/#progress');
