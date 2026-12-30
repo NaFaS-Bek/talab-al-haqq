@@ -94,15 +94,39 @@ for(const card of cards){
     await open();
     await toggle.click();
     assert(!await line.isVisible() && !await lines.count());
-    for(const n of [2,9]){
+    // Surahs 2–4 are not yet included in the Cyrillic release.
+    for(const n of [2,3,4]){
       await open();
       await el('#q-jump-surah').selectOption(String(n));
       await el('#q-jump-form button').click();
       await el('[data-current-ayah="'+n+':1"]').waitFor();
       assert.equal(await el('.q-fatiha-toggle,.q-fatiha-hint').count(),0);
     }
+    // Surah 9 now has a dedicated, bilingual pronunciation pack.
+    await open();
+    await el('#q-jump-surah').selectOption('9');
+    await el('#q-jump-form button').click();
+    await el('[data-current-ayah="9:1"]').waitFor();
+    await toggle.waitFor({state:'attached'});
+    assert.equal(await toggle.getAttribute('aria-pressed'),'false');
+    if(await toggle.getAttribute('aria-pressed')==='false')await toggle.click();
+    await line.waitFor({state:'visible'});
+    const row9=require('../data/pronunciation/9.json')[0];
+    assert.equal(await line.textContent(),row9.tg);
+    const guide9=el('.q-fatiha-hint details');
+    assert.match(await guide9.textContent(),/бе басмалаи муқаддимавӣ/);
+    const before9=await original();
+    await toggle.click();
+    assert(!await line.isVisible());
+    await toggle.click();
+    assert(await line.isVisible());
+    assert.deepEqual(await original(),before9);
+    await el('[data-language="ru"]').click();
+    await line.waitFor({state:'visible'});
+    assert.equal(await line.textContent(),row9.ru);
+    assert.match(await guide9.textContent(),/без вводной басмалы/);
     assert.deepEqual(errors,[]);
-    console.log('PASS Fatiha pilot '+width+'px '+(offline?'true offline':'online')+' RU/TG, modes, bookmark, range, 2:1, 9:1 and 34 legacy segments');
+    console.log('PASS Fatiha pilot '+width+'px '+(offline?'true offline':'online')+' RU/TG, modes, bookmark, range, 2–4:1 absent, 9:1 RU/TG and 34 legacy segments');
     await context.close();
     }
   } finally {await browser.close()}
