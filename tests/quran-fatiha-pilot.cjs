@@ -94,13 +94,26 @@ for(const card of cards){
     await open();
     await toggle.click();
     assert(!await line.isVisible() && !await lines.count());
-    // Surahs 2–4 are not yet included in the Cyrillic release.
+    // The full release includes separate, bilingual packs for surahs 2–4.
     for(const n of [2,3,4]){
       await open();
       await el('#q-jump-surah').selectOption(String(n));
       await el('#q-jump-form button').click();
       await el('[data-current-ayah="'+n+':1"]').waitFor();
-      assert.equal(await el('.q-fatiha-toggle,.q-fatiha-hint').count(),0);
+      await toggle.waitFor({state:'attached'});
+      assert.equal(await toggle.getAttribute('aria-pressed'),'false');
+      await toggle.click();
+      await line.waitFor({state:'visible'});
+      const row=require('../data/pronunciation/'+n+'.json')[0];
+      assert.equal(await line.textContent(),row.tg);
+      await el('[data-language="ru"]').click();
+      await line.waitFor({state:'visible'});
+      assert.equal(await line.textContent(),row.ru);
+      await el('[data-language="tg"]').click();
+      await line.waitFor({state:'visible'});
+      assert.equal(await line.textContent(),row.tg);
+      await toggle.click();
+      assert(!await line.isVisible());
     }
     // Surah 9 now has a dedicated, bilingual pronunciation pack.
     await open();
@@ -126,7 +139,7 @@ for(const card of cards){
     assert.equal(await line.textContent(),row9.ru);
     assert.match(await guide9.textContent(),/без вводной басмалы/);
     assert.deepEqual(errors,[]);
-    console.log('PASS Fatiha pilot '+width+'px '+(offline?'true offline':'online')+' RU/TG, modes, bookmark, range, 2–4:1 absent, 9:1 RU/TG and 34 legacy segments');
+    console.log('PASS Fatiha pilot '+width+'px '+(offline?'true offline':'online')+' RU/TG, modes, bookmark, range, 2–4:1 RU/TG, 9:1 RU/TG and 34 legacy segments');
     await context.close();
     }
   } finally {await browser.close()}
