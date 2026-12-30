@@ -66,6 +66,17 @@ async function workerStatus(page){
   assert(initial.total>=30,'Incomplete offline resource inventory');
   assert(/^[0-9a-f]{64}$/.test(initial.version),'Missing content version hash');
 
+  // The homepage presents the project alone in both language modes.
+  for(const lang of ['ru','tg','ru']){
+    const control=page.locator('#talab-lang-switch [data-language="'+lang+'"]');
+    if(await control.getAttribute('aria-pressed')!=='true') await control.click();
+    await page.locator('#screen .trust-card').waitFor();
+    assert(!/NaFaS-Bek/i.test(await page.locator('#screen .trust-card').innerText()),'Personal founder name must not be displayed on '+lang+' homepage');
+    assert(await page.locator('#screen .trust-card [data-project-name]').count()===1,'Project attribution missing');
+    const aboutPage=lang==='tg'?'about-tg.html':'about.html';
+    assert(await page.locator('#screen .trust-card a[href="'+aboutPage+'#rights"]').count()===1,'Localized reuse terms link missing');
+  }
+
   // Real UI interactions before disconnecting: theme, favorite, counter, reading.
   await page.locator('.bottom [data-tab="library"]').click();
   await page.locator('#search').fill('Адам');

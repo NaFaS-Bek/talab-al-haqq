@@ -23,6 +23,17 @@ for(const fragment of ['Для кого этот сайт','Как мы рабо
 }
 assert(appNavigation.includes('href="about.html"'),'Home or review navigation should link to About page');
 assert(entry.includes('href="about.html"'),'No-JavaScript homepage should link to About page');
+// The public homepage presents the project, not the personal founder name.
+// Keep attribution and reuse terms in both dedicated About pages.
+const homeMarkup=appNavigation.slice(appNavigation.indexOf('function home() {'),appNavigation.indexOf('function dua() {'));
+assert(homeMarkup.includes('data-project-name') && homeMarkup.includes('Talab al-Haqq'));
+assert(!/NaFaS-Bek|data-project-founder/i.test(homeMarkup),'Founder name must not be on the homepage');
+assert(!/NaFaS-Bek/i.test(entry),'No personal founder name in homepage HTML or metadata');
+assert(homeMarkup.includes('about-tg.html') && homeMarkup.includes('about.html') && homeMarkup.includes('#rights'),'Keep RU/TG About and usage terms links');
+for(const [page,html] of [['about.html',about],['about-tg.html',tajik]]){
+ assert(/NaFaS-Bek/.test(html) && /id="rights"/.test(html) && /Talab al-Haqq · NaFaS-Bek/.test(html),page+': founder attribution and reuse terms must remain');
+}
+
 
 assert(pages.length>=22,'Unexpected decrease in static page inventory');
 const paths=new Set();
