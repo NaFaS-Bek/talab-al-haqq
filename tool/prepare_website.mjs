@@ -28,6 +28,7 @@ const REQUIRED = [
 const ASSET_DIRS = ["fonts", "icons", "data/quran", "data/pronunciation"];
 const MAX_OTHER_ASSETS = 120;
 const MAX_QURAN_FILES = 512;
+const MAX_PRONUNCIATION_FILES = 114; // At most one pack per surah, with grouped packs allowed.
 
 function fail(message) {
   throw new Error(message);
@@ -73,7 +74,24 @@ function resourceFiles() {
   if (!chunks.length || chunks.length !== expected.size || chunks.some(p => !expected.has(p))) {
     fail("Quran files do not match catalog ranges");
   }
-  if (chunks.length > MAX_QURAN_FILES || paths.length - chunks.length > MAX_OTHER_ASSETS) {
+  // Pronunciation packs are Quran data, not general site assets. Keep the
+  // general asset ceiling unchanged and require an exact inventory from the
+  // reader's static pack map (parse the literal, never execute quran.js).
+  const pronunciation = paths.filter(p => p.startsWith("data/pronunciation/"));
+  const reader = readFileSync(join(ROOT, "quran.js"), "utf8");
+  const mapMatch = reader.match(/const shortReadingFiles = \{([^}]*)\};/);
+  if (!mapMatch) fail("Missing Quran pronunciation pack map");
+  const mapped = new Set(), assigned = new Set();
+  for (const entry of mapMatch[1].split(",").filter(Boolean)) {
+    const m = entry.trim().match(/^(\d+):'(\d+)(?:-(\d+))?'$/);
+    if (!m) fail("Invalid Quran pronunciation pack map");
+    const surah = Number(m[1]), from=Number(m[2]), to=Number(m[3] || m[2]);
+    if (surah < 1 || surah > 114 || from < 1 || to > 114 || from > surah || surah > to || assigned.has(surah)) fail("Invalid Quran pronunciation pack map");
+    assigned.add(surah);
+    mapped.add("data/pronunciation/"+m[2]+(m[3]?"-"+m[3]:"")+".json");
+  }
+  if (pronunciation.length !== mapped.size || pronunciation.some(p=>!mapped.has(p))) fail("Quran pronunciation files do not match reader map");
+  if (chunks.length > MAX_QURAN_FILES || pronunciation.length > MAX_PRONUNCIATION_FILES || paths.length - chunks.length - pronunciation.length > MAX_OTHER_ASSETS) {
     fail("Too many assets: review packaging scope");
   }
 

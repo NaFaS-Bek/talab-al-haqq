@@ -1,0 +1,808 @@
+[
+  {
+    "surah": 53,
+    "ayah": 1,
+    "ru": "Уа-н-наджми ʼиз̱аа хауаа",
+    "tg": "Ва-н-наҷми ʼиз̱о ҳаво",
+    "links": {
+      "ayah": "https://quran.com/53/1",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=1",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053001.mp3"
+    },
+    "notes": "При остановке в هوى долгий а на два. Калькаля на ج. Гунна на ن."
+  },
+  {
+    "surah": 53,
+    "ayah": 2,
+    "ru": "Маа д̣алла с̣аах̣ибукум уа-маа г̣ауаа",
+    "tg": "Мо д̣алла с̣оҳ̣ибукум ва-мо ғаво",
+    "links": {
+      "ayah": "https://quran.com/53/2",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=2",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053002.mp3"
+    },
+    "notes": "В ضل удержать лл. В غوى долгий а."
+  },
+  {
+    "surah": 53,
+    "ayah": 3,
+    "ru": "Уа-маа йант̣ык̣у ‘ани-л-хауаа",
+    "tg": "Ва-мо йант̣иқу ‘ани-л-ҳаво",
+    "links": {
+      "ayah": "https://quran.com/53/3",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=3",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053003.mp3"
+    },
+    "notes": "В الهوى при остановке два. Хамза следующего аята не участвует. Скрытие перед ط."
+  },
+  {
+    "surah": 53,
+    "ayah": 4,
+    "ru": "ʼИн ху-уа ʼиллаа уах̣йуⁿ-йуух̣аа",
+    "tg": "ʼИн ҳува ʼилло ваҳ̣йуⁿ-йууҳ̣о",
+    "links": {
+      "ayah": "https://quran.com/53/4",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=4",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053004.mp3"
+    },
+    "notes": "После ح в وحي сразу й, без дополнительного и. В يوحى долгие у и а. Слияние с гунной перед ي."
+  },
+  {
+    "surah": 53,
+    "ayah": 5,
+    "ru": "‘Алламахуу шадииду-л-к̣у-уаа",
+    "tg": "‘Алламаҳуу шадииду-л-қуво",
+    "links": {
+      "ayah": "https://quran.com/53/5",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=5",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053005.mp3"
+    },
+    "notes": "В علمه малая сыла. В القوى краткое у, затем согласный вав."
+  },
+  {
+    "surah": 53,
+    "ayah": 6,
+    "ru": "З̱уу мирратин фа-стауаа",
+    "tg": "З̱уу мирратин фа-ставо",
+    "links": {
+      "ayah": "https://quran.com/53/6",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=6",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053006.mp3"
+    },
+    "notes": "Удвоить р в مرة. После фа в فاستوى без начального и. Скрытие перед ف."
+  },
+  {
+    "surah": 53,
+    "ayah": 7,
+    "ru": "Уа-ху-уа би-л-ʼуфук̣ы-л-ʼа‘лаа",
+    "tg": "Ва-ҳува би-л-ʼуфуқи-л-ʼа‘ло",
+    "links": {
+      "ayah": "https://quran.com/53/7",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=7",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053007.mp3"
+    },
+    "notes": "В обоих словах после артикля сохранить хамзу. В الأعلى также айн."
+  },
+  {
+    "surah": 53,
+    "ayah": 8,
+    "ru": "С̱умма данаа фа-тадаллаа",
+    "tg": "С̱умма дано фа-тадалло",
+    "links": {
+      "ayah": "https://quran.com/53/8",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=8",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053008.mp3"
+    },
+    "notes": "В تدلى удвоить л и закончить долгим а. Гунна на م."
+  },
+  {
+    "surah": 53,
+    "ayah": 9,
+    "ru": "Фа-каана к̣ааба к̣аусайни ʼау ʼаднаа",
+    "tg": "Фа-кона қоба қавсайни ʼав ʼадно",
+    "links": {
+      "ayah": "https://quran.com/53/9",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=9",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053009.mp3"
+    },
+    "notes": "В قوسين два дифтонга. Перед أدنى сохранить хамзу. Калькаля на د."
+  },
+  {
+    "surah": 53,
+    "ayah": 10,
+    "ru": "Фа-ʼаух̣аа⁴ ʼилаа ‘абдихии маа⁴ ʼаух̣аа",
+    "tg": "Фа-ʼавҳ̣о⁴ ʼило ‘абдиҳии мо⁴ ʼавҳ̣о",
+    "links": {
+      "ayah": "https://quran.com/53/10",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=10",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053010.mp3"
+    },
+    "notes": "В первом أوحى четыре перед إلى, в последнем два при остановке. В عبده малая сыла. Калькаля на ب."
+  },
+  {
+    "surah": 53,
+    "ayah": 11,
+    "ru": "Маа каз̱аба-л-фуʼааду маа раʼаа",
+    "tg": "Мо каз̱аба-л-фуʼоду мо раʼо",
+    "links": {
+      "ayah": "https://quran.com/53/11",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=11",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053011.mp3"
+    },
+    "notes": "В كذب один ذ. В رأى после хамзы два при остановке."
+  },
+  {
+    "surah": 53,
+    "ayah": 12,
+    "ru": "ʼАфатумааруунахуу ‘алаа маа йараа",
+    "tg": "ʼАфатуморуунаҳуу ‘ало мо йаро",
+    "links": {
+      "ayah": "https://quran.com/53/12",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=12",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053012.mp3"
+    },
+    "notes": "В تمارونه после ه два при связи с على."
+  },
+  {
+    "surah": 53,
+    "ayah": 13,
+    "ru": "Уа-лак̣ад раʼааху назлатан ʼух̱раа",
+    "tg": "Ва-лақад раʼоҳу назлатан ʼухро",
+    "links": {
+      "ayah": "https://quran.com/53/13",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=13",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053013.mp3"
+    },
+    "notes": "В رآه после долгого а у краткое. Перед أخرى танвин ясен. Калькаля на د."
+  },
+  {
+    "surah": 53,
+    "ayah": 14,
+    "ru": "‘Инда сидрати-л-мунтахаа",
+    "tg": "‘Инда сидрати-л-мунтаҳо",
+    "links": {
+      "ayah": "https://quran.com/53/14",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=14",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053014.mp3"
+    },
+    "notes": "В سدرة при связи слышно ти. Калькаля на د. Скрытие перед د, ت."
+  },
+  {
+    "surah": 53,
+    "ayah": 15,
+    "ru": "‘Индахаа джаннату-л-маʼуаа",
+    "tg": "‘Индаҳо ҷаннату-л-маʼво",
+    "links": {
+      "ayah": "https://quran.com/53/15",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=15",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053015.mp3"
+    },
+    "notes": "В المأوى при остановке два, без перехода к 16. Скрытие перед د. Гунна на ن."
+  },
+  {
+    "surah": 53,
+    "ayah": 16,
+    "ru": "ʼИз̱ йаг̣ша-с-сидрата маа йаг̣шаа",
+    "tg": "ʼИз̱ йағша-с-сидрата мо йағшо",
+    "links": {
+      "ayah": "https://quran.com/53/16",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=16",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053016.mp3"
+    },
+    "notes": "В первом يغشى перед артиклем краткое а, в последнем долгое. Калькаля на د."
+  },
+  {
+    "surah": 53,
+    "ayah": 17,
+    "ru": "Маа зааг̣а-л-бас̣ару уа-маа т̣аг̣аа",
+    "tg": "Мо зоға-л-бас̣ару ва-мо т̣ағо",
+    "links": {
+      "ayah": "https://quran.com/53/17",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=17",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053017.mp3"
+    },
+    "notes": "В طغى различать два тяжёлых согласных ط и غ."
+  },
+  {
+    "surah": 53,
+    "ayah": 18,
+    "ru": "Лак̣ад раʼаа мин ʼаайаати раббихи-л-кубраа",
+    "tg": "Лақад раʼо мин ʼойоти раббиҳи-л-кубро",
+    "links": {
+      "ayah": "https://quran.com/53/18",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=18",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053018.mp3"
+    },
+    "notes": "В ربه перед артиклем и краткое. На конце الكبرى два. Калькаля на د, ب."
+  },
+  {
+    "surah": 53,
+    "ayah": 19,
+    "ru": "ʼАфараʼайтуму-л-лаата уа-л-‘уззаа",
+    "tg": "ʼАфараʼайтуму-л-лота ва-л-‘уззо",
+    "links": {
+      "ayah": "https://quran.com/53/19",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=19",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053019.mp3"
+    },
+    "notes": "После м краткое у перед удвоенным л. В العزى удвоить з."
+  },
+  {
+    "surah": 53,
+    "ayah": 20,
+    "ru": "Уа-манаата-с̱-с̱аалис̱ата-л-ʼух̱раа",
+    "tg": "Ва-манота-с̱-с̱олис̱ата-л-ʼухро",
+    "links": {
+      "ayah": "https://quran.com/53/20",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=20",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053020.mp3"
+    },
+    "notes": "В مناة и الثالثة при связи слышно та. Последняя долгота два."
+  },
+  {
+    "surah": 53,
+    "ayah": 21,
+    "ru": "ʼАлакуму-з̱-з̱акару уа-лаху-л-ʼунс̱аа",
+    "tg": "ʼАлакуму-з̱-з̱акару ва-лаҳу-л-ʼунс̱о",
+    "links": {
+      "ayah": "https://quran.com/53/21",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=21",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053021.mp3"
+    },
+    "notes": "В له перед артиклем краткое у. Скрытие перед ث."
+  },
+  {
+    "surah": 53,
+    "ayah": 22,
+    "ru": "Тилка ʼиз̱ан к̣ысматун д̣ыызаа",
+    "tg": "Тилка ʼиз̱ан қисматун д̣иизо",
+    "links": {
+      "ayah": "https://quran.com/53/22",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=22",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053022.mp3"
+    },
+    "notes": "Оба танвина внутри строки скрыты. На конце ضيزى два. Скрытие перед ق, ض."
+  },
+  {
+    "surah": 53,
+    "ayah": 23,
+    "ru": "ʼИн хи-йа ʼиллаа⁴ ʼасмаа⁴ʼун саммайтумуухаа⁴ ʼантум уа-ʼаабаа⁴ʼуку-м-маа⁴ ʼанзала-ллааху бихаа мин султ̣аанин ʼиⁿ-йаттаби‘ууна ʼилла-з̣-з̣анна уа-маа тахуа-л-ʼанфусу уа-лак̣ад джаа⁴ʼаху-м-ми-р-раббихиму-л-худаа",
+    "tg": "ʼИн ҳи-йа ʼилло⁴ ʼасмо⁴ʼун саммайтумууҳо⁴ ʼантум ва-ʼобо⁴ʼуку-м-мо⁴ ʼанзала-ллоҳу биҳо мин султ̣онин ʼиⁿ-йаттаби‘ууна ʼилла-з̣-з̣анна ва-мо таҳва-л-ʼанфусу ва-лақад ҷо⁴ʼаҳу-м-ми-р-раббиҳиму-л-ҳудо",
+    "links": {
+      "ayah": "https://quran.com/53/23",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=23",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053023.mp3"
+    },
+    "notes": "Шесть отдельных удлинений по четыре при чтении внутри аята. В الهدى на конце два. Калькаля на د. Скрытие перед س, ت, ز, س, ف. Слияние с гунной перед ي. Слияние без гунны перед ر. Два м сливаются с гунной. Гунна на م, ن."
+  },
+  {
+    "surah": 53,
+    "ayah": 24,
+    "ru": "ʼАм лил-ʼинсаани маа таманнаа",
+    "tg": "ʼАм лил-ʼинсони мо таманно",
+    "links": {
+      "ayah": "https://quran.com/53/24",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=24",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053024.mp3"
+    },
+    "notes": "В تمنى удержать нн и закончить на долгий а. Скрытие перед س. Гунна на ن."
+  },
+  {
+    "surah": 53,
+    "ayah": 25,
+    "ru": "Фа-ли-ллаахи-л-ʼаах̱ирату уа-л-ʼуулаа",
+    "tg": "Фа-ли-ллоҳи-л-ʼохирату ва-л-ʼууло",
+    "links": {
+      "ayah": "https://quran.com/53/25",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=25",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053025.mp3"
+    },
+    "notes": "В الآخرة при связи окончание ту. В الأولى долгий у после хамзы."
+  },
+  {
+    "surah": 53,
+    "ayah": 26,
+    "ru": "Уа-ка-м-ми-м-малакин фи-с-самаауаати лаа туг̣нии шафаа‘атухум шайʼан ʼиллаа мим ба‘ди ʼаⁿ-йаʼз̱ана-ллааху лимаⁿ-йашаа⁴ʼу уа-йард̣аа",
+    "tg": "Ва-ка-м-ми-м-малакин фи-с-самовоти ло туғнии шафо‘атуҳум шайʼан ʼилло мим ба‘ди ʼаⁿ-йаʼз̱ана-ллоҳу лимаⁿ-йашо⁴ʼу ва-йард̣о",
+    "links": {
+      "ayah": "https://quran.com/53/26",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=26",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053026.mp3"
+    },
+    "notes": "В شاء сохранить хамзу с у. В يرضى при остановке два. Скрытие перед ف. Слияние с гунной перед م, ي, ي. Икляб перед ب. Два м сливаются с гунной."
+  },
+  {
+    "surah": 53,
+    "ayah": 27,
+    "ru": "ʼИнна-л-лаз̱иина лаа йуʼминууна би-л-ʼаах̱ирати лайусаммууна-л-малаа⁴ʼиката тасми-йата-л-ʼунс̱аа",
+    "tg": "ʼИнна-л-лаз̱иина ло йуʼминууна би-л-ʼохирати лайусаммууна-л-мало⁴ʼиката тасми-йата-л-ʼунс̱о",
+    "links": {
+      "ayah": "https://quran.com/53/27",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=27",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053027.mp3"
+    },
+    "notes": "В الملائكة четыре перед хамзой. В تسمية после м краткое и. Скрытие перед ث. Гунна на ن, م."
+  },
+  {
+    "surah": 53,
+    "ayah": 28,
+    "ru": "Уа-маа лахум бихии мин ‘илмин ʼиⁿ-йаттаби‘ууна ʼилла-з̣-з̣анна уа-ʼинна-з̣-з̣анна лаа йуг̣нии мина-л-х̣ак̣к̣ы шайʼаа",
+    "tg": "Ва-мо лаҳум биҳии мин ‘илмин ʼиⁿ-йаттаби‘ууна ʼилла-з̣-з̣анна ва-ʼинна-з̣-з̣анна ло йуғнии мина-л-ҳ̣аққи шайʼо",
+    "links": {
+      "ayah": "https://quran.com/53/28",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=28",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053028.mp3"
+    },
+    "notes": "В به малая сыла. В شيئا при остановке после хамзы долгий а вместо танвина. Слияние с гунной перед ي. Скрыть м перед б с гунной. Гунна на ن, ن, ن."
+  },
+  {
+    "surah": 53,
+    "ayah": 29,
+    "ru": "Фа-ʼа‘рид̣ ‘а-м-ман тауаллаа ‘ан з̱икринаа уа-лам йурид ʼилла-л-х̣айаата-д-дунйаа",
+    "tg": "Фа-ʼа‘рид̣ ‘а-м-ман тавалло ‘ан з̱икрино ва-лам йурид ʼилла-л-ҳ̣айота-д-дунйо",
+    "links": {
+      "ayah": "https://quran.com/53/29",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=29",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053029.mp3"
+    },
+    "notes": "В الدنيا н перед й внутри слова ясен. В начале не добавлять гласную после ض. Калькаля на د. Скрытие перед ت, ذ. Слияние с гунной перед م."
+  },
+  {
+    "surah": 53,
+    "ayah": 30,
+    "ru": "З̱аалика маблаг̣уху-м-мина-л-‘илми ʼинна раббака ху-уа ʼа‘ламу биман д̣алла ‘ан сабиилихии уа-ху-уа ʼа‘ламу бимани-хтадаа",
+    "tg": "З̱олика маблағуҳу-м-мина-л-‘илми ʼинна раббака ҳува ʼа‘ламу биман д̣алла ‘ан сабиилиҳии ва-ҳува ʼа‘ламу бимани-ҳтадо",
+    "links": {
+      "ayah": "https://quran.com/53/30",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=30",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053030.mp3"
+    },
+    "notes": "В سبيله малая сыла. На стыке بمن اهتدى у н краткое и. Калькаля на ب. Скрытие перед ض, س. Два м сливаются с гунной. Гунна на ن."
+  },
+  {
+    "surah": 53,
+    "ayah": 31,
+    "ru": "Уа-ли-ллаахи маа фи-с-самаауаати уа-маа фи-л-ʼард̣ы ли-йаджзи-йа-л-лаз̱иина ʼасаа⁴ʼуу бимаа ‘амилуу уа-йаджзи-йа-л-лаз̱иина ʼах̣сануу би-л-х̣уснаа",
+    "tg": "Ва-ли-ллоҳи мо фи-с-самовоти ва-мо фи-л-ʼард̣и ли-йаҷзи-йа-л-лаз̱иина ʼасо⁴ʼуу бимо ‘амилуу ва-йаҷзи-йа-л-лаз̱иина ʼаҳ̣сануу би-л-ҳ̣усно",
+    "links": {
+      "ayah": "https://quran.com/53/31",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=31",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053031.mp3"
+    },
+    "notes": "В أساءوا четыре перед хамзой, затем два после неё. В конце الحسنى долгий а. Калькаля на ج, ج."
+  },
+  {
+    "surah": 53,
+    "ayah": 32,
+    "ru": "Ал-лаз̱иина йаджтанибууна кабаа⁴ʼира-л-ʼис̱ми уа-л-фауаах̣иша ʼилла-л-ламама ʼинна раббака уааси‘у-л-маг̣фирати ху-уа ʼа‘ламу бикум ʼиз̱ ʼаншаʼаку-м-мина-л-ʼард̣ы уа-ʼиз̱ ʼантум ʼаджиннатун фии бут̣ууни ʼуммахаатикум фа-лаа тузаккуу⁴ ʼанфусакум ху-уа ʼа‘ламу бимани-т-так̣аа",
+    "tg": "Ал-лаз̱иина йаҷтанибууна кабо⁴ʼира-л-ʼис̱ми ва-л-фавоҳ̣иша ʼилла-л-ламама ʼинна раббака воси‘у-л-мағфирати ҳува ʼа‘ламу бикум ʼиз̱ ʼаншаʼаку-м-мина-л-ʼард̣и ва-ʼиз̱ ʼантум ʼаҷиннатун фии бут̣ууни ʼуммаҳотикум фа-ло тузаккуу⁴ ʼанфусакум ҳува ʼа‘ламу бимани-т-тақо",
+    "links": {
+      "ayah": "https://quran.com/53/32",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=32",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053032.mp3"
+    },
+    "notes": "В اللمم один удвоенный л. В اتقى при полной остановке два. Калькаля на ج. Скрытие перед ش, ت, ف, ف. Два м сливаются с гунной. Гунна на ن, ن, م."
+  },
+  {
+    "surah": 53,
+    "ayah": 33,
+    "ru": "ʼАфараʼайта-л-лаз̱ии тауаллаа",
+    "tg": "ʼАфараʼайта-л-лаз̱ии тавалло",
+    "links": {
+      "ayah": "https://quran.com/53/33",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=33",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053033.mp3"
+    },
+    "notes": "В رأيت после хамзы дифтонг ай. В تولى удвоить л."
+  },
+  {
+    "surah": 53,
+    "ayah": 34,
+    "ru": "Уа-ʼа‘т̣аа к̣алиилаⁿ-уа-ʼакдаа",
+    "tg": "Ва-ʼа‘т̣о қалиилаⁿ-ва-ʼакдо",
+    "links": {
+      "ayah": "https://quran.com/53/34",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=34",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053034.mp3"
+    },
+    "notes": "В أكدى при остановке два, д с гласной. Слияние с гунной перед و."
+  },
+  {
+    "surah": 53,
+    "ayah": 35,
+    "ru": "ʼА‘индахуу ‘илму-л-г̣айби фа-ху-уа йараа",
+    "tg": "ʼА‘индаҳуу ‘илму-л-ғайби фа-ҳува йаро",
+    "links": {
+      "ayah": "https://quran.com/53/35",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=35",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053035.mp3"
+    },
+    "notes": "В عنده перед айн малая сыла. Конечный а на два. Скрытие перед د."
+  },
+  {
+    "surah": 53,
+    "ayah": 36,
+    "ru": "ʼАм лам йунаббаʼ бимаа фии с̣ух̣уфи муусаа",
+    "tg": "ʼАм лам йунаббаʼ бимо фии с̣уҳ̣уфи муусо",
+    "links": {
+      "ayah": "https://quran.com/53/36",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=36",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053036.mp3"
+    },
+    "notes": "В ينبأ удвоенное б, затем хамза без гласной."
+  },
+  {
+    "surah": 53,
+    "ayah": 37,
+    "ru": "Уа-ʼибраахиима-л-лаз̱ии уаффаа",
+    "tg": "Ва-ʼиброҳиима-л-лаз̱ии ваффо",
+    "links": {
+      "ayah": "https://quran.com/53/37",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=37",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053037.mp3"
+    },
+    "notes": "В وفى удвоить ф. Долгота при остановке два. Калькаля на ب."
+  },
+  {
+    "surah": 53,
+    "ayah": 38,
+    "ru": "ʼАллаа тазиру уаазиратуⁿ-уизра ʼух̱раа",
+    "tg": "ʼАлло тазиру возиратуⁿ-визра ʼухро",
+    "links": {
+      "ayah": "https://quran.com/53/38",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=38",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053038.mp3"
+    },
+    "notes": "Различать вазирату и визра. В конце долгий а. Слияние с гунной перед و."
+  },
+  {
+    "surah": 53,
+    "ayah": 39,
+    "ru": "Уа-ʼа-л-лайса лил-ʼинсаани ʼиллаа маа са‘аа",
+    "tg": "Ва-ʼа-л-лайса лил-ʼинсони ʼилло мо са‘о",
+    "links": {
+      "ayah": "https://quran.com/53/39",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=39",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053039.mp3"
+    },
+    "notes": "В ليس дифтонг ай. В سعى сохранить айн. Скрытие перед س. Слияние без гунны перед ل."
+  },
+  {
+    "surah": 53,
+    "ayah": 40,
+    "ru": "Уа-ʼанна са‘йахуу сауфа йураа",
+    "tg": "Ва-ʼанна са‘йаҳуу савфа йуро",
+    "links": {
+      "ayah": "https://quran.com/53/40",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=40",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053040.mp3"
+    },
+    "notes": "В سعيه после айн сразу согласный й. После ه малая сыла. Гунна на ن."
+  },
+  {
+    "surah": 53,
+    "ayah": 41,
+    "ru": "С̱умма йуджзааху-л-джазаа⁴ʼа-л-ʼауфаа",
+    "tg": "С̱умма йуҷзоҳу-л-ҷазо⁴ʼа-л-ʼавфо",
+    "links": {
+      "ayah": "https://quran.com/53/41",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=41",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053041.mp3"
+    },
+    "notes": "В يجزاه у краткое. В الجزاء четыре перед хамзой. Калькаля на ج. Гунна на م."
+  },
+  {
+    "surah": 53,
+    "ayah": 42,
+    "ru": "Уа-ʼанна ʼилаа раббика-л-мунтахаа",
+    "tg": "Ва-ʼанна ʼило раббика-л-мунтаҳо",
+    "links": {
+      "ayah": "https://quran.com/53/42",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=42",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053042.mp3"
+    },
+    "notes": "В ربك удвоить б. В конце долгий а. Скрытие перед ت. Гунна на ن."
+  },
+  {
+    "surah": 53,
+    "ayah": 43,
+    "ru": "Уа-ʼаннахуу ху-уа ʼад̣х̣ака уа-ʼабкаа",
+    "tg": "Ва-ʼаннаҳуу ҳува ʼад̣ҳ̣ака ва-ʼабко",
+    "links": {
+      "ayah": "https://quran.com/53/43",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=43",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053043.mp3"
+    },
+    "notes": "В أنه малая сыла. В أضحك нет вставного звука между ض и ح. Калькаля на ب. Гунна на ن."
+  },
+  {
+    "surah": 53,
+    "ayah": 44,
+    "ru": "Уа-ʼаннахуу ху-уа ʼамаата уа-ʼах̣йаа",
+    "tg": "Ва-ʼаннаҳуу ҳува ʼамота ва-ʼаҳ̣йо",
+    "links": {
+      "ayah": "https://quran.com/53/44",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=44",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053044.mp3"
+    },
+    "notes": "Сохранить оба ه в أنه هو. В أحيا согласный й перед долгим а. Гунна на ن."
+  },
+  {
+    "surah": 53,
+    "ayah": 45,
+    "ru": "Уа-ʼаннахуу х̱алак̣а-з-зауджайни-з̱-з̱акара уа-л-ʼунс̱аа",
+    "tg": "Ва-ʼаннаҳуу халақа-з-завҷайни-з̱-з̱акара ва-л-ʼунс̱о",
+    "links": {
+      "ayah": "https://quran.com/53/45",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=45",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053045.mp3"
+    },
+    "notes": "В الزوجين дифтонги ав и ай. После него удвоенный ذ. Скрытие перед ث. Гунна на ن."
+  },
+  {
+    "surah": 53,
+    "ayah": 46,
+    "ru": "Ми-н-нут̣фатин ʼиз̱аа тумнаа",
+    "tg": "Ми-н-нут̣фатин ʼиз̱о тумно",
+    "links": {
+      "ayah": "https://quran.com/53/46",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=46",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053046.mp3"
+    },
+    "notes": "Перед إذا танвин ясен. В تمنى м без гласной. Калькаля на ط. Слияние с гунной перед ن."
+  },
+  {
+    "surah": 53,
+    "ayah": 47,
+    "ru": "Уа-ʼанна ‘алайхи-н-нашʼата-л-ʼух̱раа",
+    "tg": "Ва-ʼанна ‘алайҳи-н-нашʼата-л-ʼухро",
+    "links": {
+      "ayah": "https://quran.com/53/47",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=47",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053047.mp3"
+    },
+    "notes": "В عليه нет сылы. В النشأة сохранить хамзу, при связи слышно та. Гунна на ن, ن."
+  },
+  {
+    "surah": 53,
+    "ayah": 48,
+    "ru": "Уа-ʼаннахуу ху-уа ʼаг̣наа уа-ʼак̣наа",
+    "tg": "Ва-ʼаннаҳуу ҳува ʼағно ва-ʼақно",
+    "links": {
+      "ayah": "https://quran.com/53/48",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=48",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053048.mp3"
+    },
+    "notes": "В أنه малая сыла. В أغنى и أقنى долгий а. Калькаля на ق. Гунна на ن."
+  },
+  {
+    "surah": 53,
+    "ayah": 49,
+    "ru": "Уа-ʼаннахуу ху-уа раббу-ш-ши‘раа",
+    "tg": "Ва-ʼаннаҳуу ҳува раббу-ш-ши‘ро",
+    "links": {
+      "ayah": "https://quran.com/53/49",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=49",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053049.mp3"
+    },
+    "notes": "В الشعرى удержать ш. Айн без гласной перед р. Гунна на ن."
+  },
+  {
+    "surah": 53,
+    "ayah": 50,
+    "ru": "Уа-ʼаннахуу⁴ ʼахлака ‘аадани-л-ʼуулаа",
+    "tg": "Ва-ʼаннаҳуу⁴ ʼаҳлака ‘одани-л-ʼууло",
+    "links": {
+      "ayah": "https://quran.com/53/50",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=50",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053050.mp3"
+    },
+    "notes": "В أنه большая сыла. В عادا الأولى при связи н танвина получает краткое и. Гунна на ن."
+  },
+  {
+    "surah": 53,
+    "ayah": 51,
+    "ru": "Уа-с̱амууда фа-маа⁴ ʼабк̣аа",
+    "tg": "Ва-с̱амууда фа-мо⁴ ʼабқо",
+    "links": {
+      "ayah": "https://quran.com/53/51",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=51",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053051.mp3"
+    },
+    "notes": "В ثمودا после д краткое а. В فما четыре перед хамзой. Калькаля на ب."
+  },
+  {
+    "surah": 53,
+    "ayah": 52,
+    "ru": "Уа-к̣аума нуух̣и-м-мин к̣аблу ʼиннахум каануу хум ʼаз̣лама уа-ʼат̣г̣аа",
+    "tg": "Ва-қавма нууҳ̣и-м-мин қаблу ʼиннаҳум конуу ҳум ʼаз̣лама ва-ʼат̣ғо",
+    "links": {
+      "ayah": "https://quran.com/53/52",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=52",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053052.mp3"
+    },
+    "notes": "Не вставлять гласную между ظ и ل в أظلم. В أطغى конечный а долгий. Калькаля на ب, ط. Скрытие перед ق. Слияние с гунной перед م. Гунна на ن."
+  },
+  {
+    "surah": 53,
+    "ayah": 53,
+    "ru": "Уа-л-муʼтафиката ʼахуаа",
+    "tg": "Ва-л-муʼтафиката ʼаҳво",
+    "links": {
+      "ayah": "https://quran.com/53/53",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=53",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053053.mp3"
+    },
+    "notes": "В المؤتفكة после м хамза без гласной. При связи у ة произнести та."
+  },
+  {
+    "surah": 53,
+    "ayah": 54,
+    "ru": "Фа-г̣ашшаахаа маа г̣ашшаа",
+    "tg": "Фа-ғашшоҳо мо ғашшо",
+    "links": {
+      "ayah": "https://quran.com/53/54",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=54",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053054.mp3"
+    },
+    "notes": "В обоих глаголах удвоить ш. В первом сохранить обе долготы а."
+  },
+  {
+    "surah": 53,
+    "ayah": 55,
+    "ru": "Фа-би-ʼаййи ʼаалаа⁴ʼи раббика татамаараа",
+    "tg": "Фа-би-ʼаййи ʼоло⁴ʼи раббика татаморо",
+    "links": {
+      "ayah": "https://quran.com/53/55",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=55",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053055.mp3"
+    },
+    "notes": "С 55:13 совпадает только начало. Здесь ربك с кратким а после к."
+  },
+  {
+    "surah": 53,
+    "ayah": 56,
+    "ru": "Хааз̱аа наз̱ииру-м-мина-н-нуз̱ури-л-ʼуулаа",
+    "tg": "Ҳоз̱о наз̱ииру-м-мина-н-нуз̱ури-л-ʼууло",
+    "links": {
+      "ayah": "https://quran.com/53/56",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=56",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053056.mp3"
+    },
+    "notes": "В الأولى при остановке два. В начале هذا долгий а после ه. Слияние с гунной перед م. Гунна на ن."
+  },
+  {
+    "surah": 53,
+    "ayah": 57,
+    "ru": "ʼАзифати-л-ʼаазифах",
+    "tg": "ʼАзифати-л-ʼозифаҳ",
+    "links": {
+      "ayah": "https://quran.com/53/57",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=57",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053057.mp3"
+    },
+    "notes": "В أزفت при связи ти, в الآزفة при остановке ه."
+  },
+  {
+    "surah": 53,
+    "ayah": 58,
+    "ru": "Лайса лахаа мин дууни-ллаахи каашифах",
+    "tg": "Лайса лаҳо мин дууни-ллоҳи кошифаҳ",
+    "links": {
+      "ayah": "https://quran.com/53/58",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=58",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053058.mp3"
+    },
+    "notes": "В كاشفة убрать танвин, оставить конечный ه. Скрытие перед د."
+  },
+  {
+    "surah": 53,
+    "ayah": 59,
+    "ru": "ʼАфамин хааз̱а-л-х̣адиис̱и та‘джабуун",
+    "tg": "ʼАфамин ҳоз̱а-л-ҳ̣адиис̱и та‘ҷабуун",
+    "links": {
+      "ayah": "https://quran.com/53/59",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=59",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053059.mp3"
+    },
+    "notes": "В الحديث при связи ث с кратким и. Перед ه в هذا н ясен."
+  },
+  {
+    "surah": 53,
+    "ayah": 60,
+    "ru": "Уа-тад̣х̣акууна уа-лаа табкуун",
+    "tg": "Ва-тад̣ҳ̣акууна ва-ло табкуун",
+    "links": {
+      "ayah": "https://quran.com/53/60",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=60",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053060.mp3"
+    },
+    "notes": "В تضحكون не вставлять гласный между ض и ح. Калькаля на ب."
+  },
+  {
+    "surah": 53,
+    "ayah": 61,
+    "ru": "Уа-ʼантум саамидуун",
+    "tg": "Ва-ʼантум сомидуун",
+    "links": {
+      "ayah": "https://quran.com/53/61",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=61",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053061.mp3"
+    },
+    "notes": "В سامدون долгие а и у. Остановка на н. Скрытие перед ت."
+  },
+  {
+    "surah": 53,
+    "ayah": 62,
+    "ru": "Фа-сджудуу ли-ллаахи уа-‘будуу",
+    "tg": "Фа-сҷудуу ли-ллоҳи ва-‘будуу",
+    "links": {
+      "ayah": "https://quran.com/53/62",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=53&verse=62",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=53",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/053062.mp3"
+    },
+    "notes": "Знак ۩ в конце отмечает место земного поклона при чтении и не произносится. В обоих глаголах конечное уу на два. Внутри строки после вав сразу айн. См. также https://sunnah.com/bukhari/17/4"
+  }
+]

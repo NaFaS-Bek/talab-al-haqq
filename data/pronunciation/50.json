@@ -1,0 +1,587 @@
+[
+  {
+    "surah": 50,
+    "ayah": 1,
+    "ru": "К̣аа⁶ф уа-л-к̣урʼаани-л-маджиид",
+    "tg": "Қо⁶ф ва-л-қурʼони-л-маҷиид",
+    "links": {
+      "ayah": "https://quran.com/50/1",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=1",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050001.mp3"
+    },
+    "notes": "Название буквы ق. Шесть счётов на а, затем ф без гласной. При связи после ф сразу вав. Не добавлять у. Калькаля на د."
+  },
+  {
+    "surah": 50,
+    "ayah": 2,
+    "ru": "Бал ‘аджибуу⁴ ʼан джаа⁴ʼаху-м-мунз̱иру-м-минхум фа-к̣аала-л-каафирууна хааз̱аа шайʼун ‘аджииб",
+    "tg": "Бал ‘аҷибуу⁴ ʼан ҷо⁴ʼаҳу-м-мунз̱иру-м-минҳум фа-қола-л-кофирууна ҳоз̱о шайʼун ‘аҷииб",
+    "links": {
+      "ayah": "https://quran.com/50/2",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=2",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050002.mp3"
+    },
+    "notes": "В عجبوا перед أن и в جاءهم по четыре. Танвин перед айн ясен. Калькаля на ب. Скрытие перед ج, ذ. Слияние с гунной перед م. Два м сливаются с гунной."
+  },
+  {
+    "surah": 50,
+    "ayah": 3,
+    "ru": "ʼА-ʼиз̱аа митнаа уа-куннаа тураабан з̱аалика радж‘ум ба‘иид",
+    "tg": "ʼА-ʼиз̱о митно ва-кунно туробан з̱олика раҷ‘ум ба‘иид",
+    "links": {
+      "ayah": "https://quran.com/50/3",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=3",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050003.mp3"
+    },
+    "notes": "Две начальные хамзы с краткими а и и. В متنا краткое и. При остановке на ترابا долгий а. Калькаля на ج, د. Скрытие перед ذ. Икляб перед ب. Гунна на ن."
+  },
+  {
+    "surah": 50,
+    "ayah": 4,
+    "ru": "К̣ад ‘алимнаа маа танк̣ус̣у-л-ʼард̣у минхум уа-‘инданаа китаабун х̣афииз̣",
+    "tg": "Қад ‘алимно мо танқус̣у-л-ʼард̣у минҳум ва-‘индано китобун ҳ̣афииз̣",
+    "links": {
+      "ayah": "https://quran.com/50/4",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=4",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050004.mp3"
+    },
+    "notes": "В حفيظ при остановке убрать танвин, оставить ظ. Переход к ب следующего аята не включён. Калькаля на د. Скрытие перед ق, د."
+  },
+  {
+    "surah": 50,
+    "ayah": 5,
+    "ru": "Бал каз̱з̱абуу би-л-х̣ак̣к̣ы ламмаа джаа⁴ʼахум фа-хум фии⁴ ʼамри-м-мариидж",
+    "tg": "Бал каз̱з̱абуу би-л-ҳ̣аққи ламмо ҷо⁴ʼаҳум фа-ҳум фии⁴ ʼамри-м-марииҷ",
+    "links": {
+      "ayah": "https://quran.com/50/5",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=5",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050005.mp3"
+    },
+    "notes": "В جاءهم четыре внутри слова, в في перед أمر четыре на стыке. Калькаля на ج. Слияние с гунной перед م. Гунна на م."
+  },
+  {
+    "surah": 50,
+    "ayah": 6,
+    "ru": "ʼАфалам йанз̣уруу⁴ ʼила-с-самаа⁴ʼи фаук̣ахум кайфа банайнаахаа уа-заййаннаахаа уа-маа лахаа мин фуруудж",
+    "tg": "ʼАфалам йанз̣уруу⁴ ʼила-с-само⁴ʼи фавқаҳум кайфа банайноҳо ва-заййанноҳо ва-мо лаҳо мин фурууҷ",
+    "links": {
+      "ayah": "https://quran.com/50/6",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=6",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050006.mp3"
+    },
+    "notes": "В فوقهم и كيف два разных дифтонга. В زينا удержать йй и нн. Калькаля на ج. Скрытие перед ظ, ف. Гунна на ن."
+  },
+  {
+    "surah": 50,
+    "ayah": 7,
+    "ru": "Уа-л-ʼард̣а мададнаахаа уа-ʼалк̣айнаа фиихаа рауааси-йа уа-ʼамбатнаа фиихаа мин кулли зауджим бахиидж",
+    "tg": "Ва-л-ʼард̣а мададноҳо ва-ʼалқайно фииҳо равоси-йа ва-ʼамбатно фииҳо мин кулли завҷим баҳииҷ",
+    "links": {
+      "ayah": "https://quran.com/50/7",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=7",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050007.mp3"
+    },
+    "notes": "Дважды икляб, внутри أنبتنا и на стыке زوج بهيج. Калькаля на د, ج. Скрытие перед ك. Икляб перед ب."
+  },
+  {
+    "surah": 50,
+    "ayah": 8,
+    "ru": "Табс̣ыратаⁿ-уа-з̱икраа ликулли ‘абди-м-мунииб",
+    "tg": "Табс̣иратаⁿ-ва-з̱икро ликулли ‘абди-м-мунииб",
+    "links": {
+      "ayah": "https://quran.com/50/8",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=8",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050008.mp3"
+    },
+    "notes": "В تبصرة при связи слышно т с а. В конце ب без гласной. Калькаля на ب, ب, ب. Слияние с гунной перед و, م."
+  },
+  {
+    "surah": 50,
+    "ayah": 9,
+    "ru": "Уа-наззалнаа мина-с-самаа⁴ʼи маа⁴ʼа-м-мубааракан фа-ʼамбатнаа бихии джаннаатиⁿ-уа-х̣абба-л-х̣ас̣ыыд",
+    "tg": "Ва-наззално мина-с-само⁴ʼи мо⁴ʼа-м-муборакан фа-ʼамбатно биҳии ҷаннотиⁿ-ва-ҳ̣абба-л-ҳ̣ас̣иид",
+    "links": {
+      "ayah": "https://quran.com/50/9",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=9",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050009.mp3"
+    },
+    "notes": "В السماء и ماء по четыре. В أنبتنا скрытый м, в به малая сыла. Калькаля на د. Скрытие перед ف. Слияние с гунной перед م, و. Икляб перед ب. Гунна на ن."
+  },
+  {
+    "surah": 50,
+    "ayah": 10,
+    "ru": "Уа-н-нах̱ла баасик̣аати-л-лахаа т̣ал‘у-н-над̣ыыд",
+    "tg": "Ва-н-нахла босиқоти-л-лаҳо т̣ал‘у-н-над̣иид",
+    "links": {
+      "ayah": "https://quran.com/50/10",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=10",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050010.mp3"
+    },
+    "notes": "В باسقات перед ل без гунны, в طلع перед ن с гунной. Калькаля на د. Слияние с гунной перед ن. Слияние без гунны перед ل. Гунна на ن."
+  },
+  {
+    "surah": 50,
+    "ayah": 11,
+    "ru": "Ризк̣а-л-лил-‘ибаади уа-ʼах̣йайнаа бихии балдата-м-майтан каз̱аалика-л-х̱уруудж",
+    "tg": "Ризқа-л-лил-‘ибоди ва-ʼаҳ̣йайно биҳии балдата-м-майтан каз̱олика-л-хурууҷ",
+    "links": {
+      "ayah": "https://quran.com/50/11",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=11",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050011.mp3"
+    },
+    "notes": "При отдельном начале один р. В به малая сыла. При остановке на ميتا после т два. Калькаля на ج. Скрытие перед ك. Слияние с гунной перед م. Слияние без гунны перед ل."
+  },
+  {
+    "surah": 50,
+    "ayah": 12,
+    "ru": "Каз̱з̱абат к̣аблахум к̣ауму нуух̣иⁿ-уа-ʼас̣х̣аабу-р-расси уа-с̱амууд",
+    "tg": "Каз̱з̱абат қаблаҳум қавму нууҳ̣иⁿ-ва-ʼас̣ҳ̣обу-р-расси ва-с̱амууд",
+    "links": {
+      "ayah": "https://quran.com/50/12",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=12",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050012.mp3"
+    },
+    "notes": "В الرس удвоить р и с. В ثمود межзубный ث. Калькаля на ب, د. Слияние с гунной перед و."
+  },
+  {
+    "surah": 50,
+    "ayah": 13,
+    "ru": "Уа-‘аадуⁿ-уа-фир‘ауну уа-ʼих̱уаану луут̣",
+    "tg": "Ва-‘одуⁿ-ва-фир‘авну ва-ʼихвону луут̣",
+    "links": {
+      "ayah": "https://quran.com/50/13",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=13",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050013.mp3"
+    },
+    "notes": "В فرعون сохранить айн и дифтонг ав. На конце тяжёлый ط. Калькаля на ط. Слияние с гунной перед و."
+  },
+  {
+    "surah": 50,
+    "ayah": 14,
+    "ru": "Уа-ʼас̣х̣аабу-л-ʼайкати уа-к̣ауму тубба‘ин куллун каз̱з̱аба-р-русула фа-х̣ак̣к̣а уа‘иид",
+    "tg": "Ва-ʼас̣ҳ̣обу-л-ʼайкати ва-қавму тубба‘ин куллун каз̱з̱аба-р-русула фа-ҳ̣аққа ва‘иид",
+    "links": {
+      "ayah": "https://quran.com/50/14",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=14",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050014.mp3"
+    },
+    "notes": "При остановке на تبع оставить айн без танвина. В وعيد после д нет и. Калькаля на د. Скрытие перед ك, ك."
+  },
+  {
+    "surah": 50,
+    "ayah": 15,
+    "ru": "ʼАфа‘айиинаа би-л-х̱алк̣ы-л-ʼау-уали бал хум фии лабси-м-мин х̱алк̣ын джадиид",
+    "tg": "ʼАфа‘айиино би-л-халқи-л-ʼаввали бал ҳум фии лабси-м-мин халқин ҷадиид",
+    "links": {
+      "ayah": "https://quran.com/50/15",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=15",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050015.mp3"
+    },
+    "notes": "В أفعيينا после айн краткое а, затем й с долгим и. В الأول удвоить вав. Калькаля на ب, د. Скрытие перед ج. Слияние с гунной перед م."
+  },
+  {
+    "surah": 50,
+    "ayah": 16,
+    "ru": "Уа-лак̣ад х̱алак̣на-л-ʼинсаана уа-на‘ламу маа ту-уасуису бихии нафсухуу уа-нах̣ну ʼак̣рабу ʼилайхи мин х̣абли-л-уариид",
+    "tg": "Ва-лақад халақна-л-ʼинсона ва-на‘ламу мо тувасвису биҳии нафсуҳуу ва-наҳ̣ну ʼақрабу ʼилайҳи мин ҳ̣абли-л-вариид",
+    "links": {
+      "ayah": "https://quran.com/50/16",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=16",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050016.mp3"
+    },
+    "notes": "В به и نفسه при связи две малые сылы. В إليه после дифтонга и краткое. Калькаля на د, ق, ق, ب, د. Скрытие перед س."
+  },
+  {
+    "surah": 50,
+    "ayah": 17,
+    "ru": "ʼИз̱ йаталак̣к̣а-л-муталак̣к̣ы-йаани ‘ани-л-йамиини уа-‘ани-ш-шимаали к̣а‘иид",
+    "tg": "ʼИз̱ йаталаққа-л-муталаққи-йони ‘ани-л-йамиини ва-‘ани-ш-шимоли қа‘иид",
+    "links": {
+      "ayah": "https://quran.com/50/17",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=17",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050017.mp3"
+    },
+    "notes": "В يتلقى перед артиклем краткое а. В المتلقيان после удвоенного ق краткое и перед й. Калькаля на د."
+  },
+  {
+    "surah": 50,
+    "ayah": 18,
+    "ru": "Маа йалфиз̣у мин к̣аулин ʼиллаа ладайхи рак̣ыыбун ‘атиид",
+    "tg": "Мо йалфиз̣у мин қавлин ʼилло ладайҳи рақиибун ‘атиид",
+    "links": {
+      "ayah": "https://quran.com/50/18",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=18",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050018.mp3"
+    },
+    "notes": "При отдельном начале один м. В لديه после ай нет сылы. Оба танвина перед хамзой и айн ясны. Калькаля на د. Скрытие перед ق."
+  },
+  {
+    "surah": 50,
+    "ayah": 19,
+    "ru": "Уа-джаа⁴ʼат сакрату-л-маути би-л-х̣ак̣к̣ы з̱аалика маа кунта минху тах̣иид",
+    "tg": "Ва-ҷо⁴ʼат сакрату-л-мавти би-л-ҳ̣аққи з̱олика мо кунта минҳу таҳ̣иид",
+    "links": {
+      "ayah": "https://quran.com/50/19",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=19",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050019.mp3"
+    },
+    "notes": "В جاءت четыре перед хамзой. В منه у краткое после н без гласной. Калькаля на د. Скрытие перед ت."
+  },
+  {
+    "surah": 50,
+    "ayah": 20,
+    "ru": "Уа-нуфих̱а фи-с̣-с̣уури з̱аалика йауму-л-уа‘иид",
+    "tg": "Ва-нуфиха фи-с̣-с̣уури з̱олика йавму-л-ва‘иид",
+    "links": {
+      "ayah": "https://quran.com/50/20",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=20",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050020.mp3"
+    },
+    "notes": "В في перед артиклем краткое и. В الصور удержать удвоенный ص. Калькаля на د."
+  },
+  {
+    "surah": 50,
+    "ayah": 21,
+    "ru": "Уа-джаа⁴ʼат куллу нафси-м-ма‘ахаа саа⁴ʼик̣уⁿ-уа-шахиид",
+    "tg": "Ва-ҷо⁴ʼат куллу нафси-м-ма‘аҳо со⁴ʼиқуⁿ-ва-шаҳиид",
+    "links": {
+      "ayah": "https://quran.com/50/21",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=21",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050021.mp3"
+    },
+    "notes": "В جاءت и سائق по четыре перед хамзой. Калькаля на د. Слияние с гунной перед م, و."
+  },
+  {
+    "surah": 50,
+    "ayah": 22,
+    "ru": "Лак̣ад кунта фии г̣афлати-м-мин хааз̱аа фа-кашафнаа ‘анка г̣ит̣аа⁴ʼака фа-бас̣арука-л-йаума х̣адиид",
+    "tg": "Лақад кунта фии ғафлати-м-мин ҳоз̱о фа-кашафно ‘анка ғит̣о⁴ʼака фа-бас̣арука-л-йавма ҳ̣адиид",
+    "links": {
+      "ayah": "https://quran.com/50/22",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=22",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050022.mp3"
+    },
+    "notes": "Начать с одного л. В غطاءك четыре до хамзы, затем краткое а. Калькаля на د, د. Скрытие перед ت, ك. Слияние с гунной перед م."
+  },
+  {
+    "surah": 50,
+    "ayah": 23,
+    "ru": "Уа-к̣аала к̣ариинухуу хааз̱аа маа ладаййа ‘атиид",
+    "tg": "Ва-қола қариинуҳуу ҳоз̱о мо ладаййа ‘атиид",
+    "links": {
+      "ayah": "https://quran.com/50/23",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=23",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050023.mp3"
+    },
+    "notes": "В قرينه малая сыла. В لديّ удержать йй с а. Калькаля на د."
+  },
+  {
+    "surah": 50,
+    "ayah": 24,
+    "ru": "ʼАлк̣ы-йаа фии джаханнама кулла каффаарин ‘аниид",
+    "tg": "ʼАлқи-йо фии ҷаҳаннама кулла каффорин ‘аниид",
+    "links": {
+      "ayah": "https://quran.com/50/24",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=24",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050024.mp3"
+    },
+    "notes": "В ألقيا после ق краткое и, затем й с долгим а. Перед айн танвин ясен. Калькаля на د. Гунна на ن."
+  },
+  {
+    "surah": 50,
+    "ayah": 25,
+    "ru": "Маннаа‘и-л-лил-х̱айри му‘тади-м-мурииб",
+    "tg": "Манно‘и-л-лил-хайри му‘тади-м-мурииб",
+    "links": {
+      "ayah": "https://quran.com/50/25",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=25",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050025.mp3"
+    },
+    "notes": "При отдельном начале один м. В مناع удержать нн. Калькаля на ب. Слияние с гунной перед م. Слияние без гунны перед ل. Гунна на ن."
+  },
+  {
+    "surah": 50,
+    "ayah": 26,
+    "ru": "Ал-лаз̱ии джа‘ала ма‘а-ллаахи ʼилаахан ʼаах̱ара фа-ʼалк̣ы-йааху фи-л-‘аз̱ааби-ш-шадиид",
+    "tg": "Ал-лаз̱ии ҷа‘ала ма‘а-ллоҳи ʼилоҳан ʼохара фа-ʼалқи-йоҳу фи-л-‘аз̱оби-ш-шадиид",
+    "links": {
+      "ayah": "https://quran.com/50/26",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=26",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050026.mp3"
+    },
+    "notes": "В فألقياه после долгого а у краткое. Перед آخر танвин ясен. Калькаля на د."
+  },
+  {
+    "surah": 50,
+    "ayah": 27,
+    "ru": "К̣аала к̣ариинухуу раббанаа маа⁴ ʼат̣г̣айтухуу уа-лаакин каана фии д̣алаалим ба‘иид",
+    "tg": "Қола қариинуҳуу раббано мо⁴ ʼат̣ғайтуҳуу ва-локин кона фии д̣алолим ба‘иид",
+    "links": {
+      "ayah": "https://quran.com/50/27",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=27",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050027.mp3"
+    },
+    "notes": "В قرينه и أطغيته по два на местоименном окончании. В ما перед хамзой четыре. Калькаля на ط, د. Скрытие перед ك. Икляб перед ب."
+  },
+  {
+    "surah": 50,
+    "ayah": 28,
+    "ru": "К̣аала лаа тах̱тас̣ымуу ладаййа уа-к̣ад к̣аддамту ʼилайкум би-л-уа‘иид",
+    "tg": "Қола ло тахтас̣имуу ладаййа ва-қад қаддамту ʼилайкум би-л-ва‘иид",
+    "links": {
+      "ayah": "https://quran.com/50/28",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=28",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050028.mp3"
+    },
+    "notes": "В قد د без гласной. В قدمت удвоенный д с гласной. В لديّ удвоить й. Калькаля на د, د. Скрыть м перед б с гунной."
+  },
+  {
+    "surah": 50,
+    "ayah": 29,
+    "ru": "Маа йубаддалу-л-к̣аулу ладаййа уа-маа⁴ ʼана биз̣аллаами-л-лил-‘абиид",
+    "tg": "Мо йубаддалу-л-қавлу ладаййа ва-мо⁴ ʼана биз̣алломи-л-лил-‘абиид",
+    "links": {
+      "ayah": "https://quran.com/50/29",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=29",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050029.mp3"
+    },
+    "notes": "В أنا второе а краткое при связи. В بظلام удвоить л. Калькаля на د. Слияние без гунны перед ل."
+  },
+  {
+    "surah": 50,
+    "ayah": 30,
+    "ru": "Йаума нак̣уулу лиджаханнама хали-мталаʼти уа-так̣уулу хал ми-м-мазиид",
+    "tg": "Йавма нақуулу лиҷаҳаннама ҳали-мталаʼти ва-тақуулу ҳал ми-м-мазиид",
+    "links": {
+      "ayah": "https://quran.com/50/30",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=30",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050030.mp3"
+    },
+    "notes": "В هل امتلأت соединить ли с м. Перед т сохранить хамзу без гласной. Калькаля на د. Слияние с гунной перед م. Гунна на ن."
+  },
+  {
+    "surah": 50,
+    "ayah": 31,
+    "ru": "Уа-ʼузлифати-л-джаннату лил-муттак̣ыына г̣айра ба‘иид",
+    "tg": "Ва-ʼузлифати-л-ҷаннату лил-муттақиина ғайра ба‘иид",
+    "links": {
+      "ayah": "https://quran.com/50/31",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=31",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050031.mp3"
+    },
+    "notes": "В أزلفت при связи слышно ти. В المتقين удержать тт. Калькаля на د. Гунна на ن."
+  },
+  {
+    "surah": 50,
+    "ayah": 32,
+    "ru": "Хааз̱аа маа туу‘адууна ликулли ʼау-уаабин х̣афииз̣",
+    "tg": "Ҳоз̱о мо туу‘адууна ликулли ʼаввобин ҳ̣афииз̣",
+    "links": {
+      "ayah": "https://quran.com/50/32",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=32",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050032.mp3"
+    },
+    "notes": "В أواب удержать удвоенный вав. Танвин перед ح ясен. В конце ظ, не ذ."
+  },
+  {
+    "surah": 50,
+    "ayah": 33,
+    "ru": "Ман х̱аши-йа-р-рах̣маана би-л-г̣айби уа-джаа⁴ʼа бик̣алби-м-мунииб",
+    "tg": "Ман хаши-йа-р-раҳ̣мона би-л-ғайби ва-ҷо⁴ʼа биқалби-м-мунииб",
+    "links": {
+      "ayah": "https://quran.com/50/33",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=33",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050033.mp3"
+    },
+    "notes": "Начинать с одного м. В جاء четыре до хамзы, после неё краткое а. Калькаля на ب. Слияние с гунной перед م."
+  },
+  {
+    "surah": 50,
+    "ayah": 34,
+    "ru": "Удх̱улуухаа бисалаамин з̱аалика йауму-л-х̱улууд",
+    "tg": "Удхулууҳо бисаломин з̱олика йавму-л-хулууд",
+    "links": {
+      "ayah": "https://quran.com/50/34",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=34",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050034.mp3"
+    },
+    "notes": "Начать с краткого у перед د. При остановке на بسلام снять танвин и оставить м. Калькаля на د, د. Скрытие перед ذ."
+  },
+  {
+    "surah": 50,
+    "ayah": 35,
+    "ru": "Лаху-м-маа йашаа⁴ʼууна фиихаа уа-ладайнаа мазиид",
+    "tg": "Лаҳу-м-мо йашо⁴ʼууна фииҳо ва-ладайно мазиид",
+    "links": {
+      "ayah": "https://quran.com/50/35",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=35",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050035.mp3"
+    },
+    "notes": "В يشاءون перед хамзой четыре, после неё два. В لدينا дифтонг ай. Калькаля на د. Два м сливаются с гунной."
+  },
+  {
+    "surah": 50,
+    "ayah": 36,
+    "ru": "Уа-кам ʼахлакнаа к̣аблаху-м-мин к̣арнин хум ʼашадду минхум бат̣шан фа-нак̣к̣абуу фи-л-билаади хал ми-м-мах̣иис̣",
+    "tg": "Ва-кам ʼаҳлакно қаблаҳу-м-мин қарнин ҳум ʼашадду минҳум бат̣шан фа-наққабуу фи-л-билоди ҳал ми-м-маҳ̣иис̣",
+    "links": {
+      "ayah": "https://quran.com/50/36",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=36",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050036.mp3"
+    },
+    "notes": "В قرن перед ه танвин ясен. В نقبوا удержать удвоенный ق. Калькаля на ب, ط. Скрытие перед ق, ف. Слияние с гунной перед م. Скрыть м перед б с гунной. Два м сливаются с гунной."
+  },
+  {
+    "surah": 50,
+    "ayah": 37,
+    "ru": "ʼИнна фии з̱аалика лаз̱икраа лиман каана лахуу к̣албун ʼау ʼалк̣а-с-сам‘а уа-ху-уа шахиид",
+    "tg": "ʼИнна фии з̱олика лаз̱икро лиман кона лаҳуу қалбун ʼав ʼалқа-с-сам‘а ва-ҳува шаҳиид",
+    "links": {
+      "ayah": "https://quran.com/50/37",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=37",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050037.mp3"
+    },
+    "notes": "В له перед قلب малая сыла. В ألقى перед артиклем краткое а. Калькаля на د. Скрытие перед ك. Гунна на ن."
+  },
+  {
+    "surah": 50,
+    "ayah": 38,
+    "ru": "Уа-лак̣ад х̱алак̣на-с-самаауаати уа-л-ʼард̣а уа-маа байнахумаа фии ситтати ʼаййаамиⁿ-уа-маа массанаа ми-л-луг̣ууб",
+    "tg": "Ва-лақад халақна-с-самовоти ва-л-ʼард̣а ва-мо байнаҳумо фии ситтати ʼаййомиⁿ-ва-мо массано ми-л-луғууб",
+    "links": {
+      "ayah": "https://quran.com/50/38",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=38",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050038.mp3"
+    },
+    "notes": "В خلقنا перед артиклем а краткое. В ستة удвоить т, в أيام й, в مسنا с. Калькаля на د, ق, ب. Слияние с гунной перед و. Слияние без гунны перед ل."
+  },
+  {
+    "surah": 50,
+    "ayah": 39,
+    "ru": "Фа-с̣бир ‘алаа маа йак̣уулууна уа-саббих̣ бих̣амди раббика к̣абла т̣улуу‘и-ш-шамси уа-к̣абла-л-г̣урууб",
+    "tg": "Фа-с̣бир ‘ало мо йақуулууна ва-саббиҳ̣ биҳ̣амди раббика қабла т̣улуу‘и-ш-шамси ва-қабла-л-ғурууб",
+    "links": {
+      "ayah": "https://quran.com/50/39",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=39",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050039.mp3"
+    },
+    "notes": "На стыке فاصبر не вставлять и. В обоих قبل б без гласной. Калькаля на ب, ب, ب."
+  },
+  {
+    "surah": 50,
+    "ayah": 40,
+    "ru": "Уа-мина-л-лайли фа-саббих̣ху уа-ʼадбаара-с-суджууд",
+    "tg": "Ва-мина-л-лайли фа-саббиҳ̣ҳу ва-ʼадбора-с-суҷууд",
+    "links": {
+      "ayah": "https://quran.com/50/40",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=40",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050040.mp3"
+    },
+    "notes": "В فسبحه два согласных ح и ه подряд. В أدبار начальное а. Калькаля на د, د."
+  },
+  {
+    "surah": 50,
+    "ayah": 41,
+    "ru": "Уа-стами‘ йаума йунаади-л-мунаади ми-м-макаанин к̣арииб",
+    "tg": "Ва-стами‘ йавма йуноди-л-муноди ми-м-маконин қарииб",
+    "links": {
+      "ayah": "https://quran.com/50/41",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=41",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050041.mp3"
+    },
+    "notes": "В يناد и المناد после д краткое и при связи. Не добавлять долгий и. Калькаля на ب. Скрытие перед ق. Слияние с гунной перед م."
+  },
+  {
+    "surah": 50,
+    "ayah": 42,
+    "ru": "Йаума йасма‘ууна-с̣-с̣айх̣ата би-л-х̣ак̣к̣ы з̱аалика йауму-л-х̱уруудж",
+    "tg": "Йавма йасма‘ууна-с̣-с̣айҳ̣ата би-л-ҳ̣аққи з̱олика йавму-л-хурууҷ",
+    "links": {
+      "ayah": "https://quran.com/50/42",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=42",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050042.mp3"
+    },
+    "notes": "В الصيحة при связи т с а. При остановке на الحق удержать ق и дать калькаля. Калькаля на ج."
+  },
+  {
+    "surah": 50,
+    "ayah": 43,
+    "ru": "ʼИннаа нах̣ну нух̣йии уа-нумииту уа-ʼилайна-л-мас̣ыыр",
+    "tg": "ʼИнно наҳ̣ну нуҳ̣йии ва-нумииту ва-ʼилайна-л-мас̣иир",
+    "links": {
+      "ayah": "https://quran.com/50/43",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=43",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050043.mp3"
+    },
+    "notes": "В نحيي после ح согласный й с долгим и. В إلينا перед артиклем а краткое. Гунна на ن."
+  },
+  {
+    "surah": 50,
+    "ayah": 44,
+    "ru": "Йаума ташак̣к̣ак̣у-л-ʼард̣у ‘анхум сираа‘ан з̱аалика х̣ашрун ‘алайнаа йасиир",
+    "tg": "Йавма ташаққақу-л-ʼард̣у ‘анҳум сиро‘ан з̱олика ҳ̣ашрун ‘алайно йасиир",
+    "links": {
+      "ayah": "https://quran.com/50/44",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=44",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050044.mp3"
+    },
+    "notes": "В تشقق удвоенный ق с а и ещё один ق с у. При остановке на سراعا долгий а. Скрытие перед ذ."
+  },
+  {
+    "surah": 50,
+    "ayah": 45,
+    "ru": "Нах̣ну ʼа‘ламу бимаа йак̣уулууна уа-маа⁴ ʼанта ‘алайхим биджаббаарин фа-з̱аккир би-л-к̣урʼаани маⁿ-йах̱аафу уа‘иид",
+    "tg": "Наҳ̣ну ʼа‘ламу бимо йақуулууна ва-мо⁴ ʼанта ‘алайҳим биҷабборин фа-з̱аккир би-л-қурʼони маⁿ-йахофу ва‘иид",
+    "links": {
+      "ayah": "https://quran.com/50/45",
+      "word_by_word": "https://corpus.quran.com/wordbyword.jsp?chapter=50&verse=45",
+      "tajweed": "https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number=50",
+      "recitation_husary": "https://everyayah.com/data/Husary_128kbps/050045.mp3"
+    },
+    "notes": "При отдельном начале один н. В جبار удвоить б. В وعيد закончить на د без и. Калькаля на د. Скрытие перед ت, ف. Слияние с гунной перед ي. Скрыть м перед б с гунной."
+  }
+]

@@ -25,6 +25,7 @@ REQUIRED = [
 ASSET_DIRS = ("fonts", "icons", "data/quran", "data/pronunciation")
 MAX_OTHER_ASSETS = 120
 MAX_QURAN_FILES = 512
+MAX_PRONUNCIATION_FILES = 114  # At most one pack per surah, grouped packs allowed.
 
 
 def resource_files():
@@ -45,7 +46,27 @@ def resource_files():
     chunks = {p for p in paths if p.startswith("data/quran/") and p.endswith(".json")}
     if not chunks or chunks != expected:
         raise RuntimeError("Quran files do not match catalog ranges")
-    if len(chunks) > MAX_QURAN_FILES or len(paths) - len(chunks) > MAX_OTHER_ASSETS:
+    # Match the reader's static pack map. Quran pronunciation has its own
+    # inventory and ceiling; the existing general-asset limit is unchanged.
+    pronunciation = {p for p in paths if p.startswith("data/pronunciation/")}
+    reader = (ROOT / "quran.js").read_text(encoding="utf-8")
+    match = re.search(r"const shortReadingFiles = \{([^}]*)\};", reader)
+    if not match:
+        raise RuntimeError("Missing Quran pronunciation pack map")
+    mapped, assigned = set(), set()
+    for entry in filter(None, match[1].split(",")):
+        m = re.fullmatch(r"(\d+):'(\d+)(?:-(\d+))?'", entry.strip())
+        if not m:
+            raise RuntimeError("Invalid Quran pronunciation pack map")
+        surah, start, end = int(m[1]), int(m[2]), int(m[3] or m[2])
+        if not (1 <= surah <= 114 and 1 <= start <= surah <= end <= 114) or surah in assigned:
+            raise RuntimeError("Invalid Quran pronunciation pack map")
+        assigned.add(surah)
+        mapped.add(f"data/pronunciation/{m[2]}" + (f"-{m[3]}" if m[3] else "") + ".json")
+    if pronunciation != mapped:
+        raise RuntimeError("Quran pronunciation files do not match reader map")
+    if (len(chunks) > MAX_QURAN_FILES or len(pronunciation) > MAX_PRONUNCIATION_FILES
+            or len(paths) - len(chunks) - len(pronunciation) > MAX_OTHER_ASSETS):
         raise RuntimeError("Too many assets: review packaging scope")
     for name in paths:
         f = ROOT / name
