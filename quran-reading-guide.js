@@ -335,7 +335,6 @@ function renderSurahReadingGuide(number) {
       <p class="attribution">${qLabel('Рекомендации по таджвиду (не подтверждение нашей кириллицы)','Қоидаҳои таҷвид (на тасдиқи сабти кириллии мо)')}: <a href="https://d1.islamhouse.com/data/en/ih_books/single2/en-tajweed-sahih-international.pdf#page=33" target="_blank" rel="noopener noreferrer">IslamHouse</a> · <a href="https://download.understandquran.com/fileadmin/user_upload/courses/RQ-with-Tajweed/LessonSheets_English/RQ_Asan_Qaidah_Lesson_22_Eng.pdf#page=2" target="_blank" rel="noopener noreferrer">Understand Quran</a></p>
       <p class="attribution" data-short-reading-sources></p>
     </details>
-    <p class="attribution" data-short-reading-status role="status">${qLabel('Загрузка произношения…','Талаффуз бор мешавад…')}</p>
     </div>`;
 }
 

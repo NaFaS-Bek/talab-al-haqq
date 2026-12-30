@@ -500,6 +500,7 @@ const source=fs.readFileSync('quran.js','utf8')+'\n'+fs.readFileSync('quran-read
       const el=s=>page.locator(s);
       await page.goto(process.env.PILOT_URL||'http://127.0.0.1:8765/');
       await el('#screen .hero h1').waitFor({timeout:30000});
+      let releaseGuide;
       if(offline){
         await page.waitForFunction(()=>navigator.serviceWorker?.controller && document.querySelector('#offlineStatus')?.textContent==='Доступно офлайн',null,{timeout:120000});
         await ctx.setOffline(true);
@@ -507,6 +508,8 @@ const source=fs.readFileSync('quran.js','utf8')+'\n'+fs.readFileSync('quran-read
       }else{
         assert.equal(packRequests,0,'No pronunciation request on home');
         let failOnce=true;
+        const guideGate=new Promise(resolve=>{releaseGuide=resolve});
+        await page.route('**/quran-reading-guide.js',async route=>{await guideGate;return route.continue();});
         await page.route('**/data/pronunciation/112-114.json',route=>{
           if(failOnce){failOnce=false;return route.abort();}
           return route.continue();
@@ -518,6 +521,9 @@ const source=fs.readFileSync('quran.js','utf8')+'\n'+fs.readFileSync('quran-read
       if(!offline){
         const retry=el('[data-short-reading-retry]');await retry.waitFor();
         assert(await el('[data-current-ayah] .verse-arabic').isVisible());
+        releaseGuide();
+        await el('.q-fatiha-hint details').waitFor({state:'attached'});
+        assert(await retry.isVisible(),'Lazy guide completion must not erase the pronunciation retry');
         await retry.click();
       }
       const line=el('[data-current-ayah] .q-fatiha-hint');

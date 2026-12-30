@@ -335,10 +335,11 @@ function readingWarning(){
   return qLabel('Хафс от Асима · приближённая редакционная запись. Не заменяет арабский текст, слушание и занятия с преподавателем. Независимая экспертная и слуховая проверка ещё не проведена.','Ҳафс аз Осим · сабти тахминии таҳрирӣ. Ҷойи матни арабӣ, шунидан ва омӯзиш бо устодро намегирад. Санҷиши мустақили коршиносон ва санҷиш аз рӯйи шунидани қироат ҳанӯз гузаронида нашудааст.');
 }
 function shortReadingGuide(number){
-  if(typeof renderSurahReadingGuide==='function') return renderSurahReadingGuide(number);
-  return `<div class="q-fatiha-hint" data-reading-guide-placeholder><p class="attribution">${readingWarning()}</p>
-    <p class="attribution" data-guide-load-status role="status">${qLabel('Пояснения загружаются…','Шарҳҳо бор мешаванд…')}</p>
-    <p class="attribution" data-short-reading-status role="status"></p></div>`;
+  const guidance=typeof renderSurahReadingGuide==='function'?renderSurahReadingGuide(number):
+    `<div class="q-fatiha-hint" data-reading-guide-placeholder><p class="attribution">${readingWarning()}</p>
+      <p class="attribution" data-guide-load-status role="status">${qLabel('Пояснения загружаются…','Шарҳҳо бор мешаванд…')}</p></div>`;
+  // The pronunciation status must survive replacement of the lazy guide.
+  return guidance+`<p class="attribution q-fatiha-hint" data-short-reading-status role="status">${qLabel('Загрузка произношения…','Талаффуз бор мешавад…')}</p>`;
 }
 async function refreshSurahGuide(container,number,v){
   const placeholder=container.querySelector('[data-reading-guide-placeholder]');
@@ -347,11 +348,11 @@ async function refreshSurahGuide(container,number,v){
     await ensureReadingGuide();
     if(!container.isConnected||!placeholder.isConnected)return;
     placeholder.outerHTML=renderSurahReadingGuide(number);
+    populateShortReadingSources(container,number,v);
   } catch {
     if(!placeholder.isConnected)return;
     placeholder.querySelector('[data-guide-load-status]').innerHTML=`<button type="button" class="action" data-guide-retry>${qLabel('Пояснения не загрузились. Повторить','Шарҳҳо бор нашуданд. Такрор кардан')}</button>`;
   }
-  if(container.isConnected) refreshShortReading(container,number,v);
 }
 function readingGuideButton(extra=''){
   return `<button type="button" class="action q-guide-open ${extra}" data-guide-open aria-haspopup="dialog">${qLabel('Как читать','Тарзи хондан')}</button>`;
@@ -384,9 +385,20 @@ async function openReadingGuide(button){
     if(dialog.isConnected&&dialog.open)content.innerHTML=`<p class="attribution">${readingWarning()}</p><p role="alert">${qLabel('Памятка не загрузилась. Закройте окно и откройте снова.','Ёддошт бор нашуд. Равзанаро пӯшед ва боз кушоед.')}</p>`;
   }
 }
+function populateShortReadingSources(container,number,v){
+  const row=getShortReading(number,v);
+  const sources=container.querySelector('[data-short-reading-sources]');
+  if(row&&sources) {
+    // Fixed URL construction for this known ayah; no arbitrary URLs from pack.
+    const doc='https://quran.com/'+number+'/'+v;
+    const corpus='https://corpus.quran.com/wordbyword.jsp?chapter='+number+'&verse='+v;
+    sources.innerHTML=`${qLabel('Основания для сверки аята','Асосҳо барои санҷиши оят')}: <a href="${clean(doc)}" target="_blank" rel="noopener noreferrer">Quran.com</a> · <a href="${clean(corpus)}" target="_blank" rel="noopener noreferrer">Quranic Arabic Corpus</a>`;
+  }
+}
 function refreshShortReading(container,number,v) {
   const status=container.querySelector('[data-short-reading-status]');
   if(!status) return;
+  status.hidden=false;
   status.textContent=qLabel('Загрузка произношения…','Талаффуз бор мешавад…');
   loadShortReading(number).then(()=>{
     if(!container.isConnected) return;
@@ -395,14 +407,7 @@ function refreshShortReading(container,number,v) {
       if(match[0]!==number || card.querySelector('.q-fatiha-hint')) continue;
       card.querySelector('.verse-translation')?.insertAdjacentHTML('beforebegin',fatihaLine(number,match[1]));
     }
-    const row=getShortReading(number,v);
-    const sources=container.querySelector('[data-short-reading-sources]');
-    if(row&&sources) {
-      // Fixed URL construction for this known ayah; no arbitrary URLs from pack.
-      const doc='https://quran.com/'+number+'/'+v;
-      const corpus='https://corpus.quran.com/wordbyword.jsp?chapter='+number+'&verse='+v;
-      sources.innerHTML=`${qLabel('Основания для сверки аята','Асосҳо барои санҷиши оят')}: <a href="${clean(doc)}" target="_blank" rel="noopener noreferrer">Quran.com</a> · <a href="${clean(corpus)}" target="_blank" rel="noopener noreferrer">Quranic Arabic Corpus</a>`;
-    }
+    populateShortReadingSources(container,number,v);
     status.textContent='';
     status.hidden=true;
   }).catch(()=>{
