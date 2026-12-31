@@ -74,15 +74,15 @@ const assert=require('node:assert/strict');
      if(width<1000)await page.locator('#navMore').click();
      await page.locator('#nav [data-tab="'+route+'"]').click();
      await page.waitForURL('**/#'+route);
-     await page.locator(route==='prayer-calendar'?'talab-prayer .pc-day':'[data-future-section="'+route+'"] [data-section-pending]').waitFor();
+     await page.locator(route==='prayer-calendar'?'talab-prayer .pc-day':'[data-future-section="'+route+'"] [data-quiz-start]').waitFor();
      assert.equal(await page.locator('[data-future-section] h1').innerText(),tg);
-     if(route==='prayer-calendar'){assert.equal(await page.locator('talab-prayer .pc-time').count(),6);assert.equal(await page.locator('[data-choice=mode]').inputValue(),'official');}else assert.equal(await page.locator('[data-section-slot]').count(),3);
+     if(route==='prayer-calendar'){assert.equal(await page.locator('talab-prayer .pc-time').count(),6);assert.equal(await page.locator('[data-choice=mode]').inputValue(),'official');}else {assert.equal(await page.locator('[data-section-slot]').count(),3);assert.equal(await page.locator('talab-quiz input[type=checkbox]').count(),6);assert(await page.locator('[data-quiz-start]').isEnabled())}
      await page.locator('[data-language="ru"]').click();
      assert.equal(await page.locator('[data-future-section] h1').innerText(),ru);
      assert(await fit(),'Section overflow: '+width);
      await page.locator('[data-language="tg"]').click();
      await page.reload({waitUntil:'domcontentloaded'});
-     await page.locator(route==='prayer-calendar'?'talab-prayer .pc-day':'[data-section-pending]').waitFor();
+     await page.locator(route==='prayer-calendar'?'talab-prayer .pc-day':'[data-quiz-start]').waitFor();
      assert.equal(await page.locator('[data-future-section] h1').innerText(),tg);
    }
    await page.locator('#nav [data-tab="home"]').click();
@@ -93,4 +93,5 @@ const assert=require('node:assert/strict');
   console.log('PASS library redesign: 5 widths, 2 themes, RU/TG, mobile navigation, reader preferences, exact Arabic, and resume after reload');
  }finally{await browser.close()}
  require('node:child_process').execFileSync(process.execPath,['tests/prayer-calendar-browser.cjs'],{stdio:'inherit'});
+ require('node:child_process').execFileSync(process.execPath,['tests/check-yourself-browser.cjs'],{stdio:'inherit'});
 })().catch(err=>{console.error(err);process.exitCode=1;});

@@ -19,7 +19,7 @@ SW_LINE = re.compile(rb"(?m)^const RELEASE = (?:null|\{[^\r\n]+\});(?=\r?$)")
 REQUIRED = [
     "index.html", "app.js", "i18n.js", "style.css", "pillars-common.css", "lesson-layout.css",
     "manifest.webmanifest", "icon.svg",
-    "quran.js", "quran-reading-guide.js", "prayer-calendar.js", "check-yourself.js", "beginner-path.js", "data/dua-tg.js", "data/content.json", "data/caliph_history.json",
+    "quran.js", "quran-reading-guide.js", "prayer-calendar.js", "check-yourself.js", "data/check-yourself.json", "beginner-path.js", "data/dua-tg.js", "data/content.json", "data/caliph_history.json",
     "TANZIL-LICENSE.txt",
 ]
 ASSET_DIRS = ("fonts", "icons", "data/quran", "data/pronunciation")
