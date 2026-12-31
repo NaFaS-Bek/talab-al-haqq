@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'app.js'
+      - 'beginner-path.js'
       - 'stories.html'
       - 'tests/quran-stories-source-regressions.cjs'
       - 'docs/quran-stories-pilot-source-review-2026-11-23.md'
