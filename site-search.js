@@ -439,7 +439,7 @@ const siteSearch=(()=>{
    labels[id]=names;
    registered.set(id,async()=>{
      const items=await provider();
-     return items.filter(x=>visible(x)&&x.published===true&&x.reviewStatus!=='draft'&&/^#[a-z-]+\/[\w-]+$/.test(x.href))
+     return items.filter(x=>visible(x)&&x.published===true&&['approved','editorial_public'].includes(x.reviewStatus)&&/^#[a-z-]+\/[\w-]+$/.test(x.href))
        .map(x=>record(id,[x.titleRu,x.titleTg],{url:x.href},x.texts,x.number));
    });
    if(tab==='site-search')render();

@@ -37,7 +37,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   }
   document.body.classList.toggle('light',read('nfs_theme') === 'light');
   if (read('nfs_lang') === 'tg') document.documentElement.lang = 'tg';
-  if (['#progress','#beginner','#prayer-calendar','#check-yourself'].includes(location.hash)) document.body.classList.add('direct-route');
+  if (/^#(?:aqida|ethics|seerah|afterlife)(?:\/|$)/.test(location.hash) || ['#progress','#beginner','#prayer-calendar','#check-yourself'].includes(location.hash)) document.body.classList.add('direct-route');
 })();
 </script><div id="app">
 <a class="skip-link" href="#screen" data-start-tg="Ба муҳтаво">К содержанию</a>
@@ -140,4 +140,4 @@ window.homeShell = (() => {
   }};
 })();
 </script>
-<script src="i18n.js" defer></script><script src="data/dua-tg.js" defer></script><script src="data/quran/catalog.js" defer></script><script src="data/quran/core.js" defer></script><script src="data/quran/bridge.js" defer></script><script src="data/quran/search.js" defer></script><script src="quran.js" defer></script><script src="hadith.js" defer></script><script src="site-search.js" defer></script><script src="app.js" defer></script></body></html>
+<script src="i18n.js" defer></script><script src="data/dua-tg.js" defer></script><script src="data/quran/catalog.js" defer></script><script src="data/quran/core.js" defer></script><script src="data/quran/bridge.js" defer></script><script src="data/quran/search.js" defer></script><script src="quran.js" defer></script><script src="hadith.js" defer></script><script src="site-search.js" defer></script><script src="aqida.js" defer></script><script src="ethics.js" defer></script><script src="seerah.js" defer></script><script src="afterlife.js" defer></script><script src="app.js" defer></script></body></html>

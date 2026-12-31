@@ -31,8 +31,42 @@ let reading=storedReading&&typeof storedReading==='object'&&!Array.isArray(store
 
 let modalStack = [], lastFocus = null;
 let reviewReturnState = null;
-let knowledgeGroup = location.hash === '#beginner' ? 'beginner' : null, educationTopic = null, duaGroup = null;
-if (knowledgeGroup === 'beginner') tab = 'library';
+const studyCourses={aqida,ethics,seerah,afterlife};
+// Explicit editorial release allowlist; independent theological/language review remains pending.
+const studyCourseIds = Object.freeze({"aqida":["shahada","tawhid","angels","books","prophets","qadar","return","ihsan","knowledge"],"ethics":["intention","humility","patience","mercy","justice","speech","anger","repentance","neighbours","balance","giving","daily"],"seerah":["arabia","childhood","youth","khadija","revelation","mecca","hijra","medina","trials","hudaybiyyah","return","pilgrimage","khumm","legacy"],"afterlife":["life","barzakh","hour","resurrection","gathering","record","scales","intercession","sirat","paradise","responsibility","repentance"]});
+const studyLessonPublic=(course,l)=>studyCourseIds[course]?.includes(l.id)&&!l.hidden&&l.published!==false&&(!l.reviewStatus||['approved','editorial_public'].includes(l.reviewStatus));
+function studyCourseData(course,data){return {...data,lessons:data.lessons.filter(l=>studyLessonPublic(course,l))};}
+const studyCourseLabels={
+ aqida:['Акыда · Вероучение','Ақида'],
+ ethics:['Нравственность и очищение души','Ахлоқ ва поксозии нафс'],
+ seerah:['Сира · Жизнеописание Пророка ﷺ','Сира · Зиндагиномаи Паёмбар ﷺ'],
+ afterlife:['Жизнь после смерти и Судный день','Ҳаёти пас аз марг ва рӯзи қиёмат']
+};
+function registerStudyCourses(){
+ for(const course of Object.keys(studyCourseIds)){
+  siteSearch.register(course,studyCourseLabels[course],async()=>{
+   const r=await fetch('data/'+course+'.json');if(!r.ok)throw Error(course);
+   const d=await r.json();
+   return d.lessons.filter(l=>studyLessonPublic(course,l)).map(l=>{
+    const pairs=[l.summary,l.terms,l.term,l.question,l.example,l.practice,l.life,l.time,d.stages?.[l.stage],
+     l.hadith?.meaning,l.hadith?.narrator,l.note?.title,l.note?.body,
+     ...l.parts.flatMap(p=>[p.title,p.body]),
+     ...(d.voices||d.views||[]).filter(v=>v.lesson===l.id).flatMap(v=>[v.title,v.work,v.body]),
+     ...(l.sources||[]).flatMap(k=>[d.sources[k].title,d.sources[k].detail])];
+    return {href:'#'+course+'/'+l.id,published:true,reviewStatus:'editorial_public',titleRu:l.title.ru,titleTg:l.title.tg,
+     texts:[...(l.verses||[]),l.hadith?.key,l.hadith?.key?.split(':')[1],...pairs.filter(Boolean).flatMap(v=>[v.ru,v.tg])]};
+   });
+  });
+ }
+ // Only current live destinations are admitted here; pending FAQ and unreviewed candidates never appear.
+ const routes=Object.entries(studyCourseIds).flatMap(([course,ids])=>ids.map(id=>({href:'#'+course+'/'+id,published:true,reviewStatus:'editorial_public'})));
+ routes.push({href:'#hadith/wisdom_h_bukhari_676',published:true,reviewStatus:'editorial_public'});
+ seerah.connect(routes);afterlife.connect(routes);
+}
+
+const studyCourseFor=(hash)=>Object.keys(studyCourses).find(id=>studyCourses[id].owns(hash)) || null;
+let knowledgeGroup = studyCourseFor(location.hash) || (location.hash === '#beginner' ? 'beginner' : null), educationTopic = null, duaGroup = null;
+if (knowledgeGroup) tab = 'library';
 else if(location.hash==='#site-search'){tab='site-search';siteSearch.resume();}
 else if(location.hash === '#progress') tab='progress';
 else if(['#prayer-calendar','#check-yourself'].includes(location.hash)) tab=location.hash.slice(1);
@@ -16261,6 +16295,7 @@ function names() {
   return section('99 имён Аллаха')+intro+basis+search()+(db.names.names.filter(textSearch).map(x => item(x,'name')).join('') || empty())+footer();
 }
 function knowledge() {
+  if (Object.hasOwn(studyCourses,knowledgeGroup)) return studyCourses[knowledgeGroup].page();
   if (knowledgeGroup==='beginner') return beginnerPath();
   const groups = [
     {id:'education',title:'Обучение исламу',desc:'Намаз, тахарат, арабский алфавит, чтение и основы'},
@@ -16278,7 +16313,7 @@ function knowledge() {
     {id:'surah',title:'Короткие суры',desc:'Материалы для изучения и чтения'}
   ];
   const records = [...library.map(x=>({...x,_kind:'lib'})),...history.map(x=>({...x,_kind:'history'})),...publicHistoryPeople().map(x=>({...x,kind:'people',_kind:'person'}))];
-  if (!knowledgeGroup) return `${section('Исламские знания')}<p class="lead">Выберите направление. Все учебные материалы собраны в разделе «Обучение исламу».</p>${search()}${query ? hadithLibrary.knowledgeResults(records.filter(textSearch).map(x=>item(x,x._kind)).join(''),query) : beginnerCard()+groups.map(g=>groupButton(g.title,g.desc,'data-knowledge-group',g.id,g.id==='caliphs' ? (caliphs?.profiles?.length ?? 0) : g.id==='education' ? null : records.filter(x=>(x._kind==='history'?'events':x.kind)===g.id).length)).join('')}${footer()}`;
+  if (!knowledgeGroup) return `${section('Исламские знания')}<p class="lead">Выберите направление. Все учебные материалы собраны в разделе «Обучение исламу».</p>${search()}${query ? hadithLibrary.knowledgeResults(records.filter(textSearch).map(x=>item(x,x._kind)).join(''),query) : beginnerCard()+Object.values(studyCourses).map(course=>course.entry()).join('')+groups.map(g=>groupButton(g.title,g.desc,'data-knowledge-group',g.id,g.id==='caliphs' ? (caliphs?.profiles?.length ?? 0) : g.id==='education' ? null : records.filter(x=>(x._kind==='history'?'events':x.kind)===g.id).length)).join('')}${footer()}`;
   if (knowledgeGroup === 'caliphs') return `${backButton('library')}${caliphPage()}`;
   if (knowledgeGroup === 'education') {
     const header = `${backButton('library')}${section('Обучение исламу')}<p class="lead">Начните с пяти столпов ислама, затем изучайте намаз, омовение, арабское письмо и чтение.</p>`;
@@ -16432,7 +16467,7 @@ function loadFutureSection(name){
 function render() {
   const route=hadithLibrary.route() || (tab==='site-search'?'#site-search':tab==='library' && knowledgeGroup==='beginner'?'#beginner':tab==='progress'?'#progress':isFutureSection(tab)?'#'+tab:'');
   if(route && location.hash!==route)window.history.replaceState(window.history.state,'',location.pathname+location.search+route);
-  else if(!route && (hadithLibrary.own(location.hash)||['#site-search','#beginner','#progress','#prayer-calendar','#check-yourself'].includes(location.hash))) window.history.replaceState(window.history.state,'',location.pathname+location.search);
+  else if(!route && ((studyCourseFor(location.hash) && (tab!=='library' || studyCourseFor(location.hash)!==knowledgeGroup))||hadithLibrary.own(location.hash)||['#site-search','#beginner','#progress','#prayer-calendar','#check-yourself'].includes(location.hash))) window.history.replaceState(window.history.state,'',location.pathname+location.search);
   document.body.classList.toggle('light',theme === 'light'); $('#themeBtn').innerHTML = uiIcon(theme === 'light' ? 'sun' : 'moon');
   const screen = $('#screen');
   if (tab === 'home') {
@@ -17213,6 +17248,14 @@ function close() {
   active = null; $('#modal').classList.add('hidden'); document.body.style.overflow = ''; if(tab==='progress'){render();$('#screen').focus({preventScroll:true});}else lastFocus?.focus({preventScroll:true});
 }
 function refreshDetail() { if(!active) return; const y = $('.sheet').scrollTop; const studyOpen = $('[data-study]')?.open; const expanded = $('#materialSource')?.open; $('#detail').innerHTML = details(active); if(expanded) $('#materialSource').open = true; if(studyOpen != null && $('[data-study]')) $('[data-study]').open = studyOpen; $('.sheet').scrollTop = y; }
+window.addEventListener('hashchange',e=>{
+  const id=studyCourseFor(location.hash);
+  if(id){
+    while(active)close();closeNavMore();
+    tab='library'; knowledgeGroup=id; query=''; educationTopic=null; duaGroup=null; render();
+    window.scrollTo(0,0);$('#screen h1')?.focus({preventScroll:true});
+  }else if(!location.hash&&studyCourseFor(new URL(e.oldURL).hash)&&tab==='library'&&Object.hasOwn(studyCourses,knowledgeGroup))setTab('library');
+});
 document.addEventListener('click',async e => {
   const b = e.target.closest('button,[data-close]'); if(!b) return;
   if(b.id==='navMore') { const opened=$('#nav').classList.toggle('more-open'); b.setAttribute('aria-expanded',String(opened)); if(opened) $('#nav .nav-secondary').focus(); return; }
@@ -17267,6 +17310,8 @@ $('.sheet').addEventListener('scroll',() => { if(active) { reading[active.key]=$
 window.addEventListener('pagehide',persistReading);
 new ResizeObserver(() => document.documentElement.style.setProperty('--nav-height',`${$('#nav').getBoundingClientRect().height}px`)).observe($('#nav'));
 window.homeShell.connect();
+registerStudyCourses();
+if(tab==='site-search')siteSearch.resume();
 hadithLibrary.visit();
 if(tab==='site-search')render();
 if ((knowledgeGroup === 'beginner' && !document.querySelector('.beginner-overview')) || isFutureSection(tab)) render();

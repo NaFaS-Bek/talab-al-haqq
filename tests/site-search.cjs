@@ -35,10 +35,11 @@ server.listen(0,'127.0.0.1',async()=>{
  const stats=await p.evaluate(()=>siteSearch.stats(true)); console.log(stats);
  assert.deepEqual(stats.errors,[]);
  assert.equal(stats.counts.verses,6236);assert.equal(stats.counts.surahs,114);
- assert.equal(Object.keys(stats.categories).length,14);
+ assert.equal(Object.keys(stats.categories).length,18);
  assert.equal(stats.categories.hadith,68);
  assert.equal(stats.categories.people,41);
  assert.equal(stats.categories.about,2);
+ assert.deepEqual([stats.categories.aqida,stats.categories.ethics,stats.categories.seerah,stats.categories.afterlife],[9,12,14,12]);
  const back=async q=>{
    await p.goBack();await p.waitForSelector('#site-filter');
    await p.waitForFunction(v=>document.querySelector('#search')?.value===v,q);

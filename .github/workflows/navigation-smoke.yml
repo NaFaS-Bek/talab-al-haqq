@@ -86,6 +86,17 @@ jobs:
           run_check node tests/quran-audio.cjs
           run_check node tests/prayer-calendar-browser.cjs
           exit "$failed"
+      - name: Four bilingual study courses and integrated routes
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' }}
+        run: |
+          failed=0
+          run_check() { "$@" || { echo "::error::Failed: $*"; failed=1; }; }
+          run_check node tests/aqida.cjs
+          run_check node tests/ethics.cjs
+          run_check node tests/seerah.cjs
+          run_check node tests/afterlife.cjs
+          run_check node tests/study-course-integration.cjs
+          exit "$failed"
       - name: Check out previous published release for migration test
         id: baseline_checkout
         if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' }}
@@ -99,6 +110,19 @@ jobs:
         run: |
           (cd release-baseline && node tool/prepare_website.mjs --check-root && node tool/prepare_website.mjs --build build/website)
           node tests/combined-release-transition.cjs release-baseline/build/website build/website
+      - name: Check out previous live six-update release
+        id: courses_baseline
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' }}
+        uses: actions/checkout@v4
+        with:
+          ref: bdea45e553e5c6f7e2af0f7b0e250f035ba1c830
+          path: courses-baseline
+          persist-credentials: false
+      - name: Real six-update to four-course PWA transition
+        if: ${{ !cancelled() && steps.courses_baseline.outcome == 'success' }}
+        run: |
+          (cd courses-baseline && node tool/prepare_website.mjs --check-root && node tool/prepare_website.mjs --build build/website)
+          COURSE_RELEASE=1 node tests/combined-release-transition.cjs courses-baseline/build/website build/website
       - name: Real offline install, update, data and integrity regression
         if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' }}
         run: |
