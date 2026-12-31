@@ -452,6 +452,79 @@ function verseHtml(number,i,verse) {
     </section>`;
 }
 
+// Pilot: one stream for the whole surah. No local recording, no automatic fetch.
+const fatihaAudioUrl='https://download.quranicaudio.com/quran/mishaari_raashid_al_3afaasee/001.mp3';
+let fatihaAudio=null, fatihaAudioState='';
+function fatihaAudioPanel(){
+  return `<section class="q-audio-panel" data-q-surah-audio="1" aria-label="${qLabel('Аудиочтение всей суры','Қироати савтии тамоми сура')}">
+    <h3>${qLabel('Слушать всю суру','Тамоми сураро шунидан')}</h3>
+    <p class="attribution">${qLabel('Мишари Рашид аль-Афаси','Мишорӣ Рошид ал-Афосӣ')} · <a href="https://quranicaudio.com/quran/5" target="_blank" rel="noopener noreferrer">QuranicAudio / Quran Foundation</a></p>
+    <div class="q-audio-controls"><button type="button" class="action" data-q-audio-play>${qLabel('▶ Слушать','▶ Шунидан')}</button><output data-q-audio-time dir="ltr">0:00 / —</output></div>
+    <input type="range" min="0" max="0" step="0.1" value="0" disabled data-q-audio-seek aria-label="${qLabel('Положение в записи','Ҷой дар сабти овоз')}">
+    <p class="attribution">${qLabel('Переключайте аяты вручную: запись продолжится. Для аудио нужен интернет.','Оятҳоро дастӣ иваз кунед: қироат идома меёбад. Барои аудио интернет лозим аст.')}</p>
+    <p class="attribution" data-q-audio-status role="status" hidden></p>
+  </section>`;
+}
+function fatihaAudioTime(seconds){
+  if(!Number.isFinite(seconds))return '—';
+  const n=Math.max(0,Math.floor(seconds));
+  return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+}
+function syncFatihaAudio(){
+  const panel=document.querySelector('[data-q-surah-audio="1"]');
+  if(!panel){ if(fatihaAudio){const old=fatihaAudio;fatihaAudio=null;old.pause();old.removeAttribute('src');old.load();}fatihaAudioState='';return; }
+  const button=panel.querySelector('[data-q-audio-play]'),seek=panel.querySelector('[data-q-audio-seek]'),time=panel.querySelector('[data-q-audio-time]'),status=panel.querySelector('[data-q-audio-status]');
+  const a=fatihaAudio, playing=!!a&&!a.paused&&!a.ended;
+  button.textContent=playing?qLabel('Ⅱ Пауза','Ⅱ Таваққуф'):qLabel('▶ Слушать','▶ Шунидан');
+  button.setAttribute('aria-label',playing?qLabel('Приостановить чтение','Қироатро боздоред'):qLabel('Слушать всю суру','Тамоми сураро шунидан'));
+  const ready=!!a&&Number.isFinite(a.duration)&&a.duration>0;
+  seek.disabled=!ready;
+  seek.max=ready?String(a.duration):'0';
+  if(document.activeElement!==seek || !playing)seek.value=ready?String(a.currentTime):'0';
+  time.textContent=fatihaAudioTime(a?.currentTime||0)+' / '+fatihaAudioTime(a?.duration);
+  const msg=fatihaAudioState==='offline'?qLabel('Для воспроизведения нужен интернет.','Барои шунидан интернет лозим аст.'):fatihaAudioState==='error'?qLabel('Не удалось воспроизвести. Проверьте соединение и нажмите «Слушать» снова.','Сабт садо надод. Пайвастшавиро санҷида, «Шунидан»-ро боз пахш кунед.'):fatihaAudioState==='loading'?qLabel('Загрузка аудио…','Бор шудани аудио…'):'';
+  if(status.textContent!==msg)status.textContent=msg;
+  status.hidden=!msg;
+}
+async function toggleFatihaAudio(){
+  if(!document.querySelector('[data-q-surah-audio="1"]'))return;
+  if(fatihaAudio&&!fatihaAudio.paused&&!fatihaAudio.ended){fatihaAudio.pause();return;}
+  if(!navigator.onLine){fatihaAudioState='offline';syncFatihaAudio();return;}
+  if(!fatihaAudio||fatihaAudio.error){
+    const a=new Audio();
+    a.preload='none';
+    fatihaAudio=a;
+    for(const name of ['loadedmetadata','durationchange','timeupdate','play','playing','pause','ended','error','waiting']){
+      a.addEventListener(name,()=>{
+        if(fatihaAudio!==a)return;
+        if(name==='error')fatihaAudioState='error';
+        else if(name==='waiting')fatihaAudioState='loading';
+        else if(['playing','pause','ended'].includes(name))fatihaAudioState='';
+        syncFatihaAudio();
+      });
+    }
+    a.src=fatihaAudioUrl;
+  }
+  const a=fatihaAudio;fatihaAudioState='loading';syncFatihaAudio();
+  try{await a.play();if(fatihaAudio===a){fatihaAudioState='';syncFatihaAudio();}}
+  catch{if(fatihaAudio===a){fatihaAudioState='error';syncFatihaAudio();}}
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const screen=document.getElementById('screen');
+  if(!screen)return;
+  // Reader replaces the screen for each ayah; the Audio object is independent.
+  new MutationObserver(syncFatihaAudio).observe(screen,{childList:true});
+  syncFatihaAudio();
+  window.addEventListener('online',()=>{if(fatihaAudioState==='offline'){fatihaAudioState='';syncFatihaAudio();}});
+  window.addEventListener('pagehide',()=>{fatihaAudio?.pause();});
+});
+document.addEventListener('click',e=>{if(e.target.closest('[data-q-audio-play]'))toggleFatihaAudio();});
+document.addEventListener('change',e=>{
+  if(!e.target.matches('[data-q-audio-seek]')||!fatihaAudio||!Number.isFinite(fatihaAudio.duration))return;
+  const n=Number(e.target.value);if(Number.isFinite(n))fatihaAudio.currentTime=Math.max(0,Math.min(n,fatihaAudio.duration));
+  syncFatihaAudio();
+});
+
 function renderAyah(row,v) {
   const {number,meta}=row;
   const prefs=readerPrefs();
@@ -483,6 +556,7 @@ function renderAyah(row,v) {
       ${qLabel('Редакционный перевод смысла','Тарҷумаи таҳририи маъно')}</p>
     ${hasCyrillicReading(number)?`<div class="q-fatiha-control"><span>${qLabel('Произношение кириллицей','Талаффуз бо хатти кириллӣ')}</span><button type="button" class="action q-fatiha-toggle" aria-label="${qLabel('Произношение кириллицей','Талаффуз бо хатти кириллӣ')}" aria-pressed="${showFatihaReading}">${showFatihaReading?qLabel('Скрыть','Пинҳон кардан'):qLabel('Показать','Нишон додан')}</button>${readingGuideButton('q-guide-mobile')}</div>${number===1?fatihaGuide():shortReadingGuide(number)}`:''}
     <div data-current-ayah="${key}">${legacy?verseHtml(number,v,quranCore[key]):''}</div>
+    ${number===1?fatihaAudioPanel():''}
     <div class="q-bookmark-row">${quranBookmarkButton(key)}</div>
     <div class="q-actions">${v>1?button(v-1,'← '+verseLabel+' '+(v-1)):''}${v<meta.count?button(v+1,verseLabel+' '+(v+1)+' →'):''}</div>
     <section class="review-card" data-commentary="${key}" aria-live="polite">${qLabel('Загрузка пояснения…','Шарҳ бор мешавад…')}</section>

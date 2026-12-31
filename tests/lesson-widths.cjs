@@ -6,6 +6,22 @@ const fs=require('node:fs');
 const base='http://127.0.0.1:8765/';
 const pages=fs.readdirSync('.').filter(file=>file.endsWith('.html')&&file!=='index.html').sort();
 const widths=[320,375,390,768,1024,1280,1440,1920];
+// A lazy course load replaces the beginner DOM. Wait for the complete
+// route and measure all visible elements in one browser task so a rerender
+// cannot detach a locator between waitFor() and boundingBox().
+async function measureRoute(page,selectors,courseReady=false){
+ const handle=await page.waitForFunction(({selectors,courseReady})=>{
+  if(courseReady && document.querySelectorAll('[data-course-stage]').length!==9)return false;
+  const boxes=selectors.map(selector=>{
+   const node=document.querySelector(selector);
+   if(!node||!node.isConnected||getComputedStyle(node).visibility==='hidden')return null;
+   const {x,y,width,height}=node.getBoundingClientRect();
+   return width>0&&height>0?{x,y,width,height}:null;
+  });
+  return boxes.every(Boolean)?{boxes,scroll:document.documentElement.scrollWidth}:false;
+ },{selectors,courseReady});
+ try{return await handle.jsonValue();}finally{await handle.dispose();}
+}
 
 (async()=>{
  const browser=await chromium.launch({headless:true});
@@ -43,14 +59,12 @@ const widths=[320,375,390,768,1024,1280,1440,1920];
    for(const language of ['ru','tg']){
     if(language==='tg')await page.locator('#talab-lang-switch [data-language="tg"]').click();
     await page.locator('#nav [data-tab="home"]').click();
-    await page.locator('.hero.hero-library').waitFor();
-    const home=await page.locator('.hero.hero-library').boundingBox();
+    const {boxes:[home]}=await measureRoute(page,['.hero.hero-library']);
     await page.locator('.hero [data-beginner]').click();
-    await page.locator('.beginner-overview').waitFor();
-    const beginner=await page.locator('.beginner-overview').boundingBox();
-    const phase=await page.locator('.beginner-phase').first().boundingBox();
-    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Beginner overflow '+width+' '+language);
-    assert(Math.abs(home.width-beginner.width)<=2,'Beginner card shrinks library width');assert(Math.abs(home.width-phase.width)<=2,'Beginner list shrinks library width');
+    const {boxes:[beginner,phase],scroll}=await measureRoute(page,['.beginner-overview','.beginner-phase'],true);
+    assert(home&&beginner&&phase,'Missing route geometry '+width+' '+language);
+    assert(scroll<=width+2,'Beginner overflow '+width+' '+language);
+    assert(Math.abs(home.width-beginner.width)<=2,'Beginner card shrinks library width '+width+' '+language);assert(Math.abs(home.width-phase.width)<=2,'Beginner list shrinks library width '+width+' '+language);
    }
    await context.close();
   }
@@ -59,10 +73,10 @@ const widths=[320,375,390,768,1024,1280,1440,1920];
   for(const width of [999,1000,1199,1200]){
    await boundary.setViewportSize({width,height:900});
    await boundary.goto(base,{waitUntil:'domcontentloaded'});
-   await boundary.locator('.hero.hero-library').waitFor();
-   const home=await boundary.locator('.hero.hero-library').boundingBox();
+   const {boxes:[home]}=await measureRoute(boundary,['.hero.hero-library']);
    await boundary.locator('.hero [data-beginner]').click();
-   const beginner=await boundary.locator('.beginner-overview').boundingBox();
+   const {boxes:[beginner]}=await measureRoute(boundary,['.beginner-overview'],true);
+   assert(home&&beginner,'Missing breakpoint route geometry '+width);
    assert(Math.abs(home.width-beginner.width)<=2&&Math.abs(home.x-beginner.x)<=2,'Width/alignment differs at '+width);
    await boundary.goto(base+'wudu-steps.html',{waitUntil:'domcontentloaded'});
    assert.equal(await boundary.locator('.lesson-toc').isVisible(),width>=1200);

@@ -54,7 +54,16 @@
     catch (_) { return false; }
   }
   function clearRecentReading() {
-    try { localStorage.setItem(recentKey,'[]');return true; } catch (_) { return false; }
+    try {
+      localStorage.setItem(recentKey,'[]');
+      // Clear only the course's resume pointer; preserve lesson and page marks.
+      const courseKey='nfs_beginner_path_v1';
+      let course;
+      try { course=JSON.parse(localStorage.getItem(courseKey)); } catch (_) { course=null; }
+      if(course&&typeof course==='object'&&course.v===1){course.last=null;localStorage.setItem(courseKey,JSON.stringify(course));}
+      document.dispatchEvent(new CustomEvent('talab-course-clear-history'));
+      return true;
+    } catch (_) { return false; }
   }
   function mountProgressReturn() {
     const id=pageKind();
