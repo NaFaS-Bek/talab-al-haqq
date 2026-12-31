@@ -135,10 +135,7 @@ body.lesson-layout :is(summary,button,select) { min-height:44px; align-content:c
 body.lesson-layout #talab-lang-switch button { min-height:40px }
 body.lesson-layout :is(a,summary,button,input,select):focus-visible { outline:3px solid var(--accent); outline-offset:3px }
 body.lesson-layout :is(.lesson-content,.lesson-toc) { min-width:0 }
-@media(min-width:1200px){
-  body.lesson-layout > :is(header,main,footer) { max-width:1160px }
-  body.lesson-layout > main { grid-template-columns:minmax(0,1fr) 250px; gap:28px }
-}
+/* Keep the established 1320px two-column shell; limit prose, not its parent. */
 @media(max-width:480px){
   body.lesson-layout > :is(header,main,footer) { padding-inline:14px }
   body.lesson-layout .lesson-content ul { padding-inline-start:1.25em }

@@ -36,67 +36,83 @@ jobs:
       - run: node tests/tajik-caliph-profiles.cjs
       - run: node tests/quran-audio-catalog.cjs
       - run: npm install --no-save playwright
-      - run: npx playwright install --with-deps chromium
+      - id: browser_setup
+        run: npx playwright install --with-deps chromium
       - run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/talab-http.log 2>&1 &
           sleep 2
-          node tests/home-startup.cjs
-          node tests/library-redesign.cjs
-          node tests/beginner-path.cjs
-          node tests/personal-progress.cjs
-          node tests/quran-reader-tools.cjs
-          node tests/quran-fatiha-pilot.cjs
-          node tests/quran-short-reading.cjs
-          node tests/quran-baqara-complete.cjs
-          node tests/browser-smoke.cjs
-          node tests/site-wide-browser-smoke.cjs
-          node tests/lesson-widths.cjs
-          node tests/source-explainers.cjs
-          node tests/dua-source-explanations.cjs
-          node tests/library-source-explanations.cjs
-          node tests/caliph-source-explanations.cjs
-          node tests/history-source-scope.cjs
-          node tests/history-event-source-explanations.cjs
-          node tests/history-people.cjs
-          node tests/tajik-language-browser-smoke.cjs
-          node tests/quran-stories-browser-smoke.cjs
-          node tests/site-performance-baseline.cjs
-          node tests/arabic-lesson-smoke.cjs
-          node tests/five-pillars-smoke.cjs
-          node tests/wudu-salah-smoke.cjs
-          node tests/salah-comparison-browser.cjs
-          node tests/feedback-browser.cjs
-          node tests/family-rights-smoke.cjs
-          node tests/family-curriculum-smoke.cjs
-          node tests/ui-combined.cjs
+          failed=0
+          run_check() { "$@" || { echo "::error::Failed: $*"; failed=1; }; }
+          run_check node tests/home-startup.cjs
+          run_check node tests/library-redesign.cjs
+          run_check node tests/beginner-path.cjs
+          run_check node tests/personal-progress.cjs
+          run_check node tests/quran-reader-tools.cjs
+          run_check node tests/quran-fatiha-pilot.cjs
+          run_check node tests/quran-short-reading.cjs
+          run_check node tests/quran-baqara-complete.cjs
+          run_check node tests/browser-smoke.cjs
+          run_check node tests/site-wide-browser-smoke.cjs
+          run_check node tests/lesson-widths.cjs
+          run_check node tests/source-explainers.cjs
+          run_check node tests/dua-source-explanations.cjs
+          run_check node tests/library-source-explanations.cjs
+          run_check node tests/caliph-source-explanations.cjs
+          run_check node tests/history-source-scope.cjs
+          run_check node tests/history-event-source-explanations.cjs
+          run_check node tests/history-people.cjs
+          run_check node tests/tajik-language-browser-smoke.cjs
+          run_check node tests/quran-stories-browser-smoke.cjs
+          run_check node tests/site-performance-baseline.cjs
+          run_check node tests/arabic-lesson-smoke.cjs
+          run_check node tests/five-pillars-smoke.cjs
+          run_check node tests/wudu-salah-smoke.cjs
+          run_check node tests/salah-comparison-browser.cjs
+          run_check node tests/feedback-browser.cjs
+          run_check node tests/family-rights-smoke.cjs
+          run_check node tests/family-curriculum-smoke.cjs
+          run_check node tests/ui-combined.cjs
+          exit "$failed"
       - name: Offline cache delta and interrupted-download regression
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' }}
         run: node tests/offline-cache-delta.cjs
       - name: Integrated global search and public catalogs
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' }}
         run: |
-          node tests/site-search.cjs
-          node tests/hadith.cjs
-          node tests/quran-audio.cjs
-          node tests/prayer-calendar-browser.cjs
+          failed=0
+          run_check() { "$@" || { echo "::error::Failed: $*"; failed=1; }; }
+          run_check node tests/site-search.cjs
+          run_check node tests/hadith.cjs
+          run_check node tests/quran-audio.cjs
+          run_check node tests/prayer-calendar-browser.cjs
+          exit "$failed"
       - name: Check out previous published release for migration test
+        id: baseline_checkout
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' }}
         uses: actions/checkout@v4
         with:
           ref: 8c88f380ceb216127d1511e7dfb1e0ee65b4ea67
           path: release-baseline
           persist-credentials: false
       - name: Real previous-to-combined PWA transition
+        if: ${{ !cancelled() && steps.baseline_checkout.outcome == 'success' }}
         run: |
           (cd release-baseline && node tool/prepare_website.mjs --check-root && node tool/prepare_website.mjs --build build/website)
           node tests/combined-release-transition.cjs release-baseline/build/website build/website
       - name: Real offline install, update, data and integrity regression
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' }}
         run: |
           cp -a build/website build/tampered
           printf '\n/* intentionally damaged for SHA-256 rejection test */\n' >> build/tampered/style.css
           python3 -m http.server 8766 --bind 127.0.0.1 --directory build/website >/tmp/talab-offline.log 2>&1 &
           python3 -m http.server 8767 --bind 127.0.0.1 --directory build/tampered >/tmp/talab-tampered.log 2>&1 &
           sleep 2
-          PILOT_URL=http://127.0.0.1:8766/ PILOT_OFFLINE=1 node tests/quran-fatiha-pilot.cjs
-          PILOT_URL=http://127.0.0.1:8766/ PILOT_OFFLINE=1 node tests/quran-short-reading.cjs
-          node tests/offline-pwa-smoke.cjs
+          failed=0
+          run_check() { "$@" || { echo "::error::Failed: $*"; failed=1; }; }
+          run_check env PILOT_URL=http://127.0.0.1:8766/ PILOT_OFFLINE=1 node tests/quran-fatiha-pilot.cjs
+          run_check env PILOT_URL=http://127.0.0.1:8766/ PILOT_OFFLINE=1 node tests/quran-short-reading.cjs
+          run_check node tests/offline-pwa-smoke.cjs
+          exit "$failed"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
