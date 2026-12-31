@@ -528,25 +528,25 @@ talab-prayer .pc-month { padding-inline: clamp(8px,1.4vw,20px) }
  #nav.bottom:is(.more-open,:not(.more-open)) .nav-secondary{
    width:calc((100% - 32px)/3);min-height:6.5rem;height:6.5rem;
  }
- #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=hadith],
- #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=names],
- #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=prayer-calendar]{bottom:calc(100% + 10px + 7.25rem)}
- #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=check-yourself],
- #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=progress],
- #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=favorites]{bottom:calc(100% + 10px)}
- #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=hadith],
- #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=check-yourself]{right:calc((100% - 32px)/3*2 + 20px)}
- #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=names],
- #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=progress]{right:calc((100% - 32px)/3 + 16px)}
- #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=prayer-calendar],
- #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=favorites]{right:12px}
+ #nav.bottom:is(.more-open,:not(.more-open)) .nav-secondary[data-tab=hadith],
+ #nav.bottom:is(.more-open,:not(.more-open)) .nav-secondary[data-tab=names],
+ #nav.bottom:is(.more-open,:not(.more-open)) .nav-secondary[data-tab=prayer-calendar]{bottom:calc(100% + 10px + 7.25rem)}
+ #nav.bottom:is(.more-open,:not(.more-open)) .nav-secondary[data-tab=check-yourself],
+ #nav.bottom:is(.more-open,:not(.more-open)) .nav-secondary[data-tab=progress],
+ #nav.bottom:is(.more-open,:not(.more-open)) .nav-secondary[data-tab=favorites]{bottom:calc(100% + 10px)}
+ #nav.bottom:is(.more-open,:not(.more-open)) .nav-secondary[data-tab=hadith],
+ #nav.bottom:is(.more-open,:not(.more-open)) .nav-secondary[data-tab=check-yourself]{right:calc((100% - 32px)/3*2 + 20px)}
+ #nav.bottom:is(.more-open,:not(.more-open)) .nav-secondary[data-tab=names],
+ #nav.bottom:is(.more-open,:not(.more-open)) .nav-secondary[data-tab=progress]{right:calc((100% - 32px)/3 + 16px)}
+ #nav.bottom:is(.more-open,:not(.more-open)) .nav-secondary[data-tab=prayer-calendar],
+ #nav.bottom:is(.more-open,:not(.more-open)) .nav-secondary[data-tab=favorites]{right:12px}
  #nav.bottom.more-open .nav-secondary{font-size:clamp(.72rem,2.7vw,.82rem);line-height:1.28}
 }
 @media(max-width:999px) and (max-height:460px){
  #nav.bottom:is(.more-open,:not(.more-open)) .nav-secondary{height:3.85rem;min-height:3.85rem}
- #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=hadith],
- #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=names],
- #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=prayer-calendar]{bottom:calc(100% + 10px + 4.3rem)}
+ #nav.bottom:is(.more-open,:not(.more-open)) .nav-secondary[data-tab=hadith],
+ #nav.bottom:is(.more-open,:not(.more-open)) .nav-secondary[data-tab=names],
+ #nav.bottom:is(.more-open,:not(.more-open)) .nav-secondary[data-tab=prayer-calendar]{bottom:calc(100% + 10px + 4.3rem)}
  #nav.bottom.more-open::before{height:9rem}
  #nav.bottom.more-open .nav-secondary .ui-icon{height:18px;width:18px}
 }
