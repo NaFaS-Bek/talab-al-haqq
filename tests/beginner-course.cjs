@@ -1,7 +1,8 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 let lang='ru';
-const context=vm.createContext({document:{addEventListener(){}},window:{addEventListener(){},TalabI18n:{recentReading:()=>[]}},localStorage:{getItem:()=>null},isTajik:()=>lang==='tg',clean:x=>String(x),qLabel:(ru,tg)=>lang==='tg'?tg:ru});
+let selectedGuide=null;
+const context=vm.createContext({document:{addEventListener(){}},window:{addEventListener(){},TalabI18n:{recentReading:()=>[]}},localStorage:{getItem:k=>k==='nfs_beginner_guide_v1'?selectedGuide:null},isTajik:()=>lang==='tg',clean:x=>String(x),qLabel:(ru,tg)=>lang==='tg'?tg:ru});
 vm.runInContext(fs.readFileSync('beginner-path.js','utf8'),context);
 const plan=vm.runInContext('beginnerCoursePlan',context),api=vm.runInContext('TalabBeginnerCourse',context);
 const rows=plan.stages.flatMap(s=>s.lessons),ids=rows.map(l=>l.id);
@@ -46,5 +47,26 @@ const q=api.sanitize({v:1,last:{lessonId:'arabic-reading-signs-4',linkIndex:1}})
 for(lang of ['ru','tg']){
   const html=api.panelHtml();assert(html.includes('0 / 23'));
   for(const stage of plan.stages)assert.equal((api.stageHtml(stage.id).match(/data-course-mark=/g)||[]).length,stage.lessons.length);
+}
+// Validate all seven guide choices, four relevant stages and the Nizari scope.
+for(const school of ['hanafi','maliki','shafii','hanbali','jafari','zaydi','nizari']){
+ selectedGuide=school;
+ const ctx=vm.createContext({document:{addEventListener(){}},window:{addEventListener(){},TalabI18n:{recentReading:()=>[]}},localStorage:{getItem:k=>k==='nfs_beginner_guide_v1'?selectedGuide:null},isTajik:()=>lang==='tg',clean:x=>String(x),qLabel:(ru,tg)=>lang==='tg'?tg:ru});
+ vm.runInContext(fs.readFileSync('beginner-path.js','utf8'),ctx);
+ const guideApi=vm.runInContext('TalabBeginnerCourse',ctx);
+ for(lang of ['ru','tg']){
+   for(const stage of ['five-pillars','wudu-steps','pillar-salah','salah-steps']){
+     const html=guideApi.stageHtml(stage);
+     assert(html.includes('data-profile="'+school+'"'));
+     assert(html.includes('data-guide-stage="'+stage+'"'));
+     assert(html.includes('data-guide="second"'));
+     for(const other of ['hanafi','maliki','shafii','hanbali','jafari','zaydi','nizari'])assert(html.includes('value="'+other+'"'));
+   }
+   if(school==='nizari'){
+     const html=guideApi.stageHtml('salah-steps');
+     assert(html.includes(lang==='ru'?'Схема двух ракаатов ниже к этому описанию не применяется':'Намунаи ду ракъати поён ба ин тавсиф дахл надорад'));
+     assert(html.includes(lang==='ru'?'Найдите в описании общины дуа и зикр':'Дар шарҳи ҷомеа дуо ва зикрро ёбед'));
+   }
+ }
 }
 console.log('PASS 23 bilingual lessons, 74 offline links, 20 pages, explicit marks, safe storage, pace, ten/weekly optional review, no grades');

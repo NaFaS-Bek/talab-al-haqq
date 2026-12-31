@@ -75,4 +75,5 @@ const base='http://127.0.0.1:8765/';
   }
   console.log('PASS beginner path: 3 widths, 2 themes, both languages, nine lessons, explicit completion, undo, resume, reload, malformed storage');
  }finally{await browser.close()}
+ require('node:child_process').execFileSync(process.execPath,['tests/beginner-traditions.cjs'],{stdio:'inherit'});
 })().catch(err=>{console.error(err);process.exitCode=1;});
