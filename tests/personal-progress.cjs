@@ -14,10 +14,11 @@ const base='http://127.0.0.1:8765/';
      if(width<1000)await page.locator('#navMore').click();
      if(width<1000){
        const boxes=await page.locator('#nav.more-open .nav-secondary').evaluateAll(nodes=>nodes.map(el=>{const r=el.getBoundingClientRect();return [r.left,r.right,r.top,r.bottom]}));
-       assert.equal(boxes.length,5); assert(boxes.every(([l,r,t,b])=>l>=0&&r<=width&&t>=0&&b<=844));
+       assert.deepEqual(await page.locator('#nav.more-open .nav-secondary').evaluateAll(nodes=>nodes.map(el=>el.dataset.tab)),['hadith','names','prayer-calendar','check-yourself','progress','favorites']);
+       assert.equal(boxes.length,6); assert(boxes.every(([l,r,t,b])=>l>=0&&r<=width&&t>=0&&b<=844));
        for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){
          const [al,ar,at,ab]=boxes[i], [bl,br,bt,bb]=boxes[j];
-         // The five secondary links wrap into two rows. Rectangles must be separated on at least one axis.
+         // The six secondary links wrap into two rows. Rectangles must be separated on at least one axis.
          assert(ar<=bl||br<=al||ab<=bt||bb<=at,`Overlapping More menu at ${width}px: ${JSON.stringify([boxes[i],boxes[j]])}`);
        }
      }

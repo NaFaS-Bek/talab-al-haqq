@@ -4,7 +4,7 @@ const{chromium}=require('playwright');
 const db=JSON.parse(fs.readFileSync('data/content.json','utf8')),src=fs.readFileSync('data/dua-tg.js','utf8');
 const map=vm.runInNewContext(src+'\nJSON.parse(JSON.stringify(historicalSourceTg));');
 const checked=new Map(db.history.sources.filter(r=>map[r.url+'\n'+r.noteRu+'\n'+r.location]?.fields.excerptRu?.ru===r.excerptRu).map(r=>[r.id,r]));
-assert.equal(checked.size,89);
+assert.equal(checked.size,91);
 for(const r of checked.values()){
  const v=map[r.url+'\n'+r.noteRu+'\n'+r.location];for(const [k,f] of Object.entries(v.fields)){assert.equal(r[k],f.ru);assert(f.tg.length>5);}
 }
@@ -44,7 +44,7 @@ const events=db.history.events.filter(x=>refs(x).length);
    await page.keyboard.press('Escape');
   }
   assert.equal(seen.size,58);assert.equal(events.length,26);assert.deepEqual(errors,[]);
-  console.log('History event source explanations',width,lang,seen.size,'visible; 89 original records prepared PASS');
+  console.log('History event source explanations',width,lang,seen.size,'visible; 91 source records prepared PASS');
   await page.close();
  }
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

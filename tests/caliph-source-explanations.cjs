@@ -5,7 +5,7 @@ const db=JSON.parse(fs.readFileSync('data/caliph_history.json','utf8'));
 const src=fs.readFileSync('data/dua-tg.js','utf8');
 const map=vm.runInNewContext(src+'\nJSON.parse(JSON.stringify(historicalSourceTg));');
 const checked=new Map(db.sources.filter(r=>!r.url.includes('islamansiklopedisi.org.tr')).map(r=>[r.id,r]));
-assert.equal(checked.size,39);
+assert.equal(checked.size,43);
 for(const r of checked.values()){
  const v=map[r.url+'\n'+r.noteRu+'\n'+r.location];assert(v?.fields); if(r.kind==='hadith')assert(v.summary.ru&&v.summary.tg);
  for(const [k,f] of Object.entries(v.fields).filter(([k])=>Object.hasOwn(r,k))){assert.equal(r[k],f.ru);assert(f.tg.length>15);}
@@ -56,7 +56,7 @@ function refs(x){
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),prof.id);
     await page.keyboard.press('Escape');
    }
-   assert.equal(seen.size,39,'All English historical source records visible');
+   assert.equal(seen.size,43,'All English historical source records visible');
    assert.deepEqual(errors,[]);
    console.log('Caliph source explanations',width,lang,seen.size,'PASS');
    await page.close();

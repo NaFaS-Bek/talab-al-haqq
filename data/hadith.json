@@ -1,0 +1,2759 @@
+{
+  "topics": [
+    {
+      "id": "mercy",
+      "ru": "Милосердие и помощь нуждающимся",
+      "tg": "Раҳмдилӣ ва ёрӣ ба ниёзмандон"
+    },
+    {
+      "id": "family",
+      "ru": "Семья и родители",
+      "tg": "Хонавода ва падару модар"
+    },
+    {
+      "id": "community",
+      "ru": "Соседи и общество",
+      "tg": "Ҳамсоягон ва ҷомеа"
+    },
+    {
+      "id": "integrity",
+      "ru": "Намерения, честность и справедливость",
+      "tg": "Ният, ростқавлӣ ва адолат"
+    },
+    {
+      "id": "patience",
+      "ru": "Терпение, прощение и нравственность",
+      "tg": "Сабр, бахшиш ва ахлоқ"
+    },
+    {
+      "id": "learning",
+      "ru": "Знания и воспитание",
+      "tg": "Дониш ва тарбия"
+    },
+    {
+      "id": "merits",
+      "ru": "Достоинства чтения",
+      "tg": "Фазилатҳои қироат"
+    },
+    {
+      "id": "remembrance",
+      "ru": "Поминание и дуа",
+      "tg": "Зикр ва дуо"
+    },
+    {
+      "id": "repentance",
+      "ru": "Покаяние",
+      "tg": "Тавба"
+    },
+    {
+      "id": "good_deeds",
+      "ru": "Добрые дела",
+      "tg": "Корҳои нек"
+    },
+    {
+      "id": "character",
+      "ru": "Нравственность",
+      "tg": "Ахлоқ"
+    },
+    {
+      "id": "practices",
+      "ru": "Повседневная практика",
+      "tg": "Амалҳои рӯзмарра"
+    }
+  ],
+  "additions": [
+    {
+      "id": "wisdom_h_muslim_811a",
+      "canonicalKey": "hadith:muslim:811a",
+      "type": "hadith",
+      "titleTg": "Фазилати сураи «Ихлос»",
+      "meaningTg": "«Оё касе аз шумо наметавонад дар як шаб сеяки Қуръонро бихонад?» Пурсиданд, ки чӣ гуна сеяки Қуръонро бихонанд. Гуфт, ки «Бигӯ, Ӯ Аллоҳи Ягона аст» ба сеяки Қуръон баробар аст.",
+      "narratorRu": "Абу ад-Дарда",
+      "narratorTg": "Абӯдардо",
+      "collection": "muslim",
+      "locator": "811a",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Муслим ибн аль-Хаджжадж",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/muslim:811a",
+          "methodUrl": "https://sunnah.com/muslim/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "112:1"
+        ],
+        "linkRu": "Единственность Аллаха",
+        "kind": "editorial_theme"
+      },
+      "textKind": "main_text_without_chain",
+      "inBookReference": "Book 6, Hadith 314",
+      "commentTg": "Дараҷаи фазилат ба маънои иваз кардани қироати воҷиб нест.",
+      "topics": [
+        "merits"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_5009",
+      "canonicalKey": "hadith:bukhari:5009",
+      "type": "hadith",
+      "titleTg": "Ду ояти охири сураи «Бақара»",
+      "meaningTg": "Ҳар кас шабона ду ояти охири сураи «Бақара»-ро бихонад, он ду оят барояш кофӣ хоҳанд буд.",
+      "narratorRu": "Абу Масуд аль-Ансари",
+      "narratorTg": "Абӯмасъуди Ансорӣ",
+      "collection": "bukhari",
+      "locator": "5009",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:5009",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "2:285",
+          "2:286"
+        ],
+        "linkRu": "Два заключительных аята",
+        "kind": "editorial_theme"
+      },
+      "textKind": "main_text_without_chain",
+      "inBookReference": "Book 66, Hadith 31",
+      "commentTg": "Дар ин ривоят ду ояти охири сура дар назар аст. Маънои кофӣ буданро маҳдуд накунем.",
+      "topics": [
+        "merits",
+        "practices"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_5027",
+      "canonicalKey": "hadith:bukhari:5027",
+      "type": "hadith",
+      "titleTg": "Омӯхтан ва омӯзондани Қуръон",
+      "meaningTg": "Беҳтарини шумо касест, ки Қуръонро меомӯзад ва ба дигарон меомӯзонад.",
+      "narratorRu": "Усман ибн Аффан",
+      "narratorTg": "Усмон ибни Аффон",
+      "collection": "bukhari",
+      "locator": "5027",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:5027",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "54:17"
+        ],
+        "linkRu": "Изучение Корана",
+        "kind": "editorial_theme"
+      },
+      "textKind": "selected_excerpt",
+      "inBookReference": "Book 66, Hadith 49",
+      "commentTg": "Ҳам омӯхтан ва ҳам ба дигарон омӯзондан қадр шудааст.",
+      "topics": [
+        "merits",
+        "good_deeds",
+        "learning"
+      ]
+    },
+    {
+      "id": "wisdom_h_muslim_798a",
+      "canonicalKey": "hadith:muslim:798a",
+      "type": "hadith",
+      "titleTg": "Вақте хондани Қуръон душвор аст",
+      "meaningTg": "Касе, ки Қуръонро моҳирона мехонад, бо фариштагони нависандаи гиромӣ ва некӯкор аст. Касе, ки Қуръонро бо душворӣ ва бо таваққуфҳои пайдарпай мехонад, ду подош дорад.",
+      "narratorRu": "Аиша бинт Абу Бакр",
+      "narratorTg": "Оиша духтари Абӯбакр",
+      "collection": "muslim",
+      "locator": "798a",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Муслим ибн аль-Хаджжадж",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/muslim:798a",
+          "methodUrl": "https://sunnah.com/muslim/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "73:4"
+        ],
+        "linkRu": "Чтение Корана",
+        "kind": "editorial_theme"
+      },
+      "textKind": "main_text_without_chain",
+      "inBookReference": "Book 6, Hadith 290",
+      "commentTg": "Ҳангоми душворӣ аз хондан дилсард нашавед.",
+      "topics": [
+        "merits",
+        "patience"
+      ]
+    },
+    {
+      "id": "wisdom_h_muslim_780",
+      "canonicalKey": "hadith:muslim:780",
+      "type": "hadith",
+      "titleTg": "Хондани сураи «Бақара» дар хона",
+      "meaningTg": "Хонаҳоятонро ба қабристон табдил надиҳед. Шайтон аз хонае, ки дар он сураи «Бақара» хонда мешавад, мегурезад.",
+      "narratorRu": "Абу Хурайра",
+      "narratorTg": "Абӯҳурайра",
+      "collection": "muslim",
+      "locator": "780",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Муслим ибн аль-Хаджжадж",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/muslim:780",
+          "methodUrl": "https://sunnah.com/muslim/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "2:2"
+        ],
+        "linkRu": "Общий контекст руководства Корана, не подтверждение частного эффекта",
+        "kind": "editorial_theme"
+      },
+      "textKind": "main_text_without_chain",
+      "inBookReference": "Book 6, Hadith 252",
+      "commentTg": "Дар ин ҷо хондани сура дар хона зикр мешавад.",
+      "topics": [
+        "merits",
+        "practices"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_5017",
+      "canonicalKey": "hadith:bukhari:5017",
+      "type": "hadith",
+      "titleTg": "Се сураи кӯтоҳ пеш аз хоб",
+      "meaningTg": "Сипас ӯ бо кафи ду дасташ ба ҳар ҷои баданаш, ки дасташ мерасид, мемолид. Аз сару рӯй ва пеши бадан оғоз мекард. Ин корро се бор анҷом медод.",
+      "narratorRu": "Аиша бинт Абу Бакр",
+      "narratorTg": "Оиша духтари Абӯбакр",
+      "collection": "bukhari",
+      "locator": "5017",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:5017",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "112:1",
+          "113:1",
+          "114:1"
+        ],
+        "linkRu": "Суры рассказа, не число повторений",
+        "kind": "editorial_theme"
+      },
+      "textKind": "selected_excerpt",
+      "inBookReference": "Book 66, Hadith 39",
+      "commentTg": "Ин пораи ривояти Оиша дар бораи одати пеш аз хоб аст.",
+      "topics": [
+        "merits",
+        "practices"
+      ]
+    },
+    {
+      "id": "wisdom_h_muslim_2732a",
+      "canonicalKey": "hadith:muslim:2732a",
+      "type": "hadith",
+      "titleTg": "Дуо барои каси дигар дар набудани ӯ",
+      "meaningTg": "Ҳар гоҳ бандаи мусулмон дар ғайби бародараш барояш дуо кунад, фаришта мегӯяд, ки ба ту низ мисли он насиб шавад.",
+      "narratorRu": "Абу ад-Дарда",
+      "narratorTg": "Абӯдардо",
+      "collection": "muslim",
+      "locator": "2732a",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Муслим ибн аль-Хаджжадж",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/muslim:2732a",
+          "methodUrl": "https://sunnah.com/muslim/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "59:10"
+        ],
+        "linkRu": "Мольба о других",
+        "kind": "editorial_theme"
+      },
+      "textKind": "main_text_without_chain",
+      "inBookReference": "Book 48, Hadith 119",
+      "commentTg": "Дуо барои касе аст, ки ҳозир нест.",
+      "topics": [
+        "remembrance",
+        "good_deeds"
+      ]
+    },
+    {
+      "id": "wisdom_h_muslim_2675a",
+      "canonicalKey": "hadith:muslim:2675a",
+      "type": "hadith",
+      "titleTg": "Умед ва ёди Аллоҳ",
+      "meaningTg": "Аллоҳи тавоно ва бузург мефармояд, ки Ман бо бандаам мувофиқи гумоне, ки дар ҳаққи Ман дорад, муносибат мекунам ва чун Маро ёд мекунад, бо ӯ ҳастам.",
+      "narratorRu": "Абу Хурайра",
+      "narratorTg": "Абӯҳурайра",
+      "collection": "muslim",
+      "locator": "2675a",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Муслим ибн аль-Хаджжадж",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/muslim:2675a",
+          "methodUrl": "https://sunnah.com/muslim/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "2:152"
+        ],
+        "linkRu": "Поминание",
+        "kind": "editorial_theme"
+      },
+      "textKind": "selected_excerpt",
+      "inBookReference": "Book 48, Hadith 1",
+      "commentTg": "Дар ин пораи ҳадиси қудсӣ сухан дар бораи умед ва ёди Аллоҳ меравад.",
+      "topics": [
+        "remembrance"
+      ]
+    },
+    {
+      "id": "wisdom_h_muslim_2735a",
+      "canonicalKey": "hadith:muslim:2735a",
+      "type": "hadith",
+      "titleTg": "Сабр дар дуо",
+      "meaningTg": "Дуои ҳар яки шумо пазируфта мешавад, то вақте ки шитоб накунад ва нагӯяд, ки дуо кардам, вале дуоям пазируфта нашуд.",
+      "narratorRu": "Абу Хурайра",
+      "narratorTg": "Абӯҳурайра",
+      "collection": "muslim",
+      "locator": "2735a",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Муслим ибн аль-Хаджжадж",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/muslim:2735a",
+          "methodUrl": "https://sunnah.com/muslim/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "2:186"
+        ],
+        "linkRu": "Мольба и ответ",
+        "kind": "editorial_theme"
+      },
+      "textKind": "main_text_without_chain",
+      "inBookReference": "Book 48, Hadith 125",
+      "commentTg": "Таъхири натиҷаро далели рад шудани дуо нашуморем.",
+      "topics": [
+        "remembrance",
+        "patience"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_6406",
+      "canonicalKey": "hadith:bukhari:6406",
+      "type": "hadith",
+      "titleTg": "Ду ибораи зикр",
+      "meaningTg": "Ду ибора бар забон сабуканд, дар тарозу вазнинанд ва назди Худои Раҳмон маҳбубанд — «Аллоҳи бузург пок аст» ва «Аллоҳ пок аст ва ситоиш Ӯрост».",
+      "narratorRu": "Абу Хурайра",
+      "narratorTg": "Абӯҳурайра",
+      "collection": "bukhari",
+      "locator": "6406",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:6406",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "33:41"
+        ],
+        "linkRu": "Частое поминание",
+        "kind": "editorial_theme"
+      },
+      "textKind": "main_text_without_chain",
+      "inBookReference": "Book 80, Hadith 101",
+      "commentTg": "Сухани кӯтоҳ ҳам метавонад арзиши бузург дошта бошад.",
+      "topics": [
+        "remembrance"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_6405",
+      "canonicalKey": "hadith:bukhari:6405",
+      "type": "hadith",
+      "titleTg": "Аллоҳ пок аст ва ситоиш Ӯрост",
+      "meaningTg": "Ҳар кӣ дар як рӯз сад бор «Аллоҳ пок аст ва ситоиш Ӯрост» гӯяд, гуноҳонаш бахшида мешаванд, ҳатто агар ба андозаи кафи баҳр бошанд.",
+      "narratorRu": "Абу Хурайра",
+      "narratorTg": "Абӯҳурайра",
+      "collection": "bukhari",
+      "locator": "6405",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:6405",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "3:135"
+        ],
+        "linkRu": "Прощение без вывода о числе повторений",
+        "kind": "editorial_theme"
+      },
+      "textKind": "main_text_without_chain",
+      "inBookReference": "Book 80, Hadith 100",
+      "commentTg": "Шумора ба ҳамин зикр дар ин ривоят тааллуқ дорад. Ҳаққи дигаронро фаромӯш накунем.",
+      "topics": [
+        "remembrance",
+        "repentance"
+      ]
+    },
+    {
+      "id": "wisdom_h_muslim_2695",
+      "canonicalKey": "hadith:muslim:2695",
+      "type": "hadith",
+      "titleTg": "Чаҳор ибораи зикр",
+      "meaningTg": "Бароям гуфтани «Аллоҳ пок аст, ситоиш Аллоҳрост, ҷуз Аллоҳ маъбуде нест ва Аллоҳ аз ҳама бузургтар аст» аз ҳар он чи офтоб бар он метобад, азизтар аст.",
+      "narratorRu": "Абу Хурайра",
+      "narratorTg": "Абӯҳурайра",
+      "collection": "muslim",
+      "locator": "2695",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Муслим ибн аль-Хаджжадж",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/muslim:2695",
+          "methodUrl": "https://sunnah.com/muslim/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "17:44"
+        ],
+        "linkRu": "Прославление",
+        "kind": "editorial_theme"
+      },
+      "textKind": "main_text_without_chain",
+      "inBookReference": "Book 48, Hadith 42",
+      "commentTg": "Чор ибора дар як ривоят омадаанд.",
+      "topics": [
+        "remembrance"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_6384",
+      "canonicalKey": "hadith:bukhari:6384",
+      "type": "hadith",
+      "titleTg": "Тавону неру танҳо ба ёрии Аллоҳ аст",
+      "meaningTg": "Оё суханеро ба ту нишон диҳам, ки яке аз ганҷҳои биҳишт аст? «Тавону неру танҳо ба ёрии Аллоҳ аст».",
+      "narratorRu": "Абу Муса аль-Ашари",
+      "narratorTg": "Абӯмӯсои Ашъарӣ",
+      "collection": "bukhari",
+      "locator": "6384",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:6384",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "18:39"
+        ],
+        "linkRu": "Сила от Аллаха",
+        "kind": "editorial_theme"
+      },
+      "textKind": "selected_excerpt",
+      "inBookReference": "Book 80, Hadith 79",
+      "commentTg": "Ин зикр ёдрас мекунад, ки тавоноӣ аз Аллоҳ аст.",
+      "topics": [
+        "remembrance",
+        "patience"
+      ]
+    },
+    {
+      "id": "wisdom_h_muslim_482",
+      "canonicalKey": "hadith:muslim:482",
+      "type": "hadith",
+      "titleTg": "Дуо дар саҷда",
+      "meaningTg": "Банда ҳангоми саҷда аз ҳар вақти дигар ба Парвардигораш наздиктар аст. Пас, бисёр дуо кунед.",
+      "narratorRu": "Абу Хурайра",
+      "narratorTg": "Абӯҳурайра",
+      "collection": "muslim",
+      "locator": "482",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Муслим ибн аль-Хаджжадж",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/muslim:482",
+          "methodUrl": "https://sunnah.com/muslim/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "96:19"
+        ],
+        "linkRu": "Земной поклон и близость",
+        "kind": "editorial_theme"
+      },
+      "textKind": "main_text_without_chain",
+      "inBookReference": "Book 4, Hadith 245",
+      "commentTg": "Дар ин ҷо ба дуои зиёд дар саҷда ташвиқ шудааст.",
+      "topics": [
+        "remembrance",
+        "practices"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_5376",
+      "canonicalKey": "hadith:bukhari:5376",
+      "type": "hadith",
+      "titleTg": "Сари табақи умумӣ",
+      "meaningTg": "Эй писар, номи Аллоҳро ба забон ор, бо дасти рост бихӯр ва аз пеши худ бигир.",
+      "narratorRu": "Умар ибн Аби Салама",
+      "narratorTg": "Умар ибни Абӯсалама",
+      "collection": "bukhari",
+      "locator": "5376",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:5376",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "2:172"
+        ],
+        "linkRu": "Пища и благодарность, не положение рук",
+        "kind": "editorial_theme"
+      },
+      "textKind": "selected_excerpt",
+      "inBookReference": "Book 70, Hadith 4",
+      "commentTg": "Панд ба кӯдаке дода шуд, ки аз як табақ бо дигарон хӯрок мехӯрд.",
+      "topics": [
+        "practices",
+        "family"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_5630",
+      "canonicalKey": "hadith:bukhari:5630",
+      "type": "hadith",
+      "titleTg": "Ҳангоми нӯшидан",
+      "meaningTg": "Ҳар гоҳ яке аз шумо менӯшад, дар даруни зарф нафас накашад.",
+      "narratorRu": "Абу Катада аль-Ансари",
+      "narratorTg": "Абӯқатодаи Ансорӣ",
+      "collection": "bukhari",
+      "locator": "5630",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:5630",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "7:31"
+        ],
+        "linkRu": "Умеренность при питье, не способ дыхания",
+        "kind": "editorial_theme"
+      },
+      "textKind": "selected_excerpt",
+      "inBookReference": "Book 74, Hadith 56",
+      "commentTg": "Ҳангоми нафас гирифтан зарфро аз даҳон дур кунем.",
+      "topics": [
+        "practices"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_6245",
+      "canonicalKey": "hadith:bukhari:6245",
+      "type": "hadith",
+      "titleTg": "Иҷозати даромадан",
+      "meaningTg": "Агар яке аз шумо се бор иҷозати даромадан пурсаду ба ӯ иҷозат надиҳанд, баргардад.",
+      "narratorRu": "Абу Саид аль-Худри, со слов Абу Мусы аль-Ашари",
+      "narratorTg": "Абӯсаиди Худрӣ аз қавли Абӯмӯсои Ашъарӣ",
+      "collection": "bukhari",
+      "locator": "6245",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:6245",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "24:28"
+        ],
+        "linkRu": "Отказ в доступе, не число попыток",
+        "kind": "editorial_theme"
+      },
+      "textKind": "selected_excerpt",
+      "inBookReference": "Book 79, Hadith 19",
+      "commentTg": "Иҷозат надоданро эҳтиром кунем.",
+      "topics": [
+        "practices",
+        "character",
+        "community"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_887",
+      "canonicalKey": "hadith:bukhari:887",
+      "type": "hadith",
+      "titleTg": "Мисвок ва осонӣ барои мардум",
+      "meaningTg": "Агар аз душворӣ барои умматам ё барои мардум бим надоштам, мефармудам, ки ҳангоми ҳар намоз мисвок истифода кунанд.",
+      "narratorRu": "Абу Хурайра",
+      "narratorTg": "Абӯҳурайра",
+      "collection": "bukhari",
+      "locator": "887",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:887",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "5:6"
+        ],
+        "linkRu": "Подготовка к молитве, аят не устанавливает применение сивака",
+        "kind": "editorial_theme"
+      },
+      "textKind": "main_text_without_chain",
+      "inBookReference": "Book 11, Hadith 12",
+      "commentTg": "Дар сухан ғамхорӣ барои пешгирии душворӣ дида мешавад.",
+      "topics": [
+        "practices"
+      ]
+    },
+    {
+      "id": "wisdom_h_muslim_2564c",
+      "canonicalKey": "hadith:muslim:2564c",
+      "type": "hadith",
+      "titleTg": "Дилҳо ва амалҳо",
+      "meaningTg": "Аллоҳ ба сурату дороии шумо не, балки ба дилҳо ва амалҳоятон менигарад.",
+      "narratorRu": "Абу Хурайра",
+      "narratorTg": "Абӯҳурайра",
+      "collection": "muslim",
+      "locator": "2564c",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Муслим ибн аль-Хаджжадж",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/muslim:2564c",
+          "methodUrl": "https://sunnah.com/muslim/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "22:37"
+        ],
+        "linkRu": "Внутреннее благочестие",
+        "kind": "editorial_theme"
+      },
+      "textKind": "main_text_without_chain",
+      "inBookReference": "Book 45, Hadith 42",
+      "commentTg": "Дил ва амал ҳар ду зикр шудаанд.",
+      "topics": [
+        "character",
+        "good_deeds"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_5409",
+      "canonicalKey": "hadith:bukhari:5409",
+      "type": "hadith",
+      "titleTg": "Муносибат ба хӯрок",
+      "meaningTg": "Паёмбар ﷺ ҳеҷ гоҳ аз хӯрок айб намеҷуст. Агар хоҳиш дошт, мехӯрд ва агар хушаш намеомад, онро мегузошт.",
+      "narratorRu": "Абу Хурайра",
+      "narratorTg": "Абӯҳурайра",
+      "collection": "bukhari",
+      "locator": "5409",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:5409",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "2:172"
+        ],
+        "linkRu": "Благодарность за пищу",
+        "kind": "editorial_theme"
+      },
+      "textKind": "main_text_without_chain",
+      "inBookReference": "Book 70, Hadith 37",
+      "commentTg": "Нахӯрдани ғизо бо айбҷӯӣ фарқ дорад.",
+      "topics": [
+        "practices",
+        "character"
+      ]
+    },
+    {
+      "id": "wisdom_h_muslim_2999",
+      "canonicalKey": "hadith:muslim:2999",
+      "type": "hadith",
+      "titleTg": "Шукр ва сабр",
+      "meaningTg": "Агар ба муъмин шодӣ расад, шукр мекунад ва ин барояш хайр аст. Агар мусибате расад, сабр мекунад ва ин ҳам барояш хайр аст.",
+      "narratorRu": "Сухайб ар-Руми",
+      "narratorTg": "Суҳайби Румӣ",
+      "collection": "muslim",
+      "locator": "2999",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Муслим ибн аль-Хаджжадж",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/muslim:2999",
+          "methodUrl": "https://sunnah.com/muslim/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "2:155",
+          "14:7"
+        ],
+        "linkRu": "Испытание и благодарность",
+        "kind": "editorial_theme"
+      },
+      "textKind": "selected_excerpt",
+      "inBookReference": "Book 55, Hadith 82",
+      "commentTg": "Шукр дар шодӣ ва сабр дар сахтӣ ба ҳам пайванд доранд.",
+      "topics": [
+        "patience",
+        "character"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_1283",
+      "canonicalKey": "hadith:bukhari:1283",
+      "type": "hadith",
+      "titleTg": "Сабр дар лаҳзаи аввали мусибат",
+      "meaningTg": "Сабр дар ҳамон лаҳзаи аввали зарбаи мусибат аст.",
+      "narratorRu": "Анас ибн Малик",
+      "narratorTg": "Анас ибни Молик",
+      "collection": "bukhari",
+      "locator": "1283",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:1283",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "2:156"
+        ],
+        "linkRu": "Первая реакция на беду",
+        "kind": "editorial_theme"
+      },
+      "textKind": "selected_excerpt",
+      "inBookReference": "Book 23, Hadith 43",
+      "commentTg": "Сабр ҳангоми зарбаи аввал муҳим аст. Ин суханро барои маломати ғамдида истифода набарем.",
+      "topics": [
+        "patience"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_5641",
+      "canonicalKey": "hadith:bukhari:5641",
+      "type": "hadith",
+      "titleTg": "Умед ҳангоми беморӣ",
+      "meaningTg": "Ҳар хастагӣ, беморӣ, ташвиш, андӯҳ, озор ё ғаме, ки ба мусулмон мерасад, ҳатто халида шудани хоре, сабаб мешавад, ки Аллоҳ қисме аз гуноҳонашро бибахшад.",
+      "narratorRu": "Абу Саид аль-Худри и Абу Хурайра",
+      "narratorTg": "Абӯсаиди Худрӣ ва Абӯҳурайра",
+      "collection": "bukhari",
+      "locator": "5641, 5642",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:5641",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "2:155",
+          "2:157"
+        ],
+        "linkRu": "Испытание и милость",
+        "kind": "editorial_theme"
+      },
+      "textKind": "main_text_without_chain",
+      "inBookReference": "Book 75, Hadith 2",
+      "commentTg": "Ин сухани тасаллибахш сабаби бемории касеро муайян намекунад.",
+      "topics": [
+        "patience",
+        "repentance"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_6309",
+      "canonicalKey": "hadith:bukhari:6309",
+      "type": "hadith",
+      "titleTg": "Шодӣ аз тавба",
+      "meaningTg": "Аллоҳ аз тавбаи бандааш бештар шод мегардад, аз он ки касе аз шумо шутури дар биёбон гумкардаашро биёбад.",
+      "narratorRu": "Анас ибн Малик",
+      "narratorTg": "Анас ибни Молик",
+      "collection": "bukhari",
+      "locator": "6309",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:6309",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "39:53"
+        ],
+        "linkRu": "Надежда на прощение",
+        "kind": "editorial_theme"
+      },
+      "textKind": "main_text_without_chain",
+      "inBookReference": "Book 80, Hadith 6",
+      "commentTg": "Мисоли ёфтани чизи гумшуда бузургии шодиро мефаҳмонад.",
+      "topics": [
+        "repentance"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_6307",
+      "canonicalKey": "hadith:bukhari:6307",
+      "type": "hadith",
+      "titleTg": "Бисёр омурзиш хостан",
+      "meaningTg": "Ба Аллоҳ савганд, ман ҳар рӯз беш аз ҳафтод бор аз Аллоҳ омурзиш мехоҳам ва ба сӯйи Ӯ тавба мекунам.",
+      "narratorRu": "Абу Хурайра",
+      "narratorTg": "Абӯҳурайра",
+      "collection": "bukhari",
+      "locator": "6307",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:6307",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "66:8"
+        ],
+        "linkRu": "Покаяние без числовой нормы",
+        "kind": "editorial_theme"
+      },
+      "textKind": "main_text_without_chain",
+      "inBookReference": "Book 80, Hadith 4",
+      "commentTg": "Ин ҷо аз одати ҳаррӯзаи Паёмбар хабар дода мешавад.",
+      "topics": [
+        "repentance",
+        "remembrance"
+      ]
+    },
+    {
+      "id": "wisdom_h_muslim_2759a",
+      "canonicalKey": "hadith:muslim:2759a",
+      "type": "hadith",
+      "titleTg": "Бозгашт бо тавба",
+      "meaningTg": "Аллоҳи тавоно ва бузург шаб дасташро дароз мекунад, то касе, ки рӯзона гуноҳ кардааст, тавба кунад ва рӯз дасташро дароз мекунад, то касе, ки шабона гуноҳ кардааст, тавба кунад. Ин то аз ғарб баромадани офтоб идома меёбад.",
+      "narratorRu": "Абу Муса аль-Ашари",
+      "narratorTg": "Абӯмӯсои Ашъарӣ",
+      "collection": "muslim",
+      "locator": "2759a, b",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Муслим ибн аль-Хаджжадж",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/muslim:2759a",
+          "methodUrl": "https://sunnah.com/muslim/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "42:25"
+        ],
+        "linkRu": "Принятие покаяния, не толкование атрибутов",
+        "kind": "editorial_theme"
+      },
+      "textKind": "main_text_without_chain",
+      "inBookReference": "Book 50, Hadith 36",
+      "commentTg": "Ривоят ба тавба умед мебахшад. Дар ин ҷо шарҳи сифатҳои илоҳӣ дода намешавад.",
+      "topics": [
+        "repentance"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_2989",
+      "canonicalKey": "hadith:bukhari:2989",
+      "type": "hadith",
+      "titleTg": "Сухани нек ва ёрӣ дар роҳ",
+      "meaningTg": "Сухани нек садақа аст. Ҳар қадаме, ки кас ба сӯйи намоз мегузорад, садақа аст. Аз роҳ дур кардани чизи зараровар низ садақа аст.",
+      "narratorRu": "Абу Хурайра",
+      "narratorTg": "Абӯҳурайра",
+      "collection": "bukhari",
+      "locator": "2989",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:2989",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "2:263"
+        ],
+        "linkRu": "Доброе слово",
+        "kind": "editorial_theme"
+      },
+      "textKind": "selected_excerpt",
+      "inBookReference": "Book 56, Hadith 198",
+      "commentTg": "Ҳатто дур кардани монеа аз роҳ кори нек аст.",
+      "topics": [
+        "good_deeds",
+        "character",
+        "community"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_2444",
+      "canonicalKey": "hadith:bukhari:2444",
+      "type": "hadith",
+      "titleTg": "Пеши зулмро гирифтан",
+      "meaningTg": "«Ба бародарат ёрӣ деҳ, хоҳ зулм кунад, хоҳ ба ӯ зулм кунанд». Пурсиданд, ки эй Расули Аллоҳ, агар ба ӯ зулм кунанд, ёрӣ медиҳем, вале агар худаш зулм кунад, чӣ гуна ёрӣ диҳем? Паёмбар гуфт, ки дастонашро нигоҳ доред.",
+      "narratorRu": "Анас ибн Малик",
+      "narratorTg": "Анас ибни Молик",
+      "collection": "bukhari",
+      "locator": "2444",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:2444",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "5:2"
+        ],
+        "linkRu": "Не содействовать вражде",
+        "kind": "editorial_theme"
+      },
+      "textKind": "main_text_without_chain",
+      "inBookReference": "Book 46, Hadith 5",
+      "commentTg": "Ба золим ёрӣ додан дар ин ҷо пеши зулмашро гирифтан аст.",
+      "topics": [
+        "good_deeds",
+        "character",
+        "integrity"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_6005",
+      "canonicalKey": "hadith:bukhari:6005",
+      "type": "hadith",
+      "titleTg": "Ғамхорӣ ба ятим",
+      "meaningTg": "«Ман ва касе, ки сарпарастии ятимро ба уҳда гирифтааст, дар биҳишт чунин хоҳем буд». Ӯ ангуштони ишорат ва миёнаро нишон дод.",
+      "narratorRu": "Сахль ибн Саад",
+      "narratorTg": "Саҳл ибни Саъд",
+      "collection": "bukhari",
+      "locator": "6005",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:6005",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "93:9"
+        ],
+        "linkRu": "Сирота",
+        "kind": "editorial_theme"
+      },
+      "textKind": "main_text_without_chain",
+      "inBookReference": "Book 78, Hadith 36",
+      "commentTg": "Ишораи ангуштон қисми нақли ровист.",
+      "topics": [
+        "good_deeds",
+        "family",
+        "mercy"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_5997",
+      "canonicalKey": "hadith:bukhari:5997",
+      "type": "hadith",
+      "titleTg": "Меҳрубонӣ ба кӯдакон",
+      "meaningTg": "Ба касе, ки раҳм намекунад, раҳм намекунанд.",
+      "narratorRu": "Абу Хурайра",
+      "narratorTg": "Абӯҳурайра",
+      "collection": "bukhari",
+      "locator": "5997",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:5997",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "90:17"
+        ],
+        "linkRu": "Милосердие",
+        "kind": "editorial_theme"
+      },
+      "textKind": "selected_excerpt",
+      "inBookReference": "Book 78, Hadith 28",
+      "commentTg": "Дар ин порча аз раҳмдилӣ сухан меравад.",
+      "topics": [
+        "family",
+        "character",
+        "mercy"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_676",
+      "canonicalKey": "hadith:bukhari:676",
+      "type": "hadith",
+      "titleTg": "Ёрӣ дар хона",
+      "meaningTg": "Ӯ ба хонаводааш ёрӣ медод ва чун вақти намоз мерасид, ба намоз мебаромад.",
+      "narratorRu": "Аиша бинт Абу Бакр, ответ аль-Асваду",
+      "narratorTg": "Оиша духтари Абӯбакр дар ҷавоб ба Асвад",
+      "collection": "bukhari",
+      "locator": "676",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:676",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "4:19"
+        ],
+        "linkRu": "Доброе отношение в семье",
+        "kind": "editorial_theme"
+      },
+      "textKind": "selected_excerpt",
+      "inBookReference": "Book 10, Hadith 70",
+      "commentTg": "Оиша дар посух ба савол аз корҳои хона нақл мекунад.",
+      "topics": [
+        "family",
+        "good_deeds"
+      ]
+    },
+    {
+      "id": "wisdom_h_muslim_1468b",
+      "canonicalKey": "hadith:muslim:1468b",
+      "type": "hadith",
+      "titleTg": "Дидани некиҳои ҳамсар",
+      "meaningTg": "Марди муъмин аз зани муъмин нафрат накунад. Агар як хислаташ ба ӯ писанд наояд, аз хислати дигараш хушнуд мешавад.",
+      "narratorRu": "Абу Хурайра",
+      "narratorTg": "Абӯҳурайра",
+      "collection": "muslim",
+      "locator": "1468b",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Муслим ибн аль-Хаджжадж",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/muslim:1468b",
+          "methodUrl": "https://sunnah.com/muslim/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "4:19"
+        ],
+        "linkRu": "Супружеские отношения",
+        "kind": "editorial_theme"
+      },
+      "textKind": "selected_excerpt",
+      "inBookReference": "Book 17, Hadith 81",
+      "commentTg": "Хислатҳои некро низ бубинем. Зарарро сафед накунем.",
+      "topics": [
+        "family",
+        "character"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_6014",
+      "canonicalKey": "hadith:bukhari:6014",
+      "type": "hadith",
+      "titleTg": "Некӣ ба ҳамсоя",
+      "meaningTg": "Ҷабраил борҳо ба ман риояи ҳаққи ҳамсояро тавсия кард, то ҷое ки гумон кардам ӯро ворис хоҳад гардонд.",
+      "narratorRu": "Аиша бинт Абу Бакр",
+      "narratorTg": "Оиша духтари Абӯбакр",
+      "collection": "bukhari",
+      "locator": "6014",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:6014",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "4:36",
+          "4:11"
+        ],
+        "linkRu": "Соседство. Проверить отдельно от наследственного права",
+        "kind": "editorial_theme"
+      },
+      "textKind": "main_text_without_chain",
+      "inBookReference": "Book 78, Hadith 45",
+      "commentTg": "Сухан аз гумони ровӣ меравад ва барои ҳамсоя ҳиссаи мерос муқаррар намекунад.",
+      "topics": [
+        "character",
+        "good_deeds",
+        "community"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_6094",
+      "canonicalKey": "hadith:bukhari:6094",
+      "type": "hadith",
+      "titleTg": "Ростгӯӣ ҳамчун одат",
+      "meaningTg": "Ростгӯӣ ба некӯкорӣ мебарад ва некӯкорӣ ба биҳишт. Инсон рост мегӯяд, то он даме ки ба шахси комилан ростгӯ табдил меёбад.",
+      "narratorRu": "Абдуллах ибн Масуд",
+      "narratorTg": "Абдуллоҳ ибни Масъуд",
+      "collection": "bukhari",
+      "locator": "6094",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:6094",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "9:119"
+        ],
+        "linkRu": "Правдивость",
+        "kind": "editorial_theme"
+      },
+      "textKind": "selected_excerpt",
+      "inBookReference": "Book 78, Hadith 121",
+      "commentTg": "Ростгӯӣ бо такрор одат мешавад.",
+      "topics": [
+        "character",
+        "integrity"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_2076",
+      "canonicalKey": "hadith:bukhari:2076",
+      "type": "hadith",
+      "titleTg": "Нармӣ дар муомилоти молӣ",
+      "meaningTg": "Аллоҳ раҳмат кунад касеро, ки ҳангоми фурӯхтан, харидан ва талаб кардани бозгардондани қарз нармӣ мекунад.",
+      "narratorRu": "Джабир ибн Абдуллах",
+      "narratorTg": "Ҷобир ибни Абдуллоҳ",
+      "collection": "bukhari",
+      "locator": "2076",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:2076",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "2:280"
+        ],
+        "linkRu": "Облегчение должнику",
+        "kind": "editorial_theme"
+      },
+      "textKind": "main_text_without_chain",
+      "inBookReference": "Book 34, Hadith 29",
+      "commentTg": "Нармӣ ҳам дар хариду фурӯш ва ҳам дар талаб кардани қарз муҳим аст.",
+      "topics": [
+        "character",
+        "good_deeds"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_2363",
+      "canonicalKey": "hadith:bukhari:2363",
+      "type": "hadith",
+      "titleTg": "Раҳм ба ҳайвонот",
+      "meaningTg": "Пурсиданд, ки эй Расули Аллоҳ, оё барои ғамхорӣ ба ҳайвонот низ подош дорем? Ҷавоб дод, ки барои ғамхорӣ ба ҳар мавҷуди зинда подош ҳаст.",
+      "narratorRu": "Абу Хурайра",
+      "narratorTg": "Абӯҳурайра",
+      "collection": "bukhari",
+      "locator": "2363",
+      "tradition": "sunni",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:2363",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "6:38"
+        ],
+        "linkRu": "Животные как сообщества, не основание конкретной награды",
+        "kind": "editorial_theme"
+      },
+      "textKind": "selected_excerpt",
+      "inBookReference": "Book 42, Hadith 11",
+      "commentTg": "Дар ин порча ба савол дар бораи некӣ ба ҳайвонот ҷавоб дода мешавад.",
+      "topics": [
+        "good_deeds",
+        "character",
+        "mercy"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "wisdom_h_bukhari_6007",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:6007",
+      "sourceId": "wisdom_h_bukhari_6007",
+      "topic": "mercy",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "6007",
+      "sourceUrl": "https://sunnah.com/bukhari:6007",
+      "sourceReference": "Sahih al-Bukhari 6007",
+      "inBookReference": "Book 78, Hadith 38",
+      "arabicText": "السَّاعِي عَلَى الأَرْمَلَةِ وَالْمِسْكِينِ كَالْمُجَاهِدِ فِي سَبِيلِ اللَّهِ",
+      "textKind": "selected_excerpt",
+      "narratorRu": "Абу Хурайра",
+      "narratorTg": "Абӯҳурайра",
+      "titleRu": "Помощь вдове и нуждающемуся",
+      "titleTg": "Ёрӣ ба бевазан ва ниёзманд",
+      "meaningRu": "Заботящийся о вдове и нуждающемся подобен тому, кто усердствует в борьбе на пути Аллаха.",
+      "meaningTg": "Касе, ки барои таъмини бевазан ва ниёзманд кӯшиш мекунад, монанди касест, ки дар роҳи Аллоҳ мубориза мебарад.",
+      "commentRu": "Сравнение подчёркивает ценность постоянной заботы. Приведено начало сообщения, до оговорки передатчика.",
+      "commentTg": "Қиёс қадри ғамхории пайвастаро нишон медиҳад. Оғози ривоят то тавзеҳи ровӣ оварда шудааст.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:6007",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "2:177"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "mercy"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_1417",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:1417",
+      "sourceId": "wisdom_h_bukhari_1417",
+      "topic": "mercy",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "1417",
+      "sourceUrl": "https://sunnah.com/bukhari:1417",
+      "sourceReference": "Sahih al-Bukhari 1417",
+      "inBookReference": "Book 24, Hadith 21",
+      "arabicText": "اتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ",
+      "textKind": "main_text_without_chain",
+      "narratorRu": "Ади ибн Хатим",
+      "narratorTg": "Адӣ ибни Ҳотим",
+      "titleRu": "Половина финика",
+      "titleTg": "Нисфи як дона хурмо",
+      "meaningRu": "Оберегайте себя от Огня хотя бы половинкой финика.",
+      "meaningTg": "Ҳатто бо нисфи як дона хурмо худро аз оташ нигоҳ доред.",
+      "commentRu": "Если можете поделиться лишь малым, вспомните об этом примере щедрости.",
+      "commentTg": "Агар танҳо андаке бахшида тавонед, ин намунаи саховатро ба ёд оред.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:1417",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "2:271"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "mercy"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_1442",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:1442",
+      "sourceId": "wisdom_h_bukhari_1442",
+      "topic": "mercy",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "1442",
+      "sourceUrl": "https://sunnah.com/bukhari:1442",
+      "sourceReference": "Sahih al-Bukhari 1442",
+      "inBookReference": "Book 24, Hadith 45",
+      "arabicText": "مَا مِنْ يَوْمٍ يُصْبِحُ الْعِبَادُ فِيهِ إِلاَّ مَلَكَانِ يَنْزِلاَنِ فَيَقُولُ أَحَدُهُمَا اللَّهُمَّ أَعْطِ مُنْفِقًا خَلَفًا، وَيَقُولُ الآخَرُ اللَّهُمَّ أَعْطِ مُمْسِكًا تَلَفًا",
+      "textKind": "main_text_without_chain",
+      "narratorRu": "Абу Хурайра",
+      "narratorTg": "Абӯҳурайра",
+      "titleRu": "Две утренние мольбы",
+      "titleTg": "Ду дуои субҳгоҳӣ",
+      "meaningRu": "Каждое утро к людям спускаются два ангела. Один просит Аллаха возместить тому, кто расходует, а другой просит об утрате для того, кто удерживает.",
+      "meaningTg": "Ҳар субҳ ду фаришта назди мардум фуруд меоянд. Яке аз Аллоҳ барои касе, ки харҷ мекунад, ҷуброн мехоҳад ва дигаре барои касе, ки молашро нигоҳ медораду намебахшад, талаф мехоҳад.",
+      "commentRu": "Сообщение передаёт мольбы. Из него нельзя рассчитать сумму возмещения или назвать бережливость проступком.",
+      "commentTg": "Дар ривоят дуоҳо омадаанд. Аз онҳо маблағи ҷубронро ҳисоб кардан ё сарфакориро гуноҳ хондан мумкин нест.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:1442",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "2:261",
+          "25:67"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "mercy"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_6027",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:6027",
+      "sourceId": "wisdom_h_bukhari_6027",
+      "topic": "mercy",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "6027",
+      "sourceUrl": "https://sunnah.com/bukhari:6027",
+      "sourceReference": "Sahih al-Bukhari 6026, 6027",
+      "inBookReference": "Book 78, Hadith 57",
+      "arabicText": "الْمُؤْمِنُ لِلْمُؤْمِنِ كَالْبُنْيَانِ، يَشُدُّ بَعْضُهُ بَعْضًا",
+      "textKind": "selected_excerpt",
+      "narratorRu": "Абу Муса аль-Ашари",
+      "narratorTg": "Абӯмӯсои Ашъарӣ",
+      "titleRu": "Как части здания",
+      "titleTg": "Мисли қисмҳои як бино",
+      "meaningRu": "Верующие друг для друга подобны зданию, части которого укрепляют друг друга.",
+      "meaningTg": "Муъминон барои якдигар монанди биное ҳастанд, ки қисмҳои он якдигарро устувор мекунанд.",
+      "commentRu": "В продолжении рассказа Пророк переплёл пальцы. Подумайте, чья помощь делает возможным ваш труд.",
+      "commentTg": "Дар идомаи нақл Паёмбар ангуштонашро ба ҳам даровард. Фикр кунед, ки ёрии кӣ кори шуморо имконпазир месозад.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:6027",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "5:2"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "mercy"
+      ]
+    },
+    {
+      "id": "wisdom_h_muslim_2626",
+      "type": "hadith",
+      "canonicalKey": "hadith:muslim:2626",
+      "sourceId": "wisdom_h_muslim_2626",
+      "topic": "mercy",
+      "tradition": "sunni",
+      "collection": "muslim",
+      "locator": "2626",
+      "sourceUrl": "https://sunnah.com/muslim:2626",
+      "sourceReference": "Sahih Muslim 2626",
+      "inBookReference": "Book 45, Hadith 187",
+      "arabicText": "لاَ تَحْقِرَنَّ مِنَ الْمَعْرُوفِ شَيْئًا وَلَوْ أَنْ تَلْقَى أَخَاكَ بِوَجْهٍ طَلْقٍ",
+      "textKind": "main_text_without_chain",
+      "narratorRu": "Абу Зарр",
+      "narratorTg": "Абӯзар",
+      "titleRu": "Открытое лицо",
+      "titleTg": "Чеҳраи кушод",
+      "meaningRu": "Не считай малым никакое добро, даже встречу с братом с приветливым лицом.",
+      "meaningTg": "Ҳеҷ некиро ночиз мадон, ҳатто бо чеҳраи кушод пешвоз гирифтани бародаратро.",
+      "commentRu": "Участие можно выразить и без денег, например тепло встретить нового человека.",
+      "commentTg": "Ҳамдардиро бе пул ҳам нишон додан мумкин аст, масалан бо пазироии гарми шахси навомада.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Муслим ибн аль-Хаджжадж",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/muslim:2626",
+          "methodUrl": "https://sunnah.com/muslim/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "2:83"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "mercy"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_5971",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:5971",
+      "sourceId": "wisdom_h_bukhari_5971",
+      "topic": "family",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "5971",
+      "sourceUrl": "https://sunnah.com/bukhari:5971",
+      "sourceReference": "Sahih al-Bukhari 5971",
+      "inBookReference": "Book 78, Hadith 2",
+      "arabicText": "جَاءَ رَجُلٌ إِلَى رَسُولِ اللَّهِ صلى الله عليه وسلم فَقَالَ يَا رَسُولَ اللَّهِ مَنْ أَحَقُّ بِحُسْنِ صَحَابَتِي قَالَ \" أُمُّكَ \". قَالَ ثُمَّ مَنْ قَالَ \" أُمُّكَ \". قَالَ ثُمَّ مَنْ قَالَ \" أُمُّكَ \". قَالَ ثُمَّ مَنْ قَالَ \" ثُمَّ أَبُوكَ \" .",
+      "textKind": "main_text_without_chain",
+      "narratorRu": "Абу Хурайра",
+      "narratorTg": "Абӯҳурайра",
+      "titleRu": "Кто больше заслуживает доброго отношения?",
+      "titleTg": "Кӣ ба рафтори неки ман бештар сазовор аст?",
+      "meaningRu": "Человек спросил Посланника Аллаха ﷺ, кто больше всех заслуживает его доброго отношения. Тот ответил, что мать. На вопрос, кто затем, он ещё дважды назвал мать. Когда человек спросил снова, он назвал отца.",
+      "meaningTg": "Марде аз Расули Аллоҳ ﷺ пурсид, ки кӣ бештар ба рафтори неки ӯ сазовор аст. Ҷавоб омад, ки модараш. Ба саволи «Баъд кӣ?» боз ду бор модарро ном бурд. Чун мард бори дигар пурсид, падарро ном бурд.",
+      "commentRu": "Троекратное упоминание матери не задаёт арифметического деления денег или времени.",
+      "commentTg": "Се бор ном бурдани модар тарзи ҳисоб кардани ҳиссаи пул ё вақтро муайян намекунад.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:5971",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "17:23",
+          "31:14"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "family"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_5973",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:5973",
+      "sourceId": "wisdom_h_bukhari_5973",
+      "topic": "family",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "5973",
+      "sourceUrl": "https://sunnah.com/bukhari:5973",
+      "sourceReference": "Sahih al-Bukhari 5973",
+      "inBookReference": "Book 78, Hadith 4",
+      "arabicText": "\" إِنَّ مِنْ أَكْبَرِ الْكَبَائِرِ أَنْ يَلْعَنَ الرَّجُلُ وَالِدَيْهِ \". قِيلَ يَا رَسُولَ اللَّهِ وَكَيْفَ يَلْعَنُ الرَّجُلُ وَالِدَيْهِ قَالَ \" يَسُبُّ الرَّجُلُ أَبَا الرَّجُلِ، فَيَسُبُّ أَبَاهُ، وَيَسُبُّ أَمَّهُ \".",
+      "textKind": "main_text_without_chain",
+      "narratorRu": "Абдуллах ибн Амр",
+      "narratorTg": "Абдуллоҳ ибни Амр",
+      "titleRu": "Когда оскорбление возвращается",
+      "titleTg": "Вақте таҳқир бармегардад",
+      "meaningRu": "Одним из тягчайших грехов названо проклятие собственных родителей. На вопрос, как такое происходит, Пророк объяснил, что человек оскорбляет отца другого, а тот в ответ оскорбляет его отца и мать.",
+      "meaningTg": "Лаънат кардани падару модари худ аз гуноҳони бузургтарин шумурда шуд. Пурсиданд, ки ин чӣ гуна мешавад. Паёмбар фаҳмонд, ки касе падари дигареро дашном медиҳад ва он шахс дар ҷавоб падару модари ӯро дашном медиҳад.",
+      "commentRu": "Здесь прослеживается цепочка взаимных обид. Первый шаг к её прекращению — не отвечать оскорблением.",
+      "commentTg": "Дар ин ҷо як таҳқир ба таҳқири дигар меорад. Барои қатъи ин силсила аввал аз ҷавоби таҳқиромез худдорӣ кунед.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:5973",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "17:23",
+          "49:11"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "family"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_5986",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:5986",
+      "sourceId": "wisdom_h_bukhari_5986",
+      "topic": "family",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "5986",
+      "sourceUrl": "https://sunnah.com/bukhari:5986",
+      "sourceReference": "Sahih al-Bukhari 5986",
+      "inBookReference": "Book 78, Hadith 17",
+      "arabicText": "مَنْ أَحَبَّ أَنْ يُبْسَطَ لَهُ فِي رِزْقِهِ، وَيُنْسَأَ لَهُ فِي أَثَرِهِ، فَلْيَصِلْ رَحِمَهُ",
+      "textKind": "main_text_without_chain",
+      "narratorRu": "Анас ибн Малик",
+      "narratorTg": "Анас ибни Молик",
+      "titleRu": "Связь с родными",
+      "titleTg": "Пайванд бо хешовандон",
+      "meaningRu": "Кто хочет, чтобы его удел стал шире и срок жизни был продлён, пусть поддерживает родственные связи.",
+      "meaningTg": "Ҳар кӣ мехоҳад ризқаш фарох ва умраш дароз гардад, пайванди хеширо нигоҳ дорад.",
+      "commentRu": "Как понимать продление срока, требует комментария специалиста. Не обещайте конкретных лет жизни.",
+      "commentTg": "Маънои дароз шудани умр ба шарҳи мутахассис ниёз дорад. Солҳои муайяни умрро ваъда надиҳед.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:5986",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "4:1",
+          "35:11"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "family"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_5991",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:5991",
+      "sourceId": "wisdom_h_bukhari_5991",
+      "topic": "family",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "5991",
+      "sourceUrl": "https://sunnah.com/bukhari:5991",
+      "sourceReference": "Sahih al-Bukhari 5991",
+      "inBookReference": "Book 78, Hadith 22",
+      "arabicText": "لَيْسَ الْوَاصِلُ بِالْمُكَافِئِ، وَلَكِنِ الْوَاصِلُ الَّذِي إِذَا قَطَعَتْ رَحِمُهُ وَصَلَهَا",
+      "textKind": "main_text_without_chain",
+      "narratorRu": "Абдуллах ибн Амр",
+      "narratorTg": "Абдуллоҳ ибни Амр",
+      "titleRu": "Первым восстановить связь",
+      "titleTg": "Аввалин шуда робитаро барқарор кардан",
+      "meaningRu": "Родство по-настоящему поддерживает не тот, кто лишь отвечает взаимностью, а тот, кто восстанавливает связь, когда родные её обрывают.",
+      "meaningTg": "Пайванди хеширо ба маънои том касе нигоҳ медорад, ки ҳангоми кандани робита аз тарафи хешон онро барқарор мекунад, на касе, ки танҳо некиро бо некӣ ҷавоб медиҳад.",
+      "commentRu": "Выберите безопасный способ напомнить о себе. Этот пример не разрешает причинять вред.",
+      "commentTg": "Барои аз худ хабар додан роҳи бехатар интихоб кунед. Ин мисол ба озор расондан иҷозат намедиҳад.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:5991",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "47:22"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "family"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_55",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:55",
+      "sourceId": "wisdom_h_bukhari_55",
+      "topic": "family",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "55",
+      "sourceUrl": "https://sunnah.com/bukhari:55",
+      "sourceReference": "Sahih al-Bukhari 55",
+      "inBookReference": "Book 2, Hadith 48",
+      "arabicText": "إِذَا أَنْفَقَ الرَّجُلُ عَلَى أَهْلِهِ يَحْتَسِبُهَا فَهُوَ لَهُ صَدَقَةٌ",
+      "textKind": "main_text_without_chain",
+      "narratorRu": "Абу Масуд аль-Ансари",
+      "narratorTg": "Абӯмасъуди Ансорӣ",
+      "titleRu": "Расходы на семью и намерение",
+      "titleTg": "Харҷи хонавода ва ният",
+      "meaningRu": "Если человек расходует на свою семью, надеясь получить за это награду от Аллаха, ему это засчитывается как милостыня.",
+      "meaningTg": "Агар кас ба умеди подош аз Аллоҳ барои хонаводааш харҷ кунад, ин барояш садақа ҳисоб мешавад.",
+      "commentRu": "Здесь говорится о намерении. Отдельные обязанности по содержанию семьи требуют разбора в фикхе.",
+      "commentTg": "Сухан аз ният меравад. Вазифаҳои мушаххаси таъмини хонавода дар фиқҳ ҷудогона баррасӣ мешаванд.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:55",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "2:215",
+          "98:5"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "family"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_6018",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:6018",
+      "sourceId": "wisdom_h_bukhari_6018",
+      "topic": "community",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "6018",
+      "sourceUrl": "https://sunnah.com/bukhari:6018",
+      "sourceReference": "Sahih al-Bukhari 6018",
+      "inBookReference": "Book 78, Hadith 49",
+      "arabicText": "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلاَ يُؤْذِ جَارَهُ، وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيُكْرِمْ ضَيْفَهُ، وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",
+      "textKind": "main_text_without_chain",
+      "narratorRu": "Абу Хурайра",
+      "narratorTg": "Абӯҳурайра",
+      "titleRu": "Сосед, гость и доброе слово",
+      "titleTg": "Ҳамсоя, меҳмон ва сухани нек",
+      "meaningRu": "Кто верует в Аллаха и Последний день, пусть не вредит соседу. Кто верует в Аллаха и Последний день, пусть окажет почёт гостю. Кто верует в Аллаха и Последний день, пусть скажет доброе или промолчит.",
+      "meaningTg": "Ҳар кӣ ба Аллоҳ ва рӯзи охират имон дорад, ҳамсояро озор надиҳад. Ҳар кӣ ба Аллоҳ ва рӯзи охират имон дорад, меҳмонро гиромӣ дорад. Ҳар кӣ ба Аллоҳ ва рӯзи охират имон дорад, сухани нек гӯяд ё хомӯш монад.",
+      "commentRu": "Перед разговором о соседе подумайте, не повредят ли ему непроверенные слова.",
+      "commentTg": "Пеш аз суҳбат дар бораи ҳамсоя фикр кунед, ки суханони носанҷида ба ӯ зарар намерасонанд ё не.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:6018",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "4:36",
+          "33:70"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "community"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_6020",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:6020",
+      "sourceId": "wisdom_h_bukhari_6020",
+      "topic": "community",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "6020",
+      "sourceUrl": "https://sunnah.com/bukhari:6020",
+      "sourceReference": "Sahih al-Bukhari 6020",
+      "inBookReference": "Book 78, Hadith 51",
+      "arabicText": "قُلْتُ يَا رَسُولَ اللَّهِ إِنَّ لِي جَارَيْنِ فَإِلَى أَيِّهِمَا أُهْدِي قَالَ \" إِلَى أَقْرَبِهِمَا مِنْكِ بَابًا \".",
+      "textKind": "main_text_without_chain",
+      "narratorRu": "Аиша",
+      "narratorTg": "Оиша",
+      "titleRu": "Кому отнести подарок?",
+      "titleTg": "Ҳадяро ба кӣ барам?",
+      "meaningRu": "Я спросила Посланника Аллаха, кому из двух моих соседей сделать подарок. Он ответил, что тому, чья дверь ко мне ближе.",
+      "meaningTg": "Аз Расули Аллоҳ пурсидам, ки ба кадоме аз ду ҳамсояам ҳадя диҳам. Ҷавоб дод, ки ба он касе, ки дараш ба ман наздиктар аст.",
+      "commentRu": "Ответ на вопрос Аиши помогает выбрать, с кого начать. Он не исключает заботу о другом соседе.",
+      "commentTg": "Ҷавоб ба Оиша кумак мекунад, ки аз кӣ оғоз кунем. Ба ҳамсояи дигар ҳам ғамхорӣ кардан мумкин аст.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:6020",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "4:36"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "community"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_2465",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:2465",
+      "sourceId": "wisdom_h_bukhari_2465",
+      "topic": "community",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "2465",
+      "sourceUrl": "https://sunnah.com/bukhari:2465",
+      "sourceReference": "Sahih al-Bukhari 2465",
+      "inBookReference": "Book 46, Hadith 26",
+      "arabicText": "قَالُوا وَمَا حَقُّ الطَّرِيقِ قَالَ \" غَضُّ الْبَصَرِ، وَكَفُّ الأَذَى، وَرَدُّ السَّلاَمِ، وَأَمْرٌ بِالْمَعْرُوفِ، وَنَهْىٌ عَنِ الْمُنْكَرِ \".",
+      "textKind": "selected_excerpt",
+      "narratorRu": "Абу Саид аль-Худри",
+      "narratorTg": "Абӯсаиди Худрӣ",
+      "titleRu": "Права прохожих",
+      "titleTg": "Ҳаққи роҳгузарон",
+      "meaningRu": "Они спросили, в чём право дороги. Он ответил, что нужно опускать взор, воздерживаться от причинения вреда, отвечать на приветствие, призывать к одобряемому и удерживать от порицаемого.",
+      "meaningTg": "Пурсиданд, ки ҳаққи роҳ чист. Ҷавоб дод, ки нигоҳро поён андозанд, аз озор худдорӣ кунанд, ба салом ҷавоб диҳанд, ба некӣ фармон диҳанд ва аз бадӣ боздоранд.",
+      "commentRu": "Вопрос возник у людей, которые сидели у дороги. Начните с того, чтобы оставить проход свободным.",
+      "commentTg": "Савол аз касоне буд, ки сари роҳ менишастанд. Аз кушода гузоштани роҳи гузар оғоз кунед.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:2465",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "24:30",
+          "4:86",
+          "31:17"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "community"
+      ]
+    },
+    {
+      "id": "wisdom_h_muslim_2625b",
+      "type": "hadith",
+      "canonicalKey": "hadith:muslim:2625b",
+      "sourceId": "wisdom_h_muslim_2625b",
+      "topic": "community",
+      "tradition": "sunni",
+      "collection": "muslim",
+      "locator": "2625b",
+      "sourceUrl": "https://sunnah.com/muslim:2625b",
+      "sourceReference": "Sahih Muslim 2625b",
+      "inBookReference": "Book 45, Hadith 185",
+      "arabicText": "يَا أَبَا ذَرٍّ إِذَا طَبَخْتَ مَرَقَةً فَأَكْثِرْ مَاءَهَا وَتَعَاهَدْ جِيرَانَكَ",
+      "textKind": "main_text_without_chain",
+      "narratorRu": "Абу Зарр",
+      "narratorTg": "Абӯзар",
+      "titleRu": "Поделиться бульоном",
+      "titleTg": "Шӯрборо бо дигарон тақсим кардан",
+      "meaningRu": "Абу Зарр, когда готовишь бульон, добавь побольше воды и позаботься о соседях.",
+      "meaningTg": "Эй Абӯзар, чун шӯрбо мепазӣ, обашро бештар кун ва аз ҳоли ҳамсоягон хабар гир.",
+      "commentRu": "О соседях можно подумать ещё до того, как еда готова.",
+      "commentTg": "Пеш аз тайёр шудани хӯрок низ метавон дар фикри ҳамсояҳо буд.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Муслим ибн аль-Хаджжадж",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/muslim:2625b",
+          "methodUrl": "https://sunnah.com/muslim/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "4:36",
+          "76:8"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "community"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_10",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:10",
+      "sourceId": "wisdom_h_bukhari_10",
+      "topic": "community",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "10",
+      "sourceUrl": "https://sunnah.com/bukhari:10",
+      "sourceReference": "Sahih al-Bukhari 10",
+      "inBookReference": "Book 2, Hadith 3",
+      "arabicText": "الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ، وَالْمُهَاجِرُ مَنْ هَجَرَ مَا نَهَى اللَّهُ عَنْهُ",
+      "textKind": "main_text_without_chain",
+      "narratorRu": "Абдуллах ибн Амр",
+      "narratorTg": "Абдуллоҳ ибни Амр",
+      "titleRu": "Безопасность в словах и поступках",
+      "titleTg": "Эминӣ аз озори забону даст",
+      "meaningRu": "Мусульманин — тот, от чьего языка и руки мусульмане в безопасности. Переселенец — тот, кто оставил запрещённое Аллахом.",
+      "meaningTg": "Мусулмон касест, ки мусулмонон аз забону дасташ дар амонанд. Муҳоҷир касест, ки аз он чи Аллоҳ манъ кардааст, даст кашидааст.",
+      "commentRu": "Примените эти слова к собственному поведению. Они не дают разрешения вредить людям другой веры.",
+      "commentTg": "Ин суханонро ба рафтори худ татбиқ кунед. Онҳо ба озори пайравони дини дигар иҷозат намедиҳанд.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:10",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "49:11",
+          "5:8"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "community"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_1",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:1",
+      "sourceId": "wisdom_h_bukhari_1",
+      "topic": "integrity",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "1",
+      "sourceUrl": "https://sunnah.com/bukhari:1",
+      "sourceReference": "Sahih al-Bukhari 1",
+      "inBookReference": "Book 1, Hadith 1",
+      "arabicText": "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى",
+      "textKind": "selected_excerpt",
+      "narratorRu": "Умар ибн аль-Хаттаб",
+      "narratorTg": "Умар ибни Хаттоб",
+      "titleRu": "Чего я хочу добиться?",
+      "titleTg": "Мақсадам чист?",
+      "meaningRu": "Дела зависят от намерений, и каждому достанется то, что он намеревался получить.",
+      "meaningTg": "Амалҳо ба ниятҳо вобастаанд ва ба ҳар кас он чи ният кардааст, мерасад.",
+      "commentRu": "В полной передаче далее идёт пример переселения. Прежде чем начать дело, назовите свою цель.",
+      "commentTg": "Дар идомаи ривоят мисоли ҳиҷрат меояд. Пеш аз оғози кор мақсади худро муайян кунед.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:1",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "98:5"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "integrity"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_33",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:33",
+      "sourceId": "wisdom_h_bukhari_33",
+      "topic": "integrity",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "33",
+      "sourceUrl": "https://sunnah.com/bukhari:33",
+      "sourceReference": "Sahih al-Bukhari 33",
+      "inBookReference": "Book 2, Hadith 26",
+      "arabicText": "آيَةُ الْمُنَافِقِ ثَلاَثٌ إِذَا حَدَّثَ كَذَبَ، وَإِذَا وَعَدَ أَخْلَفَ، وَإِذَا اؤْتُمِنَ خَانَ",
+      "textKind": "main_text_without_chain",
+      "narratorRu": "Абу Хурайра",
+      "narratorTg": "Абӯҳурайра",
+      "titleRu": "Слово, обещание, доверие",
+      "titleTg": "Сухан, ваъда ва амонат",
+      "meaningRu": "У лицемера три признака. Когда говорит, лжёт, когда обещает, нарушает обещание, а когда ему доверяют, предаёт доверие.",
+      "meaningTg": "Мунофиқ се нишона дорад. Ҳангоми сухан гуфтан дурӯғ мегӯяд, ваъда диҳад, хилоф мекунад ва чун амонат супоранд, хиёнат мекунад.",
+      "commentRu": "Вспомните собственные обещания. По одному поступку не выносите суждение о вере другого.",
+      "commentTg": "Ваъдаҳои худро ба ёд оред. Аз рӯйи як амал дар бораи имони каси дигар ҳукм накунед.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:33",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "33:70",
+          "8:27"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "integrity"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_2079",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:2079",
+      "sourceId": "wisdom_h_bukhari_2079",
+      "topic": "integrity",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "2079",
+      "sourceUrl": "https://sunnah.com/bukhari:2079",
+      "sourceReference": "Sahih al-Bukhari 2079",
+      "inBookReference": "Book 34, Hadith 32",
+      "arabicText": "فَإِنْ صَدَقَا وَبَيَّنَا بُورِكَ لَهُمَا فِي بَيْعِهِمَا، وَإِنْ كَتَمَا وَكَذَبَا مُحِقَتْ بَرَكَةُ بَيْعِهِمَا",
+      "textKind": "selected_excerpt",
+      "narratorRu": "Хаким ибн Хизам",
+      "narratorTg": "Ҳаким ибни Ҳизом",
+      "titleRu": "Что важно сказать при продаже",
+      "titleTg": "Ҳангоми фурӯш чиро бояд гуфт?",
+      "meaningRu": "Если оба говорят правду и всё разъясняют, их сделка получает благословение. Если скрывают и лгут, благословение их сделки исчезает.",
+      "meaningTg": "Агар ҳар ду рост гӯянд ва равшан созанд, дар хариду фурӯшашон баракат мешавад. Агар пинҳон кунанд ва дурӯғ гӯянд, баракати савдояшон аз байн меравад.",
+      "commentRu": "Речь идёт о покупателе и продавце. Назовите известный недостаток вещи до сделки.",
+      "commentTg": "Сухан дар бораи харидор ва фурӯшанда аст. Айби молро, ки медонед, пеш аз савдо бигӯед.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:2079",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "2:42",
+          "83:1"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "integrity"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_2449",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:2449",
+      "sourceId": "wisdom_h_bukhari_2449",
+      "topic": "integrity",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "2449",
+      "sourceUrl": "https://sunnah.com/bukhari:2449",
+      "sourceReference": "Sahih al-Bukhari 2449",
+      "inBookReference": "Book 46, Hadith 10",
+      "arabicText": "مَنْ كَانَتْ لَهُ مَظْلَمَةٌ لأَحَدٍ مِنْ عِرْضِهِ أَوْ شَىْءٍ فَلْيَتَحَلَّلْهُ مِنْهُ الْيَوْمَ، قَبْلَ أَنْ لاَ يَكُونَ دِينَارٌ وَلاَ دِرْهَمٌ",
+      "textKind": "selected_excerpt",
+      "narratorRu": "Абу Хурайра",
+      "narratorTg": "Абӯҳурайра",
+      "titleRu": "Исправить причинённую обиду",
+      "titleTg": "Ҷуброни озор",
+      "meaningRu": "Кто несправедливо задел честь другого или нарушил иное его право, пусть сегодня попросит освободить его от этого долга, пока не наступил день, когда не будет ни динара, ни дирхама.",
+      "meaningTg": "Ҳар кӣ ба обрӯи дигаре ситам карда ё ҳаққи дигари ӯро поймол кардааст, имрӯз аз ӯ ҳалолӣ пурсад, пеш аз он ки рӯзе фаро расад, ки динору дирҳам намемонад.",
+      "commentRu": "Начало передачи касается ответственности обидчика. Оно не обязывает пострадавшего отказаться от своего права.",
+      "commentTg": "Оғози ривоят ба масъулияти озордиҳанда дахл дорад. Ҷабрдида маҷбур нест аз ҳаққи худ гузарад.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:2449",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "4:135",
+          "4:58"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "integrity"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_2587",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:2587",
+      "sourceId": "wisdom_h_bukhari_2587",
+      "topic": "integrity",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "2587",
+      "sourceUrl": "https://sunnah.com/bukhari:2587",
+      "sourceReference": "Sahih al-Bukhari 2587",
+      "inBookReference": "Book 51, Hadith 21",
+      "arabicText": "فَاتَّقُوا اللَّهَ، وَاعْدِلُوا بَيْنَ أَوْلاَدِكُمْ",
+      "textKind": "selected_excerpt",
+      "narratorRu": "Ан-Нуман ибн Башир через Амира",
+      "narratorTg": "Нуъмон ибни Башир ба нақли Омир",
+      "titleRu": "Справедливость к детям",
+      "titleTg": "Адолат дар ҳаққи фарзандон",
+      "meaningRu": "Бойтесь Аллаха и будьте справедливы к своим детям.",
+      "meaningTg": "Аз Аллоҳ битарсед ва миёни фарзандонатон адолат кунед.",
+      "commentRu": "Совет дан в рассказе о подарке одному ребёнку. Вопрос о равенстве долей требует отдельного правового разбора.",
+      "commentTg": "Ин панд дар қиссаи ҳадя ба як фарзанд омадааст. Масъалаи баробарии ҳиссаҳо баррасии алоҳидаи фиқҳӣ мехоҳад.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:2587",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "16:90"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "integrity"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_6114",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:6114",
+      "sourceId": "wisdom_h_bukhari_6114",
+      "topic": "patience",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "6114",
+      "sourceUrl": "https://sunnah.com/bukhari:6114",
+      "sourceReference": "Sahih al-Bukhari 6114",
+      "inBookReference": "Book 78, Hadith 141",
+      "arabicText": "لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ",
+      "textKind": "main_text_without_chain",
+      "narratorRu": "Абу Хурайра",
+      "narratorTg": "Абӯҳурайра",
+      "titleRu": "Сила владеть собой",
+      "titleTg": "Неруи худдорӣ",
+      "meaningRu": "Силён не тот, кто побеждает в борьбе. Силён тот, кто владеет собой в гневе.",
+      "meaningTg": "Зӯрманд касе нест, ки дар гӯштӣ ғолиб меояд. Зӯрманд касест, ки ҳангоми хашм худро идора мекунад.",
+      "commentRu": "Перед ответом в споре попробуйте выдержать паузу.",
+      "commentTg": "Ҳангоми баҳс пеш аз ҷавоб каме таваққуф кунед.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:6114",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "3:134"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "patience"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_6116",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:6116",
+      "sourceId": "wisdom_h_bukhari_6116",
+      "topic": "patience",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "6116",
+      "sourceUrl": "https://sunnah.com/bukhari:6116",
+      "sourceReference": "Sahih al-Bukhari 6116",
+      "inBookReference": "Book 78, Hadith 143",
+      "arabicText": "أَنَّ رَجُلاً، قَالَ لِلنَّبِيِّ صلى الله عليه وسلم أَوْصِنِي. قَالَ \" لاَ تَغْضَبْ \". فَرَدَّدَ مِرَارًا، قَالَ \" لاَ تَغْضَبْ \".",
+      "textKind": "main_text_without_chain",
+      "narratorRu": "Абу Хурайра",
+      "narratorTg": "Абӯҳурайра",
+      "titleRu": "Совет, который повторили",
+      "titleTg": "Панде, ки такрор шуд",
+      "meaningRu": "Человек попросил Пророка ﷺ дать ему совет. Он ответил, чтобы тот не гневался. Человек повторил просьбу несколько раз и снова услышал тот же совет.",
+      "meaningTg": "Марде аз Паёмбар ﷺ панд хост. Паёмбар гуфт, ки хашм нагирад. Мард чанд бор хоҳишашро такрор кард ва боз ҳамон пандро шунид.",
+      "commentRu": "Сравните с рассказом о самообладании. Отдельный вопрос — как поступить, если чувство уже возникло.",
+      "commentTg": "Бо ривоят дар бораи худдорӣ муқоиса кунед. Агар хашм аллакай пайдо шуда бошад, чӣ кор мекунед?",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:6116",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "3:134"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "patience"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_1469",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:1469",
+      "sourceId": "wisdom_h_bukhari_1469",
+      "topic": "patience",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "1469",
+      "sourceUrl": "https://sunnah.com/bukhari:1469",
+      "sourceReference": "Sahih al-Bukhari 1469",
+      "inBookReference": "Book 24, Hadith 71",
+      "arabicText": "وَمَنْ يَتَصَبَّرْ يُصَبِّرْهُ اللَّهُ، وَمَا أُعْطِيَ أَحَدٌ عَطَاءً خَيْرًا وَأَوْسَعَ مِنَ الصَّبْرِ",
+      "textKind": "selected_excerpt",
+      "narratorRu": "Абу Саид аль-Худри",
+      "narratorTg": "Абӯсаиди Худрӣ",
+      "titleRu": "Учиться терпению",
+      "titleTg": "Сабр омӯхтан",
+      "meaningRu": "Тому, кто старается проявлять терпение, Аллах даст терпение. Никому не даровано дара лучше и обширнее терпения.",
+      "meaningTg": "Ҳар кӣ барои сабр кардан талош кунад, Аллоҳ ба ӯ сабр медиҳад. Ба ҳеҷ кас аз сабр беҳтару фарохтар атое дода нашудааст.",
+      "commentRu": "Завершение рассказа о людях, просивших помощи. Не используйте его, чтобы отказывать нуждающимся.",
+      "commentTg": "Поёни қиссаи касонест, ки ёрӣ хостанд. Онро баҳонаи рад кардани ниёзмандон насозед.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:1469",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "2:153"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "patience"
+      ]
+    },
+    {
+      "id": "wisdom_h_muslim_2594a",
+      "type": "hadith",
+      "canonicalKey": "hadith:muslim:2594a",
+      "sourceId": "wisdom_h_muslim_2594a",
+      "topic": "patience",
+      "tradition": "sunni",
+      "collection": "muslim",
+      "locator": "2594a",
+      "sourceUrl": "https://sunnah.com/muslim:2594a",
+      "sourceReference": "Sahih Muslim 2594a",
+      "inBookReference": "Book 45, Hadith 100",
+      "arabicText": "إِنَّ الرِّفْقَ لاَ يَكُونُ فِي شَىْءٍ إِلاَّ زَانَهُ وَلاَ يُنْزَعُ مِنْ شَىْءٍ إِلاَّ شَانَهُ",
+      "textKind": "main_text_without_chain",
+      "narratorRu": "Аиша",
+      "narratorTg": "Оиша",
+      "titleRu": "Что меняет мягкость",
+      "titleTg": "Нармӣ чиро дигар мекунад?",
+      "meaningRu": "Мягкость украшает всё, в чём она есть, а всё, что её лишается, теряет красоту.",
+      "meaningTg": "Нармӣ ҳар чизеро, ки дар он бошад, зебо мекунад ва ҳар чизе, ки аз он маҳрум гардад, зебоияшро аз даст медиҳад.",
+      "commentRu": "Попробуйте высказать то же замечание без унижения собеседника.",
+      "commentTg": "Ҳамон эродро бе паст задани ҳамсуҳбат бигӯед.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Муслим ибн аль-Хаджжадж",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/muslim:2594a",
+          "methodUrl": "https://sunnah.com/muslim/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "3:159"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "patience"
+      ]
+    },
+    {
+      "id": "wisdom_h_muslim_2588",
+      "type": "hadith",
+      "canonicalKey": "hadith:muslim:2588",
+      "sourceId": "wisdom_h_muslim_2588",
+      "topic": "patience",
+      "tradition": "sunni",
+      "collection": "muslim",
+      "locator": "2588",
+      "sourceUrl": "https://sunnah.com/muslim:2588",
+      "sourceReference": "Sahih Muslim 2588",
+      "inBookReference": "Book 45, Hadith 90",
+      "arabicText": "مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ وَمَا زَادَ اللَّهُ عَبْدًا بِعَفْوٍ إِلاَّ عِزًّا وَمَا تَوَاضَعَ أَحَدٌ لِلَّهِ إِلاَّ رَفَعَهُ اللَّهُ",
+      "textKind": "main_text_without_chain",
+      "narratorRu": "Абу Хурайра",
+      "narratorTg": "Абӯҳурайра",
+      "titleRu": "Прощение и достоинство",
+      "titleTg": "Бахшиш ва иззат",
+      "meaningRu": "Милостыня не уменьшает имущества. За прощение Аллах лишь прибавляет рабу достоинства. Того, кто проявляет смирение ради Аллаха, Он возвышает.",
+      "meaningTg": "Садақа аз мол намекоҳад. Аллоҳ ба банда барои бахшидан танҳо иззат меафзояд. Ҳар кӣ ба хотири Аллоҳ хоксорӣ кунад, ӯро Аллоҳ баланд мебардорад.",
+      "commentRu": "Это не расчёт доходности пожертвования. Вопрос о возмещении вреда рассматривают отдельно.",
+      "commentTg": "Ин ҳисоби даромад аз садақа нест. Масъалаи ҷуброни зарарро ҷудогона баррасӣ мекунанд.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Муслим ибн аль-Хаджжадж",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/muslim:2588",
+          "methodUrl": "https://sunnah.com/muslim/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "42:43",
+          "2:261"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "patience"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_71",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:71",
+      "sourceId": "wisdom_h_bukhari_71",
+      "topic": "learning",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "71",
+      "sourceUrl": "https://sunnah.com/bukhari:71",
+      "sourceReference": "Sahih al-Bukhari 71",
+      "inBookReference": "Book 3, Hadith 13",
+      "arabicText": "مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ",
+      "textKind": "selected_excerpt",
+      "narratorRu": "Муавия",
+      "narratorTg": "Муовия",
+      "titleRu": "Понимание религии",
+      "titleTg": "Фаҳми дин",
+      "meaningRu": "Кому Аллах желает добра, тому даёт понимание религии.",
+      "meaningTg": "Аллоҳ ба ҳар кӣ некӣ бихоҳад, фаҳми дин медиҳад.",
+      "commentRu": "Начало хадиса о понимании. Попробуйте объяснить изученное своими словами.",
+      "commentTg": "Оғози ҳадис дар бораи фаҳм аст. Чизи омӯхтаатонро бо суханони худ шарҳ диҳед.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:71",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "20:114"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "learning"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_73",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:73",
+      "sourceId": "wisdom_h_bukhari_73",
+      "topic": "learning",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "73",
+      "sourceUrl": "https://sunnah.com/bukhari:73",
+      "sourceReference": "Sahih al-Bukhari 73",
+      "inBookReference": "Book 3, Hadith 15",
+      "arabicText": "لاَ حَسَدَ إِلاَّ فِي اثْنَتَيْنِ رَجُلٌ آتَاهُ اللَّهُ مَالاً فَسُلِّطَ عَلَى هَلَكَتِهِ فِي الْحَقِّ، وَرَجُلٌ آتَاهُ اللَّهُ الْحِكْمَةَ، فَهْوَ يَقْضِي بِهَا وَيُعَلِّمُهَا",
+      "textKind": "main_text_without_chain",
+      "narratorRu": "Абдуллах ибн Масуд",
+      "narratorTg": "Абдуллоҳ ибни Масъуд",
+      "titleRu": "Как распорядиться знанием и имуществом",
+      "titleTg": "Донишу молро чӣ гуна ба кор барем?",
+      "meaningRu": "Лишь в двух случаях стоит желать себе подобного. Аллах дал человеку имущество, и тот расходует его на правое дело. Другому Он даровал мудрость, и тот судит по ней и учит ей.",
+      "meaningTg": "Танҳо дар ду ҳол ба касе ҳавас бурдан равост. Аллоҳ ба касе мол дод ва ӯ онро дар роҳи ҳақ сарф мекунад. Ба дигаре ҳикмат бахшид ва ӯ бар асоси он ҳукм мекунад ва онро меомӯзонад.",
+      "commentRu": "Слово حسد передано здесь как желание подобного блага. Лексический выбор требует экспертной сверки.",
+      "commentTg": "Вожаи حسد дар ин ҷо ба маънои барои худ хостани чунин неъмат оварда шудааст. Интихоби ин маъно санҷиши коршинос мехоҳад.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:73",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "2:269",
+          "2:261"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "learning"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_69",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:69",
+      "sourceId": "wisdom_h_bukhari_69",
+      "topic": "learning",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "69",
+      "sourceUrl": "https://sunnah.com/bukhari:69",
+      "sourceReference": "Sahih al-Bukhari 69",
+      "inBookReference": "Book 3, Hadith 11",
+      "arabicText": "يَسِّرُوا وَلاَ تُعَسِّرُوا، وَبَشِّرُوا وَلاَ تُنَفِّرُوا",
+      "textKind": "main_text_without_chain",
+      "narratorRu": "Анас ибн Малик",
+      "narratorTg": "Анас ибни Молик",
+      "titleRu": "Не отпугнуть ученика",
+      "titleTg": "Шогирдро дилсард накардан",
+      "meaningRu": "Облегчайте, не затрудняйте. Радуйте доброй вестью, не отталкивайте.",
+      "meaningTg": "Осон кунед, душвор насозед. Мужда диҳед, дилсард накунед.",
+      "commentRu": "Один способ применить совет при обучении — разбить сложный вопрос на несколько коротких.",
+      "commentTg": "Ҳангоми таълим саволи душворро ба чанд саволи кӯтоҳ ҷудо кардан яке аз роҳҳои амал ба ин панд аст.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:69",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "16:125"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "learning"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_100",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:100",
+      "sourceId": "wisdom_h_bukhari_100",
+      "topic": "learning",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "100",
+      "sourceUrl": "https://sunnah.com/bukhari:100",
+      "sourceReference": "Sahih al-Bukhari 100",
+      "inBookReference": "Book 3, Hadith 42",
+      "arabicText": "إِنَّ اللَّهَ لاَ يَقْبِضُ الْعِلْمَ انْتِزَاعًا، يَنْتَزِعُهُ مِنَ الْعِبَادِ، وَلَكِنْ يَقْبِضُ الْعِلْمَ بِقَبْضِ الْعُلَمَاءِ، حَتَّى إِذَا لَمْ يُبْقِ عَالِمًا، اتَّخَذَ النَّاسُ رُءُوسًا جُهَّالاً فَسُئِلُوا، فَأَفْتَوْا بِغَيْرِ عِلْمٍ، فَضَلُّوا وَأَضَلُّوا",
+      "textKind": "main_text_without_chain",
+      "narratorRu": "Абдуллах ибн Амр ибн аль-Ас",
+      "narratorTg": "Абдуллоҳ ибни Амр ибни Ос",
+      "titleRu": "Как теряется знание",
+      "titleTg": "Дониш чӣ гуна аз байн меравад?",
+      "meaningRu": "Аллах забирает знание не тем, что вырывает его у людей. Он забирает знание, забирая учёных. Когда не останется ни одного учёного, люди выберут невежественных руководителей. Их спросят, и они дадут заключения без знания, собьются сами и собьют других.",
+      "meaningTg": "Аллоҳ донишро аз бандагон якбора кашида намегирад. Ӯ донишро бо гирифтани ҷони донишмандон мебарад. Вақте донишманде намемонад, мардум нодононро сарвар мегиранд. Аз онҳо мепурсанд ва онҳо бе дониш фатво медиҳанд, худ гумроҳ мешаванд ва дигаронро низ гумроҳ мекунанд.",
+      "commentRu": "Если не знаете ответа, так и скажите и помогите найти знающего человека.",
+      "commentTg": "Агар ҷавобро надонед, инро ошкоро гӯед ва дар ёфтани шахси донишманд кумак кунед.",
+      "reportForm": "prophetic_speech",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:100",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "16:43",
+          "17:36"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "learning"
+      ]
+    },
+    {
+      "id": "wisdom_h_bukhari_68",
+      "type": "hadith",
+      "canonicalKey": "hadith:bukhari:68",
+      "sourceId": "wisdom_h_bukhari_68",
+      "topic": "learning",
+      "tradition": "sunni",
+      "collection": "bukhari",
+      "locator": "68",
+      "sourceUrl": "https://sunnah.com/bukhari:68",
+      "sourceReference": "Sahih al-Bukhari 68",
+      "inBookReference": "Book 3, Hadith 10",
+      "arabicText": "كَانَ النَّبِيُّ صلى الله عليه وسلم يَتَخَوَّلُنَا بِالْمَوْعِظَةِ فِي الأَيَّامِ، كَرَاهَةَ السَّآمَةِ عَلَيْنَا.",
+      "textKind": "main_text_without_chain",
+      "narratorRu": "Абдуллах ибн Масуд",
+      "narratorTg": "Абдуллоҳ ибни Масъуд",
+      "titleRu": "Подходящее время для наставления",
+      "titleTg": "Вақти муносиби насиҳат",
+      "meaningRu": "Пророк ﷺ выбирал дни для наставления нас, опасаясь, что оно нам наскучит.",
+      "meaningTg": "Паёмбар ﷺ барои насиҳати мо рӯзҳои муносибро интихоб мекард, то мо дилгир нашавем.",
+      "commentRu": "Ибн Масуд описывает способ обучения. Из этого рассказа не следует единое расписание для всех.",
+      "commentTg": "Ибни Масъуд тарзи таълимро баён мекунад. Аз ин нақл барои ҳама ҷадвали ягона барнамеояд.",
+      "reportForm": "prophetic_practice",
+      "grades": [
+        {
+          "scholar": "Мухаммад ибн Исмаил аль-Бухари",
+          "value": "صحيح",
+          "basis": "collection_inclusion",
+          "sourceUrl": "https://sunnah.com/bukhari:68",
+          "methodUrl": "https://sunnah.com/bukhari/about"
+        }
+      ],
+      "quran": {
+        "ayahs": [
+          "16:125"
+        ],
+        "kind": "editorial_theme"
+      },
+      "expertReview": null,
+      "reviewStatus": "draft",
+      "topics": [
+        "learning"
+      ]
+    },
+    {
+      "id": "wisdom_h_kafi_2_4_24_10",
+      "canonicalKey": "hadith:kafi:2/4/24/10",
+      "type": "hadith",
+      "topic": "community",
+      "tradition": "imami",
+      "collection": "al_kafi",
+      "locator": "2/4/24/10",
+      "sourceReference": "Аль-Кулайни, «Аль-Кафи», т. 2, книга 4, глава 24, №10",
+      "sourceUrl": "https://thaqalayn.com/hadith/2/4/24/10",
+      "arabicText": "حُسْنُ الْجِوَارِ يَعْمُرُ الدِّيَارَ وَيُنْسِئُ فِي الأعْمَارِ.",
+      "arabicWithChain": "أَبُو عَلِيٍّ الأشْعَرِيُّ عَنِ الْحَسَنِ بْنِ عَلِيٍّ الْكُوفِيِّ عَنْ عُبَيْسِ بْنِ هِشَامٍ عَنْ مُعَاوِيَةَ بْنِ عَمَّارٍ عَنْ أَبِي عَبْدِ الله (عَلَيهِ السَّلام) قَالَ قَالَ رَسُولُ الله (صَلَّى اللهُ عَلَيْهِ وآلِه) حُسْنُ الْجِوَارِ يَعْمُرُ الدِّيَارَ وَيُنْسِئُ فِي الأعْمَارِ.",
+      "textKind": "main_text_without_chain",
+      "reportForm": "prophetic_speech",
+      "narratorRu": "Муавия ибн Аммар от Абу Абдаллаха (Джафара ас-Садика), который передаёт слова Посланника Аллаха",
+      "narratorTg": "Муовия ибни Аммор аз Абӯабдуллоҳ (Ҷаъфари Содиқ), ки суханони Расули Аллоҳро ривоят мекунад",
+      "titleRu": "Что даёт добрососедство",
+      "titleTg": "Самари ҳамсоядории нек",
+      "meaningRu": "Доброе соседство делает селения благополучными и продлевает жизнь.",
+      "meaningTg": "Ҳамсоядории нек ободиҳоро шукуфон мекунад ва умрҳоро дароз мегардонад.",
+      "commentRu": "Сравните с наставлением о соседе в аль-Бухари 6014. Слова о продолжительности жизни требуют отдельного толкования и не дают медицинской гарантии.",
+      "commentTg": "Бо панд дар бораи ҳамсоя дар ҳадиси 6014-и Бухорӣ муқоиса кунед. Сухан дар бораи дарозии умр тафсири ҷудогона мехоҳад ва кафолати тиббӣ намедиҳад.",
+      "grades": [
+        {
+          "scholar": "Мухаммад Бакир аль-Маджлиси",
+          "value": "صحيح",
+          "basis": "named_grade_via_index",
+          "reference": "Миръат аль-укуль, 12/573",
+          "sourceUrl": "https://thaqalayn.com/hadith/2/4/24/10"
+        },
+        {
+          "scholar": "Бакир аль-Бехбуди",
+          "value": "صحيح",
+          "basis": "named_grade_via_index",
+          "reference": "Сахих аль-Кафи, т. 1, с. 170",
+          "sourceUrl": "https://thaqalayn.com/hadith/2/4/24/10"
+        }
+      ],
+      "relatedIds": [
+        "wisdom_h_bukhari_6014",
+        "wisdom_h_bukhari_5986"
+      ],
+      "quran": {
+        "ayahs": [
+          "4:36",
+          "35:11"
+        ],
+        "kind": "editorial_theme"
+      },
+      "reviewStatus": "draft",
+      "expertReview": null,
+      "sourceId": "wisdom_h_kafi_2_4_24_10",
+      "topics": [
+        "community"
+      ]
+    },
+    {
+      "id": "wisdom_note_ismaili_ramadan",
+      "canonicalKey": "note:itreb-uk:ramadan",
+      "type": "modern_explanation",
+      "tradition": "nizari_ismaili",
+      "topic": "learning",
+      "sourceReference": "Ismaili Tariqah and Religious Education Board for the UK · Guidance for Parents",
+      "locator": "Preparing for Ramadan, абзац Engaging the whole family",
+      "sourceUrl": "https://the.ismaili/sites/default/files/parentalguidanceenglisha4.pdf",
+      "arabicText": null,
+      "textKind": "editorial_paraphrase_from_english",
+      "narratorRu": null,
+      "narratorTg": null,
+      "grades": [],
+      "titleRu": "Как учитывать возраст ребёнка",
+      "titleTg": "Чӣ тавр синни кӯдакро ба назар гирем",
+      "meaningRu": "В памятке для родителей о Рамадане советуют выбирать посильные занятия. Малышу можно предложить рисунок вместо письменного задания, старшему ребёнку — вести дневник и размышлять о том, чему учит каждое занятие.",
+      "meaningTg": "Дар дастури моҳи рамазон ба падару модарон тавсия медиҳанд, ки ба қадри тавони фарзанд машғулият интихоб кунанд. Хурдсол метавонад ба ҷойи навиштан расм кашад. Кӯдаки калонтар метавонад рӯзнома барад ва дар бораи он чи ҳар машғулият меомӯзонад, андеша кунад.",
+      "commentRu": "Это современный педагогический совет британского совета исмаилитов на портале The Ismaili. В семье можно предложить ребёнку выбрать удобную форму рассказа о дне.",
+      "commentTg": "Ин тавсияи имрӯзаи омӯзишии шӯрои исмоилиёни Британия дар сомонаи The Ismaili аст. Дар хона ба кӯдак имкон диҳед, ки тарзи нақли рӯзи худро интихоб кунад.",
+      "quran": {
+        "ayahs": [
+          "31:17"
+        ],
+        "kind": "editorial_theme"
+      },
+      "reviewStatus": "draft",
+      "expertReview": null,
+      "sourceId": "wisdom_note_ismaili_ramadan",
+      "topics": [
+        "learning"
+      ],
+      "collection": "itreb"
+    }
+  ]
+}

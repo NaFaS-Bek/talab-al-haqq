@@ -59,6 +59,17 @@ const anchorMap=new Map(pages.map(p=>[p,new Set(
  [...cleanHtml.get(p).matchAll(/\bid\s*=\s*["']([^"']+)["']/gi)].map(m=>m[1])
 )]));
 function issue(location,msg){issues.push(location+': '+msg)}
+// Only the documented hadith SPA routes are valid, and only for visible, existing IDs.
+const hadithData=JSON.parse(fs.readFileSync('data/hadith.json','utf8'));
+const originalHadith=new Map(JSON.parse(fs.readFileSync('data/content.json','utf8')).wisdom_hadith.items.map(x=>[x.id,x]));
+const hadithRouteIds=new Set([...hadithData.additions.filter(x=>originalHadith.has(x.id)&&originalHadith.get(x.id).reviewStatus!=='hold_for_source_review'),...hadithData.items.filter(x=>x.reviewStatus!=='hold_for_source_review')].map(x=>x.id));
+assert.equal(hadithRouteIds.size,68);
+function knownDynamicFragment(target,id){return target==='index.html'&&/^hadith\/[\w-]+$/.test(id)&&hadithRouteIds.has(id.slice(7));}
+assert(knownDynamicFragment('index.html','hadith/wisdom_h_bukhari_5997'));
+assert(!knownDynamicFragment('index.html','hadith/wisdom_history_zayd_review'));
+assert(!knownDynamicFragment('index.html','hadith/nonexistent'));
+assert(!knownDynamicFragment('family-children.html','hadith/wisdom_h_bukhari_5997'));
+
 function checkLocal(value,base,kind){
  if(!value||value==='#')return;
  if(/^(?:mailto:|tel:|sms:|data:|blob:)/i.test(value))return;
@@ -76,7 +87,7 @@ function checkLocal(value,base,kind){
  if(url.hash && target.endsWith('.html')){
    stats.anchorLinks++;
    const id=decodeURIComponent(url.hash.slice(1));
-   if(!anchorMap.get(target)?.has(id))issue(base,'missing fragment '+value+' -> #'+id);
+   if(!anchorMap.get(target)?.has(id)&&!knownDynamicFragment(target,id))issue(base,'missing fragment '+value+' -> #'+id);
  }
 }
 for(const p of pages){

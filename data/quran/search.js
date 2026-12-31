@@ -73,5 +73,5 @@ const verseSearch = (() => {
     }).catch(error=>{ pending=null; throw error; });
     return pending;
   }
-  return {normalize,find,build,getIndex};
+  return {normalize,expanded,find,build,getIndex};
 })();

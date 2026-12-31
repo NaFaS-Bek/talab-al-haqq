@@ -215,8 +215,8 @@ const source=fs.readFileSync('quran.js','utf8')+'\n'+fs.readFileSync('quran-read
   }
   assert.equal(requests,103);
   for(const row of rows) {
-    lang='ru';assert(evalJS(`fatihaLine(${row.surah},${row.ayah})`).replace(/<span class="q-sakt-mark"[^>]*>ۜ<\/span>/g,'ۜ').includes(row.ru));
-    lang='tg';assert(evalJS(`fatihaLine(${row.surah},${row.ayah})`).replace(/<span class="q-sakt-mark"[^>]*>ۜ<\/span>/g,'ۜ').includes(row.tg));
+    lang='ru';assert(evalJS(`fatihaLine(${row.surah},${row.ayah})`).replace(/<span class="q-sakt-mark"[^>]*>ۜ<\/span>/g,'ۜ').replace(/<span class="q-cyrillic-sign">([‘ʼ])<\/span>/g,'$1').includes(row.ru));
+    lang='tg';assert(evalJS(`fatihaLine(${row.surah},${row.ayah})`).replace(/<span class="q-sakt-mark"[^>]*>ۜ<\/span>/g,'ۜ').replace(/<span class="q-cyrillic-sign">([‘ʼ])<\/span>/g,'$1').includes(row.tg));
   }
   assert.equal(evalJS('fatihaLine(112,5)'),'');
   assert.match(evalJS('shortReadingGuide(114)'),/2, 4 ё 6/);

@@ -104,3 +104,39 @@ body.lesson-layout .lesson-toc {
 .source-explainer summary { color: var(--accent); }
 .source-explainer ul { padding-inline-start: 1.25rem; }
 .source-explainer li + li { margin-block-start: 0.55rem; }
+
+/* Shared standalone lessons. Prefer the selected app theme; use system preference only without a saved choice. */
+:root[data-talab-theme="light"] { color-scheme: light; --bg:#f7f6f1; --panel:#fff; --paper:#fff; --card:#ecf2eb;
+    --ink:#19392e; --muted:#415f52; --accent:#176045; --line:#cbd9ce; --soft:#215e46; --link:#215e46 }
+:root[data-talab-theme="light"] body.lesson-layout :is(.example,.age-stage,.answers button) { background:#e9f2ea; color:var(--ink) }
+:root[data-talab-theme="light"] body.lesson-layout .lesson-content button { background:#e9f2ea; color:var(--ink); border-color:#8da99c }
+:root[data-talab-theme="light"] body.lesson-layout .good { color:#15563c }
+:root[data-talab-theme="light"] body.lesson-layout .bad { color:#843c29 }
+@media (prefers-color-scheme: light) {
+  :root:not([data-talab-theme]) { color-scheme: light; --bg:#f7f6f1; --panel:#fff; --paper:#fff; --card:#ecf2eb;
+    --ink:#19392e; --muted:#415f52; --accent:#176045; --line:#cbd9ce; --soft:#215e46; --link:#215e46 }
+  :root:not([data-talab-theme]) body.lesson-layout :is(.example,.age-stage,.answers button) { background:#e9f2ea; color:var(--ink) }
+  :root:not([data-talab-theme]) body.lesson-layout .lesson-content button { background:#e9f2ea; color:var(--ink); border-color:#8da99c }
+  :root:not([data-talab-theme]) body.lesson-layout .good { color:#15563c }
+  :root:not([data-talab-theme]) body.lesson-layout .bad { color:#843c29 }
+}
+body.lesson-layout {
+  --lesson-gap:clamp(14px,1.5vw,22px);
+  --lesson-pad:clamp(14px,2vw,24px);
+}
+body.lesson-layout :is(h1,h2,h3) { text-wrap:balance; overflow-wrap:anywhere; line-height:1.32 }
+body.lesson-layout .lesson-content :is(p,li,blockquote):not([lang="ar"],[dir="rtl"],.arabic) { max-inline-size:72ch; overflow-wrap:anywhere }
+body.lesson-layout .lesson-content :is(.card,.box,.panel,.step,.story) {
+  padding:var(--lesson-pad); border-radius:16px; margin-block:var(--lesson-gap);
+}
+body.lesson-layout .lesson-content :is(.card,.box,.panel,.step,.story) > :first-child { margin-top:0 }
+body.lesson-layout .lesson-content :is(.card,.box,.panel,.step,.story) > :last-child { margin-bottom:0 }
+body.lesson-layout :is(summary,button,select) { min-height:44px; align-content:center; overflow-wrap:anywhere }
+body.lesson-layout #talab-lang-switch button { min-height:40px }
+body.lesson-layout :is(a,summary,button,input,select):focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+body.lesson-layout :is(.lesson-content,.lesson-toc) { min-width:0 }
+/* Keep the established 1320px two-column shell; limit prose, not its parent. */
+@media(max-width:480px){
+  body.lesson-layout > :is(header,main,footer) { padding-inline:14px }
+  body.lesson-layout .lesson-content ul { padding-inline-start:1.25em }
+}
