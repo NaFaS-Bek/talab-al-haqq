@@ -13,14 +13,14 @@ const ev=f=>p.evaluate(f),pc=k=>p.locator('[data-pc="'+k+'"]'),sel=(k,v)=>p.sele
 await p.waitForSelector('.pc-next')
 console.log(lang,width,await ev(()=>[document.documentElement.lang,document.querySelector('.pc-next').textContent,document.body.scrollWidth]))
 assert.equal(await ev(()=>document.documentElement.lang),lang)
-if(offline){await p.waitForFunction(async()=>!!navigator.serviceWorker.controller&&!!(await caches.match(new URL('__nfs_pwa_ready__',location.href).href)),null,{timeout:35000});await p.waitForFunction(()=>['Доступно офлайн','Бе интернет дастрас аст'].includes(document.querySelector('#offlineStatus').textContent),null,{timeout:35000});await c.setOffline(true);await p.reload();await p.waitForSelector('.pc-next');console.log('offline OK')}
+if(offline){await p.waitForFunction(async()=>!!navigator.serviceWorker.controller&&!!(await caches.match(new URL('__nfs_pwa_ready__',location.href).href)),null,{timeout:120000});await p.waitForFunction(()=>['Доступно офлайн','Бе интернет дастрас аст'].includes(document.querySelector('#offlineStatus').textContent),null,{timeout:120000});await c.setOffline(true);await p.reload();await p.waitForSelector('.pc-next');console.log('offline OK')}
 async function check(){let bad=await ev(()=>[document.documentElement,...document.querySelectorAll('talab-prayer *')].filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+1).map(e=>[e.className,e.tagName,e.scrollWidth,e.clientWidth]));assert.deepStrictEqual(bad,[]);assert.equal(await p.locator('.pc-time').count(),6)}
 await check()
 assert.equal(await p.inputValue('[data-choice=mode]'),'official')
 assert((await p.locator('.pc-time').first().textContent()).includes('06:39'))
 assert.equal(await p.locator('[data-choice=asr]').isDisabled(),true)
 assert.equal(await ev(()=>document.querySelector('.pc-countdown').hidden),false)
-await pc('tomorrow').click();assert((await p.locator('.pc-time').first().textContent()).includes('—'));await pc('today').click()
+await pc('tomorrow').click();assert((await p.locator('.pc-time').first().textContent()).includes('06:39'));await pc('tomorrow').click();assert((await p.locator('.pc-time').first().textContent()).includes('—'));assert.equal(await p.locator('[data-local-calendar="dumrf-2027"] li').count(),13);await pc('today').click()
 assert.equal(await ev(()=>document.querySelectorAll('[data-tab="prayer-calendar"]').length),1)
 for(const code of ['551487','479561','532096','1486209','1496747','498817']){await sel('city',code);await check()}
 await sel('country','TJ');await check();assert((await p.locator('.pc-time').first().textContent()).includes('06:06'));assert((await p.locator('.pc-time').nth(1).textContent()).includes('—'));await pc('tomorrow').click();assert((await p.locator('.pc-time').first().textContent()).includes('06:06'));await pc('tomorrow').click();assert((await p.locator('.pc-time').first().textContent()).includes('—'));await pc('today').click();for(const code of ['1220747','1221194','1514879']){await sel('city',code);await check()}

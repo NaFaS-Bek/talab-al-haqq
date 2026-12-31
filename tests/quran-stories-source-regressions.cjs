@@ -91,8 +91,10 @@ assert(index.includes('<a href="stories.html">'),'No-JS fallback link must remai
 const releaseMatch=sw.match(/^const RELEASE = (\{[^\r\n]+\});/m);
 assert(releaseMatch,'Offline PWA release must be prepared');
 const release=JSON.parse(releaseMatch[1]);
-assert.equal(Object.keys(release.resources).length,681,'681 offline assets expected with quiz bank, including both font licenses and one hundred and one short-surah pronunciation packs');
+assert(Object.hasOwn(release.resources,'site-search.js'),'Search needs verified offline asset');
+assert.equal(Object.keys(release.resources).length,684,'684 offline assets expected with quiz bank and two hadith assets and site search, including both font licenses and one hundred and one short-surah pronunciation packs');
 assert.match(release.resources['data/check-yourself.json'],/^[0-9a-f]{64}$/);
+for(const p of ['hadith.js','data/hadith.json'])assert.match(release.resources[p],/^[0-9a-f]{64}$/);
 for(const stem of ['Amiri','NotoSans']){
  assert(/^[0-9a-f]{64}$/.test(release.resources['fonts/'+stem+'-Regular.woff2']||''),'Missing WOFF2 SHA-256: '+stem);
  assert(/^[0-9a-f]{64}$/.test(release.resources['fonts/'+stem+'-OFL.txt']||''),'Missing font license SHA-256: '+stem);
@@ -102,5 +104,5 @@ for(const p of ['family-rights-tg.html','family-nikah-tg.html','family-mahr-tg.h
 for(const p of ['stories.html','app.js','index.html']){
  assert(/^[0-9a-f]{64}$/.test(release.resources[p]||''),'Missing SHA-256 for '+p);
 }
-console.log('PASS: eighteen source-grounded stories, Quran/hadith distinction, source URLs, filters, navigation and 681-asset PWA');
+console.log('PASS: eighteen source-grounded stories, Quran/hadith distinction, source URLs, filters, navigation and 684-asset PWA');
 console.log('NOT CERTIFIED: independent exegetical, isnad, Arabic, translation or theological review');

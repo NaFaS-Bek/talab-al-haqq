@@ -231,9 +231,9 @@ body{min-height:100dvh}
 .q-audio-panel{margin:12px 0;padding:13px 15px;border:1px solid var(--border);border-radius:12px;background:var(--panel2);min-width:0}
 .q-audio-panel h3{margin:0 0 5px;font-size:1rem}
 .q-audio-panel p{margin:5px 0;overflow-wrap:anywhere}
-.q-audio-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:9px 0}
+.q-audio-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:9px 0}
 .q-audio-controls .action{min-height:44px}
-.q-audio-controls output{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.88rem}
+.q-audio-controls output{max-width:100%;font-variant-numeric:tabular-nums;white-space:normal;font-size:.88rem}
 .q-audio-panel input[type=range]{display:block;width:100%;margin:7px 0;accent-color:var(--gold);min-height:28px}
 .q-audio-panel [hidden]{display:none}
 
@@ -376,3 +376,177 @@ talab-prayer .pc-grid button:hover{border-color:currentColor}
 .pc-countdown[hidden]{display:none!important}
 @media(max-width:760px){.pc-picks label:last-child{grid-column:auto}}
 @media(max-width:420px){.pc-picks{grid-template-columns:minmax(0,1fr)}}
+
+/* Hadith library */
+@media(max-width:999px){
+ #nav.bottom:is(.more-open,:not(.more-open)) .nav-secondary.nav-future{width:calc((100% - 32px)/3);line-height:1.24;font-size:clamp(.72rem,3vw,.82rem)}
+ #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=hadith]{right:calc((100% - 32px)/3*2 + 20px)}
+ #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=prayer-calendar]{right:calc((100% - 32px)/3 + 16px)}
+}
+.hl,.hl-grid{overflow-wrap:anywhere;line-height:1.6}
+.hl h1{font-size:clamp(1.6rem,4vw,2.1rem);line-height:1.2;margin:16px 0 8px}
+.hl-hint,.hl-card p,.hl-options label{color:var(--muted)}
+.hl .search input{width:100%;min-width:0}
+.hl summary{cursor:pointer;font-weight:700;padding:12px 0}
+.hl-options,.hl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}
+.hl-options{margin:0 0 16px}
+.hl-options label{font-size:.875rem;min-width:0}
+.hl select{display:block;font:inherit;font-size:1rem;width:100%;background:var(--panel);color:var(--fg);border:1px solid var(--border);border-radius:12px;padding:10px 6px;min-height:44px;margin-top:5px}
+.hl-card,.hl-full{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:18px;background:var(--panel);padding:18px;min-width:0}
+.hl-card small{color:var(--gold);font-weight:bold;letter-spacing:.02em}
+.hl-card h3{line-height:1.35;margin:10px 0 0;font-size:1.13rem}
+.hl-card p{margin:10px 0 14px;font-size:.96rem}
+.hl-card a,.hl-full a{color:var(--gold);text-underline-offset:4px}
+.hl-card a{margin-top:auto;display:flex;align-items:center;min-height:44px;font-weight:bold}
+.hl-full{max-width:760px;margin:12px auto;padding:clamp(14px,3vw,32px)}
+.hl-full h2{font-size:1.1rem;margin:20px 0 6px;color:var(--muted)}
+.hl-full p{margin:6px 0}
+.hl-full .arabic{font:1.9rem/2 Amiri,serif;padding:10px 0;text-align:right}
+.hl-links{display:flex;gap:8px;flex-wrap:wrap}
+.hl-links a{padding:10px 16px;border:1px solid var(--border);border-radius:12px}
+.hl :focus-visible,.hl-card a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Unified search */
+.site-search{line-height:1.55;overflow-wrap:anywhere}
+.site-search h1{font-size:clamp(1.45rem,4vw,2rem);margin:18px 0 12px}
+.site-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,30%);gap:10px;margin-bottom:12px}
+.site-fields .search{margin:0;min-width:0}
+.site-fields input,.site-fields select{width:100%;min-width:0;font-size:1rem}
+.site-fields select{color:var(--fg);background:var(--panel);min-height:46px}
+.site-hit{display:block;width:100%;text-align:start;font:inherit;color:var(--fg);border:1px solid var(--border);border-radius:16px;background:var(--panel);margin:10px 0;padding:14px 16px;text-decoration:none}
+.site-hit span{display:block;color:var(--muted);font-size:.94rem;margin-top:5px}
+.site-hit span:dir(rtl){font:1.45rem/1.8 Amiri,serif}
+.site-hit:hover,.site-hit:focus-visible{border-color:var(--gold)}
+.site-search :focus-visible,#detail [id^=paragraph-]:focus,#detail [id^=lib-part-]:focus{outline:2px solid var(--gold);outline-offset:2px}
+.site-search h3{margin:22px 0 8px;color:var(--gold)}
+@media(max-width:600px){.site-fields{grid-template-columns:minmax(0,1fr)}}
+
+/* Shared rhythm for catalogues, personal panels and tools. */
+:root {
+  --ui-gap: clamp(12px, 1.4vw, 20px);
+  --ui-inset: clamp(14px, 1.8vw, 24px);
+  --ui-prose: 70ch;
+}
+#screen > .sectionhead:first-child { margin-block-start: 4px }
+#screen :is(p,.lead):not([lang="ar"],[dir="rtl"],.arabic), #screen .review-card p, .personal-progress p,
+.beginner-overview p, .beginner-step p, .pc-note, .site-search .site-hit span,
+.hl-full > p { max-inline-size: var(--ui-prose) }
+#screen :is(h1,h2,h3,.itembody,.action,.search,select) { min-width: 0; overflow-wrap: anywhere }
+#screen :is(h1,h2,h3) { text-wrap: balance }
+#screen :is(.action,select,summary) { min-height: 44px }
+#screen summary { align-content: center }
+#screen .search:focus-within { outline: 2px solid var(--gold); outline-offset: 3px }
+#app :is(a,button,input,select,summary):focus-visible {
+  outline: 3px solid var(--gold); outline-offset: 2px;
+}
+#nav.bottom button:focus-visible { outline-offset: -4px }
+#app #talab-lang-switch button { min-height: 40px }
+#screen .item small { line-height: 1.55 }
+#screen .q-reader-main { max-width: 820px }
+.q-reader .verse-translation { max-inline-size: var(--ui-prose) }
+#screen .personal-progress { max-width: 960px }
+.personal-progress > .progress-panel {
+  margin-block: var(--ui-gap); padding: var(--ui-inset);
+  border-radius: var(--radius); background: var(--panel2);
+}
+.personal-progress .progress-panel > .item:last-child { margin-bottom: 0 }
+.personal-progress .progress-stat-grid { gap: clamp(6px,1vw,14px) }
+.personal-progress .progress-stat-grid small { font-size: .82rem; line-height: 1.45 }
+.personal-progress .progress-stat-grid > div { min-width: 0; overflow-wrap: anywhere }
+@media(max-width: 420px) {
+  .personal-progress .progress-stat-grid { grid-template-columns: minmax(0,1fr) }
+  .personal-progress .progress-stat-grid > div {
+    display: flex; align-items: center; gap: 12px; padding: 8px 12px;
+  }
+  .personal-progress .progress-stat-grid strong { min-width: 3.2em; font-size: 1.15rem }
+  .personal-progress .progress-stat-grid small { margin: 0 }
+}
+talab-prayer { --pc-gap: clamp(16px,1.6vw,24px) }
+talab-prayer .pc-live { scroll-margin-block-start: var(--talab-header-height,92px); margin-bottom: var(--pc-gap); padding: var(--ui-inset) }
+talab-prayer .pc-pair { gap: var(--pc-gap); align-items: start }
+talab-prayer .pc-box { padding: var(--ui-inset) }
+talab-prayer .pc-box h2 { margin-bottom: 14px; line-height: 1.35 }
+talab-prayer .pc-time { padding-inline: 8px }
+talab-prayer .pc-month { padding-inline: clamp(8px,1.4vw,20px) }
+@media(min-width: 768px) {
+  #screen:has(> [data-dua-group], > [data-knowledge-group], > [data-open^="name:"]),
+  #screen .q-catalog:has(> [data-ayah]) {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: var(--ui-gap); align-content: start;
+  }
+  #screen:has(> [data-dua-group], > [data-knowledge-group], > [data-open^="name:"]) > *,
+  #screen .q-catalog:has(> [data-ayah]) > * { grid-column: 1/-1; margin-block: 0 }
+  #screen > :is([data-dua-group],[data-knowledge-group],[data-open^="name:"]).item,
+  #screen .q-catalog > .category-item[data-ayah] {
+    grid-column: auto; margin: 0; height: 100%; padding: 16px;
+  }
+  #screen > .item[data-open^="name:"] { align-items: center }
+}
+@media(min-width: 1000px) {
+  #nav.bottom { max-height: calc(100dvh - 24px); overflow-y: auto }
+  #nav.bottom button { min-height: 48px; padding-block: 10px }
+  /* Also places the future approved tab without creating a route. */
+  #nav [data-tab=home] { order: 1 }
+  #nav [data-tab=quran] { order: 2 }
+  #nav [data-tab=hadith] { order: 3 }
+  #nav [data-tab=names] { order: 4 }
+  #nav [data-tab=dua] { order: 5 }
+  #nav [data-tab=prayer-calendar] { order: 6 }
+  #nav [data-tab=library] { order: 7 }
+  #nav [data-tab=check-yourself] { order: 8 }
+  #nav [data-tab=progress] { order: 9 }
+  #nav [data-tab=favorites] { order: 10 }
+}
+@media(max-width: 999px) {
+  #nav.bottom button:not(.nav-secondary) { font-size: clamp(.71rem,2.7vw,.82rem); line-height: 1.35 }
+  #nav.bottom.more-open::before {
+    content:""; position:absolute; bottom:100%; inset-inline:0; height:15rem;
+    background:var(--bg); border-top:1px solid var(--border); border-radius:16px 16px 0 0;
+    box-shadow:0 -10px 24px #0002; pointer-events:none;
+  }
+  #nav.bottom.more-open .nav-secondary { font-size: .81rem; line-height: 1.3; padding: 6px; gap: 5px }
+  #nav.bottom.more-open [data-tab=favorites] { right: 12px }
+  #nav.bottom.more-open [data-tab=progress] { right: calc((100% - 32px)/3 + 16px) }
+}
+#screen .site-search { max-width: 940px; margin-inline: auto }
+#screen .site-search .site-hit { padding: var(--ui-inset) }
+#screen .hl-grid { gap: var(--ui-gap) }
+#screen .hl-card { padding: var(--ui-inset) }
+#screen .hl-options { grid-template-columns: repeat(auto-fit,minmax(min(100%,215px),1fr)) }
+#screen .hl-full { max-width: 800px }
+
+
+/* One outer reading grid; the two-column Quran reader remains independent. */
+#screen .q-library:not(.q-reader),#screen .personal-progress,#screen .future-section,#screen .site-search{max-width:none;width:100%}
+#screen .q-library.q-reader{max-width:1180px}
+#screen .q-reader-main{max-width:820px}
+#screen .q-reader-main p.q-fatiha-hint{max-inline-size:none}
+.q-cyrillic-sign{font-size:1.55em;font-weight:650;line-height:1;vertical-align:baseline}
+.q-guide-signs .q-cyrillic-sign{font-size:1.5em}
+@media(min-width:1000px){#nav.bottom{max-height:calc(100dvh - 84px);overflow-y:auto}}
+@media(max-width:999px){
+ #nav.bottom:is(.more-open,:not(.more-open)) .nav-secondary{
+   width:calc((100% - 32px)/3);min-height:6.5rem;height:6.5rem;
+ }
+ #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=hadith],
+ #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=names],
+ #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=prayer-calendar]{bottom:calc(100% + 10px + 7.25rem)}
+ #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=check-yourself],
+ #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=progress],
+ #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=favorites]{bottom:calc(100% + 10px)}
+ #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=hadith],
+ #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=check-yourself]{right:calc((100% - 32px)/3*2 + 20px)}
+ #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=names],
+ #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=progress]{right:calc((100% - 32px)/3 + 16px)}
+ #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=prayer-calendar],
+ #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=favorites]{right:12px}
+ #nav.bottom.more-open .nav-secondary{font-size:clamp(.72rem,2.7vw,.82rem);line-height:1.28}
+}
+@media(max-width:999px) and (max-height:460px){
+ #nav.bottom:is(.more-open,:not(.more-open)) .nav-secondary{height:3.85rem;min-height:3.85rem}
+ #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=hadith],
+ #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=names],
+ #nav.bottom:is(.more-open,:not(.more-open)) [data-tab=prayer-calendar]{bottom:calc(100% + 10px + 4.3rem)}
+ #nav.bottom.more-open::before{height:9rem}
+ #nav.bottom.more-open .nav-secondary .ui-icon{height:18px;width:18px}
+}

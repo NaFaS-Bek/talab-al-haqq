@@ -34,6 +34,7 @@ jobs:
       - run: node tests/tajik-stories-source-regressions.cjs
       - run: node tests/tajik-prophet-profiles.cjs
       - run: node tests/tajik-caliph-profiles.cjs
+      - run: node tests/quran-audio-catalog.cjs
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
       - run: |
@@ -56,6 +57,7 @@ jobs:
           node tests/caliph-source-explanations.cjs
           node tests/history-source-scope.cjs
           node tests/history-event-source-explanations.cjs
+          node tests/history-people.cjs
           node tests/tajik-language-browser-smoke.cjs
           node tests/quran-stories-browser-smoke.cjs
           node tests/site-performance-baseline.cjs
@@ -66,8 +68,25 @@ jobs:
           node tests/feedback-browser.cjs
           node tests/family-rights-smoke.cjs
           node tests/family-curriculum-smoke.cjs
+          node tests/ui-combined.cjs
       - name: Offline cache delta and interrupted-download regression
         run: node tests/offline-cache-delta.cjs
+      - name: Integrated global search and public catalogs
+        run: |
+          node tests/site-search.cjs
+          node tests/hadith.cjs
+          node tests/quran-audio.cjs
+          node tests/prayer-calendar-browser.cjs
+      - name: Check out previous published release for migration test
+        uses: actions/checkout@v4
+        with:
+          ref: 8c88f380ceb216127d1511e7dfb1e0ee65b4ea67
+          path: release-baseline
+          persist-credentials: false
+      - name: Real previous-to-combined PWA transition
+        run: |
+          (cd release-baseline && node tool/prepare_website.mjs --check-root && node tool/prepare_website.mjs --build build/website)
+          node tests/combined-release-transition.cjs release-baseline/build/website build/website
       - name: Real offline install, update, data and integrity regression
         run: |
           cp -a build/website build/tampered

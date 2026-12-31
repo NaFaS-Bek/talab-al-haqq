@@ -3,8 +3,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const js=fs.readFileSync('prayer-calendar.js','utf8');
 const env={};
 vm.runInNewContext(js.slice(0,js.indexOf('const T='))+
- 'Object.assign(globalThis,{cities,bearing,clock,schedule,parts,upcoming,hijri,DAY,officialSchedule,scheduleFor,nextKnown});})();',env);
-const {cities,bearing,clock,schedule,parts,upcoming,hijri,DAY,officialSchedule,scheduleFor,nextKnown}=env;
+ 'Object.assign(globalThis,{cities,bearing,clock,schedule,parts,upcoming,hijri,DAY,officialSchedule,scheduleFor,nextKnown,officialRows});})();',env);
+const {cities,bearing,clock,schedule,parts,upcoming,hijri,DAY,officialSchedule,scheduleFor,nextKnown,officialRows}=env;
 // Independent vector construction: project Kaaba onto local east/north axes.
 function vector(lat,lon){
  const r=Math.PI/180, {cos,sin}=Math;
@@ -44,13 +44,17 @@ for(let date of ['2026-12-30','2027-02-08','2027-03-10','2027-05-16','2027-05-17
 const day=Date.UTC(2026,11,30), msk=cities[0], dushanbe=cities[7];
 assert.deepEqual(Array.from(officialSchedule(day,msk).times,t=>clock(t,msk)),['06:39','08:54','12:37','13:51','16:10','18:03']);
 assert.deepEqual(Array.from(officialSchedule(day,dushanbe).times,t=>t===null?null:clock(t,dushanbe)),['06:06',null,'12:40','15:23','17:20','18:50']);
-assert.equal(officialSchedule(day+DAY,msk),null);
+assert.deepEqual(Array.from(officialSchedule(day+DAY,msk).times,t=>clock(t,msk)),['06:39','08:54','12:38','13:52','16:11','18:04']);
+assert.equal(officialSchedule(day+DAY*2,msk),null);
 assert.equal(officialSchedule(day+DAY*2,dushanbe),null);
 for (const c of cities.filter(c=>![msk.id,dushanbe.id].includes(c.id))) assert.equal(scheduleFor(day,c,1,'official'),null);
-assert.equal(nextKnown(day,msk,1,'official',Date.parse('2026-12-30T16:00:00Z')),null); // no 31 December row
+assert.equal(clock(nextKnown(day,msk,1,'official',Date.parse('2026-12-30T16:00:00Z')).ts,msk),'06:39'); // now verified 31 December row
 assert.equal(clock(nextKnown(day,dushanbe,1,'official',Date.parse('2026-12-30T20:00:00Z')).ts,dushanbe),'06:06'); // tomorrow, no fabricated row
 assert.equal(nextKnown(day+DAY*2,dushanbe,1,'official',Date.parse('2027-01-01T04:00:00Z')),null);
 assert.equal(scheduleFor(day,msk,2,'official').times[3],scheduleFor(day,msk,1,'official').times[3]);
 assert.ok(scheduleFor(day+DAY*2,dushanbe,1,'calc').times.every(Number.isFinite));
 console.log('PASS official data, exact date, no source, stale date, local zone, no automatic fallback');
 console.log('PASS',runs,'max bearing difference',max)
+
+for(const [id,n] of [[551487,365],[479561,365],[532096,363]]){const c=cities.find(c=>c.id===id);assert.equal(Object.keys(officialRows[id]).length,n);for(const [k,row] of Object.entries(officialRows[id]))assert.deepEqual(Array.from(officialSchedule(Date.parse(k),c).times,t=>clock(t,c)),Array.from(row));assert.equal(officialSchedule(Date.UTC(2028,0,1),c),null);}
+const kazan=cities.find(c=>c.id===551487),makh=cities.find(c=>c.id===532096);assert.equal(clock(officialSchedule(Date.UTC(2027,4,5),kazan).times[0],kazan),'00:00');assert.equal(officialSchedule(Date.UTC(2027,3,1),makh),null);assert.equal(officialSchedule(Date.UTC(2027,10,27),makh),null);console.log('PASS 1093 dated source rows and exclusions');

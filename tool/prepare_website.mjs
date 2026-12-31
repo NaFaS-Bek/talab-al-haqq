@@ -22,7 +22,7 @@ const SW = join(ROOT, "sw.js");
 const REQUIRED = [
   "index.html", "app.js", "i18n.js", "style.css", "pillars-common.css", "lesson-layout.css",
   "manifest.webmanifest", "icon.svg",
-  "quran.js", "quran-reading-guide.js", "prayer-calendar.js", "check-yourself.js", "data/check-yourself.json", "beginner-path.js", "data/dua-tg.js", "data/content.json", "data/caliph_history.json",
+  "site-search.js", "quran.js", "quran-reading-guide.js", "prayer-calendar.js", "hadith.js", "data/hadith.json", "check-yourself.js", "data/check-yourself.json", "beginner-path.js", "data/dua-tg.js", "data/content.json", "data/caliph_history.json",
   "TANZIL-LICENSE.txt",
 ];
 const ASSET_DIRS = ["fonts", "icons", "data/quran", "data/pronunciation"];

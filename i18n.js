@@ -3,6 +3,17 @@
   'use strict';
   const KEY = 'nfs_lang';
   const LOCALES = ['ru', 'tg'];
+  // The standalone lessons share the reader's explicitly selected theme.
+  function syncStandaloneTheme(){
+    if(window.homeShell)return;
+    let selected;
+    try{selected=JSON.parse(localStorage.getItem('nfs_theme'));}catch(_){}
+    if(selected!=='light'&&selected!=='dark')selected=typeof window.matchMedia==='function'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+    document.documentElement.setAttribute('data-talab-theme',selected);
+    document.body.classList.toggle?.('light',selected==='light');
+  }
+  if(!window.homeShell){syncStandaloneTheme();window.addEventListener('storage',e=>{if(e.key==='nfs_theme')syncStandaloneTheme()});}
+
   // Local reading checklist only; never infer or score faith or religious practice.
   const beginnerLessons = Object.freeze([
     ['five-pillars','Пять столпов ислама','Панҷ рукни ислом','Введение','Шиносоӣ'],
@@ -34,7 +45,7 @@
   function validRecent(type,id) {
     return typeof id==='string' && (type==='lesson' ? beginnerIds.includes(id) :
       type==='verse' ? /^(?:[1-9]|[1-9]\d|10\d|11[0-4]):(?:[1-9]|[1-9]\d|[12]\d\d)$/.test(id) :
-      type==='material' ? /^(?:dua|lib|name|history|caliph):[a-z0-9_-]{1,100}$/i.test(id) : false);
+      type==='material' ? /^(?:dua|lib|name|history|person|caliph):[a-z0-9_-]{1,100}$/i.test(id) : false);
   }
   function recentReading() {
     try {
@@ -98,7 +109,7 @@
   }
   const translations = Object.freeze({
     'Мой прогресс': 'Пешрафти ман',
-    'Ещё': 'Дигар', 'К содержанию': 'Ба муҳтаво', 'Поиск по Корану': 'Ҷустуҷӯ дар Қуръон', 'Поиск': 'Ҷустуҷӯ',
+    'Ещё': 'Дигар', 'К содержанию': 'Ба муҳтаво', 'Поиск по сайту':'Ҷустуҷӯ дар сомона', 'Поиск по Корану': 'Ҷустуҷӯ дар Қуръон', 'Поиск': 'Ҷустуҷӯ',
     'Двуязычная библиотека': 'Китобхонаи дузабона',
     'Изучайте ислам. Познавайте истину.': 'Исломро омӯзед. Ҳақиқатро бишносед.',
     'Коран, дуа и исламские знания с опорой на источники. Учитесь в своём темпе на русском и таджикском языках.': 'Қуръон, дуоҳо ва донишҳои исломӣ бо такя ба сарчашмаҳо. Бо суръати худ ба забонҳои русӣ ва тоҷикӣ омӯзед.',
@@ -108,7 +119,7 @@
     'Выбрать направление': 'Самтро интихоб кунед', 'Каждый день': 'Ҳар рӯз', 'Люди, история и семья': 'Шахсиятҳо, таърих ва оила',
     'Дуа в трудные моменты': 'Дуоҳо дар лаҳзаҳои душвор', 'Открытость и достоверность': 'Шаффофият ва эътимоднокӣ',
     'Арабский оригинал, перевод смысла, источники и редакционные пояснения отделены друг от друга.': 'Матни аслии арабӣ, тарҷумаи маъно, сарчашмаҳо ва шарҳҳои таҳрирӣ аз ҳам ҷудо шудаанд.',
-    'Главная': 'Асосӣ', 'Коран': 'Қуръон', 'Дуа': 'Дуо', 'Имена': 'Номҳо', 'Знания': 'Дониш',
+    'Главная': 'Асосӣ', 'Коран': 'Қуръон', 'Дуа': 'Дуо', 'Имена': 'Номҳо', 'Имена Аллаха': 'Номҳои Аллоҳ', 'Знания': 'Дониш',
     'Избранное': 'Дӯстдоштаҳо', 'Источники и проверка': 'Сарчашмаҳо ва санҷиш',
     'Пусть каждый день начинается с доброго': 'Бигзор ҳар рӯз бо некӣ оғоз шавад',
     'Дуа, утренние и вечерние азкары, имена Аллаха и исламские знания — в одном месте.':
@@ -332,7 +343,7 @@
     "Открыть «Источники и проверка»": "Кушодани «Сарчашмаҳо ва санҷиш»",
     "Закрыть «Источники и проверка»": "Пӯшидани «Сарчашмаҳо ва санҷиш»",
     "Сменить тему": "Иваз кардани мавзӯи ранг",
-    "Поиск по Корану": "Ҷустуҷӯ дар Қуръон", "Поиск": "Ҷустуҷӯ", "К содержанию": "Ба муҳтаво",
+    "Поиск по сайту":"Ҷустуҷӯ дар сомона", "Поиск по Корану": "Ҷустуҷӯ дар Қуръон", "Поиск": "Ҷустуҷӯ", "К содержанию": "Ба муҳтаво",
     "Доступно обновление": "Навсозӣ дастрас аст",
     "Обновить": "Навсозӣ кардан",
     "Отложить обновление": "Ба таъхир гузоштани навсозӣ",
@@ -537,6 +548,17 @@
       try { localStorage.setItem(KEY, JSON.stringify(pageLanguage)); } catch (_) {}
     }
     if (!window.homeShell) mountSwitcher();
+    // Resolve the anchor against the original lesson markup, before adding controls.
+    const hit=location.hash.match(/^#site-part-([0-9]+)$/);
+    if(hit&&!window.homeShell){
+      const main=document.querySelector('main')||document.body;
+      const el=main.querySelectorAll('p,li,h2,h3,h4,td,th,blockquote,summary,dt,dd')[Number(hit[1])];
+      if(el){
+        for(let p=el;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;
+        el.tabIndex=-1;
+        requestAnimationFrame(()=>{el.focus({preventScroll:true});el.scrollIntoView({block:'center'});});
+      }
+    }
     mountStaticReport();
     if (!window.homeShell) mountFeedback();
     mountScrollTop();

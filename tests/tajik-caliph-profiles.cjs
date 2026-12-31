@@ -49,3 +49,13 @@ assert(ht.sections[10].views[2].title.includes('довудии буҳра'));
 for(const mutate of [x=>x.hasanStatusNoteRu+='x',x=>x.hasanStatusSourceIds.reverse(),x=>x.sections[10].views[2].sourceIds.push('unknown'),x=>x.sections[11].uncertaintyRu+='x']){const changed=JSON.parse(JSON.stringify(hasan));mutate(changed);assert.equal(ctx.resolve(changed),null);}
 for(const p of db.profiles){const t=ctx.resolve(p);assert(t,p.id);assert.equal(t.sections.length,p.sections.length);assert.equal(Boolean(t.hasanStatusNote),Boolean(p.hasanStatusNoteRu));for(const [i,s] of p.sections.entries()){assert.equal(t.sections[i].id,s.id);assert.equal(Boolean(t.sections[i].uncertainty),Boolean(s.uncertaintyRu));assert.equal((t.sections[i].views||[]).length,s.views.length);}for(const id of [...(p.hasanStatusSourceIds||[]),...p.sections.flatMap(s=>[...s.sourceIds,...s.views.flatMap(v=>v.sourceIds)])])assert(db.sources.some(s=>s.id===id),id);}
 console.log('PASS: all five biographies, source references, section and attributed-view parity');
+const ref=(p,id)=>p.sections.find(s=>s.id===id);
+assert(ref(umar,'umar_expansion').textRu.includes('651 году, уже при Усмане'));
+assert(ref(ut,'umar_expansion').text.includes('651, аллакай дар давраи Усмон'));
+assert(ref(umar,'umar_expansion').sourceIds.includes('ch_iranica_sasanid_end'));
+assert(ref(hasan,'hasan_conditions').textRu.includes('бесспорно сохранившегося договора'));
+assert(ref(ht,'hasan_conditions').text.includes('санади бебаҳс ҳифзшуда'));
+assert(ref(original,'hijra').sourceIds.includes('ch_quran_9_40'));
+assert(ref(original,'character').sourceIds.includes('ch_quran_39_30'));
+assert(ref(original,'character').sourceIds.includes('ch_quran_3_144'));
+
