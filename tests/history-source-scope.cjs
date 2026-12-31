@@ -2,7 +2,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const db=JSON.parse(fs.readFileSync('data/content.json','utf8')),caliphs=JSON.parse(fs.readFileSync('data/caliph_history.json','utf8'));
 const app=fs.readFileSync('app.js','utf8'),ctx=vm.createContext({db,caliphs});
-vm.runInContext(app.slice(app.indexOf('function sourceById('),app.indexOf('function sourceCard('))+app.slice(app.indexOf('function refsFor('),app.indexOf('function statusName(')),ctx);
+vm.runInContext(app.slice(app.indexOf('const publicHistoryPersonIds='),app.indexOf('function historyTajik('))+'\n'+app.slice(app.indexOf('function sourceById('),app.indexOf('function sourceCard('))+app.slice(app.indexOf('function refsFor('),app.indexOf('function statusName(')),ctx);
 let pairs=0;
 for(const a of db.history.sources){
  const b=caliphs.sources.find(s=>s.id===a.id);if(!b)continue;

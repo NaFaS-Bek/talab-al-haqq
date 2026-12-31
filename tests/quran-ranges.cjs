@@ -17,6 +17,7 @@ for(const v of [1,10,11,20,21,280,281,286]){
   const pageSelector=html.match(/<select id="q-page"[\s\S]*?<\/select>/)?.[0]||'';
   assert.equal((pageSelector.match(/<option /g)||[]).length,29,'All 29 page ranges must remain selectable');
   assert.equal((html.match(/aria-current="true"/g)||[]).length,1);
+  assert(!html.includes('data-q-surah-audio'), 'Synthetic pagination must not expose an audio panel');
   assert(html.includes('data-ayah="0:'+v+'" aria-current="true"'));
   assert((html.match(/data-ayah=/g)||[]).length<=12);
   assert.equal(ctx.rangeFor(ctx.row,v).file,'test-'+Math.floor((v-1)/20));

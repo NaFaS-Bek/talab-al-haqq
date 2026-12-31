@@ -208,6 +208,8 @@ const siteSearch=(()=>{
  }
  function match(row,n,simple){
    if(row.number===n||row.numbers?.includes(n))return {row,score:0,field:row.fields[0],at:0};
+   // Bare transmission numbers in the Hadith filter search the actual locator, not incidental references in comments.
+   if(state.category==='hadith'&&row.category==='hadith'&&/^\d+[a-z]?$/.test(n))return;
    let best;
    for(const field of row.fields){
      let at=field.key.indexOf(n),score;

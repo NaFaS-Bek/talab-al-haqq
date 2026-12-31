@@ -113,6 +113,12 @@ server.listen(0,'127.0.0.1',async()=>{
  await p.waitForSelector('[data-commentary="2:255"] .bodycopy:focus');
  await back(phrase);await p.selectOption('#site-filter','');
  await p.selectOption('#site-filter','hadith');
+ for(const number of ['6014','٦٠١٤','۶۰۱۴']){
+   await search(number);await p.waitForSelector('.site-hit[href="#hadith/wisdom_h_bukhari_6014"]');
+   assert.equal(await p.locator('.site-hit').count(),1,number+' exact transmission number');
+ }
+ await search('добрососедство');
+ await p.waitForSelector('.site-hit[href="#hadith/wisdom_h_kafi_2_4_24_10"]');
  await search('6014');await p.waitForSelector('.site-hit[href="#hadith/wisdom_h_bukhari_6014"]');
  assert.equal(await p.locator('.site-hit').count(),1);
  await p.locator('.site-hit').click();await p.waitForSelector('.hl-full');
@@ -135,6 +141,8 @@ server.listen(0,'127.0.0.1',async()=>{
  await o.waitForSelector('#detail #paragraph-when_where:focus');
  await o.goBack();await o.waitForSelector('#site-filter');
  await o.selectOption('#site-filter','hadith');await o.fill('#search','6014');await o.press('#search','Enter');
+ await o.waitForSelector('.site-hit[href="#hadith/wisdom_h_bukhari_6014"]');
+ assert.equal(await o.locator('.site-hit').count(),1,'Offline exact transmission number');
  await o.locator('.site-hit[href="#hadith/wisdom_h_bukhari_6014"]').click();await o.waitForSelector('.hl-full');
  await o.locator('.hl-full a[href="#quran/4:36"]').click();await o.waitForSelector('[data-reading-ayah="4:36"] .verse-arabic');
  await o.click('#qSearchBtn');await o.selectOption('#site-filter','quran');await o.fill('#search','۲:۲۵۵');await o.press('#search','Enter');await o.waitForSelector('[data-reading-ayah="2:255"]');

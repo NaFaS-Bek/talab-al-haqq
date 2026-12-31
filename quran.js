@@ -571,10 +571,12 @@ const surahAudioCatalog = [
   {"surah":114,"url":"https://download.quranicaudio.com/quran/mishaari_raashid_al_3afaasee/114.mp3","duration":50}
 ];
 function surahAudioPanel(number){
+  const track=surahAudioCatalog[number-1];
+  if(!Number.isInteger(number)||track?.surah!==number)return '';
   return `<section class="q-audio-panel" data-q-surah-audio="${number}" aria-label="${qLabel('Аудиочтение всей суры','Қироати савтии тамоми сура')}">
     <h3>${qLabel('Слушать всю суру','Тамоми сураро шунидан')}</h3>
     <p class="attribution">${qLabel('Мишари Рашид аль-Афаси','Мишорӣ Рошид ал-Афосӣ')} · <a href="https://quranicaudio.com/quran/5" target="_blank" rel="noopener noreferrer">QuranicAudio / Quran Foundation</a></p>
-    <div class="q-audio-controls"><button type="button" class="action" data-q-audio-play>${qLabel('▶ Слушать','▶ Шунидан')}</button><output data-q-audio-time aria-live="off" dir="ltr">${audioClock(0,surahAudioCatalog[number-1].duration>=3600)} / ${audioClock(surahAudioCatalog[number-1].duration)}</output></div>
+    <div class="q-audio-controls"><button type="button" class="action" data-q-audio-play>${qLabel('▶ Слушать','▶ Шунидан')}</button><output data-q-audio-time aria-live="off" dir="ltr">${audioClock(0,track.duration>=3600)} / ${audioClock(track.duration)}</output></div>
     <input type="range" min="0" max="0" step="0.1" value="0" disabled data-q-audio-seek aria-label="${qLabel('Положение в записи','Ҷой дар сабти овоз')}">
     <p class="attribution">${qLabel('Переключайте аяты вручную: запись продолжится. Для аудио нужен интернет.','Оятҳоро дастӣ иваз кунед: қироат идома меёбад. Барои аудио интернет лозим аст.')}</p>
     <p class="attribution" data-q-audio-status role="status" hidden></p>
