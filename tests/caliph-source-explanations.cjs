@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const db=JSON.parse(fs.readFileSync('data/caliph_history.json','utf8'));
@@ -20,7 +21,7 @@ function refs(x){
    const page=await browser.newPage({viewport:{width,height:840},serviceWorkers:'block'});const errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});await page.locator('#screen .hero h1').waitFor();
    if(lang==='tg')await page.locator('#talab-lang-switch [data-language="tg"]').click();
-   await page.locator('#nav [data-tab="library"]').click();await page.locator('[data-knowledge-group="caliphs"]').click();
+   await clickNav(page,'library');await page.locator('[data-knowledge-group="caliphs"]').click();
    const seen=new Set();
    async function review(panel,records){
     await panel.locator(':scope > summary').click();

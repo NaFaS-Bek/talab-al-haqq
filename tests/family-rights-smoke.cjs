@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 (async()=>{
@@ -26,7 +27,7 @@ const assert=require('node:assert/strict');
       assert(size.scroll<=size.width+1,'Family guide horizontal overflow '+viewport.width);
       await page.screenshot({path:'family-rights-'+viewport.width+'.png',fullPage:true});
       await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
-      await page.locator('.bottom [data-tab="library"]').click();
+      await clickNav(page,'library');
       await page.locator('[data-knowledge-group="family"]').click();
       assert.equal(await page.locator('a[href="family-rights.html"]').count(),1,'Family knowledge overview link');
       await page.locator('a[href="family-rights.html"]').click();

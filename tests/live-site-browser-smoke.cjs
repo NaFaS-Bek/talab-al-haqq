@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 // Checks the actual, public Workers deployment. Reproducible only for this
 // runner/network, NOT field Core Web Vitals or expert theological certification.
 const {chromium}=require('playwright');
@@ -77,7 +78,7 @@ const report={url:base.href,checkedAtUtc:new Date().toISOString(),method:'Remote
    await page.goto(base.href,{waitUntil:'networkidle',timeout:45000});
    await page.locator('#screen .hero h1').waitFor({state:'visible',timeout:30000});
    try{
-    await page.locator('.bottom [data-tab="library"]').click();
+    await clickNav(page,'library');
     await page.locator('#search').fill('Адам');
     assert.equal(await page.locator('[data-open="lib:prophet_adam"]').count(),1,
       'Live library search should locate Adam');

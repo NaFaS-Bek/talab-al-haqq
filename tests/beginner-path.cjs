@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const base='http://127.0.0.1:8765/';
@@ -64,7 +65,7 @@ const base='http://127.0.0.1:8765/';
    await page.locator('[data-back="library"]').click();
    assert(!page.url().includes('#beginner'));
    assert(await page.locator('.beginner-card').isVisible());
-   await page.locator('#nav [data-tab="home"]').click();
+   await clickNav(page,'home');
    assert.match(await page.locator('.beginner-card').innerText(),/9 \/ 9/);
    await page.evaluate(()=>localStorage.setItem('nfs_beginner_read_v1','{"broken":true}'));
    await page.reload({waitUntil:'networkidle'});

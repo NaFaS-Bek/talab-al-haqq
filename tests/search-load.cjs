@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 // Opt-in only. Synthetic rows exist solely on a loopback server in this process.
 const fs=require('node:fs');
 const http=require('node:http');
@@ -121,7 +122,7 @@ async function run(browser,model,offline){
     const reads=()=>page.evaluate(()=>performance.getEntriesByType('resource').filter(r=>/quran\/.*\.json/.test(r.name)).length);
     for(let i=0;i<(process.env.SEARCH_SMOKE?1:5);i++){
       await page.reload({waitUntil:'networkidle'});
-      await page.click('#nav [data-tab=quran]');
+      await clickNav(page,'quran');
       assert.equal(await reads(),0);
       const before=await heap();
       const first=await page.evaluate(query,'واسجد واقترب');

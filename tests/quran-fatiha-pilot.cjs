@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const data=require('../data/content.json');
@@ -41,11 +42,11 @@ for(const card of cards){
       await el('#screen .hero h1').waitFor({timeout:30000});
       for(const route of ['prayer-calendar','check-yourself']){
         await el('#navMore').click();
-        await el('#nav [data-tab="'+route+'"]').click();
+        await clickNav(page,route);
         await el(route==='prayer-calendar'?'talab-prayer .pc-day':'[data-future-section="'+route+'"] [data-quiz-start]').waitFor();
         if(route==='prayer-calendar')assert.equal(await el('talab-prayer .pc-time').count(),6);else assert.equal(await el('[data-section-slot]').count(),3);
       }
-      await el('#nav [data-tab="home"]').click();
+      await clickNav(page,'home');
       await el('#screen .hero h1').waitFor();
     }
     if(!offline)assert.equal(guideRequests,0,'Reading guide must not load on the home page');

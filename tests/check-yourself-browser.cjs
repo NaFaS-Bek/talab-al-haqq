@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 const fs=require('node:fs'),http=require('node:http'),assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const bank=JSON.parse(fs.readFileSync('data/check-yourself.json','utf8')),key='nfs_self_study_v1';
@@ -26,7 +27,7 @@ server.listen(0,'127.0.0.1',async()=>{
   if(!offline){
     await p.goto(base,{waitUntil:'networkidle'});assert(!requests.some(r=>/check-yourself\.(json|js)/.test(r)));
     if(width<1000)await p.click('#navMore');
-    await p.click('#nav [data-tab=check-yourself]');await action('start').waitFor();
+    await clickNav(p,'check-yourself');await action('start').waitFor();
     assert.equal(p.url(),route);
   }else{
     await p.goto(route);

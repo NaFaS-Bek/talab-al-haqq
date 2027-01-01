@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const root=path.resolve('build/website');
@@ -39,7 +40,7 @@ const ctx=await browser.newContext({serviceWorkers:'block'}),p=await ctx.newPage
 const state={nfs_favs:'["lib:prophet_muhammad"]',nfs_quran_bookmarks_v1:'["2:255"]',nfs_beginner_read_v1:'["five-pillars"]'};
 await p.addInitScript(s=>{for(const [k,v] of Object.entries(s))if(!localStorage.getItem(k))localStorage.setItem(k,v)},state);
 await p.goto(base,{waitUntil:'networkidle'});
-await p.click('#nav [data-tab=library]');await p.click('.af-entry');
+await clickNav(p,'library');await p.click('.af-entry');
 await p.waitForSelector('.af-grid');
 assert.equal(await p.locator('.af-grid a').count(),12);
 await p.click('.af-row a');await p.waitForSelector('.af-course summary');

@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const lessons=[
@@ -21,7 +22,7 @@ try{
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
     await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
-    await page.locator('.bottom [data-tab="library"]').click();
+    await clickNav(page,'library');
     await page.locator('[data-knowledge-group="family"]').click();
     for(const lesson of lessons){
       assert.equal(await page.locator('a[href="'+lesson.file+'"]').count(),1,'Category link '+lesson.file);

@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 /*
  * Real Playwright service-worker tests against a complete locally built PWA.
  * HTTP servers on :8766 (valid) and :8767 (one intentionally tampered file)
@@ -78,13 +79,13 @@ async function workerStatus(page){
   }
 
   // Real UI interactions before disconnecting: theme, favorite, counter, reading.
-  await page.locator('.bottom [data-tab="library"]').click();
+  await clickNav(page,'library');
   await page.locator('#search').fill('Адам');
   await page.locator('[data-open="lib:prophet_adam"]').first().click();
   await page.locator('#detail [data-fav]').click();
   await page.keyboard.press('Escape');
   await page.locator('#themeBtn').click();
-  await page.locator('.bottom [data-tab="dua"]').click();
+  await clickNav(page,'dua');
   await page.locator('[data-dua-group="morning"]').click();
   const firstDua=page.locator('[data-open^="dua:"]').first();
   const countKey=await firstDua.getAttribute('data-open');
@@ -93,19 +94,19 @@ async function workerStatus(page){
     'A real dhikr should have a count control');
   await page.locator('#detail [data-count="plus"]').click();
   await page.keyboard.press('Escape');
-  await page.locator('#nav [data-tab="home"]').click();
+  await clickNav(page,'home');
   await page.locator('.hero [data-beginner]').click();
   await page.locator('[data-beginner-mark="five-pillars"]').click();
   await page.locator('[data-course-count]').waitFor();
   await page.locator('[data-course-stage="five-pillars"] > summary').click();
   await page.locator('[data-course-mark="five-pillars-1"]').click();
   assert.equal(await page.locator('[data-course-count]').textContent(),'1 / 23');
-  await page.locator('#nav [data-tab="home"]').click();
-  await page.locator('#nav [data-tab="quran"]').click();
+  await clickNav(page,'home');
+  await clickNav(page,'quran');
   await page.locator('#search').fill('113:4');await page.locator('#search').press('Enter');
   await page.waitForSelector('[data-commentary="113:4"] a');
   await page.locator('[data-q-bookmark="113:4"]').click();
-  await page.locator('#nav [data-tab="home"]').click();
+  await clickNav(page,'home');
   const migratedWisdomIds=['wisdom_q_5_2','wisdom_q_5_39','wisdom_q_7_23','wisdom_q_7_205'];
   const wisdomSnapshot=()=>page.evaluate(ids=>ids.map(id=>{
     const card=db.wisdom_quran.items.find(x=>x.id===id);
@@ -140,9 +141,9 @@ async function workerStatus(page){
   await page.waitForURL('**/#beginner');
   await page.locator('[data-beginner-count]').waitFor();
   assert.equal(await page.locator('[data-beginner-count]').textContent(),'1 / 9','Offline open should not change checklist');
-  await page.locator('#nav [data-tab="quran"]').click();
+  await clickNav(page,'quran');
   // Only explicitly saved verse bookmarks are available on the personal dashboard.
-  await page.locator('#navMore').click();await page.locator('#nav [data-tab="progress"]').click();
+  await page.locator('#navMore').click();await clickNav(page,'progress');
   await page.waitForURL('**/#progress');
   assert.equal(await page.locator('[data-progress-bookmarks]').textContent(),'1');
   await page.locator('.progress-bookmarks [data-q-open-saved="113:4"]').click();
@@ -322,7 +323,7 @@ async function workerStatus(page){
   assert.equal((await workerStatus(page)).activeVersion,v2,'Update must still work offline');
   // Historical sources must be readable in Tajik even without a network or an external site.
   await page.locator('#talab-lang-switch [data-language="tg"]').click();
-  await page.locator('#nav [data-tab="library"]').click();
+  await clickNav(page,'library');
   await page.locator('[data-knowledge-group="events"]').click();
   await page.locator('#screen [data-open="history:event_quran_transmission"]').click();
   const eventSource=page.locator('#detail #materialSource');

@@ -1,3 +1,4 @@
+const {clickNav}=require('./navigation-action.cjs');
 const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),assert=require('assert')
 const assets=JSON.parse(fs.readFileSync('sw.js','utf8').match(/const RELEASE = (.*);/)[1]).resources
 const server=http.createServer((req,res)=>{res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()');let file=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html';if(!Object.hasOwn(assets,file)&&file!=="sw.js")return res.writeHead(404).end();if(!fs.existsSync(file)||!fs.statSync(file).isFile())return res.writeHead(404).end();res.setHeader('content-type',({js:'text/javascript',html:'text/html',css:'text/css',json:'application/json',woff2:'font/woff2',svg:'image/svg+xml',webmanifest:'application/manifest+json'})[file.split('.').pop()]||'application/octet-stream');res.end(fs.readFileSync(file))})
@@ -55,7 +56,7 @@ await pc('sensor').click()
 await ev(()=>{const el=document.querySelector('talab-prayer'),old=Date.now;Date.now=()=>0;el.draw();Date.now=old})
 assert.equal(await p.locator('.pc-time').count(),0)
 await pc('retry').click();await check()
-await p.click('#nav [data-tab=home]');assert(!await p.locator('talab-prayer').count());assert.deepStrictEqual(errors,[])
+await clickNav(p,'home');assert(!await p.locator('talab-prayer').count());assert.deepStrictEqual(errors,[])
 await c.close()
 }
 }catch(e){console.error(e);process.exitCode=1}finally{await b?.close();server.close()}})

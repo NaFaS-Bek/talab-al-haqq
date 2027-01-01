@@ -676,3 +676,22 @@ talab-prayer .pc-month { padding-inline: clamp(8px,1.4vw,20px) }
 .hl button[aria-pressed=true]{border:2px solid currentColor;text-decoration:underline;text-underline-offset:.25em}
 .hl :focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 #hl-page{width:5em;font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--border);padding:.5rem;border-radius:.65rem}
+
+/* Navigation drawer. The existing bottom bar remains available on narrow screens. */
+#drawerToggle,#sectionDrawer{display:none}
+@media(min-width:1000px){
+  #app{grid-template-columns:minmax(0,1fr);grid-template-areas:'header' 'status' 'update' 'main' 'report'}
+  #nav.bottom{display:none}
+#drawerToggle,#drawerClose{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;color:var(--fg);border:1px solid var(--border);background:var(--panel);border-radius:13px;cursor:pointer}
+#drawerToggle svg,#drawerClose svg{width:24px;height:24px}
+.top .brand{margin-right:auto;min-width:0}
+#sectionDrawer{position:fixed;z-index:10;top:var(--drawer-top,0px);left:0;bottom:0;box-sizing:border-box;width:min(306px,90vw);display:flex;flex-direction:column;gap:4px;padding:10px 12px max(16px,env(safe-area-inset-bottom));background:var(--panel);color:var(--fg);border-right:1px solid var(--border);overflow-y:auto;overscroll-behavior:contain;box-shadow:8px 14px 28px #0002;transform:translateX(0);transition:transform 190ms ease-out,visibility 0s}
+#sectionDrawer[inert]{pointer-events:none;visibility:hidden;transform:translateX(-104%);transition:transform 170ms ease-in,visibility 0s 170ms}
+#drawerClose{align-self:flex-end;margin-bottom:4px}
+#sectionDrawer .drawer-link{flex:none;display:flex;align-items:center;text-align:start;gap:13px;min-height:48px;color:inherit;background:transparent;padding:10px 14px;font:inherit;line-height:1.4;border:1px solid transparent;border-radius:13px;cursor:pointer}
+#sectionDrawer .drawer-link i{display:flex;flex:none;width:24px}
+#sectionDrawer .drawer-link svg{width:23px;height:23px}
+#sectionDrawer .drawer-link[aria-current],#sectionDrawer button:hover,#drawerToggle:hover{background:var(--panel2);border-color:var(--border);color:var(--gold)}
+#sectionDrawer button:focus-visible,#drawerToggle:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#sectionDrawer,#sectionDrawer[inert]{transition:none}}
+}

@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 // Browser regression for story filtering and route access, not theological review.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
@@ -88,7 +89,7 @@ const assert=require('node:assert/strict');
    await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
    await page.locator('#screen .hero h1').waitFor({state:'visible'});
    assert(await page.locator('#screen a[href="stories.html"]').count()>0,'Homepage stories link');
-   await page.locator('.bottom [data-tab="library"]').click();
+   await clickNav(page,'library');
    await page.locator('[data-knowledge-group="prophet"]').click();
    assert.equal(await page.locator('#screen a[href="stories.html"]').count(),1,'Prophet knowledge link');
    await page.close();

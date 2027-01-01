@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 // Chromium smoke covers all checked-in HTML pages; not a substitute for
 // real-device/browser matrix, external links, audits of text accuracy or security.
 const {chromium}=require('playwright');
@@ -59,7 +60,7 @@ const fs=require('node:fs');
    await page.reload({waitUntil:'networkidle'});
    assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('light')),!wasLight,
      'Chosen theme should persist in localStorage');
-   await page.locator('.bottom [data-tab="dua"]').click();
+   await clickNav(page,'dua');
    await page.locator('[data-dua-group="morning"]').click();
    const first=page.locator('[data-open^="dua:"]').first();
    assert(await first.count()>0,'Morning adhkar list not populated');
@@ -86,12 +87,12 @@ const fs=require('node:fs');
    await page.waitForURL('**/#dua/morning');
    await page.waitForFunction(()=>document.querySelector('#modal').classList.contains('hidden'));
    if(await page.locator('#navMore').isVisible()) await page.locator('#navMore').click();
-   await page.locator('.bottom [data-tab="favorites"]').click();
+   await clickNav(page,'favorites');
    assert.equal(await page.locator('[data-open="'+key+'"]').count(),1,
      'Saved favorite should appear in favorites');
    await page.reload({waitUntil:'networkidle'});
    if(await page.locator('#navMore').isVisible()) await page.locator('#navMore').click();
-   await page.locator('.bottom [data-tab="favorites"]').click();
+   await clickNav(page,'favorites');
    assert.equal(await page.locator('[data-open="'+key+'"]').count(),1,
      'Favorite must survive reload');
    await page.close();
@@ -108,10 +109,10 @@ const fs=require('node:fs');
    await malformed.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
    await malformed.locator('#screen .hero h1').waitFor({state:'visible'});
    await malformed.locator('#navMore').click();
-   await malformed.locator('.bottom [data-tab="favorites"]').click();
+   await clickNav(malformed,'favorites');
    assert.equal(await malformed.locator('[data-open]').count(),0,
      'Malformed favorites should be treated as an empty selection');
-   await malformed.locator('.bottom [data-tab="dua"]').click();
+   await clickNav(malformed,'dua');
    await malformed.locator('[data-dua-group="morning"]').click();
    await malformed.locator('[data-open^="dua:"]').first().click();
    assert(await malformed.locator('#detail [data-fav]').count()>0,
