@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const data=require('../docs/salah-comparison-draft.json');
@@ -41,7 +42,7 @@ const base=process.env.SALAH_URL||'http://127.0.0.1:8765/';
    const page=await browser.newPage({viewport:{width:390,height:844},serviceWorkers:'block'});
    await page.goto(base);
    await page.locator('#talab-lang-switch [data-language="'+lang+'"]').click();
-   await page.locator('.bottom [data-tab="library"]').click();
+   await clickNav(page,'library');
    await page.locator('[data-knowledge-group="education"]').click();
    await page.locator('[data-education-topic="prayer"]').click();
    const suffix=lang==='tg'?'-tg':'';

@@ -1,3 +1,4 @@
+const {clickNav}=require('./navigation-action.cjs');
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm');
 const {surahStudies,quranCore}=vm.runInNewContext(['catalog','core'].map(n=>fs.readFileSync('data/quran/'+n+'.js','utf8')).join('\n')+';({surahStudies,quranCore})');
@@ -8,7 +9,7 @@ for(const width of [320,390,1280]){
  await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
  await page.locator('#screen .hero h1').waitFor();
  await page.locator('#talab-lang-switch [data-language="tg"]').click();
- await page.locator('#nav [data-tab="quran"]').click();
+ await clickNav(page,'quran');
  assert.equal(await page.locator('#screen [data-ayah]').count(),114);
  await page.selectOption('#q-topic','patience');assert.equal(await page.locator('#screen [data-ayah="2:1"]').count(),1);
  await page.selectOption('#q-topic','');await page.locator('#search').fill('ҳасад');await page.waitForSelector('[data-verse-results][data-ready]');

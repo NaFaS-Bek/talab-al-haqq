@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 (async () => {
@@ -73,13 +74,13 @@ const assert = require('node:assert/strict');
   await page.locator('.tile[data-tab="library"]').click();
   await page.locator('#search').fill('Адам');
   assert(await page.locator('[data-open="lib:prophet_adam"]').count()===1,'Library search should find Adam');
-  await page.locator('.bottom [data-tab="dua"]').click();
+  await clickNav(page,'dua');
   await page.locator('[data-dua-group="morning"]').click();
   assert(await page.locator('[data-open^="dua:"]').count()>0,'Morning adhkar should not be empty');
   await page.locator('[data-back="dua"]').click();
   await page.locator('[data-dua-group="health"]').click();
   assert(await page.locator('[data-open^="dua:"]').count()>0,'Health dua should not be empty');
-  await page.locator('.bottom [data-tab="home"]').click();
+  await clickNav(page,'home');
   await page.locator('[data-home-knowledge="events"]').click();
   assert(await page.locator('[data-open^="history:"]').count()>0,'History shortcut should work');
   await page.locator('[data-open^="history:"]').first().click();
@@ -96,7 +97,7 @@ const assert = require('node:assert/strict');
   if(mobileMetrics.bodyLineHeight) assert(mobileMetrics.bodyLineHeight >= 28,'Long-form text needs readable line height');
   await page.locator('#modal .close[data-close="1"]').click();
   // Verse layout must use exactly the catalog's Arabic segments; no inferred cuts.
-  await page.locator('.bottom [data-tab="dua"]').click();
+  await clickNav(page,'dua');
   await page.locator('[data-dua-group="surahs"]').click();
   assert.match(await page.locator('#screen .sectionhead h2').first().textContent(),/Суры для чтения/);
   await page.locator('[data-open="dua:q_surah_112"]').click();

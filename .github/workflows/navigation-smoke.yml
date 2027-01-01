@@ -121,6 +121,22 @@ jobs:
           run_check node tests/questions.cjs
           run_check node tests/questions-search.cjs
           exit "$failed"
+      - name: Check out previous reading and navigation release
+        id: drawer_baseline
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' }}
+        uses: actions/checkout@v4
+        with:
+          ref: 98fedc0f56fcbcd6d46e7173bf38e020e6158d9f
+          path: drawer-baseline
+          persist-credentials: false
+      - name: Desktop-only drawer and single bilingual switcher
+        if: ${{ !cancelled() && steps.drawer_baseline.outcome == 'success' }}
+        run: |
+          failed=0
+          run_check() { "$@" || { echo "::error::Failed: $*"; failed=1; }; }
+          run_check env BASE_ROOT="$PWD/drawer-baseline" node tests/sidebar-desktop.cjs
+          run_check env BASE_ROOT="$PWD/drawer-baseline" node tests/language-dedup.cjs
+          exit "$failed"
       - name: Check out previous live four-course release
         id: reading_baseline
         if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' }}

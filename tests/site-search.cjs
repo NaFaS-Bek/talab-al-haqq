@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const root=path.resolve('build/website');
@@ -126,7 +127,7 @@ server.listen(0,'127.0.0.1',async()=>{
  await p.locator('.hl-full a[href="#quran/4:36"]').click();await p.waitForSelector('[data-reading-ayah="4:36"]');
  await p.goBack();await p.waitForSelector('.hl-full');
  await back('6014');await p.selectOption('#site-filter','');
- await p.click('#nav [data-tab=quran]');await p.waitForSelector('#q-topic');
+ await clickNav(p,'quran');await p.waitForSelector('#q-topic');
  await search('1:7');await p.waitForSelector('[data-reading-ayah="1:7"]');
  assert.deepEqual(errors,[]);
  console.log('PASS categories, anchors, filters, keyboard, layout, real hadith provider');

@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 
@@ -10,7 +11,7 @@ const assert = require('node:assert/strict');
       const errors=[];
       page.on('pageerror',e=>errors.push(e.message));
       await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
-      await page.locator('.bottom [data-tab="library"]').click();
+      await clickNav(page,'library');
       await page.locator('[data-knowledge-group="education"]').click();
       await page.locator('[data-education-topic="prayer"]').click();
       assert.equal(await page.locator('a[href="wudu-steps.html"]').count(),1,'Wudu linked from Education prayer topic');

@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 // Run with: node tests/combined-release-transition.cjs <previous-built-site> <candidate-built-site>
 // Both builds must be independently made by the real packager, not modified copies.
 const assert=require('node:assert/strict');
@@ -60,33 +61,33 @@ async function cachedSha(page,name){
   },name);
 }
 async function seed(page){
-  await page.locator('.bottom [data-tab="library"]').click();
+  await clickNav(page,'library');
   await page.locator('#search').fill('Адам');
   await page.locator('[data-open="lib:prophet_adam"]').first().click();
   await page.locator('#detail [data-fav]').click();
   await page.keyboard.press('Escape');
   await page.locator('#themeBtn').click();
-  await page.locator('.bottom [data-tab="dua"]').click();
+  await clickNav(page,'dua');
   await page.locator('[data-dua-group="morning"]').click();
   const dua=page.locator('[data-open^="dua:"]').first();
   const countId=(await dua.getAttribute('data-open')).split(':')[1];
   await dua.click();
   await page.locator('#detail [data-count="plus"]').click();
   await page.keyboard.press('Escape');
-  await page.locator('#nav [data-tab="home"]').click();
+  await clickNav(page,'home');
   await page.locator('.hero [data-beginner]').click();
   await page.locator('[data-beginner-mark="five-pillars"]').click();
   await page.locator('[data-course-count]').waitFor();
   await page.locator('[data-course-stage="five-pillars"] > summary').click();
   await page.locator('[data-course-mark="five-pillars-1"]').click();
   assert.equal(await page.locator('[data-course-count]').textContent(),'1 / 23');
-  await page.locator('#nav [data-tab="home"]').click();
-  await page.locator('#nav [data-tab="quran"]').click();
+  await clickNav(page,'home');
+  await clickNav(page,'quran');
   await page.locator('#search').fill('113:4');
   await page.locator('#search').press('Enter');
   await page.waitForSelector('[data-commentary="113:4"] a');
   await page.locator('[data-q-bookmark="113:4"]').click();
-  await page.locator('#nav [data-tab="home"]').click();
+  await clickNav(page,'home');
   const saved=await storage(page);
   assert(saved.nfs_favs?.includes('lib:prophet_adam'));
   assert(saved.nfs_counts?.includes(countId));
@@ -136,9 +137,9 @@ async function run(){
     assert.equal(await page.locator('[data-beginner-count]').textContent(),'1 / 9');
     await page.locator('[data-course-count]').waitFor();
     assert.equal(await page.locator('[data-course-count]').textContent(),'1 / 23');
-    await page.locator('#nav [data-tab="quran"]').click();
+    await clickNav(page,'quran');
     await page.locator('#navMore').click();
-    await page.locator('#nav [data-tab="progress"]').click();
+    await clickNav(page,'progress');
     await page.locator('.progress-bookmarks [data-q-open-saved="113:4"]').click();
     await page.waitForSelector('[data-commentary="113:4"] a');
     assert.equal(await page.locator('[data-q-bookmark="113:4"]').getAttribute('aria-pressed'),'true');

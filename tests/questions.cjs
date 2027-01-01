@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const root=path.resolve('build/website');
@@ -56,7 +57,7 @@ const state={nfs_favs:'["lib:prophet_muhammad"]',nfs_quran_bookmarks_v1:'["2:255
 await p.goto(base,{waitUntil:'networkidle'});
 await p.evaluate(s=>Object.assign(localStorage,s),state);
 await p.reload({waitUntil:'networkidle'});
-await p.click('#nav [data-tab=library]');
+await clickNav(p,'library');
 if(!items.length){
  assert.equal(await p.locator('.cq-entry').count(),0);
  await p.goto(base+'#questions/ask');await p.reload({waitUntil:'networkidle'});

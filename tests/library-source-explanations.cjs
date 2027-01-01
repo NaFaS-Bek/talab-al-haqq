@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const {chromium}=require('playwright');
 const db=JSON.parse(fs.readFileSync('data/content.json','utf8'));
@@ -24,7 +25,7 @@ const expectedByCard=x=>[...new Map(x.refs.map(r=>[JSON.stringify(r),r])).values
     const stale=await page.evaluate(r=>sourceCard({...r,note:r.note+' (changed)'}),all[0]);
     assert(!stale.includes('data-library-source-tg'),'Changed source must not reuse localization');
    }
-   await page.locator('#nav [data-tab="library"]').click();
+   await clickNav(page,'library');
    for(const x of cards){
     await page.locator('#search').fill(x.titleRu);
     await page.locator('[data-open="lib:'+x.id+'"]').click();

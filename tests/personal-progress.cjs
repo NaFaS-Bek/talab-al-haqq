@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const base='http://127.0.0.1:8765/';
@@ -22,7 +23,7 @@ const base='http://127.0.0.1:8765/';
          assert(ar<=bl||br<=al||ab<=bt||bb<=at,`Overlapping More menu at ${width}px: ${JSON.stringify([boxes[i],boxes[j]])}`);
        }
      }
-     await page.locator('#nav [data-tab="progress"]').click();
+     await clickNav(page,'progress');
      await page.waitForURL('**/#progress');
      await page.locator('.personal-progress').waitFor();
    };
@@ -36,14 +37,14 @@ const base='http://127.0.0.1:8765/';
    await page.locator('#beginner-lesson-end a').click();
    await page.waitForURL('**/#beginner');
    await page.locator('[data-beginner-count]').waitFor();
-   await page.locator('#nav [data-tab="quran"]').click();
+   await clickNav(page,'quran');
    await page.locator('#search').fill('113:4');await page.locator('#search').press('Enter');
    await page.waitForSelector('[data-commentary="113:4"] a');
    const original=await page.locator('[data-current-ayah] .arabic').textContent();
    await page.locator('[data-q-bookmark="113:4"]').click();
    assert.equal(await page.locator('[data-q-bookmark="113:4"]').getAttribute('aria-pressed'),'true');
    assert.equal(await page.locator('[data-current-ayah] .arabic').textContent(),original);
-   await page.locator('#nav [data-tab="library"]').click();await page.locator('#search').fill('Адам');
+   await clickNav(page,'library');await page.locator('#search').fill('Адам');
    await page.locator('[data-open="lib:prophet_adam"]').click();await page.locator('#detail [data-fav]').click();await page.keyboard.press('Escape');
    await openProgress();
    assert.equal(await page.locator('[data-progress-lessons]').textContent(),'1 / 9');

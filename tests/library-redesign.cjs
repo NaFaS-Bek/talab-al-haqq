@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 // Visual and interaction regressions for the library design; no content mutations.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
@@ -19,7 +20,14 @@ const assert=require('node:assert/strict');
    assert((await motion()).some(n=>n>0&&n<=0.15),'Short nav transition in default mode');
 
    assert.equal(await page.locator('#navMore').isVisible(),width<1000);
-   assert.equal(await page.locator('#nav [data-tab="names"]').isVisible(),width>=1000);
+   assert.equal(await page.locator('#nav [data-tab="names"]').isVisible(),false);
+   assert.equal(await page.locator('#drawerToggle').isVisible(),width>=1000);
+   if(width>=1000){
+    await page.locator('#drawerToggle').click();
+    assert(await page.locator('#sectionDrawer [data-drawer-tab=names]').isVisible());
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#drawerToggle').getAttribute('aria-expanded'),'false');
+   }
    if(width<1000){
     await page.locator('#navMore').click();
     assert.equal(await page.locator('#navMore').getAttribute('aria-expanded'),'true');
@@ -56,7 +64,7 @@ const assert=require('node:assert/strict');
    assert.equal(await verse.textContent(),initial);
    assert.equal(await page.locator('#q-reader-mode').inputValue(),'arabic');
    assert.equal(await page.locator('#q-reader-size').inputValue(),'large');
-   await page.locator('#nav [data-tab="home"]').click();
+   await clickNav(page,'home');
    assert.equal(await page.locator('.hero h1').innerText(),'Исломро омӯзед. Ҳақиқатро бишносед.');
    assert(await page.locator('[data-q-resume]').isVisible());
    await page.reload({waitUntil:'networkidle'});
@@ -72,7 +80,7 @@ const assert=require('node:assert/strict');
    if([390,1280].includes(width)) await page.screenshot({path:`navigation-redesign-quran-${width}-tg.png`,fullPage:true});
    for(const [route,tg,ru] of [['prayer-calendar','Вақти намоз ва тақвим','Намаз и календарь'],['check-yourself','Худро бисанҷ','Проверь себя']]){
      if(width<1000)await page.locator('#navMore').click();
-     await page.locator('#nav [data-tab="'+route+'"]').click();
+     await clickNav(page,route);
      await page.waitForURL('**/#'+route);
      await page.locator(route==='prayer-calendar'?'talab-prayer .pc-day':'[data-future-section="'+route+'"] [data-quiz-start]').waitFor();
      assert.equal(await page.locator('[data-future-section] h1').innerText(),tg);
@@ -85,7 +93,7 @@ const assert=require('node:assert/strict');
      await page.locator(route==='prayer-calendar'?'talab-prayer .pc-day':'[data-quiz-start]').waitFor();
      assert.equal(await page.locator('[data-future-section] h1').innerText(),tg);
    }
-   await page.locator('#nav [data-tab="home"]').click();
+   await clickNav(page,'home');
    await page.locator('.hero h1').waitFor();
    assert(!await page.locator('[data-future-section]').count());
    assert.deepEqual(errors,[],'JS errors at '+width);await context.close();

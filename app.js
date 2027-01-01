@@ -17500,3 +17500,67 @@ if('serviceWorker' in navigator && location.protocol!=='file:') {
   }).catch(()=>{status.textContent=(isTajik() ? "Нусхаи офлайн ҳоло дастрас нест. Сомонаро тавассути HTTPS кушоед ва саҳифаро нав кунед." : "Офлайн-копия пока недоступна. Откройте сайт по HTTPS и обновите страницу.");});
   })().catch(()=>{status.textContent=(isTajik() ? "Санҷиши ҳолати реҷаи бе интернет муяссар нашуд." : "Не удалось проверить состояние офлайн-режима.");});
 }
+
+// Keep the mobile bar as the source of destinations, localized labels and actions.
+(() => {
+  const panel = $('#sectionDrawer'), toggle = $('#drawerToggle'), closeButton = $('#drawerClose');
+  const links = [...document.querySelectorAll('#nav button[data-tab]')].map(source => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'drawer-link';
+    button.dataset.drawerTab = source.dataset.tab;
+    button.append(source.querySelector('i').cloneNode(true), document.createElement('span'));
+    button.addEventListener('click', () => source.click());
+    panel.append(button);
+    return {source, button};
+  });
+  function sync() {
+    const label = isTajik() ? 'Бахшҳои сомона' : 'Разделы сайта';
+    const dismiss = isTajik() ? 'Пӯшидани меню' : 'Закрыть меню';
+    toggle.setAttribute('aria-label', panel.inert ? (isTajik() ? 'Кушодани меню' : 'Открыть меню') : dismiss);
+    closeButton.setAttribute('aria-label', dismiss);
+    panel.setAttribute('aria-label', label);
+    for (const {source, button} of links) {
+      button.lastElementChild.textContent = source.querySelector('span').textContent;
+      if (source.hasAttribute('aria-current')) button.setAttribute('aria-current','page');
+      else button.removeAttribute('aria-current');
+    }
+  }
+  function position() {
+    panel.style.setProperty('--drawer-top', Math.max(0, Math.ceil(toggle.closest('header').getBoundingClientRect().bottom))+'px');
+  }
+  const desktop = window.matchMedia('(min-width: 1000px)');
+  desktop.addEventListener('change', () => {
+    if (!desktop.matches && !panel.inert) setOpen(false);
+  });
+  function setOpen(open) {
+    if (open && !desktop.matches) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.inert = !open;
+    sync();
+    if (open) {
+      position();
+      window.addEventListener('scroll', position, {passive:true});
+      window.addEventListener('resize', position);
+      panel.scrollTop = 0;
+      closeButton.focus({preventScroll:true});
+    } else {
+      window.removeEventListener('scroll', position);
+      window.removeEventListener('resize', position);
+      if (desktop.matches) toggle.focus({preventScroll:true});
+    }
+  }
+  toggle.addEventListener('click', () => setOpen(panel.inert));
+  closeButton.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !panel.inert && !active && !event.repeat) {
+      event.preventDefault();
+      setOpen(false);
+    }
+  }, true);
+  new MutationObserver(sync).observe($('#nav'), {
+    childList:true, characterData:true, subtree:true, attributes:true, attributeFilter:['aria-current']
+  });
+  new ResizeObserver(() => { if (!panel.inert) position(); }).observe(toggle.closest('header'));
+  sync();
+})();

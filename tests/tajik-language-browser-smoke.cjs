@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 // RU/TG toggle smoke. UI translations are NOT theological or translation certification.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
@@ -21,7 +22,7 @@ const assert=require('node:assert/strict');
       assert.equal(await page.locator('#nav [data-tab="home"] span').innerText(),'Асосӣ');
       assert.equal(await page.locator('#talab-translation-notice').count(),0,'No outdated global translation warning on translated homepage');
       assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('nfs_lang'))),'tg');
-      await page.locator('#nav [data-tab="dua"]').click();
+      await clickNav(page,'dua');
       assert.equal(await page.locator('#screen h2').first().innerText(),'Дуоҳо ва зикрҳо');
       assert.equal(await page.locator('#talab-translation-notice').count(),0,'No global translation warning on translated duas');
       await require('./quran-study.cjs')(page);
@@ -50,7 +51,7 @@ const assert=require('node:assert/strict');
       assert.equal(await page.locator('#nav [data-tab="home"] span').innerText(),'Главная');
       assert.equal(await page.locator('#talab-translation-notice').count(),0);
       await page.keyboard.press('Escape');
-      await page.locator('#nav [data-tab="dua"]').click();
+      await clickNav(page,'dua');
       await page.locator('#talab-lang-switch [data-language="tg"]').click();
       await page.locator('[data-dua-group="daily"]').click();
       assert.equal(await page.locator('[data-open^="dua:"]').count(),10);
@@ -149,7 +150,7 @@ const assert=require('node:assert/strict');
         await page.locator('[data-back="dua"]').click();
       }
       if(await page.locator('#navMore').isVisible()) await page.locator('#navMore').click();
-      await page.locator('#nav [data-tab="names"]').click();
+      await clickNav(page,'names');
       assert.match(await page.locator('[data-tg-names-progress]').innerText(),/99 аз 99/);
       assert.equal(await page.locator('[data-open^="name:"]').count(),99);
       for(const id of Array.from({length:20},(_,i)=>'name_'+String(i+1).padStart(3,'0'))){
@@ -187,7 +188,7 @@ const assert=require('node:assert/strict');
         await page.keyboard.press('Escape');
       }
       await page.locator('#talab-lang-switch [data-language="tg"]').click();
-      await page.locator('#nav [data-tab="home"]').click();
+      await clickNav(page,'home');
       const aboutLink=page.locator('#screen a[href$="about-tg.html"]');
       assert.equal(await aboutLink.count(),1);
       await aboutLink.click();

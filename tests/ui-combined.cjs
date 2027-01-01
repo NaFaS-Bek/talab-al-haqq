@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 // The exact integrated candidate, including explicit site themes independent of system color scheme.
 const assert=require('node:assert/strict'),fs=require('node:fs'),{chromium}=require('playwright');
 const base='http://127.0.0.1:8765/';
@@ -46,7 +47,7 @@ assert.equal(pages.length,48);
     // Compare the shared card outer edge with the app content area.
     async function tab(id){
       if(width<1000&&['hadith','names','prayer-calendar','check-yourself','progress','favorites'].includes(id))await page.locator('#navMore').click();
-      await page.locator('#nav [data-tab="'+id+'"]').click();
+      await clickNav(page,id);
     }
     await tab('home');assert(await fit());
     await tab('dua');assert(await fit());

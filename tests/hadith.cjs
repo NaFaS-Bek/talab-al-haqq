@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const d=require('../data/hadith.json'),old=require('../data/content.json').wisdom_hadith.items;
@@ -52,7 +53,7 @@ server.listen(0,'127.0.0.1',async()=>{
  }
  if(width<1000){
  await p.click('#navMore');
- await p.click('#nav [data-tab=hadith]');
+ await clickNav(p,'hadith');
  }
  const q=p.locator('#hl-query');
  await q.fill('6014');assert.equal(await p.locator('.hl-card').count(),1);
@@ -95,7 +96,7 @@ server.listen(0,'127.0.0.1',async()=>{
  const y=await p.evaluate(()=>scrollY);assert(y>0);await card.click();await p.waitForSelector('.hl-full');
  await p.goBack();await p.waitForSelector('.hl-card');assert(Math.abs(await p.evaluate(()=>scrollY)-y)<6);
  assert.equal(await p.inputValue('#hl-query'),'хадис');
- await p.click('#nav [data-tab=library]');await p.fill('#search','6014');await p.click('#hadith-hits a');
+ await clickNav(p,'library');await p.fill('#search','6014');await p.click('#hadith-hits a');
  await p.waitForSelector('.hl-full');
  await p.click('a[href="#quran/4:36"]');await p.waitForSelector('[data-reading-ayah="4:36"]');
  await p.goBack();await p.waitForSelector('.hl-full');
@@ -103,7 +104,7 @@ server.listen(0,'127.0.0.1',async()=>{
  await p.click('#qSearchBtn');await p.fill('#search','6014');await p.press('#search','Enter');await p.click('.site-hit[href="#hadith/wisdom_h_bukhari_6014"]');
  await p.waitForSelector('.hl-full');
  await p.goto(base+'family-filial-duties.html');await p.click('a[href*="#hadith/"]');await p.waitForSelector('.hl-full');
- await p.click('#nav [data-tab=library]');await p.fill('#search','Намерение');await p.click('[data-open="lib:basics_intention"]');
+ await clickNav(p,'library');await p.fill('#search','Намерение');await p.click('[data-open="lib:basics_intention"]');
  await p.click('#detail a[href="#hadith/wisdom_h_bukhari_1"]');await p.waitForSelector('.hl-full');
  await p.goto(base+'#beginner');await p.waitForSelector('.beginner-overview');
  await p.evaluate(()=>navigator.serviceWorker.ready);

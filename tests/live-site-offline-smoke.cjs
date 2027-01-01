@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 // Independent published-site PWA check. Never changes the live deployment.
 // Requires a verifiably prepared service worker on the public origin.
 const {chromium}=require('playwright');
@@ -27,7 +28,7 @@ const pages=fs.readdirSync('.').filter(p=>p.endsWith('.html')).sort();
   }));
   assert.equal(status.state,'ready');
   assert(status.total>=30,'A truncated public offline release would miss static pages');
-  await page.locator('.bottom [data-tab="library"]').click();
+  await clickNav(page,'library');
   await page.locator('#search').fill('Адам');
   await page.locator('[data-open="lib:prophet_adam"]').first().click();
   await page.locator('#detail [data-fav]').click();

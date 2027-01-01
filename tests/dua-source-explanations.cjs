@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const {chromium}=require('playwright');
 const data=JSON.parse(fs.readFileSync('data/content.json','utf8'));
@@ -19,7 +20,7 @@ assert.notEqual(map[items.find(x=>x.id==='h_tirmidhi_3391_morning').key].tg,map[
    await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
    await page.locator('#screen .hero h1').waitFor({state:'visible'});
    if(lang==='tg')await page.locator('#talab-lang-switch [data-language="tg"]').click();
-   await page.locator('#nav [data-tab="dua"]').click();
+   await clickNav(page,'dua');
    for(const x of items){
     await page.locator('[data-dua-group="'+x.category+'"]').click();
     await page.locator('[data-open="dua:'+x.id+'"]').click();

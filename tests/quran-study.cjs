@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 const assert = require('node:assert/strict');
 const db = require('./load-catalog.cjs').db;
 const cards = [...db.catalog.entries,...db.catalog_additions.entries];
@@ -39,7 +40,7 @@ module.exports = async function checkStudy(page) {
 async function checkLibrary(page) {
   const menu=page.locator('#nav [data-tab="quran"]');
   assert.equal(await menu.innerText(),'Қуръон');
-  await menu.click();
+  await clickNav(page,'quran');
   const search=page.locator('#search');
   const results=page.locator('#screen [data-ayah]');
   assert.equal(await results.count(),114);
@@ -131,7 +132,7 @@ async function checkLibrary(page) {
   // The independent search index needs 500 loads, but the complete reader regression needs 502.
   assert.equal(requests.length,502);
   await require('./quran-search.cjs').checkSearch(page);
-  await page.click('#nav [data-tab="dua"]');
+  await clickNav(page,'dua');
 }
 
 const fs = require('node:fs');

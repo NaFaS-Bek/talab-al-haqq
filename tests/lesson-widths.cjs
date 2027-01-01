@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 // Regression for the desktop transition from the main library to standalone lessons.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
@@ -58,7 +59,7 @@ async function measureRoute(page,selectors,courseReady=false){
    await page.goto(base,{waitUntil:'domcontentloaded'});
    for(const language of ['ru','tg']){
     if(language==='tg')await page.locator('#talab-lang-switch [data-language="tg"]').click();
-    await page.locator('#nav [data-tab="home"]').click();
+    await clickNav(page,'home');
     const {boxes:[home]}=await measureRoute(page,['.hero.hero-library']);
     await page.locator('.hero [data-beginner]').click();
     const {boxes:[beginner,phase],scroll}=await measureRoute(page,['.beginner-overview','.beginner-phase'],true);

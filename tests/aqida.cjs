@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const root=path.resolve('build/website');
@@ -39,7 +40,7 @@ assert.equal(voices.length,8);
 const errors=[];const watch=p=>{p.setDefaultTimeout(7500);p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)})};
 const ctx=await browser.newContext({serviceWorkers:'block'}),p=await ctx.newPage();watch(p);
 await p.goto(base,{waitUntil:'networkidle'});
-await p.click('#nav [data-tab=library]');await p.click('.aq-entry');
+await clickNav(p,'library');await p.click('.aq-entry');
 await p.waitForSelector('.aq-grid');
 assert.equal(await p.locator('.aq-grid a').count(),9);
 await p.click('.aq-row a');await p.waitForSelector('.aq-course summary');

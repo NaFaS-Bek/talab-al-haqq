@@ -1,4 +1,5 @@
 'use strict';
+const {clickNav}=require('./navigation-action.cjs');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const root=path.resolve('build/website');
@@ -40,7 +41,7 @@ console.log('PASS data',lessons.length,used.size);
 const errors=[];const watch=p=>{p.setDefaultTimeout(7500);p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)})};
 const ctx=await browser.newContext({serviceWorkers:'block'}),p=await ctx.newPage();watch(p);
 await p.goto(base,{waitUntil:'networkidle'});
-await p.click('#nav [data-tab=library]');await p.click('.eth-entry');
+await clickNav(p,'library');await p.click('.eth-entry');
 await p.waitForSelector('.eth-grid');
 assert.equal(await p.locator('.eth-grid a').count(),12);
 await p.click('.eth-row a');await p.waitForSelector('.eth-course summary');
