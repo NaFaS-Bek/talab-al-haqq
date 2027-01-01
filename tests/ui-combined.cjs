@@ -78,22 +78,30 @@ assert.equal(pages.length,48);
       assert.equal(await line.textContent(),raw,key+' unchanged Cyrillic');
       assert.deepEqual(await line.locator('.q-cyrillic-sign').allTextContents(),[...raw].filter(c=>c==='‘'||c==='ʼ'));
       await page.evaluate(()=>document.fonts.ready);
-      const measured=await page.waitForFunction(async key=>{
-        const selector='[data-current-ayah="'+key+'"] p.q-fatiha-hint';
-        const measure=()=>{
-          const el=document.querySelector(selector),sign=el?.querySelector('.q-cyrillic-sign');
-          if(!sign)return null;
-          return {el,line:parseFloat(getComputedStyle(el).fontSize),symbol:parseFloat(getComputedStyle(sign).fontSize),width:el.clientWidth,scroll:el.scrollWidth};
-        };
-        const before=measure();
-        if(!before||before.symbol/before.line<1.45)return false;
-        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-        const after=measure();
-        if(!after||after.el!==before.el||after.symbol/after.line<1.45)return false;
-        const {el,...sizes}=after;return sizes;
-      },key,{timeout:5000});
-      const sizes=await measured.jsonValue();await measured.dispose();
-      assert(sizes.symbol/sizes.line>=1.45,key+' magnified');
+      // An async waitForFunction predicate can return a truthy Promise before
+      // its eventual false result is known. Await each two-frame sample itself,
+      // and only accept a stable, actually magnified sign on the current line.
+      const measurementDeadline=Date.now()+5000;
+      let sizes=null,lastSample=null;
+      do {
+        lastSample=await page.evaluate(async key=>{
+          const selector='[data-current-ayah="'+key+'"] p.q-fatiha-hint';
+          const measure=()=>{
+            const el=document.querySelector(selector),sign=el?.querySelector('.q-cyrillic-sign');
+            if(!sign)return null;
+            return {el,line:parseFloat(getComputedStyle(el).fontSize),symbol:parseFloat(getComputedStyle(sign).fontSize),width:el.clientWidth,scroll:el.scrollWidth};
+          };
+          const before=measure();
+          await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+          const after=measure();
+          const stable=Boolean(before&&after&&after.el===before.el&&before.symbol/before.line>=1.45&&after.symbol/after.line>=1.45);
+          if(!after)return {stable:false};
+          const {el,...dimensions}=after;return {stable,...dimensions};
+        },key);
+        if(lastSample?.stable){sizes=lastSample;break;}
+        await page.waitForTimeout(20);
+      } while(Date.now()<measurementDeadline);
+      assert(sizes&&sizes.symbol/sizes.line>=1.45,key+' magnified: '+JSON.stringify(lastSample));
       assert(sizes.scroll<=sizes.width+1,key+' wrap');
       if(key==='41:44')assert(raw.includes('ʼа-а‘'),'Tasheel notation unchanged');
       if(key==='2:282'&&width===320){

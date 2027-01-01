@@ -22,7 +22,26 @@ server.listen(0,'127.0.0.1',async()=>{
  const {partition}=await import('../tool/pack_hadith.mjs');
  const bank=[...d.additions,...d.items];
  const supplement=d.directory||[];
- const inputs=process.argv[2]?JSON.parse(fs.readFileSync(process.argv[2])):[];
+ const inputs=process.argv[2]?JSON.parse(fs.readFileSync(process.argv[2])):[],admitted=Array.from({length:d.packCount||0},(_,i)=>require('../data/hadith-'+(i+1)+'.json')).flat();
+ assert.equal(admitted.length,supplement.length);
+ assert(admitted.every(x=>x.reviewStatus==='editorial_reviewed'&&x.published===true&&x.expertReview===null&&x.publicationApproval));
+ assert(!admitted.some(x=>x.id==='wisdom_h_bukhari_5999'));
+ if(supplement.length){
+  assert.equal(supplement.length,50);
+  const baseCatalog={topics:d.topics,additions:d.additions,items:d.items};
+  const regenerated=partition(baseCatalog,admitted);
+  assert.deepEqual(regenerated.catalog,d);
+  assert.deepEqual(regenerated.index, Object.assign(Object.create(null),require('../data/hadith-search.json')));
+  assert.deepEqual(regenerated.chunks.flat(),admitted);
+  const sample=admitted[0];
+  for(const override of [{published:false},{hidden:true},{reviewStatus:'draft'},{reviewStatus:'hold_for_source_review'},{publicationApproval:null},{expertReview:{claimed:true}}]){
+   assert.equal(partition(baseCatalog,[{...sample,...override}]).catalog.directory.length,0);
+  }
+  for(const x of admitted){
+   assert.equal(x.sourceTerms,x.collection==='al_kafi'?'https://thaqalayn.com/terms':'https://sunnah.com/about');
+   if(x.collection==='al_kafi'){assert.equal(x.sourceLicense,'https://creativecommons.org/licenses/by/4.0/');assert.deepEqual(x.grades.map(g=>g.value),['مجهول','صحيح']);}
+  }
+ }
  if(inputs.length){
   assert.equal(inputs.length,51);
   assert(inputs.every(x=>x.published===false&&x.reviewStatus==='draft'));
@@ -81,20 +100,22 @@ server.listen(0,'127.0.0.1',async()=>{
   await p.goBack();await p.waitForSelector('#site-filter');
  }
  if(supplement.length){
-  assert.equal(supplement.length,inputs.length);
+  assert.equal(supplement.length,admitted.length);
   await p.reload();await p.waitForSelector('#site-filter');
-  await go('#'+inputs[0].id);await p.waitForSelector('.hl-full');
+  await go('#'+admitted[0].id);await p.waitForSelector('.hl-full');
   for(const lang of ['ru','tg']){
    await p.click('[data-language='+lang+']');
-   for(const x of inputs){
+   for(const x of admitted){
     await go('#hadith/'+x.id);
     await p.waitForFunction(t=>document.querySelector('.hl-full h1')?.textContent===t,x[lang==='tg'?'titleTg':'titleRu']);
     assert.equal(await p.locator('.hl-full b').count(),x.grades.length);
+    assert.match(await p.locator('.hl-full .hl-review-status').innerText(),lang==='ru'?/Независимая экспертиза не проведена/:/Арзёбии мустақил анҷом нашудааст/);
+    assert.equal(await p.locator('.hl-full a[href="'+x.sourceTerms+'"]').count(),1);
     assert.equal(await p.locator('.hl-full a[href="'+x.sourceUrl+'"]').count()>=1,true);
     const k=x.quran.ayahs[0];await p.click('.hl-links a[href="#quran/'+k+'"]');
     await p.waitForSelector('[data-reading-ayah="'+k+'"] .verse-arabic');
    }
-   console.log('PASS 51 reader links',lang);
+   console.log('PASS',admitted.length,'reader links',lang);
   }
  }
  for(const [k,v] of Object.entries(storage))assert.equal(await p.evaluate(k=>localStorage.getItem(k),k),v);

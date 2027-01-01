@@ -37,7 +37,7 @@ server.listen(0,'127.0.0.1',async()=>{
  assert.deepEqual(stats.errors,[]);
  assert.equal(stats.counts.verses,6236);assert.equal(stats.counts.surahs,114);
  assert.equal(Object.keys(stats.categories).length,18);
- assert.equal(stats.categories.hadith,68);
+ assert.equal(stats.categories.hadith,68+(require('../data/hadith.json').directory||[]).length);
  assert.equal(stats.categories.people,41);
  assert.equal(stats.categories.about,2);
  assert.deepEqual([stats.categories.aqida,stats.categories.ethics,stats.categories.seerah,stats.categories.afterlife],[9,12,14,12]);
