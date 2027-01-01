@@ -550,3 +550,90 @@ talab-prayer .pc-month { padding-inline: clamp(8px,1.4vw,20px) }
  #nav.bottom.more-open::before{height:9rem}
  #nav.bottom.more-open .nav-secondary .ui-icon{height:18px;width:18px}
 }
+
+/* Afterlife: reuse the reader palette, constrain prose independently of the topic grid. */
+.af-course,.af-entry{display:block;color:var(--fg);overflow-wrap:anywhere;line-height:1.6;margin:1rem auto}
+.af-course{max-width:62rem}
+.af-course:not(:has(.af-grid)){max-width:46rem}
+.af-course h1{font-size:clamp(1.45rem,4vw,2rem);line-height:1.25}
+.af-course :is(h2,h3,h4){line-height:1.35;margin:1.2em 0 .45em}
+.af-course p{margin:.65em 0 1em}
+.af-course :is(section,details),.af-entry,.af-grid a{padding:clamp(.85rem,2vw,1.3rem);background:var(--panel);border:1px solid var(--border);border-radius:1rem;margin-block:1rem}
+.af-course section>:first-child{margin-top:0}
+.af-course a{color:inherit;text-underline-offset:.2em}
+.af-course summary{cursor:pointer;font-weight:700;padding:.4rem 0}
+.af-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.8rem}
+.af-grid a{margin:0}
+.af-entry,.af-grid a,.af-row a{text-decoration:none}
+.af-entry span,.af-grid span{display:block;margin-top:.35rem;font-size:.95rem}
+.af-row{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0}
+.af-course button,.af-row a{display:inline-flex;align-items:center;text-align:start;max-width:100%;min-height:44px;padding:.6rem .85rem;font:inherit;line-height:1.35;white-space:normal;color:var(--fg);background:var(--panel);border:1px solid var(--border);border-radius:.85rem;cursor:pointer}
+.af-course nav{padding-top:1rem;border-top:1px solid var(--border);justify-content:space-between}
+.af-course :is(button,a,summary):focus-visible,.af-entry:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.af-course :is(button,a,summary):hover,.af-entry:hover{border-color:var(--gold);text-decoration:underline}
+
+
+/* Aqida: reuse the reader palette, constrain prose independently of the topic grid. */
+.aq-course,.aq-entry{display:block;color:var(--fg);overflow-wrap:anywhere;line-height:1.6;margin:1rem auto}
+.aq-course{max-width:62rem}
+.aq-course:not(:has(.aq-grid)){max-width:46rem}
+.aq-course h1{font-size:clamp(1.45rem,4vw,2rem);line-height:1.25}
+.aq-course :is(h2,h3,h4){line-height:1.35;margin:1.2em 0 .45em}
+.aq-course p{margin:.65em 0 1em}
+.aq-course :is(section,details),.aq-entry,.aq-grid a{padding:clamp(.85rem,2vw,1.3rem);background:var(--panel);border:1px solid var(--border);border-radius:1rem;margin-block:1rem}
+.aq-course section>:first-child{margin-top:0}
+.aq-course a{color:inherit;text-underline-offset:.2em}
+.aq-course summary{cursor:pointer;font-weight:700;padding:.4rem 0}
+.aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.8rem}
+.aq-grid a{margin:0}
+.aq-entry,.aq-grid a,.aq-row a{text-decoration:none}
+.aq-entry span,.aq-grid span{display:block;margin-top:.35rem;font-size:.95rem}
+.aq-row{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0}
+.aq-course button,.aq-row a{display:inline-flex;align-items:center;text-align:start;max-width:100%;min-height:44px;padding:.6rem .85rem;font:inherit;line-height:1.35;white-space:normal;color:var(--fg);background:var(--panel);border:1px solid var(--border);border-radius:.85rem;cursor:pointer}
+.aq-course nav{padding-top:1rem;border-top:1px solid var(--border);justify-content:space-between}
+.aq-course :is(button,a,summary):focus-visible,.aq-entry:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.aq-course :is(button,a,summary):hover,.aq-entry:hover{border-color:var(--gold);text-decoration:underline}
+
+
+/* Ethics: reuse the reader palette, constrain prose independently of the topic grid. */
+.eth-course,.eth-entry{display:block;color:var(--fg);overflow-wrap:anywhere;line-height:1.6;margin:1rem auto}
+.eth-course{max-width:62rem}
+.eth-course:not(:has(.eth-grid)){max-width:46rem}
+.eth-course h1{font-size:clamp(1.45rem,4vw,2rem);line-height:1.25}
+.eth-course :is(h2,h3,h4){line-height:1.35;margin:1.2em 0 .45em}
+.eth-course p{margin:.65em 0 1em}
+.eth-course :is(section,details),.eth-entry,.eth-grid a{padding:clamp(.85rem,2vw,1.3rem);background:var(--panel);border:1px solid var(--border);border-radius:1rem;margin-block:1rem}
+.eth-course section>:first-child{margin-top:0}
+.eth-course a{color:inherit;text-underline-offset:.2em}
+.eth-course summary{cursor:pointer;font-weight:700;padding:.4rem 0}
+.eth-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.8rem}
+.eth-grid a{margin:0}
+.eth-entry,.eth-grid a,.eth-row a{text-decoration:none}
+.eth-entry span,.eth-grid span{display:block;margin-top:.35rem;font-size:.95rem}
+.eth-row{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0}
+.eth-course button,.eth-row a{display:inline-flex;align-items:center;text-align:start;max-width:100%;min-height:44px;padding:.6rem .85rem;font:inherit;line-height:1.35;white-space:normal;color:var(--fg);background:var(--panel);border:1px solid var(--border);border-radius:.85rem;cursor:pointer}
+.eth-course nav{padding-top:1rem;border-top:1px solid var(--border);justify-content:space-between}
+.eth-course :is(button,a,summary):focus-visible,.eth-entry:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.eth-course :is(button,a,summary):hover,.eth-entry:hover{border-color:var(--gold);text-decoration:underline}
+
+
+/* Seerah: reuse the reader palette, constrain prose independently of the topic grid. */
+.sir-course,.sir-entry{display:block;color:var(--fg);overflow-wrap:anywhere;line-height:1.6;margin:1rem auto}
+.sir-course{max-width:62rem}
+.sir-course:not(:has(.sir-grid)){max-width:46rem}
+.sir-course h1{font-size:clamp(1.45rem,4vw,2rem);line-height:1.25}
+.sir-course :is(h2,h3,h4){line-height:1.35;margin:1.2em 0 .45em}
+.sir-course p{margin:.65em 0 1em}
+.sir-course :is(section,details),.sir-entry,.sir-grid a{padding:clamp(.85rem,2vw,1.3rem);background:var(--panel);border:1px solid var(--border);border-radius:1rem;margin-block:1rem}
+.sir-course section>:first-child{margin-top:0}
+.sir-course a{color:inherit;text-underline-offset:.2em}
+.sir-course summary{cursor:pointer;font-weight:700;padding:.4rem 0}
+.sir-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.8rem}
+.sir-grid a{margin:0}
+.sir-entry,.sir-grid a,.sir-row a{text-decoration:none}
+.sir-entry span,.sir-grid span{display:block;margin-top:.35rem;font-size:.95rem}
+.sir-row{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0}
+.sir-course button,.sir-row a{display:inline-flex;align-items:center;text-align:start;max-width:100%;min-height:44px;padding:.6rem .85rem;font:inherit;line-height:1.35;white-space:normal;color:var(--fg);background:var(--panel);border:1px solid var(--border);border-radius:.85rem;cursor:pointer}
+.sir-course nav{padding-top:1rem;border-top:1px solid var(--border);justify-content:space-between}
+.sir-course :is(button,a,summary):focus-visible,.sir-entry:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.sir-course :is(button,a,summary):hover,.sir-entry:hover{border-color:var(--gold);text-decoration:underline}

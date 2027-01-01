@@ -20,7 +20,8 @@ function release(dir){
 }
 const oldRelease=release(previous),newRelease=release(candidate);
 assert.notEqual(oldRelease.version,newRelease.version);
-for(const name of ['app.js','data/content.json'])assert.notEqual(oldRelease.resources[name],newRelease.resources[name],name);
+const courseRelease=process.env.COURSE_RELEASE==='1';
+for(const name of (courseRelease?['app.js','style.css','index.html']:['app.js','data/content.json']))assert.notEqual(oldRelease.resources[name],newRelease.resources[name],name);
 const mime={'.html':'text/html;charset=utf-8','.css':'text/css;charset=utf-8','.js':'application/javascript;charset=utf-8','.json':'application/json;charset=utf-8','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.woff2':'font/woff2','.woff':'font/woff','.png':'image/png','.txt':'text/plain;charset=utf-8'};
 let root=previous;
 const server=http.createServer((req,res)=>{
@@ -171,6 +172,12 @@ async function run(){
     await page.goto(base+'#hadith/wisdom_history_zayd_review',{waitUntil:'domcontentloaded'});
     await page.locator('#screen a[href="#hadith"]').waitFor();
     assert.equal(await page.locator('.hl-full').count(),0);
+    if(courseRelease){
+      for(const [id,lesson,selector] of [['aqida','shahada','.aq-course'],['ethics','intention','.eth-course'],['seerah','khumm','.sir-course'],['afterlife','sirat','.af-course']]){
+        await page.goto(base+'#'+id+'/'+lesson);await page.locator(selector+' details').waitFor();
+        assert.equal(await cachedSha(page,'data/'+id+'.json'),newRelease.resources['data/'+id+'.json'],id);
+      }
+    }
     assert.deepEqual(errors,[]);
     console.log('PASS real combined offline transition, exact changed assets, retained state, offline public routes');
     await ctx.close();

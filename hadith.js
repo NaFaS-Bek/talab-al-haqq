@@ -193,7 +193,7 @@ const hadithLibrary = (() => {
     return true;
   }
   window.addEventListener('hashchange',e=>{
-    if(location.hash==='#site-search')return;
+    if(location.hash==='#site-search'||studyCourseFor(location.hash))return;
     if(!visit()&&own(new URL(e.oldURL).hash)){
       if(location.hash==='#beginner'){knowledgeGroup='beginner';tab='library';render();}
       else setTab(isFutureSection(location.hash.slice(1))||location.hash==='#progress'?location.hash.slice(1):'home');
