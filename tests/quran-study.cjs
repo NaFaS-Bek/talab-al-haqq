@@ -228,7 +228,15 @@ for (const [id,hash] of Object.entries({
 }
 const {meanings}=require('./load-catalog.cjs');
 const legacy=cards.filter(x=>x.excerptKind==='full_surah').map(c=>[c,meanings[c.id]]);
-assert.equal(sha(stable(legacy)),'6606b10f78a44089338f5711ec2907d99868fbf69295e17f79c9902274716ef2');
+// The bilingual editorial review changed only seven contextual notes, not the
+// verse text, source, repetition rule, translation, or transcription.
+const legacyWithoutContexts=legacy.map(([c,m])=>{
+  const {contextRu,...card}=c, {context,...meaning}=m;
+  return [card,meaning];
+});
+const legacyContexts=legacy.map(([c,m])=>[c.id,c.contextRu,m.context]);
+assert.equal(sha(stable(legacyWithoutContexts)),'c59495f74ff6c64c6e9807927f2a003326115e3cbf33bcf89652efb2e7722a1e');
+assert.equal(sha(stable(legacyContexts)),'d65a5e72c907d2fe53a8a595fbbfb62f617b20c8091d083e98cb863475b3c8f2');
 
 // The four pre-existing Wisdom records retain their original storage and text.
 for(const key of ['4:19','4:110','4:135','4:148','3:135','3:159','3:200']){const c=rawCards.find(x=>x.id==='wisdom_q_'+key.replace(':','_'));assert.equal(allVerses.get(key).ar,c.arabicText);assert.equal(allVerses.get(key).ru,c.meaningRu);}

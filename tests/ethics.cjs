@@ -101,6 +101,7 @@ for(const lang of ['tg','ru']){
    await o.click('.eth-course [data-open="'+r.target+'"]');await o.waitForSelector('.sheet');
    assert(await o.evaluate(k=>active?.key===k,r.target),r.target);
    await o.keyboard.press('Escape');await o.waitForSelector('.sheet',{state:'hidden'});
+   await o.waitForURL('**/#ethics/'+l.id);
   }
  }
  for(const l of lessons)for(const k of l.verses){

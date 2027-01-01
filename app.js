@@ -17239,13 +17239,15 @@ function persistReading() {
   if (!active) return;
   reading[active.key] = $('.sheet').scrollTop; reading.last = active.key; save('reading',reading);
 }
-function show(key, about = false, restoredScroll = null, part = '') {
+function show(key, about = false, restoredScroll = null, part = '', previousRoute = null) {
   const r = findRecord(key); if(!r) return;
+  // Retain the actual underlying screen in memory; no private query goes in the URL.
+  const returnHash=previousRoute ?? (routing?null:location.hash);
   pushRoute(materialHash(key,part),true);
   window.TalabI18n?.rememberReading('material',key);
-  if(active) { persistReading(); modalStack.push({key:active.key,scroll:$('.sheet').scrollTop}); }
+  if(active) { persistReading(); modalStack.push({key:active.key,scroll:$('.sheet').scrollTop,returnHash:active.returnHash}); }
   else lastFocus = document.activeElement;
-  active = {key,...r}; $('#detail').innerHTML = details(r); $('#modal').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+  active = {key,...r,returnHash}; $('#detail').innerHTML = details(r); $('#modal').classList.remove('hidden'); document.body.style.overflow = 'hidden';
   $('.sheet').scrollTop = restoredScroll ?? reading[key] ?? 0;
   if(about) { $('#materialSource').open = true; $('#materialSource').scrollIntoView(); }
   $('.close').focus({preventScroll:true});
@@ -17253,14 +17255,14 @@ function show(key, about = false, restoredScroll = null, part = '') {
 function close() {
   persistReading();
   const previous = modalStack.pop();
-  if(previous) { active = null; show(previous.key,false,previous.scroll); return; }
+  if(previous) { active = null; show(previous.key,false,previous.scroll,'',previous.returnHash); return; }
   active = null; $('#modal').classList.add('hidden'); document.body.style.overflow = ''; if(tab==='progress'){render();$('#screen').focus({preventScroll:true});}else lastFocus?.focus({preventScroll:true});
 }
 function refreshDetail() { if(!active) return; const y = $('.sheet').scrollTop; const studyOpen = $('[data-study]')?.open; const expanded = $('#materialSource')?.open; $('#detail').innerHTML = details(active); if(expanded) $('#materialSource').open = true; if(studyOpen != null && $('[data-study]')) $('[data-study]').open = studyOpen; $('.sheet').scrollTop = y; }
 // Hashes contain public IDs only. Browser history never contains personal lists or queries.
-let routing=false, pendingLesson=false;
+let routing=false, pendingLesson=false, dismissedMaterialReturn=null;
 function pushRoute(hash,modal=false){
-  if(routing || location.hash===hash)return;
+  if(routing || location.hash===hash || dismissedMaterialReturn===hash)return;
   window.history.pushState({talabModal:modal},'',location.pathname+location.search+hash);
 }
 function currentRoute(){
@@ -17292,6 +17294,15 @@ function followAddress(){
     window.history.replaceState(null,'',location.pathname+location.search+'#library');
   }
   const hash=location.hash, course=studyCourseFor(hash);
+  // Escape already closed the reader synchronously; preserve the still-mounted list,
+  // search, or course when the browser finishes traversing its previous entry.
+  if(dismissedMaterialReturn!==null){
+    const expected=dismissedMaterialReturn;dismissedMaterialReturn=null;
+    if(hash===expected)return;
+  }
+  if(active?.returnHash!==null && active?.returnHash===hash){
+    routing=true;try{close();}finally{routing=false;}return;
+  }
   const card=hash.match(/^#material\/((?:dua|lib|history|name|person|caliph):[\w-]+)(?:\/([\w-]+))?$/);
   const group=hash.match(/^#library\/(events|people|caliphs|education|family|prophet)(?:\/(pillars|prayer|alphabet|basics|surah))?$/);
   const lesson=hash.match(/^#beginner(?:\/([\w-]+))?$/);
@@ -17327,11 +17338,16 @@ function followAddress(){
 }
 window.addEventListener('hashchange',followAddress);
 function dismissMaterial(){
-  if(window.history.state?.talabModal && location.hash.startsWith('#material/'))window.history.back();
-  else{
-    close();
-    window.history.replaceState(null,'',location.pathname+location.search+currentRoute());
-  }
+  if(!active)return;
+  const back=window.history.state?.talabModal && location.hash.startsWith('#material/');
+  const expected=active.returnHash;
+  // Close visibly on the same input event. Traverse the history afterwards; a
+  // direct/reloaded material has no in-memory return screen and is routed normally.
+  routing=true;try{close();}finally{routing=false;}
+  if(back){
+    dismissedMaterialReturn=expected;
+    window.history.back();
+  }else window.history.replaceState(null,'',location.pathname+location.search+currentRoute());
 }
 
 document.addEventListener('click',async e => {
