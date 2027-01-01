@@ -18,6 +18,13 @@ const base='http://127.0.0.1:8765/';
    const fit=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2);
    assert.equal(await details.evaluate(el=>el.open),width>=1200);
    if(width>=1200){
+    const rootLayout=await page.evaluate(()=>{
+     const app=document.querySelector('#app'),bar=document.querySelector('.reading-tools'),main=document.querySelector('#screen');
+     const toolbar=bar.getBoundingClientRect(),screen=main.getBoundingClientRect();
+     return {areas:getComputedStyle(app).gridTemplateAreas,readingY:toolbar.bottom,mainY:screen.top};
+    });
+    assert.match(rootLayout.areas,/reading/,'Desktop grid retains the independent reading controls row');
+    assert(rootLayout.readingY<=rootLayout.mainY+1,'Reading size controls remain above the content, not in an implicit trailing row');
     const reader=await page.locator('.q-reader-main').boundingBox(),tools=await page.locator('.q-tools').boundingBox();
     assert(reader.x+reader.width<=tools.x,'Tools located to the right of reader');
    }else{
