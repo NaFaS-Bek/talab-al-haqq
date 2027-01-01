@@ -363,7 +363,6 @@ const siteSearch=(()=>{
    const t=hit.row.target;
    state.y=scrollY;state.focus=JSON.stringify(t);remember();
    if(t.url)return;
-   window.history.pushState({fromSiteSearch:true},'',location.pathname+location.search);
    if(t.verse){
      const result=quranVerseRef(t.verse);
      if(!result)return;
@@ -373,7 +372,7 @@ const siteSearch=(()=>{
      if(!hit.row.number.includes(':')&&hit.row.fields.indexOf(hit.field)>1)reveal($('[data-study]'));
      if(hit.row.fields.indexOf(hit.field)>=3&&hit.row.number.includes(':'))waitFor('[data-commentary="'+t.verse+'"] .bodycopy');
    }else if(t.card){
-     show(t.card,false,0);
+     show(t.card,false,0,t.part);
      if(t.part){
        const el=document.querySelector('#detail #'+CSS.escape(t.part));
        if(el){
@@ -382,7 +381,7 @@ const siteSearch=(()=>{
        }
      }
    }else if(t.lesson){
-     openBeginner();waitFor('#course-'+CSS.escape(t.lesson));
+     openBeginner(t.lesson);waitFor('#course-'+CSS.escape(t.lesson));
    }else if(t.quiz){setTab('check-yourself');
    }else if('tool' in t){
      setTab('prayer-calendar');if(t.tool)waitFor('talab-prayer '+t.tool);
@@ -424,11 +423,6 @@ const siteSearch=(()=>{
      if(index<0)$('#search').focus();
      else document.querySelector('[data-site-hit="'+index+'"]')?.focus();
    }
- });
- window.addEventListener('popstate',()=>{
-   if(location.hash!=='#site-search')return;
-   while(active)close();
-   resume();tab='site-search';render();
  });
  window.addEventListener('pageshow',e=>{
    if(e.persisted&&location.hash==='#site-search'){resume();run();}

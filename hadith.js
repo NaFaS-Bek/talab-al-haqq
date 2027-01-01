@@ -15,8 +15,57 @@ const hadithLibrary = (() => {
   const L=(a,b)=>qLabel(a,b), field=(x,k)=>x[k+(isTajik()?'Tg':'Ru')];
   let rows, topics, loading=false, failed=false, expanded, restore;
   const filters={topic:'',collection:'',tradition:'',q:''};
-  const norm=s=>String(s).toLowerCase().normalize('NFC').replace(/[\u064b-\u065f\u0670ـ]/gu,'').replace(/[أإآ]/g,'ا').replace(/[ٱ]/g,'ا').replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  const norm=s=>String(s).toLowerCase().normalize('NFC').replace(/[\u064b-\u065f\u0670ـ]/gu,'').replace(/[أإآ]/g,'ا').replace(/[ٱ]/g,'ا').replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)%16)).replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   const tokens=s=>norm(s).split(' ');
+  // A future release can add a small directory without embedding its full reports.
+  const allowed=x=>x?.published===true&&x.reviewStatus==='approved'&&!x.hidden;
+  const packs=new Map();
+  let extraSearch,indexPromise,indexError=false,packError=false;
+  async function json(path){
+    const r=await fetch(path);
+    if(!r.ok)throw Error('catalog');
+    return r.json();
+  }
+  function ensureIndex(){
+    if(!rows.some(x=>x.pack)||extraSearch)return Promise.resolve();
+    if(!indexPromise)indexPromise=json('data/hadith-search.json').then(index=>{
+      const extras=rows.filter(x=>x.pack);
+      if(extras.some(x=>!Object.hasOwn(index,x.id)||!Array.isArray(index[x.id])))throw Error('index');
+      for(const x of extras)x.indexText+=' '+norm(index[x.id].join(' '));
+      extraSearch=index;
+    }).catch(e=>{indexPromise=null;indexError=true;throw e;});
+    return indexPromise;
+  }
+  function waiting(q){
+    if(extraSearch||!rows.some(x=>x.pack)||!tokens(q).some(t=>t&&!/^\d+[a-z]?$/.test(t)))return '';
+    if(indexError)return control('retry','index',L('Повторить поиск','Ҷустуҷӯи дубора'));
+    if(!indexWaiting){
+      indexWaiting=true;
+      ensureIndex().catch(()=>{}).finally(()=>{
+        indexWaiting=false;
+        if(tab==='hadith'&&$('#hl-results'))$('#hl-results').innerHTML=results();
+        else if($('#hadith-hits'))$('#hadith-hits').innerHTML=hits(query)||empty();
+      });
+    }
+    return wait();
+  }
+  let indexWaiting=false;
+  function openRow(x){
+    if(!x?.pack)return detail(x);
+    const cached=packs.get(x.pack);
+    if(cached instanceof Map)return detail(cached.get(x.id));
+    if(packError)return control('retry','pack',L('Загрузить снова','Аз нав бор кунед'));
+    if(!cached){
+      packs.set(x.pack,json('data/hadith-'+x.pack+'.json').then(chunk=>{
+        const values=new Map(chunk.filter(allowed).map(item=>[item.id,item]));
+        packs.set(x.pack,values);
+        for(const [k,v] of packs)if(packs.size>3&&k!==x.pack&&v instanceof Map)packs.delete(k);
+      }).catch(()=>{packs.delete(x.pack);packError=true;}).finally(()=>{
+        if(tab==='hadith'&&rows.some(r=>r.pack===x.pack&&(link(r)===location.hash||'#'+r.id===location.hash)))render();
+      }));
+    }
+    return wait();
+  }
   function prepare(data){
     const original=new Map(db.wisdom_hadith.items.map(x=>[x.id,x]));
     topics=Object.fromEntries(data.topics.map(t=>[t.id,[t.ru,t.tg]]));
@@ -25,12 +74,17 @@ const hadithLibrary = (() => {
       if(!o || o.hidden || o.published===false || o.reviewStatus==='hold_for_source_review')return null;
       return {...d,...o,commentRu:o.editorialExplanationRu};
     }).concat(data.items).filter(x=>x&&!x.hidden&&x.published!==false&&x.reviewStatus!=='hold_for_source_review');
+    const known=new Set(visible.flatMap(x=>[x.canonicalKey,x.id]));
+    for(const x of data.directory||[]){
+      if(!allowed(x)||known.has(x.id)||known.has(x.canonicalKey)||!Number.isInteger(x.pack)||x.pack<1||x.pack>data.packCount)continue;
+      visible.push(x);known.add(x.id);known.add(x.canonicalKey);
+    }
     for(const x of visible){
-      const ids=x.type==='hadith'?x.locator.match(/\d+[a-z]?/gi)||[]:[];
+      const ids=x.collection==='al_kafi'?[norm(x.locator)]:x.type==='hadith'?x.locator.match(/\d+[a-z]?/gi)||[]:[];
       if(x.locator==='2759a, b')ids.push('2759b');
       x.numbers=new Set(ids.flatMap(i=>[i,i.replace(/[a-z]/g,'')]));
       x.indexText=norm([x.titleRu,x.titleTg,x.meaningRu,x.meaningTg,x.arabicText,x.narratorRu,x.narratorTg,x.commentRu,x.commentTg,
-        x.sourceReference,x.collection,...sources[x.collection],...traditions[x.tradition],...x.topics.flatMap(t=>topics[t]),...(x.wisdom?.searchTerms||[]),x.type==='hadith'?'хадис хадисы ҳадис ҳадисҳо':'пояснение шарҳ'].join(' '));
+        x.locator,x.sourceReference,x.collection,...sources[x.collection],...traditions[x.tradition],...x.topics.flatMap(t=>topics[t]),...(x.wisdom?.searchTerms||[]),x.type==='hadith'?'хадис хадисы ҳадис ҳадисҳо':'пояснение шарҳ'].join(' '));
     }
     rows=visible;
   }
@@ -58,18 +112,20 @@ const hadithLibrary = (() => {
     if(failed)failed=false;
     await load();
     if(!rows)throw Error('hadith catalog');
+    await ensureIndex();
     return rows.map(x=>({id:x.id,titleRu:x.titleRu,titleTg:x.titleTg,
       number:x.type==='hadith'?x.locator:'',numbers:[...x.numbers],href:link(x),
       texts:[x.arabicText,x.meaningRu,x.meaningTg,x.narratorRu,x.narratorTg,x.commentRu,x.commentTg,
         x.locator,x.sourceReference,x.inBookReference,...sources[x.collection],...traditions[x.tradition],
-        ...x.topics.flatMap(t=>topics[t]),...x.grades.flatMap(g=>[g.scholar,g.value,g.reference])]}));
+        ...x.topics.flatMap(t=>topics[t]),...(extraSearch?.[x.id]||[]),...(x.grades||[]).flatMap(g=>[g.scholar,g.value,g.reference])]}));
   }
-  function matches(q,local){
+  function matches(q,local,ignoreBook=false){
     const parts=tokens(q);
+    const compound=/^\d+(?:\s*\/\s*\d+){3}$/.test(q.trim().replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)%16)));
     if(!local&&/^\d+\s*:\s*\d+$/.test(q.trim()))return [];
     return rows.filter(x=>(!local||((!filters.topic||x.topics.includes(filters.topic))&&
-      (!filters.collection||x.collection===filters.collection)&&(!filters.tradition||x.tradition===filters.tradition)))&&
-      parts.every(p=>/^\d+[a-z]?$/.test(p)?x.numbers.has(p):x.indexText.includes(p)));
+      (ignoreBook||!filters.collection||x.collection===filters.collection)&&(!filters.tradition||x.tradition===filters.tradition)))&&
+      (compound?x.numbers.has(parts.join(" ")):parts.every(p=>/^\d+[a-z]?$/.test(p)?x.numbers.has(p):x.indexText.includes(p))));
   }
   const link=x=>'#hadith/'+x.id;
   const name=x=>L(...sources[x.collection])+(x.type==='hadith'?' · '+x.locator:'');
@@ -91,13 +147,63 @@ const hadithLibrary = (() => {
   function hits(q){
     if(!norm(q))return '';
     if(!rows){load();return wait();}
+    const w=waiting(q);if(w)return w;
     const list=matches(q,false);
-    return list.length?'<h2>'+L('Хадисы и пояснения','Ҳадисҳо ва шарҳҳо')+' · '+list.length+'</h2>'+cards(list):'';
+    return list.length?'<h2>'+L('Хадисы и пояснения','Ҳадисҳо ва шарҳҳо')+' · '+list.length+'</h2>'+cards(list.slice(0,68))+(list.length>68?control('all','1',L('Все результаты','Ҳамаи натиҷаҳо')):''):'';
+  }
+  let mode='topic',pageNo=1;
+  const descriptions={
+    bukhari:['Подборка из сборника имама аль-Бухари. Номера передач по Sunnah.com, включая парные ссылки.','Гузида аз маҷмуаи Имом Бухорӣ. Рақамҳои ривоятҳо аз рӯйи Sunnah.com, аз ҷумла истинодҳои ҷуфт.'],
+    muslim:['Подборка из сборника имама Муслима. Буква после номера различает варианты в указателе Sunnah.com.','Гузида аз маҷмуаи Имом Муслим. Ҳарфи пас аз рақам дар феҳристи Sunnah.com вариантҳои ривоятро фарқ мекунад.'],
+    al_kafi:['Подборка из труда аль-Кулайни. Адрес Thaqalayn читается по порядку — том / книга / глава / хадис.','Гузида аз асари Кулайнӣ. Тартиби нишонии Thaqalayn — ҷилд / китоб / боб / ҳадис.'],
+    itreb:['Современное пояснение для семей. Указаны название публикации и абзац.','Шарҳи муосир барои оилаҳо. Номи мақола ва банди он оварда шудаанд.']
+  };
+  const natural=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
+  const byLocator=(a,b)=>natural.compare(a.locator,b.locator)||natural.compare(a.id,b.id);
+  const control=(key,value,label,on)=>'<button type="button" class="action" data-h-'+key+'="'+value+'"'+(on===undefined?'':' aria-pressed="'+on+'"')+'>'+label+'</button>';
+  function books(list){
+    const choices=Object.keys(sources).map(key=>{
+      const all=rows.filter(x=>x.collection===key);
+      if(!all.length)return '';
+      const count=list.filter(x=>x.collection===key).length;
+      return '<section class="hl-book">'+(key==='itreb'?'<strong>'+note()+'</strong>':'')+
+        '<h2>'+L(...sources[key])+'</h2><small>'+L(...traditions[all[0].tradition])+' · '+L('На сайте','Дар сомона')+' '+all.length+'</small>'+
+        '<p>'+L(...descriptions[key])+'</p>'+control('book',key,L('Открыть','Кушодан')+' · '+count,filters.collection===key)+'</section>';
+    });
+    return '<div class="hl-books">'+choices.join('')+'</div>';
   }
   function results(){
-    const list=matches(filters.q,true);
-    return `<p role="status">${L('Материалов','Шумораи мавод')} · ${list.length}</p>`+
-      (list.length?cards(list):L('Ничего не найдено. Измените запрос или сбросьте фильтры.','Чизе ёфт нашуд. Дархостро иваз кунед ё полоишҳоро тоза кунед.'));
+    const w=waiting(filters.q);if(w)return w;
+    const grouping=mode==='books';
+    const list=matches(filters.q,true,grouping);
+    const header=grouping?books(list):'';
+    const selected=grouping&&filters.collection?list.filter(x=>x.collection===filters.collection).sort(byLocator):list;
+    const total=selected.length;
+    const status='<p id="hl-count" tabindex="-1" role="status">'+L('Материалов','Шумораи мавод')+' · '+total+'</p>';
+    if(grouping&&!filters.collection)return header+status+'<p>'+L('Выберите источник выше. Число на кнопке учитывает фильтры.','Манбаъро аз боло интихоб кунед. Рақами тугма ба полоишҳо вобаста аст.')+'</p>';
+    if(!total)return header+status+L('Ничего не найдено. Измените запрос или сбросьте фильтры.','Чизе ёфт нашуд. Дархостро иваз кунед ё полоишҳоро тоза кунед.');
+    // Preserve the small original topic view. Bound every larger release.
+    const size=grouping||rows.length>68?24:68;
+    const pages=Math.ceil(total/size);
+    pageNo=Math.min(pages,Math.max(pageNo,1));
+    const start=(pageNo-1)*size;
+    const nav=pages<2?'':'<nav class="hl-pager" aria-label="'+L('Страницы','Саҳифаҳо')+'">'+
+      (pageNo>1?control('page',pageNo-1,L('Назад','Қафо')):'')+
+      '<label>'+L('Страница','Саҳифа')+' <input id="hl-page" type="number" min="1" max="'+pages+'" value="'+pageNo+'"> / '+pages+'</label>'+
+      control('page',0,L('Перейти','Гузаред'))+
+      (pageNo<pages?control('page',pageNo+1,L('Далее','Баъдӣ')):'')+'</nav>';
+    return header+(grouping?'<h2>'+L(...sources[filters.collection])+'</h2>':'')+status+nav+cards(selected.slice(start,start+size));
+  }
+  function jump(n){
+    if(n===0){
+      const input=$('#hl-page');
+      if(!input.reportValidity()||!input.value)return;
+      n=input.valueAsNumber;
+    }
+    pageNo=n;
+    $('#hl-results').innerHTML=results();
+    $('#hl-count').focus({preventScroll:true});
+    $('#hl-count').scrollIntoView({block:'center'});
   }
   function select(key,label,values){
     return `<label>${label}<select data-h-filter="${key}"><option value="">${L('Все','Ҳама')}</option>${Object.entries(values).map(([v,n])=>`<option value="${v}" ${filters[key]===v?'selected':''}>${L(...n)}</option>`).join('')}</select></label>`;
@@ -106,10 +212,11 @@ const hadithLibrary = (() => {
     load();
     if(!rows)return wait();
     const id=location.hash.match(/^#(?:hadith\/([\w-]+)|(wisdom_[\w-]+))$/)?.slice(1).find(Boolean);
-    if(id)return detail(rows.find(x=>x.id===id));
+    if(id)return openRow(rows.find(x=>x.id===id));
     const label=L('Название, слова или номер','Ном, калима ё рақам');
     return `<section class="hl"><h1>${L('Хадисы','Ҳадисҳо')}</h1>
       <p class="hl-hint">${L('Хадисы и пояснения · Редакционная подборка на проверке','Ҳадисҳо ва шарҳҳо · Маҷмуаи таҳририя дар ҳоли санҷиш аст')}</p>
+      <div class="hl-modes">${control('mode','topic',L('По темам','Аз рӯйи мавзуъҳо'),mode==='topic')}${control('mode','books',L('По сборникам','Аз рӯйи маҷмуаҳо'),mode==='books')}</div>
       <label class="search">${uiIcon('search')}<input id="hl-query" type="search" dir="auto" aria-label="${label}" placeholder="${label}" value="${clean(filters.q)}"></label>
       <details id="hl-options" ${(expanded??matchMedia('(min-width:760px)').matches)?'open':''}>
       <summary>${L('Темы и фильтры','Мавзуъҳо ва полоишҳо')}</summary><div class="hl-options">
@@ -125,7 +232,7 @@ const hadithLibrary = (() => {
     const grades=x.grades.map(g=>`<p><b>${g.value==='صحيح'?L('Сахих','Саҳеҳ')+' · ':''} <span lang="ar">${clean(g.value)}</span></b> — ${clean(isTajik()?authors[g.scholar]||g.scholar:g.scholar)}<br>
       ${g.basis==='collection_inclusion'?`<a href="${g.methodUrl}">${L('По включению составителем в «Сахих». Отдельная оценка иснада не приводится.','Аз рӯйи ворид кардани мураттиб ба «Саҳеҳ». Баҳои алоҳидаи санад оварда нашудааст.')}</a>`:
       `<a href="${g.sourceUrl}">${L('По указателю','Аз рӯйи феҳристи')} Thaqalayn · ${clean(isTajik()?g.reference.replace('Миръат аль-укуль','Миръот ал-уқул').replace('Сахих аль-Кафи, т.','Саҳеҳи Кофӣ, ҷ.'):g.reference)}</a>`}</p>`).join('');
-    const related=rows.filter(y=>y!==x&&(x.relatedIds?.includes(y.id)||y.relatedIds?.includes(x.id)||y.topics.some(t=>x.topics.includes(t)))).sort((a,b)=>Number(!!(x.relatedIds?.includes(b.id)||b.relatedIds?.includes(x.id)))-Number(!!(x.relatedIds?.includes(a.id)||a.relatedIds?.includes(x.id)))).slice(0,3);
+    const related=rows.filter(y=>y.id!==x.id&&(x.relatedIds?.includes(y.id)||y.relatedIds?.includes(x.id)||y.topics.some(t=>x.topics.includes(t)))).sort((a,b)=>Number(!!(x.relatedIds?.includes(b.id)||b.relatedIds?.includes(x.id)))-Number(!!(x.relatedIds?.includes(a.id)||a.relatedIds?.includes(x.id)))).slice(0,3);
     return `<article class="hl hl-full">${back}<p class="hl-hint">${h?L('Хадис','Ҳадис'):note()} · ${L(...traditions[x.tradition])}</p>
       <h1>${clean(field(x,'title'))}</h1>
       <p>${L('Черновик · Независимая экспертиза не проведена','Пешнавис · Арзёбии мустақил анҷом нашудааст')}</p>
@@ -133,6 +240,7 @@ const hadithLibrary = (() => {
       ${block(h?L('Перевод смысла','Тарҷумаи маъно'):L('Пересказ','Бозгӯӣ'),field(x,'meaning'))}
       ${h?block(L('Передатчик','Ровӣ'),field(x,'narrator')):''}
       <h2>${L('Источник','Сарчашма')}</h2><a href="${clean(x.sourceUrl)}">${clean(name(x))} ↗</a>
+      ${h&&x.inBookReference&&x.collection!=='al_kafi'?'<p>'+clean(x.inBookReference.replace('Book ',L('Книга ','Китоб ')).replace('Hadith ',L('хадис ','ҳадис ')))+'</p>':''}
       ${h?'':' · Guidance for Parents / Preparing for Ramadan'}
       ${h?'<h2>'+L('Степень достоверности','Дараҷаи эътимоднокӣ')+'</h2>'+grades:''}
       ${block(L('Пояснение редакции','Шарҳи таҳририя'),field(x,'comment'))}
@@ -146,24 +254,41 @@ const hadithLibrary = (() => {
   }
   document.addEventListener('input',e=>{
     if(e.target.id!=='hl-query')return;
-    filters.q=e.target.value;
+    pageNo=1;filters.q=e.target.value;
     $('#hl-results').innerHTML=results();
   });
   document.addEventListener('change',e=>{
     const key=e.target.dataset.hFilter;
     if(!key)return;
-    filters[key]=e.target.value;
+    pageNo=1;filters[key]=e.target.value;
     $('#hl-results').innerHTML=results();
   });
   document.addEventListener('toggle',e=>{
     if(e.target.id==='hl-options'&&e.target.isConnected)expanded=e.target.open;
   },true);
+  document.addEventListener('keydown',e=>{
+    if(e.target.id==='hl-page'&&e.key==='Enter'){e.preventDefault();jump(0);}
+  });
   document.addEventListener('click',e=>{
+    const ctrl=e.target.closest('[data-h-mode],[data-h-page],[data-h-book]')?.dataset;
+    if(e.target.closest('[data-h-all]')){
+      Object.assign(filters,{topic:'',tradition:'',collection:'',q:query});mode='topic';pageNo=1;location.hash='hadith';return;
+    }
+    if(ctrl?.hMode){
+      mode=ctrl.hMode;pageNo=1;render();
+      document.querySelector('[data-h-mode="'+mode+'"]').focus();return;
+    }
+    if(ctrl?.hPage!==undefined){jump(+ctrl.hPage);return;}
+    if(ctrl?.hBook){
+      filters.collection=ctrl.hBook;
+      document.querySelector('[data-h-filter="collection"]').value=filters.collection;
+      jump(1);return;
+    }
     if(e.target.closest('[data-h-reset]')){
-      for(const k in filters)filters[k]='';
+      pageNo=1;for(const k in filters)filters[k]='';
       render();$('#hl-query').focus();
     }
-    if(e.target.closest('[data-h-retry]')){failed=false;load();}
+    if(e.target.closest('[data-h-retry]')){failed=false;packError=false;indexError=false;if(rows)render();else load();}
     const a=e.target.closest('a[href^="#hadith/"]');
     if(a&&location.hash==='#hadith')restore={y:scrollY,href:a.hash};
   });
@@ -192,12 +317,5 @@ const hadithLibrary = (() => {
     window.scrollTo(0,target?last.y:0);
     return true;
   }
-  window.addEventListener('hashchange',e=>{
-    if(location.hash==='#site-search'||studyCourseFor(location.hash))return;
-    if(!visit()&&own(new URL(e.oldURL).hash)){
-      if(location.hash==='#beginner'){knowledgeGroup='beginner';tab='library';render();}
-      else setTab(isFutureSection(location.hash.slice(1))||location.hash==='#progress'?location.hash.slice(1):'home');
-    }
-  });
   return {page,own,route,visit,hits,lesson,knowledgeResults,publicSearchRows};
 })();

@@ -17,9 +17,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SW = ROOT / "sw.js"
 SW_LINE = re.compile(rb"(?m)^const RELEASE = (?:null|\{[^\r\n]+\});(?=\r?$)")
 REQUIRED = [
-    "index.html", "app.js", "i18n.js", "style.css", "pillars-common.css", "lesson-layout.css",
+    "index.html", "app.js", "i18n.js", "style.css", "pillars-common.css", "lesson-layout.css", "reading.js", "reading.css",
     "manifest.webmanifest", "icon.svg",
-    "site-search.js", "aqida.js", "data/aqida.json", "ethics.js", "data/ethics.json", "seerah.js", "data/seerah.json", "afterlife.js", "data/afterlife.json", "quran.js", "quran-reading-guide.js", "prayer-calendar.js", "hadith.js", "data/hadith.json", "check-yourself.js", "data/check-yourself.json", "beginner-path.js", "data/dua-tg.js", "data/content.json", "data/caliph_history.json",
+    "site-search.js", "complexQuestions.js", "aqida.js", "data/aqida.json", "ethics.js", "data/ethics.json", "seerah.js", "data/seerah.json", "afterlife.js", "data/afterlife.json", "quran.js", "quran-reading-guide.js", "prayer-calendar.js", "hadith.js", "data/hadith.json", "check-yourself.js", "data/check-yourself.json", "beginner-path.js", "data/dua-tg.js", "data/content.json", "data/caliph_history.json",
     "TANZIL-LICENSE.txt",
 ]
 ASSET_DIRS = ("fonts", "icons", "data/quran", "data/pronunciation")
@@ -30,6 +30,12 @@ MAX_PRONUNCIATION_FILES = 114  # At most one pack per surah, grouped packs allow
 
 def resource_files():
     paths = list(REQUIRED)
+    count = json.loads((ROOT / "data/hadith.json").read_text(encoding="utf-8")).get("packCount", 0)
+    if type(count) is not int or not 0 <= count <= 32:
+        raise RuntimeError("Invalid hadith pack count")
+    if count:
+        paths.append("data/hadith-search.json")
+    paths.extend(f"data/hadith-{i}.json" for i in range(1, count + 1))
     paths += [p.name for p in sorted(ROOT.glob("*.html")) if p.name != "index.html"]
     paths += [p.relative_to(ROOT).as_posix()
               for subdir in ASSET_DIRS

@@ -76,6 +76,7 @@ assert.equal(pages.length,48);
       const raw=surah===1?await page.evaluate(lang=>fatihaReading[lang][4],lang):require('../data/pronunciation/'+surah+'.json').find(row=>row.ayah===verse)[lang];
       assert.equal(await line.textContent(),raw,key+' unchanged Cyrillic');
       assert.deepEqual(await line.locator('.q-cyrillic-sign').allTextContents(),[...raw].filter(c=>c==='‘'||c==='ʼ'));
+      await page.waitForFunction(key=>{const el=document.querySelector('[data-current-ayah=\"'+key+'\"] p.q-fatiha-hint');return !!el?.querySelector('.q-cyrillic-sign')&&parseFloat(getComputedStyle(el.querySelector('.q-cyrillic-sign')).fontSize)/parseFloat(getComputedStyle(el).fontSize)>=1.45;},key,{timeout:5000});
       const sizes=await line.evaluate(el=>({line:parseFloat(getComputedStyle(el).fontSize),symbol:parseFloat(getComputedStyle(el.querySelector('.q-cyrillic-sign')).fontSize),width:el.clientWidth,scroll:el.scrollWidth}));
       assert(sizes.symbol/sizes.line>=1.45,key+' magnified');
       assert(sizes.scroll<=sizes.width+1,key+' wrap');

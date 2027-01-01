@@ -827,11 +827,11 @@ document.addEventListener('click',event=>{
   }
   const b=event.target.closest('button');
   if(!b) return;
-  if('qResume' in b.dataset) { const resume=quranResume(); if(!resume) return; setTab('quran'); qSelection={index:quranIndex().indexOf(resume.row),verse:resume.verse}; render(); $('[aria-current="true"]')?.focus(); return; }
+  if('qResume' in b.dataset) { const resume=quranResume(); if(!resume) return; tab='quran';query='';resetQuran(); qSelection={index:quranIndex().indexOf(resume.row),verse:resume.verse}; render(); $('[aria-current="true"]')?.focus(); return; }
   if(b.dataset.qOpenSaved) {
     const ref=quranVerseRef(b.dataset.qOpenSaved);
     if(!ref)return;
-    setTab('quran');qSelection={index:quranIndex().indexOf(ref.row),verse:ref.verse};render();window.scrollTo(0,0);return;
+    tab='quran';query='';resetQuran();qSelection={index:quranIndex().indexOf(ref.row),verse:ref.verse};render();window.scrollTo(0,0);return;
   }
   if(b.dataset.qBookmark) {
     const key=b.dataset.qBookmark;
