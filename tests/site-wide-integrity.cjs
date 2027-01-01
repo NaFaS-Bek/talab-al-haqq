@@ -64,6 +64,12 @@ const hadithData=JSON.parse(fs.readFileSync('data/hadith.json','utf8'));
 const originalHadith=new Map(JSON.parse(fs.readFileSync('data/content.json','utf8')).wisdom_hadith.items.map(x=>[x.id,x]));
 const hadithRouteIds=new Set([...hadithData.additions.filter(x=>originalHadith.has(x.id)&&originalHadith.get(x.id).reviewStatus!=='hold_for_source_review'),...hadithData.items.filter(x=>x.reviewStatus!=='hold_for_source_review')].map(x=>x.id));
 assert.equal(hadithRouteIds.size,68);
+for(const x of hadithData.directory||[]){
+ assert(x.published===true&&x.reviewStatus==='editorial_reviewed'&&x.expertReview===null&&x.publicationApproval);
+ assert(!hadithRouteIds.has(x.id));hadithRouteIds.add(x.id);
+}
+assert.equal(hadithRouteIds.size,68+(hadithData.directory||[]).length);
+assert(!hadithRouteIds.has('wisdom_h_bukhari_5999'));
 function knownDynamicFragment(target,id){return target==='index.html'&&/^hadith\/[\w-]+$/.test(id)&&hadithRouteIds.has(id.slice(7));}
 assert(knownDynamicFragment('index.html','hadith/wisdom_h_bukhari_5997'));
 assert(!knownDynamicFragment('index.html','hadith/wisdom_history_zayd_review'));

@@ -2755,5 +2755,1008 @@
       ],
       "collection": "itreb"
     }
-  ]
+  ],
+  "directory": [
+    {
+      "id": "wisdom_h_bukhari_8",
+      "canonicalKey": "hadith:bukhari:8",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "8",
+      "type": "hadith",
+      "titleRu": "Пять основ ислама",
+      "titleTg": "Панҷ асоси ислом",
+      "topics": [
+        "practices"
+      ],
+      "meaningRu": "Ислам построен на пяти основах — свидетельстве, что нет божества, кроме Аллаха, и что Мухаммад — Посланник Аллаха,",
+      "meaningTg": "Ислом бар панҷ асос бино шудааст — гувоҳӣ ба он ки ҷуз Аллоҳ маъбуде нест ва Муҳаммад фиристодаи",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_9",
+      "canonicalKey": "hadith:bukhari:9",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "9",
+      "type": "hadith",
+      "titleRu": "Ветви веры",
+      "titleTg": "Шохаҳои имон",
+      "topics": [
+        "character"
+      ],
+      "meaningRu": "У веры шестьдесят с лишним ветвей. Стыдливость — одна из них.",
+      "meaningTg": "Имон шасту чанд шоха дорад. Ҳаё яке аз онҳост.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_12",
+      "canonicalKey": "hadith:bukhari:12",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "12",
+      "type": "hadith",
+      "titleRu": "Накормить людей и приветствовать их",
+      "titleTg": "Ба мардум хӯрок додан ва салом гуфтан",
+      "topics": [
+        "community"
+      ],
+      "meaningRu": "Корми людей и приветствуй как знакомых, так и незнакомых.",
+      "meaningTg": "Ба мардум хӯрок бидеҳ ва ба шиносу ношинос салом деҳ.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_13",
+      "canonicalKey": "hadith:bukhari:13",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "13",
+      "type": "hadith",
+      "titleRu": "Желать брату добра",
+      "titleTg": "Ба бародар некӣ хостан",
+      "topics": [
+        "community"
+      ],
+      "meaningRu": "Никто из вас не уверует [в полной мере], пока не пожелает своему брату того же, чего желает себе.",
+      "meaningTg": "Ҳеҷ яке аз шумо [ба таври комил] имон намеорад, то барои бародараш ҳамон чизеро бихоҳад, ки барои худ",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_15",
+      "canonicalKey": "hadith:bukhari:15",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "15",
+      "type": "hadith",
+      "titleRu": "Любовь к Посланнику ﷺ",
+      "titleTg": "Муҳаббат ба Паёмбар ﷺ",
+      "topics": [
+        "character"
+      ],
+      "meaningRu": "Никто из вас не уверует [в полной мере], пока я не стану ему дороже его отца, его ребёнка",
+      "meaningTg": "Ҳеҷ яке аз шумо [ба таври комил] имон намеорад, то ман барояш аз падару фарзандаш ва аз ҳамаи",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_16",
+      "canonicalKey": "hadith:bukhari:16",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "16",
+      "type": "hadith",
+      "titleRu": "Сладость веры",
+      "titleTg": "Ширинии имон",
+      "topics": [
+        "character"
+      ],
+      "meaningRu": "Сладость веры познает тот, в ком есть три качества. Аллах и Его Посланник ему дороже всего остального. Он",
+      "meaningTg": "Касе, ки се сифат дорад, ширинии имонро мечашад. Ӯ Аллоҳ ва Паёмбарашро аз ҳар чизи дигар бештар дӯст",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_39",
+      "canonicalKey": "hadith:bukhari:39",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "39",
+      "type": "hadith",
+      "titleRu": "Посильное поклонение",
+      "titleTg": "Ибодат ба қадри тавон",
+      "topics": [
+        "practices"
+      ],
+      "meaningRu": "Религия легка. Кто чрезмерно усложняет её для себя, того она одолеет.",
+      "meaningTg": "Дин осон аст. Ҳар кӣ дар дин бар худ аз ҳад сахт гирад, дин бар ӯ ғолиб меояд.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_52",
+      "canonicalKey": "hadith:bukhari:52",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "52",
+      "type": "hadith",
+      "titleRu": "Когда есть сомнение",
+      "titleTg": "Ҳангоми шубҳа",
+      "topics": [
+        "integrity"
+      ],
+      "meaningRu": "Дозволенное ясно, и запретное ясно. Между ними есть сомнительные вещи, и многим неясно, дозволены они или запрещены.",
+      "meaningTg": "Ҳалол равшан аст ва ҳаром ҳам равшан аст. Дар миёни онҳо чизҳои шубҳаноке ҳастанд, ки ҳалол ё ҳаром",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_67",
+      "canonicalKey": "hadith:bukhari:67",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "67",
+      "type": "hadith",
+      "titleRu": "Передать отсутствующему",
+      "titleTg": "Расондан ба шахси ғоиб",
+      "topics": [
+        "learning"
+      ],
+      "meaningRu": "Пусть тот, кто присутствует, передаст услышанное тому, кого здесь нет. Возможно, тот, до кого дойдут эти слова, усвоит",
+      "meaningTg": "Касе, ки ҳозир аст, суханони шунидаашро ба касе, ки ин ҷо нест, бирасонад. Шояд касе, ки ин суханон",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_79",
+      "canonicalKey": "hadith:bukhari:79",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "79",
+      "type": "hadith",
+      "titleRu": "Знание и дождь",
+      "titleTg": "Дониш ва борон",
+      "topics": [
+        "learning"
+      ],
+      "meaningRu": "Руководство и знание, с которыми меня послал Аллах, подобны обильному дождю, выпавшему на землю.",
+      "meaningTg": "Ҳидоят ва донише, ки Аллоҳ маро бо онҳо фиристод, монанди борони фаровонест, ки ба замин борид.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_94",
+      "canonicalKey": "hadith:bukhari:94",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "94",
+      "type": "hadith",
+      "titleRu": "Повторение слов",
+      "titleTg": "Такрори сухан",
+      "topics": [
+        "learning"
+      ],
+      "meaningRu": "Когда Пророк ﷺ приветствовал людей, он делал это трижды, а когда говорил, то повторял свои слова трижды.",
+      "meaningTg": "Паёмбар ﷺ се бор салом медод ва ҳангоми сухан гуфтан гуфтаашро се бор такрор мекард.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_99",
+      "canonicalKey": "hadith:bukhari:99",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "99",
+      "type": "hadith",
+      "titleRu": "Искреннее свидетельство",
+      "titleTg": "Гувоҳии самимӣ",
+      "topics": [
+        "integrity"
+      ],
+      "meaningRu": "В День воскресения счастливее всех благодаря моему заступничеству будет тот, кто искренне, от сердца или от души, произнёс",
+      "meaningTg": "Рӯзи қиёмат аз шафоати ман беш аз ҳама касе баҳраманд мешавад, ки суханони «Ҷуз Аллоҳ маъбуде нест»-ро бо",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_muslim_55a",
+      "canonicalKey": "hadith:muslim:55a",
+      "collection": "muslim",
+      "tradition": "sunni",
+      "locator": "55a",
+      "type": "hadith",
+      "titleRu": "Что значит «насиха»?",
+      "titleTg": "«Насиҳат» чӣ маъно дорад?",
+      "topics": [
+        "integrity"
+      ],
+      "meaningRu": "Религия — это искренность и верность.",
+      "meaningTg": "Дин ихлос ва вафодорист.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_muslim_91a",
+      "canonicalKey": "hadith:muslim:91a",
+      "collection": "muslim",
+      "tradition": "sunni",
+      "locator": "91a",
+      "type": "hadith",
+      "titleRu": "Признаки высокомерия",
+      "titleTg": "Нишонаҳои кибр",
+      "topics": [
+        "character"
+      ],
+      "meaningRu": "Высокомерие — отвергать истину и смотреть на людей свысока.",
+      "meaningTg": "Кибр ҳақро рад кардан ва мардумро хор шуморидан аст.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_muslim_223",
+      "canonicalKey": "hadith:muslim:223",
+      "collection": "muslim",
+      "tradition": "sunni",
+      "locator": "223",
+      "type": "hadith",
+      "titleRu": "Молитва, милостыня и терпение",
+      "titleTg": "Намоз, садақа ва сабр",
+      "topics": [
+        "practices"
+      ],
+      "meaningRu": "Молитва — свет, милостыня — доказательство, терпение — сияние.",
+      "meaningTg": "Намоз нур аст, садақа далел аст ва сабр равшанист.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_527",
+      "canonicalKey": "hadith:bukhari:527",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "527",
+      "type": "hadith",
+      "titleRu": "Молитва в своё время",
+      "titleTg": "Намоз дар вақти худ",
+      "topics": [
+        "practices"
+      ],
+      "meaningRu": "Совершать молитву в отведённое для неё время.",
+      "meaningTg": "Намозро дар вақти муайяни он хондан.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_528",
+      "canonicalKey": "hadith:bukhari:528",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "528",
+      "type": "hadith",
+      "titleRu": "Пять молитв и очищение",
+      "titleTg": "Панҷ намоз ва покӣ",
+      "topics": [
+        "repentance"
+      ],
+      "meaningRu": "Таковы и пять молитв — ими Аллах стирает прегрешения.",
+      "meaningTg": "Панҷ намоз низ чунин аст. Аллоҳ ба воситаи онҳо гуноҳонро пок мекунад.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_631",
+      "canonicalKey": "hadith:bukhari:631",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "631",
+      "type": "hadith",
+      "titleRu": "Учиться по примеру",
+      "titleTg": "Аз намуна омӯхтан",
+      "topics": [
+        "learning"
+      ],
+      "meaningRu": "Молитесь так, как видели меня молящимся.",
+      "meaningTg": "Ҳамон тавре намоз хонед, ки маро дар ҳоли намоз дидед.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_647",
+      "canonicalKey": "hadith:bukhari:647",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "647",
+      "type": "hadith",
+      "titleRu": "Коллективная молитва",
+      "titleTg": "Намози ҷамоат",
+      "topics": [
+        "practices"
+      ],
+      "meaningRu": "Награда за молитву мужчины вместе с общиной в двадцать пять раз больше, чем за его молитву дома или",
+      "meaningTg": "Савоби намози мард бо ҷамоат аз савоби намозе, ки ӯ дар хона ё дар бозор мехонад, бисту панҷ",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_660",
+      "canonicalKey": "hadith:bukhari:660",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "660",
+      "type": "hadith",
+      "titleRu": "Помощь без огласки",
+      "titleTg": "Ёрии пинҳонӣ",
+      "topics": [
+        "integrity"
+      ],
+      "meaningRu": "И человек, который подал милостыню так тайно, что его левая рука не знает, что расходует правая.",
+      "meaningTg": "Ва касе, ки чунон пинҳонӣ садақа дод, ки дасти чапаш аз он чӣ дасти росташ медиҳад, хабар надорад.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_731",
+      "canonicalKey": "hadith:bukhari:731",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "731",
+      "type": "hadith",
+      "titleRu": "Добровольная молитва дома",
+      "titleTg": "Намози нафл дар хона",
+      "topics": [
+        "practices"
+      ],
+      "meaningRu": "Лучшая молитва человека — у себя дома, за исключением обязательной.",
+      "meaningTg": "Беҳтарин намози инсон намозест, ки дар хонааш мехонад, ба истиснои намози фарз.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_883",
+      "canonicalKey": "hadith:bukhari:883",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "883",
+      "type": "hadith",
+      "titleRu": "Внимание на пятничной молитве",
+      "titleTg": "Таваҷҷуҳ дар намози ҷумъа",
+      "topics": [
+        "practices"
+      ],
+      "meaningRu": "Он не раздвигает двух сидящих рядом людей, затем молится столько, сколько ему определено, и молча слушает, когда говорит",
+      "meaningTg": "Ӯ ду нафареро, ки паҳлуи ҳам нишастаанд, аз ҳам ҷудо намекунад. Сипас ба қадре ки барояш муқаррар шудааст,",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_935",
+      "canonicalKey": "hadith:bukhari:935",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "935",
+      "type": "hadith",
+      "titleRu": "Время для просьбы в пятницу",
+      "titleTg": "Фурсати дуо дар рӯзи ҷумъа",
+      "topics": [
+        "remembrance"
+      ],
+      "meaningRu": "Есть время, когда Аллах дарует Своему рабу-мусульманину то, о чём тот просит Его, стоя на молитве.",
+      "meaningTg": "Фурсате ҳаст, ки агар бандаи мусулмон дар он фурсат дар намоз рост истода аз Аллоҳ чизе бихоҳад, Аллоҳ",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_1427",
+      "canonicalKey": "hadith:bukhari:1427",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "1427",
+      "type": "hadith",
+      "titleRu": "Кому помочь в первую очередь?",
+      "titleTg": "Ёриро аз кӣ оғоз кунем?",
+      "topics": [
+        "family"
+      ],
+      "meaningRu": "Начни с тех, кого содержишь.",
+      "meaningTg": "Аз касоне оғоз кун, ки таъминоташон бар дӯши туст.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_1445",
+      "canonicalKey": "hadith:bukhari:1445",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "1445",
+      "type": "hadith",
+      "titleRu": "Если нечего дать",
+      "titleTg": "Агар чизе барои додан набошад",
+      "topics": [
+        "mercy"
+      ],
+      "meaningRu": "Пусть поможет нуждающемуся, попавшему в беду.",
+      "meaningTg": "Бигзор ба ниёзманде, ки ба мушкилӣ дучор шудааст, кумак кунад.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_1894",
+      "canonicalKey": "hadith:bukhari:1894",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "1894",
+      "type": "hadith",
+      "titleRu": "Пост как щит",
+      "titleTg": "Рӯза чун сипар",
+      "topics": [
+        "patience"
+      ],
+      "meaningRu": "Пост — щит. Пусть постящийся избегает непристойных слов и не ведёт себя грубо.",
+      "meaningTg": "Рӯза сипар аст. Рӯзадор аз сухани қабеҳ ва рафтори дағал дурӣ ҷӯяд.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_1899",
+      "canonicalKey": "hadith:bukhari:1899",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "1899",
+      "type": "hadith",
+      "titleRu": "Приход Рамадана",
+      "titleTg": "Омадани Рамазон",
+      "topics": [
+        "practices"
+      ],
+      "meaningRu": "Когда наступает Рамадан, открываются врата неба, закрываются врата Ада и шайтаны заковываются в цепи.",
+      "meaningTg": "Чун Рамазон фаро расад, дарҳои осмон кушода, дарҳои дӯзах баста мешаванд ва шайтонҳо ба занҷир кашида мешаванд.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_1903",
+      "canonicalKey": "hadith:bukhari:1903",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "1903",
+      "type": "hadith",
+      "titleRu": "Пост и ложь",
+      "titleTg": "Рӯза ва дурӯғ",
+      "topics": [
+        "integrity"
+      ],
+      "meaningRu": "Если человек не перестаёт говорить ложь и поступать в соответствии с ней, Аллах не нуждается в том, чтобы",
+      "meaningTg": "Агар кас аз дурӯғ гуфтан ва мувофиқи он амал кардан даст накашад, Аллоҳ ба он ниёз надорад, ки",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_1923",
+      "canonicalKey": "hadith:bukhari:1923",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "1923",
+      "type": "hadith",
+      "titleRu": "Благодать сухура",
+      "titleTg": "Баракати саҳарӣ",
+      "topics": [
+        "practices"
+      ],
+      "meaningRu": "Принимайте пищу перед рассветом, ведь в сухуре есть благодать.",
+      "meaningTg": "Саҳарӣ бихӯред, зеро дар саҳарӣ баракат ҳаст.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_2014",
+      "canonicalKey": "hadith:bukhari:2014",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "2014",
+      "type": "hadith",
+      "titleRu": "Пост с надеждой на награду",
+      "titleTg": "Рӯза бо умеди савоб",
+      "topics": [
+        "repentance"
+      ],
+      "meaningRu": "Тому, кто постился в Рамадан с верой и надеждой на награду, будут прощены прежние грехи.",
+      "meaningTg": "Гуноҳони гузаштаи касе, ки моҳи Рамазонро бо имон ва ба умеди савоб рӯза дошт, омурзида мешаванд.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_2072",
+      "canonicalKey": "hadith:bukhari:2072",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "2072",
+      "type": "hadith",
+      "titleRu": "Плод своего труда",
+      "titleTg": "Самари меҳнати худ",
+      "topics": [
+        "good_deeds"
+      ],
+      "meaningRu": "Никто не ел пищи лучше той, что добыл трудом своих рук.",
+      "meaningTg": "Ҳеҷ кас хӯроке беҳтар аз он чӣ бо меҳнати дасти худ ба даст овардааст, нахӯрдааст.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_2227",
+      "canonicalKey": "hadith:bukhari:2227",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "2227",
+      "type": "hadith",
+      "titleRu": "Плата за выполненную работу",
+      "titleTg": "Музди кори анҷомдода",
+      "topics": [
+        "integrity"
+      ],
+      "meaningRu": "И тот, кто нанял работника и не заплатил ему, хотя тот выполнил работу полностью.",
+      "meaningTg": "Ва касе, ки коргареро киро кард ва бо вуҷуди он ки коргар корро пурра анҷом дод, муздашро надод.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_2320",
+      "canonicalKey": "hadith:bukhari:2320",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "2320",
+      "type": "hadith",
+      "titleRu": "Когда посадки и посевы становятся милостыней?",
+      "titleTg": "Кай ниҳолшинонӣ ва кишт садақа мешаванд?",
+      "topics": [
+        "good_deeds"
+      ],
+      "meaningRu": "Если мусульманин посадит дерево или что-нибудь посеет и из того, что вырастет, поест птица, человек или животное, это",
+      "meaningTg": "Агар мусулмон дарахт шинонад ё кишт кунад ва аз он паранда, инсон ё ҳайвон бихӯрад, ин барояш садақа",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_2736",
+      "canonicalKey": "hadith:bukhari:2736",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "2736",
+      "type": "hadith",
+      "titleRu": "Прекрасные имена",
+      "titleTg": "Номҳои некӯ",
+      "topics": [
+        "remembrance"
+      ],
+      "meaningRu": "У Аллаха девяносто девять имён, сто без одного. Кто их усвоит, войдёт в Рай.",
+      "meaningTg": "Аллоҳ наваду нӯҳ ном дорад, яъне сад кам як. Ҳар кӣ онҳоро аз худ кунад, ба биҳишт медарояд.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_3461",
+      "canonicalKey": "hadith:bukhari:3461",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "3461",
+      "type": "hadith",
+      "titleRu": "Передать хотя бы один аят",
+      "titleTg": "Расондани ҳатто як оят",
+      "topics": [
+        "learning"
+      ],
+      "meaningRu": "Передавайте от меня хотя бы один аят.",
+      "meaningTg": "Аз ман ба дигарон бирасонед, ҳатто агар як оят бошад.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_3559",
+      "canonicalKey": "hadith:bukhari:3559",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "3559",
+      "type": "hadith",
+      "titleRu": "Лучшие по нраву",
+      "titleTg": "Беҳтарин аз рӯйи ахлоқ",
+      "topics": [
+        "character"
+      ],
+      "meaningRu": "К числу лучших из вас относятся те, кто отличается наилучшим нравом.",
+      "meaningTg": "Касоне, ки ахлоқи некӯтарин доранд, аз ҷумлаи беҳтарини шумоянд.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_6000",
+      "canonicalKey": "hadith:bukhari:6000",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "6000",
+      "type": "hadith",
+      "titleRu": "Как кобыла бережёт жеребёнка",
+      "titleTg": "Чӣ гуна модиён курраашро эҳтиёт мекунад",
+      "topics": [
+        "mercy"
+      ],
+      "meaningRu": "Благодаря этой доле творения проявляют милость друг к другу. Даже кобыла поднимает копыто, опасаясь задеть своего жеребёнка.",
+      "meaningTg": "Аз ҳамин ҳисса офаридаҳо ба ҳам раҳм мекунанд. Ҳатто модиён аз тарси он ки ба куррааш осеб расонад,",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_6011",
+      "canonicalKey": "hadith:bukhari:6011",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "6011",
+      "type": "hadith",
+      "titleRu": "Как одно тело",
+      "titleTg": "Чун як тан",
+      "topics": [
+        "mercy"
+      ],
+      "meaningRu": "Ты видишь, как верующие в своём милосердии, любви и сочувствии друг к другу подобны одному телу.",
+      "meaningTg": "Мебинӣ, ки муъминон дар меҳрубонӣ, муҳаббат ва ҳамдардӣ ба якдигар монанди як тананд.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_6021",
+      "canonicalKey": "hadith:bukhari:6021",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "6021",
+      "type": "hadith",
+      "titleRu": "Обычное добро",
+      "titleTg": "Некии ҳаррӯза",
+      "topics": [
+        "good_deeds"
+      ],
+      "meaningRu": "Всякое доброе дело — милостыня.",
+      "meaningTg": "Ҳар кори нек садақа аст.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_6038",
+      "canonicalKey": "hadith:bukhari:6038",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "6038",
+      "type": "hadith",
+      "titleRu": "Десять лет рядом",
+      "titleTg": "Даҳ сол дар паҳлуи Паёмбар",
+      "topics": [
+        "family"
+      ],
+      "meaningRu": "Я служил Пророку ﷺ десять лет, и он ни разу не сказал мне даже «уф».",
+      "meaningTg": "Даҳ сол ба Паёмбар ﷺ хизмат кардам ва ӯ боре ҳам ба ман «уф» нагуфт.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_6064",
+      "canonicalKey": "hadith:bukhari:6064",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "6064",
+      "type": "hadith",
+      "titleRu": "Осторожность с подозрениями",
+      "titleTg": "Эҳтиёт аз бадгумонӣ",
+      "topics": [
+        "community"
+      ],
+      "meaningRu": "Остерегайтесь подозрений. Подозрение — самая лживая речь.",
+      "meaningTg": "Аз бадгумонӣ бипарҳезед, зеро бадгумонӣ дурӯғтарин сухан аст.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_6077",
+      "canonicalKey": "hadith:bukhari:6077",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "6077",
+      "type": "hadith",
+      "titleRu": "Кто первым поздоровается?",
+      "titleTg": "Кӣ аввал салом медиҳад?",
+      "topics": [
+        "community"
+      ],
+      "meaningRu": "Из этих двоих лучше тот, кто первым приветствует другого.",
+      "meaningTg": "Аз ин ду нафар касе беҳтар аст, ки аввал салом медиҳад.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_6129",
+      "canonicalKey": "hadith:bukhari:6129",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "6129",
+      "type": "hadith",
+      "titleRu": "Вопрос ребёнку о птичке",
+      "titleTg": "Савол аз кӯдак дар бораи паранда",
+      "topics": [
+        "family"
+      ],
+      "meaningRu": "Абу Умайр, что стало с птичкой?",
+      "meaningTg": "Эй Абуумайр, парандача чӣ шуд?",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_6412",
+      "canonicalKey": "hadith:bukhari:6412",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "6412",
+      "type": "hadith",
+      "titleRu": "Здоровье и свободное время",
+      "titleTg": "Саломатӣ ва вақти холӣ",
+      "topics": [
+        "good_deeds"
+      ],
+      "meaningRu": "Здоровье и свободное время — два блага, которыми многие люди не пользуются в полной мере и потому остаются",
+      "meaningTg": "Саломатӣ ва вақти холӣ ду неъматанд, ки бисёриҳо аз онҳо ба қадри кофӣ истифода намебаранд ва аз ин",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_6446",
+      "canonicalKey": "hadith:bukhari:6446",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "6446",
+      "type": "hadith",
+      "titleRu": "Внутреннее богатство",
+      "titleTg": "Дороии ботинӣ",
+      "topics": [
+        "character"
+      ],
+      "meaningRu": "Богатство не в обилии имущества. Подлинное богатство — богатство души.",
+      "meaningTg": "Бойгарӣ аз бисёрии мол нест. Бойгарии ҳақиқӣ дороии дил аст.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_bukhari_7138",
+      "canonicalKey": "hadith:bukhari:7138",
+      "collection": "bukhari",
+      "tradition": "sunni",
+      "locator": "7138",
+      "type": "hadith",
+      "titleRu": "Ответственность за тех, кто нам вверен",
+      "titleTg": "Масъулият барои касоне, ки ба мо супурда шудаанд",
+      "topics": [
+        "family"
+      ],
+      "meaningRu": "Каждый из вас — пастырь и каждый отвечает за тех, кто ему вверен.",
+      "meaningTg": "Ҳар кадоми шумо чӯпон аст ва барои касоне, ки ба ӯ супурда шудаанд, ҷавобгар аст.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_muslim_2589",
+      "canonicalKey": "hadith:muslim:2589",
+      "collection": "muslim",
+      "tradition": "sunni",
+      "locator": "2589",
+      "type": "hadith",
+      "titleRu": "Злословие и клевета",
+      "titleTg": "Ғайбат ва буҳтон",
+      "topics": [
+        "integrity"
+      ],
+      "meaningRu": "Если у него действительно есть то, о чём ты говоришь, ты злословил о нём. А если этого у",
+      "meaningTg": "Агар он чи мегӯӣ, дар ӯ бошад, ту ӯро ғайбат кардаӣ. Агар дар ӯ набошад, ба ӯ буҳтон",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_muslim_2664",
+      "canonicalKey": "hadith:muslim:2664",
+      "collection": "muslim",
+      "tradition": "sunni",
+      "locator": "2664",
+      "type": "hadith",
+      "titleRu": "Стремление к полезному",
+      "titleTg": "Кӯшиш барои кори судманд",
+      "topics": [
+        "patience"
+      ],
+      "meaningRu": "Стремись к тому, что приносит тебе пользу, проси помощи у Аллаха и не опускай руки.",
+      "meaningTg": "Барои ба даст овардани он чи бароят судманд аст, кӯшиш кун, аз Аллоҳ ёрӣ бихоҳ ва дилсард нашав.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_muslim_2699a",
+      "canonicalKey": "hadith:muslim:2699a",
+      "collection": "muslim",
+      "tradition": "sunni",
+      "locator": "2699a",
+      "type": "hadith",
+      "titleRu": "Путь за знанием",
+      "titleTg": "Роҳи ҷустуҷӯи дониш",
+      "topics": [
+        "learning"
+      ],
+      "meaningRu": "Тому, кто отправляется на поиски знания, Аллах тем самым облегчает путь в Рай.",
+      "meaningTg": "Агар касе дар ҷустуҷӯи дониш ба роҳ барояд, Аллоҳ ба ин васила роҳи ӯро ба сӯи биҳишт осон",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    },
+    {
+      "id": "wisdom_h_kafi_2_4_24_14",
+      "canonicalKey": "hadith:kafi:2/4/24/14",
+      "collection": "al_kafi",
+      "tradition": "imami",
+      "locator": "2/4/24/14",
+      "type": "hadith",
+      "titleRu": "Голодный сосед",
+      "titleTg": "Ҳамсояи гурусна",
+      "topics": [
+        "community"
+      ],
+      "meaningRu": "Не уверовал в меня тот, кто проводит ночь сытым, когда его сосед голоден.",
+      "meaningTg": "Касе, ки шабро сер мегузаронад, дар ҳоле ки ҳамсояаш гурусна аст, ба ман имон наовардааст.",
+      "pack": 1,
+      "published": true,
+      "reviewStatus": "editorial_reviewed",
+      "expertReview": null,
+      "publicationApproval": "owner_editorial_release_2027-01-01"
+    }
+  ],
+  "packCount": 1
 }

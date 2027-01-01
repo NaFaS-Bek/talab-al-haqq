@@ -18,7 +18,9 @@ const hadithLibrary = (() => {
   const norm=s=>String(s).toLowerCase().normalize('NFC').replace(/[\u064b-\u065f\u0670ـ]/gu,'').replace(/[أإآ]/g,'ا').replace(/[ٱ]/g,'ا').replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)%16)).replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   const tokens=s=>norm(s).split(' ');
   // A future release can add a small directory without embedding its full reports.
-  const allowed=x=>x?.published===true&&x.reviewStatus==='approved'&&!x.hidden;
+  const editorial=x=>x?.reviewStatus==='editorial_reviewed'&&x.expertReview===null&&/^owner_editorial_release_\d{4}-\d{2}-\d{2}$/.test(x.publicationApproval||'');
+  const allowed=x=>x?.published===true&&!x.hidden&&(x.reviewStatus==='approved'||editorial(x));
+  const reviewLabel=()=>L('Редакционно проверено · Независимая экспертиза не проведена','Аз ҷониби таҳририя санҷида шудааст · Арзёбии мустақил анҷом нашудааст');
   const packs=new Map();
   let extraSearch,indexPromise,indexError=false,packError=false;
   async function json(path){
@@ -134,7 +136,7 @@ const hadithLibrary = (() => {
     return '<div class="hl-grid">'+list.map(x=>{
       const words=field(x,'meaning').split(' ');
       return `<article class="hl-card"><small>${x.type==='hadith'?'':note()+' · '}${clean(name(x))}</small>
-        <h3>${clean(field(x,'title'))}</h3><p>${clean(words.slice(0,17).join(' '))}${words.length>17?'…':''}</p>
+        <h3>${clean(field(x,'title'))}</h3>${editorial(x)?'<p class="hl-review-status">'+reviewLabel()+'</p>':''}<p>${clean(words.slice(0,17).join(' '))}${words.length>17?'…':''}</p>
         <a href="${link(x)}" aria-label="${clean(L('Читать полностью','Пурра хонед')+' · '+field(x,'title'))}">${L('Читать полностью','Пурра хонед')} →</a></article>`;
     }).join('')+'</div>';
   }
@@ -235,12 +237,15 @@ const hadithLibrary = (() => {
     const related=rows.filter(y=>y.id!==x.id&&(x.relatedIds?.includes(y.id)||y.relatedIds?.includes(x.id)||y.topics.some(t=>x.topics.includes(t)))).sort((a,b)=>Number(!!(x.relatedIds?.includes(b.id)||b.relatedIds?.includes(x.id)))-Number(!!(x.relatedIds?.includes(a.id)||a.relatedIds?.includes(x.id)))).slice(0,3);
     return `<article class="hl hl-full">${back}<p class="hl-hint">${h?L('Хадис','Ҳадис'):note()} · ${L(...traditions[x.tradition])}</p>
       <h1>${clean(field(x,'title'))}</h1>
-      <p>${L('Черновик · Независимая экспертиза не проведена','Пешнавис · Арзёбии мустақил анҷом нашудааст')}</p>
+      <p class="hl-review-status">${editorial(x)?reviewLabel():L('Черновик · Независимая экспертиза не проведена','Пешнавис · Арзёбии мустақил анҷом нашудааст')}</p>
       ${h?`<h2>${L('Арабский текст','Матни арабӣ')}${x.textKind==='selected_excerpt'?' · '+L('Отрывок','Порча'):''}</h2>${arabic(x.arabicText)}`:''}
       ${block(h?L('Перевод смысла','Тарҷумаи маъно'):L('Пересказ','Бозгӯӣ'),field(x,'meaning'))}
       ${h?block(L('Передатчик','Ровӣ'),field(x,'narrator')):''}
       <h2>${L('Источник','Сарчашма')}</h2><a href="${clean(x.sourceUrl)}">${clean(name(x))} ↗</a>
       ${h&&x.inBookReference&&x.collection!=='al_kafi'?'<p>'+clean(x.inBookReference.replace('Book ',L('Книга ','Китоб ')).replace('Hadith ',L('хадис ','ҳадис ')))+'</p>':''}
+      ${editorial(x)?`<p>${L('Учебный отрывок; перевод смысла и комментарий — редакционные. Связи с Кораном тематические и не удостоверяют хадис.','Порчаи таълимӣ; тарҷумаи маъно ва шарҳ аз таҳририя мебошанд. Пайвандҳо бо Қуръон мавзуӣ ҳастанд ва эътимоднокии ҳадисро тасдиқ намекунанд.')}</p>
+      ${x.collection==='al_kafi'?`<p>${L('Аль-Кулайни, «Аль-Кафи». Цифровой источник: Stichting Thaqalayn. Изменения: выбран отрывок, подготовлена собственная передача смысла на русском и таджикском; оценки приведены по указателю, печатные страницы отдельно не сверены.','Кулайнӣ, «Ал-Кофӣ». Сарчашмаи рақамӣ: Stichting Thaqalayn. Тағйирот: порча интихоб шуда, тарҷумаи маъно ба русӣ ва тоҷикӣ таҳия шудааст; баҳоҳо аз феҳрист оварда шудаанд, саҳифаҳои чопӣ ҷудогона санҷида нашудаанд.')} <a href="${clean(x.sourceLicense)}">CC BY 4.0</a> · <a href="${clean(x.sourceTerms)}">${L('Условия','Шартҳо')}</a></p>`:`<p>${L('Цифровой источник: Sunnah.com, учебная подборка.','Сарчашмаи рақамӣ: Sunnah.com, гузидаи таълимӣ.')} <a href="${clean(x.sourceTerms)}">${L('Условия использования','Шартҳои истифода')}</a></p>`}
+      ${(x.additionalSources||[]).length?`<p>${L('Дополнительные источники','Сарчашмаҳои иловагӣ')}: ${(x.additionalSources||[]).map((u,i)=>`<a href="${clean(u)}">${i+1} ↗</a>`).join(' · ')}</p>`:''}`:''}
       ${h?'':' · Guidance for Parents / Preparing for Ramadan'}
       ${h?'<h2>'+L('Степень достоверности','Дараҷаи эътимоднокӣ')+'</h2>'+grades:''}
       ${block(L('Пояснение редакции','Шарҳи таҳририя'),field(x,'comment'))}

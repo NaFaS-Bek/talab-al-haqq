@@ -27,7 +27,7 @@ server.listen(0,'127.0.0.1',async()=>{
  arabicText:'اختبار '.repeat(15),sourceUrl:'https://example.invalid/'+i,
  grades:[{value:'TEST',scholar:'TEST',sourceUrl:'https://example.invalid/'+i}],quran:{ayahs:[]},published:true,reviewStatus:'approved'};
  });
- const {catalog,index,chunks}=partition(d,inputs);
+ const {catalog,index,chunks}=partition({topics:d.topics,additions:d.additions,items:d.items},inputs);
  const files={'hadith.json':catalog,'hadith-search.json':index};
  chunks.forEach((v,i)=>files['hadith-'+(i+1)+'.json']=v);
  const requests=[];

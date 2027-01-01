@@ -3,7 +3,8 @@ const {clickNav}=require('./navigation-action.cjs');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const d=require('../data/hadith.json'),old=require('../data/content.json').wisdom_hadith.items;
-const items=d.additions.concat(d.items);
+const items=d.additions.concat(d.items),supplement=d.directory||[];
+const total=items.length+supplement.length,visibleCount=total>68?24:68;
 assert.deepEqual(old.map(x=>x.id),d.additions.map(x=>x.id));
 for(const k of ['id','canonicalKey'])assert.equal(new Set(items.map(x=>x[k])).size,68);
 assert.equal(items.filter(x=>x.type==='hadith').length,67);
@@ -47,7 +48,8 @@ server.listen(0,'127.0.0.1',async()=>{
  assert.equal(await p.textContent('.hl h1'),lang==='tg'?'Ҳадисҳо':'Хадисы');
  for(let i=0;i<2;i++){
  await p.click('#themeBtn'); await fits();
- assert.equal(await p.locator('.hl-card').count(),68);
+ assert.equal(await p.locator('.hl-card').count(),visibleCount);
+ assert.match(await p.locator('#hl-count').innerText(),new RegExp(' · '+total+'$'));
  if(width===390&&lang==='tg')await p.locator('#hl-options').evaluate(el=>el.open=false);
  if(process.env.SHOTS&&((width===390&&lang==='tg')||(width===1280&&lang==='ru'))&&i===(width===390?1:0))await p.screenshot({path:process.env.SHOTS+'/'+width+'.png'});
  }
@@ -57,14 +59,14 @@ server.listen(0,'127.0.0.1',async()=>{
  }
  const q=p.locator('#hl-query');
  await q.fill('6014');assert.equal(await p.locator('.hl-card').count(),1);
- await q.fill('جبريل');assert(await p.locator('.hl-card').count()>0);
+ await q.fill('جبريل');await p.waitForSelector('.hl-card');assert(await p.locator('.hl-card').count()>0);
  await q.fill('zzzz123');assert.equal(await p.locator('.hl-card').count(),0);
  await p.click('[data-h-reset]');
  await p.locator('#hl-options').evaluate(el=>el.open=true);
  await p.selectOption('[data-h-filter=tradition]','imami');await fits();
- await p.locator('.hl-card a').press('Enter');await p.waitForSelector('.hl-full');
+ await p.locator('.hl-card a[href="#hadith/wisdom_h_kafi_2_4_24_10"]').press('Enter');await p.waitForSelector('.hl-full');
  assert.equal(await p.locator('.hl-full b').count(),2);await fits();
- await p.goBack();await p.waitForSelector('.hl-card');assert.equal(await p.locator('.hl-card').count(),1);
+ await p.goBack();await p.waitForSelector('.hl-card');assert.equal(await p.locator('.hl-card').count(),1+supplement.filter(x=>x.collection==='al_kafi').length);
  await p.click('[data-h-reset]');
  await p.selectOption('[data-h-filter=collection]','itreb');
  await p.click('.hl-card a');await p.waitForSelector('.hl-full');assert.equal(await p.locator('.hl-full .arabic').count(),0);
@@ -89,10 +91,10 @@ server.listen(0,'127.0.0.1',async()=>{
  await go('#hadith');await p.waitForSelector('#hl-query');
  for(const [q,n] of [['1',1],['5642',1],['2759b',1],['2/4/24/10',1],['Абӯҳурайра',1],['Саҳеҳи Бухорӣ',50]]){
    await p.fill('#hl-query',q);const len=await p.locator('.hl-card').count();
-   if(q==='Абӯҳурайра')assert(len>=1);else assert.equal(len,n,q);
+   if(q==='Абӯҳурайра')assert(len>=1);else if(q==='Саҳеҳи Бухорӣ'){assert.equal(len,total>68?24:n,q);assert.match(await p.locator('#hl-count').innerText(),new RegExp(' · '+(50+supplement.filter(x=>x.collection==='bukhari').length)+'$'));}else assert.equal(len,n,q);
  }
  await p.fill('#hl-query','хадис');
- const card=p.locator('.hl-card a').nth(30);await card.scrollIntoViewIfNeeded();
+ const card=p.locator('.hl-card a').nth(total>68?20:30);await card.scrollIntoViewIfNeeded();
  const y=await p.evaluate(()=>scrollY);assert(y>0);await card.click();await p.waitForSelector('.hl-full');
  await p.goBack();await p.waitForSelector('.hl-card');assert(Math.abs(await p.evaluate(()=>scrollY)-y)<6);
  assert.equal(await p.inputValue('#hl-query'),'хадис');
