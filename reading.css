@@ -1,0 +1,50 @@
+/* Scoped setting. No scaling of rem, browser zoom or control metrics. */
+.reading-tools{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;
+  gap:.35rem .65rem;min-width:0;padding:4px clamp(14px,3vw,40px);
+  color:var(--fg,inherit);font:500 .92rem/1.35 system-ui,sans-serif;
+}
+.lesson-layout>.reading-tools{max-width:1320px;margin:auto;box-sizing:border-box}
+.reading-tools #reading-size,.reading-tools button{
+  min-height:44px;width:auto;max-width:100%;margin:0;border:1px solid currentColor;
+  border-radius:12px;padding:6px 10px;font:inherit;color:inherit;
+  background:var(--panel,transparent);cursor:pointer;letter-spacing:normal
+}
+.reading-tools #reading-size option{background:Canvas;color:CanvasText}
+.reading-tools button{border-color:transparent;text-decoration:underline;text-underline-offset:.2em}
+.reading-tools :focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.reading-tools [role=status]:empty{display:none}
+.reading-tools [role=status]{flex-basis:100%}
+@media(max-width:370px){
+  .reading-tools{justify-content:center;gap:4px;font-size:.86rem;padding-inline:6px}
+  .reading-tools #reading-size,.reading-tools button{padding-inline:6px}
+}
+html[data-reading-large] [style*="--reading-px"]{
+  font-size:var(--reading-px)!important;overflow-wrap:anywhere;white-space:normal;
+  max-height:none;-webkit-line-clamp:unset;min-inline-size:0
+}
+html[data-reading-large] [style*="--reading-px"]:not(.arabic,[lang=ar]){
+  line-height:1.75!important
+}
+html[data-reading-large] :is(.arabic,[lang=ar])[style*="--reading-px"]{
+  line-height:2.15!important;word-break:normal;hyphens:none;max-width:100%;
+  overflow-wrap:anywhere
+}
+html[data-reading-large] :is(.verse-card,.hl-card,.lesson-content,.sheet #detail,.hl-full,.bodycopy){
+  min-width:0;overflow-wrap:anywhere
+}
+html[data-reading-large] .lesson-content table{max-width:100%;table-layout:fixed;width:100%}
+html[data-reading-large] .lesson-content :is(td,th){min-width:0;overflow-wrap:anywhere}
+/* Keep each source character inline. The gap separates its hook from neighbouring ascenders. */
+body .q-cyrillic-sign{
+  font:700 1.55em/0 Georgia,"Times New Roman",serif;
+  padding-inline:.045em;vertical-align:baseline;
+  -webkit-text-stroke:.025em currentColor
+}
+body .q-guide-signs .reading-pair dt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+body .q-guide-signs .reading-pair dt b{font:2.25rem/1.65 Amiri,serif}
+body .q-guide-signs .reading-pair dt strong{font-size:1.55rem;line-height:1.6}
+body .q-guide-signs .reading-pair .q-cyrillic-sign{font-size:1.55em;line-height:1;vertical-align:middle}
+@media(max-width:480px){
+  body .q-guide-signs>div.reading-pair,html[data-reading-large] .q-guide-signs>div{grid-template-columns:minmax(0,1fr)}
+}

@@ -31,7 +31,7 @@ let reading=storedReading&&typeof storedReading==='object'&&!Array.isArray(store
 
 let modalStack = [], lastFocus = null;
 let reviewReturnState = null;
-const studyCourses={aqida,ethics,seerah,afterlife};
+const studyCourses={aqida,ethics,seerah,afterlife,questions:complexQuestions};
 // Explicit editorial release allowlist; independent theological/language review remains pending.
 const studyCourseIds = Object.freeze({"aqida":["shahada","tawhid","angels","books","prophets","qadar","return","ihsan","knowledge"],"ethics":["intention","humility","patience","mercy","justice","speech","anger","repentance","neighbours","balance","giving","daily"],"seerah":["arabia","childhood","youth","khadija","revelation","mecca","hijra","medina","trials","hudaybiyyah","return","pilgrimage","khumm","legacy"],"afterlife":["life","barzakh","hour","resurrection","gathering","record","scales","intercession","sirat","paradise","responsibility","repentance"]});
 const studyLessonPublic=(course,l)=>studyCourseIds[course]?.includes(l.id)&&!l.hidden&&l.published!==false&&(!l.reviewStatus||['approved','editorial_public'].includes(l.reviewStatus));
@@ -43,6 +43,7 @@ const studyCourseLabels={
  afterlife:['Жизнь после смерти и Судный день','Ҳаёти пас аз марг ва рӯзи қиёмат']
 };
 function registerStudyCourses(){
+ complexQuestions.register(siteSearch);
  for(const course of Object.keys(studyCourseIds)){
   siteSearch.register(course,studyCourseLabels[course],async()=>{
    const r=await fetch('data/'+course+'.json');if(!r.ok)throw Error(course);
@@ -1946,7 +1947,7 @@ const tajikCaliphProfiles = Object.freeze({
         {
           "id": "quran",
           "title": "Бо мусҳафҳо чӣ кор анҷом дода шуд",
-          "text": "Бухорӣ 4987 нигаронии Ҳузайфаро аз ихтилоф дар қироат ҳангоми лашкаркашиҳо, муроҷиати Усмон ба Ҳафса барои гирифтани варақҳо ва кори ҳайатеро бо иштироки Зайд ибни Собит нақл мекунад. Сипас нусхаҳои мувофиқашуда фиристода шуданд; ривоят инчунин аз аз байн бурдани навиштаҳои дигар хабар медиҳад. Ин марҳилаи ҷудогона нисбат ба ҷамъоварии дар ҳадиси 4986 дар замони Абӯбакр тасвиршуда аст. Усмон ҳамчун офарандаи ваҳйи нав муаррифӣ нашудааст. Аммо ин равандро амали одии муқовабандӣ донистан низ нодуруст аст: сухан дар бораи мувофиқа кардани асоси хаттии қироат ва эътибори нусхаҳо дар минтақаҳои гуногун мерафт.",
+          "text": "Бухорӣ 4987 нигаронии Ҳузайфаро аз ихтилоф дар қироат ҳангоми лашкаркашиҳо, муроҷиати Усмон ба Ҳафса барои гирифтани варақҳо ва кори ҳайатеро бо иштироки Зайд ибни Собит нақл мекунад. Сипас нусхаҳои мувофиқашуда фиристода шуданд; дар ривоят ҳамчунин дар бораи аз байн бурдани навиштаҳои дигар гуфта мешавад. Ин марҳилаи ҷудогона нисбат ба ҷамъоварии дар ҳадиси 4986 дар замони Абӯбакр тасвиршуда аст. Усмон ҳамчун офарандаи ваҳйи нав муаррифӣ нашудааст. Аммо ин равандро амали одии муқовабандӣ донистан низ нодуруст аст: сухан дар бораи мувофиқа кардани асоси хаттии қироат ва эътибори нусхаҳо дар минтақаҳои гуногун мерафт.",
           "uncertainty": "Таърихи дастхатҳо, қироатҳо ва хатти аввалия аз як ривоят васеътар аст; ин бахш ҷойгузини таҳқиқоти мукаммали хатшиносии қадим нест.",
           "views": [
             {
@@ -16191,6 +16192,7 @@ function initData(d, c) {
   if(tab==='quran' && $('#hadith-hits')) hadithLibrary.hits(query);
   entries = [...new Map([...d.catalog.entries, ...d.catalog_additions.entries].map(x => [x.id, x])).values()];
   library = d.library.items; history = d.history.events;
+  if(location.hash.startsWith('#material/')){followAddress();return;}
   if(tab==='site-search'){siteSearch.run();return;}
   // Do not discard a search, a focused lesson or a reader opened while fetching.
   if (tab !== 'quran' && !(tab === 'library' && knowledgeGroup === 'beginner')) render();
@@ -16257,7 +16259,8 @@ function beginnerPath() {
   const heading=qLabel('Путь для новичка','Роҳи омӯзиш барои навомӯз');
   return `${backButton('library')}<section class="beginner-overview"><span class="hero-kicker">${qLabel('Самостоятельное обучение','Омӯзиши мустақилона')}</span><h1 tabindex="-1">${heading}</h1><p>${qLabel('Начните с основ и двигайтесь в своём темпе. Все уроки открыты: рекомендуемый порядок не ограничивает выбор.','Аз асосҳо оғоз карда, бо суръати худ омӯзед. Ҳамаи дарсҳо дастрасанд: тартиби тавсиявӣ интихоби шуморо маҳдуд намекунад.')}</p><div class="beginner-progress-label"><strong data-beginner-count>${done.length} / ${all.length}</strong><span>${qLabel('страниц этапов прочитано','саҳифаи марҳила хонда шудааст')}</span></div><progress aria-label="${qLabel('Прочитанные уроки','Дарсҳои хондашуда')}" value="${done.length}" max="${all.length}"></progress>${next? `<a class="beginner-next" data-beginner-next href="${beginnerHref(next[0])}">${qLabel('Открыть страницу этапа','Саҳифаи марҳиларо кушоед')}: ${clean(next[tg?2:1])} →</a>`:`<p class="beginner-finished" data-beginner-complete>${qLabel('Все девять страниц отмечены как прочитанные. Можно выбрать занятие или повторить материал.','Ҳамаи нуҳ саҳифа ҳамчун хондашуда қайд шуданд. Метавонед дарс ё такрори маводро интихоб кунед.')}</p>`}</section>${coursePanel()}<p class="beginner-note">${qLabel('Отметки сохраняются только в этом браузере, без регистрации. Это личная история чтения, не оценка знаний или религиозной практики.','Қайдҳо танҳо дар ҳамин браузер, бе сабти ном нигоҳ дошта мешаванд. Ин таърихи шахсии қироат аст, на баҳодиҳии дониш ё амалҳои динӣ.')}</p>${[all.slice(0,2),all.slice(2,5),all.slice(5)].map((rows,index)=>`<section class="beginner-phase"><h2>${index+1}. ${phases[index]}</h2><ol class="beginner-list">${rows.map(([id,ru,tajik,descRu,descTg])=>{const marked=done.includes(id);return `<li class="beginner-step ${marked?'is-read':''}"><span class="beginner-number" aria-hidden="true">${marked?'✓':all.findIndex(row=>row[0]===id)+1}</span><div><h3><a data-beginner-lesson="${id}" href="${beginnerHref(id)}">${clean(tg?tajik:ru)}</a></h3><p>${clean(tg?descTg:descRu)}</p></div><button class="action beginner-mark" data-beginner-mark="${id}" aria-pressed="${marked}" aria-label="${clean((marked?qLabel('Снять отметку: ','Бекор кардани қайд: '):qLabel('Отметить прочитанным: ','Ҳамчун хондашуда қайд кардан: '))+(tg?tajik:ru))}">${marked?qLabel('✓ Прочитано','✓ Хонда шуд'):qLabel('Отметить','Қайд кардан')}</button>${courseStage(id)}</li>`;}).join('')}</ol></section>`).join('')}`;
 }
-function openBeginner() {
+function openBeginner(lesson) {
+  if(lesson)pushRoute('#beginner/'+lesson);
   while(active) close();
   tab='library'; knowledgeGroup='beginner'; educationTopic=null; duaGroup=null; query=''; filter='all';
   render(); window.scrollTo(0,0); document.querySelector('.beginner-overview h1')?.focus({preventScroll:true});
@@ -16441,7 +16444,7 @@ function favorites() {
 }
 function records() { return [...entries.map(data => ({kind:'dua',data})),...db.names.names.map(data => ({kind:'name',data})),...library.map(data => ({kind:'lib',data})),...history.map(data => ({kind:'history',data})),...publicHistoryPeople().map(data=>({kind:'person',data})),...(caliphs?.profiles || []).map(data => ({kind:'caliph',data}))]; }
 function review() {
-  return `${section('Источники и проверка')}<p class="lead"><a href="about.html">О проекте: наша цель, принципы и ограничения →</a></p><section class="review-card"><h3>Как читать сведения о проверке</h3><p>Сверка с указанным источником и экспертная проверка — разные этапы. Сведения об арабском тексте, транскрипции, переводе и содержании показываются отдельно, если они есть в исходном каталоге. Отсутствие записи о проверке не означает одобрение.</p><p>Подготовленные материалы могут требовать дополнительной проверки. Для религиозно-правовых вопросов учитывайте указанную традицию и контекст конкретных текстов.</p></section><section class="review-card" id="family-review-status"><h3>Семейные уроки: редакционный статус</h3><p>В семейном разделе представлены десять тематических уроков: о браке, махре, воспитании детей, их правах и безопасности, обязанностях родителей, опеке, общении с подростками, почтении к родителям и семейном примере Пророка ﷺ. Материалы прошли редакционную сверку и автоматические технические проверки. Независимая содержательная проверка всех семейных уроков пока не проводилась; экспертное одобрение не заявляется.</p><p>Основа уроков — ссылки на Коран и хадисы. Пересказы смысла, педагогические примеры и различия правовых школ требуют внимательной сверки. Редакционные замечания и история последующих исправлений ведутся централизованно, а не внизу учебных страниц.</p><p>Внутренний документ контроля: <a href="https://github.com/NaFaS-Bek/talab-al-haqq/blob/main/docs/family-curriculum-source-review-2026-11-22.md" target="_blank" rel="noopener noreferrer">Сверка первоисточников семейного раздела</a>.</p></section><details class="source-info"><summary>О проекте</summary><p class="bodycopy" lang="ar" dir="rtl">طلب الحق</p><p class="bodycopy">Talab al-Haqq · Поиск истины</p><p class="bodycopy">Талаб аль-Хакк — исламский образовательный проект для изучения Корана, дуа, азкаров и исламских знаний с уважением к различным традициям и стремлением к достоверности</p><p class="bodycopy">Изучай с открытым сердцем. Ищи истину. Уважай различия</p><p class="attribution">Название обозначает стремление к познанию, а не притязание на исключительную истину.</p></details><details class="source-info"><summary>Офлайн и сохранения</summary><p class="bodycopy">На iPhone: Safari → «Поделиться» → «На экран “Домой”». Затем откройте приложение с новой иконки при подключении к интернету и дождитесь статуса «Доступно офлайн». Только после этого пользуйтесь им без сети.</p><p class="attribution">Safari и приложение на главном экране могут хранить данные отдельно. Сохранения остаются в выбранном браузере или приложении; удаление его данных удаляет локальные записи. Частный режим и очистка хранилища могут ограничивать сохранения.</p></details><details class="source-info" id="quran-display-policy"><summary>Коран: знаки остановки и достоверность отображения</summary><p class="bodycopy">Вакф — остановка, васл — продолжение чтения. Существуют разные настройки экспорта цифрового мусхафа. Отсутствие знака в каталоге само по себе не доказывает ошибку арабского текста.</p><p class="bodycopy">Система знаков по Tanzil: <span lang="ar" dir="rtl">ۘ</span> (م) — обязательная остановка; <span lang="ar" dir="rtl">ۙ</span> (لا) — недопустимая остановка; <span lang="ar" dir="rtl">ۚ</span> (ج) — можно остановиться или продолжить; <span lang="ar" dir="rtl">ۗ</span> (قلى) — предпочтительнее остановиться; <span lang="ar" dir="rtl">ۖ</span> (صلى) — предпочтительнее продолжить; пара <span lang="ar" dir="rtl">ۛ</span> (∴) — выбрать один из двух знаков для остановки, но не оба.</p><p class="bodycopy">У пяти дуа в закреплённом стороннем снимке Tanzil 1.1 найдены 10 знаков ۚ/ۖ, которые отсутствуют на сайте. Их позиции показываются только в раскрывающихся справочных блоках, не внутри арабских аятов. Прямая официальная выгрузка Tanzil подтвердила 54/54 контрольных аятов посимвольно. Однако параметры именно этого раннего стороннего снимка и экспертная оценка остановок не установлены.</p><p class="bodycopy">Основной арабский текст, огласовки и транскрипции не следует автоматически исправлять или дополнять по сторонней копии. Для практики чтения пользуйтесь полноценным мусхафом и преподавателем.</p><p class="attribution"><a href="https://tanzil.net/docs/pause_marks" target="_blank" rel="noopener noreferrer">Официальная таблица знаков Tanzil</a> · <a href="https://github.com/NaFaS-Bek/talab-al-haqq/blob/main/docs/quran-source-export-and-rendering-policy-2026-11-22.md" target="_blank" rel="noopener noreferrer">Редакционная политика проекта</a></p></details><details class="source-info"><summary>Лицензия текста Корана</summary><p class="bodycopy">Основа арабского текста: Tanzil Project, CC BY 3.0. Контрольные 54 аята посимвольно совпали с прямой официальной выгрузкой 22 ноября 2026 года. В другом стороннем снимке есть отличия служебных знаков; параметры его выгрузки отдельно не установлены.</p><a class="action" href="TANZIL-LICENSE.txt">Полный текст лицензии</a></details>${section('Сведения о материалах')}${search()}${records().filter(r => textSearch(r.data)).map(r => item(r.data,r.kind,true)).join('') || empty()}`;
+  return `${section('Источники и проверка')}<p class="lead"><a href="about.html">О проекте: наша цель, принципы и ограничения →</a></p><section class="review-card"><h3>Как читать сведения о проверке</h3><p>Сверка с указанным источником и экспертная проверка — разные этапы. Сведения об арабском тексте, транскрипции, переводе и содержании показываются отдельно, если они есть в исходном каталоге. Отсутствие записи о проверке не означает одобрение.</p><p>Подготовленные материалы могут требовать дополнительной проверки. Для религиозно-правовых вопросов учитывайте указанную традицию и контекст конкретных текстов.</p></section><section class="review-card" id="family-review-status"><h3>Семейные уроки: редакционный статус</h3><p>В семейном разделе представлены десять тематических уроков: о браке, махре, воспитании детей, их правах и безопасности, обязанностях родителей, опеке, общении с подростками, почтении к родителям и семейном примере Пророка ﷺ. Материалы прошли редакционную сверку и автоматические технические проверки. Независимая содержательная проверка всех семейных уроков пока не проводилась; экспертное одобрение не заявляется.</p><p>Основа уроков — ссылки на Коран и хадисы. Пересказы смысла, педагогические примеры и различия правовых школ требуют внимательной сверки. Редакционные замечания и история последующих исправлений ведутся централизованно, а не внизу учебных страниц.</p><p>Внутренний документ контроля: <a href="https://github.com/NaFaS-Bek/talab-al-haqq/blob/main/docs/family-curriculum-source-review-2026-11-22.md" target="_blank" rel="noopener noreferrer">Сверка первоисточников семейного раздела</a>.</p></section><details class="source-info"><summary>${isTajik() ? "Дар бораи лоиҳа" : "О проекте"}</summary><p class="bodycopy" lang="ar" dir="rtl">طلب الحق</p><p class="bodycopy">${isTajik() ? "Talab al-Haqq · Ҷустуҷӯи ҳақиқат" : "Talab al-Haqq · Поиск истины"}</p><p class="bodycopy">${isTajik() ? "Талаб ал-Ҳаққ лоиҳаи таълимии исломӣ барои омӯзиши Қуръон, дуоҳо, зикрҳо ва дигар донишҳои исломӣ аст. Мо ба анъанаҳои гуногун эҳтиром мегузорем ва мекӯшем, ки маълумот боэътимод бошад." : "Талаб аль-Хакк — исламский образовательный проект для изучения Корана, дуа, азкаров и исламских знаний с уважением к различным традициям и стремлением к достоверности"}</p><p class="bodycopy">${isTajik() ? "Бо дили кушода биомӯз. Ҳақиқатро биҷӯ. Ба фарқиятҳо эҳтиром гузор." : "Изучай с открытым сердцем. Ищи истину. Уважай различия"}</p><p class="attribution">${isTajik() ? "Номи лоиҳа аз талош барои донишомӯзӣ дарак медиҳад. Мо иддао надорем, ки ҳақиқат танҳо дар ихтиёри мост." : "Название обозначает стремление к познанию, а не притязание на исключительную истину."}</p></details><details class="source-info"><summary>${isTajik() ? "Кор бе интернет ва сабти маълумот" : "Офлайн и сохранения"}</summary><p class="bodycopy">${isTajik() ? "Дар iPhone аз Safari «Мубодила» ва баъд «Ба экрани асосӣ»-ро интихоб кунед. Ҳангоми пайваст будан ба интернет барномаро аз нишонаи нав кушоед ва то пайдо шудани паёми дастрасӣ бе интернет интизор шавед. Танҳо баъд аз ин барномаро бе интернет истифода баред." : "На iPhone: Safari → «Поделиться» → «На экран “Домой”». Затем откройте приложение с новой иконки при подключении к интернету и дождитесь статуса «Доступно офлайн». Только после этого пользуйтесь им без сети."}</p><p class="attribution">${isTajik() ? "Маълумоти Safari ва барномаи экрани асосӣ метавонад ҷудогона нигоҳ дошта шавад. Сабтҳо дар браузер ё барномаи интихобшуда мемонанд. Агар маълумоти онро тоза кунед, сабтҳои маҳаллӣ ҳам пок мешаванд. Реҷаи хусусӣ ва тоза кардани захирагоҳ метавонанд имкони нигоҳ доштани маълумотро маҳдуд кунанд." : "Safari и приложение на главном экране могут хранить данные отдельно. Сохранения остаются в выбранном браузере или приложении; удаление его данных удаляет локальные записи. Частный режим и очистка хранилища могут ограничивать сохранения."}</p></details><details class="source-info" id="quran-display-policy"><summary>${isTajik() ? "Қуръон. Аломатҳои вақф ва дурустии намоиши матн" : "Коран: знаки остановки и достоверность отображения"}</summary><p class="bodycopy">${isTajik() ? "Вақф истодан ва васл идома додани қироат аст. Ҳангоми содир кардани матни мусҳафи рақамӣ танзимоти гуногун истифода мешаванд. Набудани аломат дар феҳрист худ аз худ далели хато будани матни арабӣ нест." : "Вакф — остановка, васл — продолжение чтения. Существуют разные настройки экспорта цифрового мусхафа. Отсутствие знака в каталоге само по себе не доказывает ошибку арабского текста."}</p><p class="bodycopy">${isTajik() ? "Аломатҳо аз рӯйи ҷадвали Tanzil " : "Система знаков по Tanzil: "}<span lang="ar" dir="rtl">ۘ</span>${isTajik() ? " (م) — истодан лозим аст. " : " (م) — обязательная остановка; "}<span lang="ar" dir="rtl">ۙ</span>${isTajik() ? " (لا) — истодан ҷоиз нест. " : " (لا) — недопустимая остановка; "}<span lang="ar" dir="rtl">ۚ</span>${isTajik() ? " (ج) — метавон истод ё қироатро идома дод. " : " (ج) — можно остановиться или продолжить; "}<span lang="ar" dir="rtl">ۗ</span>${isTajik() ? " (قلى) — истодан беҳтар аст. " : " (قلى) — предпочтительнее остановиться; "}<span lang="ar" dir="rtl">ۖ</span>${isTajik() ? " (صلى) — идома додан беҳтар аст. Аз ҷуфти аломатҳо " : " (صلى) — предпочтительнее продолжить; пара "}<span lang="ar" dir="rtl">ۛ</span>${isTajik() ? " (∴) барои истодан танҳо якеро интихоб кунед. Дар ҳар ду ҷой наистед." : " (∴) — выбрать один из двух знаков для остановки, но не оба."}</p><p class="bodycopy">${isTajik() ? "Дар нусхаи маҳфузи Tanzil 1.1 аз манбаи дигар дар панҷ дуо 10 аломати ۚ/ۖ ёфт шуд, ки дар сомона нестанд. Ҷойи онҳо танҳо дар бахшҳои кушодашавандаи маълумот нишон дода мешавад ва ба матни арабии оятҳо ворид намешавад. Ҳангоми муқоиса бо матни бевосита аз Tanzil гирифташуда ҳамаи 54 ояти санҷишӣ (54/54) ҳарф ба ҳарф ва аломат ба аломат мувофиқ омаданд. Танзимоти содироти он нусхаи қаблӣ ва назари мутахассисон дар бораи ин ҷойҳои вақф маълум нест." : "У пяти дуа в закреплённом стороннем снимке Tanzil 1.1 найдены 10 знаков ۚ/ۖ, которые отсутствуют на сайте. Их позиции показываются только в раскрывающихся справочных блоках, не внутри арабских аятов. Прямая официальная выгрузка Tanzil подтвердила 54/54 контрольных аятов посимвольно. Однако параметры именно этого раннего стороннего снимка и экспертная оценка остановок не установлены."}</p><p class="bodycopy">${isTajik() ? "Матни асосии арабӣ, ҳаракатҳо ва транскрипсияҳоро аз рӯйи нусхаи дигар худкор ислоҳ ё пурра накунед. Барои машқи қироат аз мусҳафи мукаммал истифода баред ва аз устод роҳнамоӣ гиред." : "Основной арабский текст, огласовки и транскрипции не следует автоматически исправлять или дополнять по сторонней копии. Для практики чтения пользуйтесь полноценным мусхафом и преподавателем."}</p><p class="attribution"><a href="https://tanzil.net/docs/pause_marks" target="_blank" rel="noopener noreferrer">${isTajik() ? "Ҷадвали расмии аломатҳои Tanzil" : "Официальная таблица знаков Tanzil"}</a> · <a href="https://github.com/NaFaS-Bek/talab-al-haqq/blob/main/docs/quran-source-export-and-rendering-policy-2026-11-22.md" target="_blank" rel="noopener noreferrer">${isTajik() ? "Сиёсати таҳририи лоиҳа" : "Редакционная политика проекта"}</a></p></details><details class="source-info"><summary>${isTajik() ? "Иҷозатномаи матни Қуръон" : "Лицензия текста Корана"}</summary><p class="bodycopy">${isTajik() ? "Асоси матни арабӣ Tanzil Project бо иҷозатномаи CC BY 3.0 аст. Ҳамаи 54 ояти санҷишӣ бо матне, ки 22 ноябри соли 2026 бевосита аз манбаи расмӣ гирифта шуд, аломат ба аломат мувофиқ омаданд. Дар нусхаи дигар аз манбаи беруна аломатҳои ёрирасон фарқ мекунанд. Танзимоти содироти он нусха маълум нест." : "Основа арабского текста: Tanzil Project, CC BY 3.0. Контрольные 54 аята посимвольно совпали с прямой официальной выгрузкой 22 ноября 2026 года. В другом стороннем снимке есть отличия служебных знаков; параметры его выгрузки отдельно не установлены."}</p><a class="action" href="TANZIL-LICENSE.txt">${isTajik() ? "Матни пурраи иҷозатнома" : "Полный текст лицензии"}</a></details>${section('Сведения о материалах')}${search()}${records().filter(r => textSearch(r.data)).map(r => item(r.data,r.kind,true)).join('') || empty()}`;
 }
 // Reserved independent routes; each real section can be developed in its own file.
 const futureSectionRoutes={
@@ -16465,9 +16468,7 @@ function loadFutureSection(name){
   document.head.append(script);
 }
 function render() {
-  const route=hadithLibrary.route() || (tab==='site-search'?'#site-search':tab==='library' && knowledgeGroup==='beginner'?'#beginner':tab==='progress'?'#progress':isFutureSection(tab)?'#'+tab:'');
-  if(route && location.hash!==route)window.history.replaceState(window.history.state,'',location.pathname+location.search+route);
-  else if(!route && ((studyCourseFor(location.hash) && (tab!=='library' || studyCourseFor(location.hash)!==knowledgeGroup))||hadithLibrary.own(location.hash)||['#site-search','#beginner','#progress','#prayer-calendar','#check-yourself'].includes(location.hash))) window.history.replaceState(window.history.state,'',location.pathname+location.search);
+  if(!active)pushRoute(currentRoute());
   document.body.classList.toggle('light',theme === 'light'); $('#themeBtn').innerHTML = uiIcon(theme === 'light' ? 'sun' : 'moon');
   const screen = $('#screen');
   if (tab === 'home') {
@@ -16498,7 +16499,7 @@ function render() {
   if(tab==='quran') loadCommentary();
   if(isFutureSection(tab))loadFutureSection(tab);
 
-  if(tab==='library'&&knowledgeGroup==='beginner'&&!beginnerCourseFailed) loadBeginnerCourse();
+  if(tab==='library'&&knowledgeGroup==='beginner'&&!beginnerCourseFailed) {loadBeginnerCourse();focusLesson();}
 }
 document.addEventListener('talab-language-change', () => {
   if (tab==='site-search' || tab==='quran' || isFutureSection(tab) || knowledgeGroup==='beginner' || db?.catalog?.entries || catalogFailure) { render(); if (active) refreshDetail(); }
@@ -16509,6 +16510,9 @@ function findRecord(key) {
   const separator = key.indexOf(':'); const kind = key.slice(0,separator), id = key.slice(separator+1);
   const data = (kind === 'dua' ? entries : kind === 'name' ? db.names?.names || [] : kind === 'lib' ? library : kind === 'history' ? history : kind === 'person' ? publicHistoryPeople() : kind === 'caliph' ? caliphs?.profiles || [] : []).find(x => x.id === id);
   return data ? {kind,data} : null;
+}
+function readingTranscription(t,v) {
+  return para(t,v).replace(/[‘ʼ]/g,c=>'<span class="q-cyrillic-sign">'+c+'</span>');
 }
 function para(t,v) { return v ? `${t ? `<h3 class="subheading">${clean(t)}</h3>` : ''}<p class="bodycopy">${clean(v)}</p>` : ''; }
 function warning(v) { return v ? `<p class="warning">${clean(v)}</p>` : ''; }
@@ -16758,14 +16762,14 @@ function relatedHistoryPeople(ids){
   const rows=(ids||[]).map(id=>findRecord('caliph:'+id)||findRecord('person:'+id)).filter(Boolean);
   return rows.length?'<div class="related">'+section(qLabel('Связанные личности','Шахсиятҳои марбут'))+rows.map(r=>item(r.data,r.kind)).join('')+'</div>':'';
 }
-function related(ids,kind) { const a = (ids || []).map(id => findRecord(`${kind}:${id}`)).filter(Boolean); return a.length ? `<div class="related">${section('Связанные материалы')}${a.map(r => item(r.data,r.kind)).join('')}</div>` : ''; }
+function related(ids,kind) { const a = (ids || []).map(id => findRecord(`${kind}:${id}`)).filter(Boolean); return a.length ? `<div class="related">${section(isTajik() ? 'Маводи марбут' : 'Связанные материалы')}${a.map(r => item(r.data,r.kind)).join('')}</div>` : ''; }
 // A reader label comes from verified record metadata, not the surrounding navigation category.
 const narrativeQuranEntries = new Set(['q_17_24','q_2_250','q_27_19','q_7_23','q_2_127_128','q_21_83','q_7_89','q_20_25_28','q_21_87','q_21_89','q_5_114']);
 function materialType(x) {
-  if (x.excerptKind === 'full_surah') return 'Сура для чтения';
-  if (x.excerptKind === 'dhikr_instruction') return 'Наставление из хадиса';
-  if (x.originKind === 'quran') return 'Кораническое обращение';
-  return 'Дуа и азкары';
+  if (x.excerptKind === 'full_surah') return isTajik() ? 'Сура барои қироат' : 'Сура для чтения';
+  if (x.excerptKind === 'dhikr_instruction') return isTajik() ? 'Дастур аз ҳадис' : 'Наставление из хадиса';
+  if (x.originKind === 'quran') return isTajik() ? 'Дуо аз Қуръон' : 'Кораническое обращение';
+  return isTajik() ? 'Дуо ва зикрҳо' : 'Дуа и азкары';
 }
 // Display only the source's explicitly stored verse segments. Never auto-cut a sacred quote.
 function verseReading(x) {
@@ -16784,9 +16788,9 @@ function verseReading(x) {
     ? '<p class="attribution"><a data-full-verse-source href="https://quran.com/'+range[0]+'/'+range[1]+'-'+range[2]+'" target="_blank" rel="noopener noreferrer">'+(t?'Ҳамаи оятҳо дар сарчашма':'Все аяты в источнике')+' ('+clean(sourceNumber)+')</a></p>' : '';
   const rows = x.segments.map(s => {
     const verseNumber = Number(s.id.match(/_a(\d+)$/)[1]);
-    return `<section class="verse-card" aria-label="Аят ${surahNumber}:${verseNumber}"><div class="verse-heading">Аят ${surahNumber}:${verseNumber}</div><div class="arabic verse-arabic" lang="ar" dir="rtl">${clean(s.arabicText)}</div><p class="verse-translation"${t ? ' lang="tg" data-tg-meaning="1"' : ''}>${clean(t?.segments?.[s.id]?.meaning || s.translationRu)}</p>${t ? '<details><summary lang="ru">Русский перевод</summary><p class="verse-translation" lang="ru">'+clean(s.translationRu)+'</p></details>' : ''}</section>`;
+    return `<section class="verse-card" aria-label="${t ? 'Оят' : 'Аят'} ${surahNumber}:${verseNumber}"><div class="verse-heading">${t ? 'Оят' : 'Аят'} ${surahNumber}:${verseNumber}</div><div class="arabic verse-arabic" lang="ar" dir="rtl">${clean(s.arabicText)}</div><p class="verse-translation"${t ? ' lang="tg" data-tg-meaning="1"' : ''}>${clean(t?.segments?.[s.id]?.meaning || s.translationRu)}</p>${t ? '<details><summary lang="ru">Русский перевод</summary><p class="verse-translation" lang="ru">'+clean(s.translationRu)+'</p></details>' : ''}</section>`;
   }).join('');
-  return `<div class="verse-reader" aria-label="Чтение по аятам"><p class="verse-intro">Текст разделён по аятам для удобного чтения. Перевод передаёт смысл.</p>${fullRange}${rows}</div>`;
+  return `<div class="verse-reader" aria-label="${t ? 'Қироат аз рӯйи оятҳо' : 'Чтение по аятам'}"><p class="verse-intro">${t ? 'Барои осонии қироат матн ба оятҳо ҷудо шудааст. Тарҷума маънои оятҳоро мерасонад.' : 'Текст разделён по аятам для удобного чтения. Перевод передаёт смысл.'}</p>${fullRange}${rows}</div>`;
 }
 // Two source-linked timing rules absent from the large catalog are displayed as
 // read-only guidance until their metadata can be migrated into data/content.json.
@@ -16808,6 +16812,10 @@ function readingTimingNote(x) {
   const count = stages.length === 1 && Number.isSafeInteger(stages[0].count) && stages[0].count > 0
     && (stages[0].sourceUrl === rule.sourceUrl || supplement?.count === stages[0].count)
     ? stages[0].count : null;
+  if (typeof isTajik === 'function' && isTajik()) {
+    const times = [...new Set(rule.periods)].map(p => p === 'morning' ? 'субҳ' : 'шом').join(' ва ');
+    return `<p class="reading-note" data-reading-timing="1"><strong>Вақти хондан аз рӯйи манбаъ</strong> ${times}${count ? ` · ҳар дафъа ${count} бор` : ''}. Соати дақиқ муайян нашудааст.</p>`;
+  }
   const periods = [...new Set(rule.periods)].map(p => names[p]).join(' и ');
   return `<p class="reading-note" data-reading-timing="1"><strong>Когда читать по указанному источнику:</strong> ${clean(periods)}${count ? ` · ${count} ${count % 10 >= 2 && count % 10 <= 4 && (count % 100 < 12 || count % 100 > 14) ? 'раза' : 'раз'} в каждый период` : ''}. Это не фиксированное время по часам.</p>`;
 }
@@ -17121,10 +17129,10 @@ function quranPauseComparison(x) {
 
 function details(r) {
   const x = r.data, kind = r.kind, key = `${kind}:${x.id}`;
-  let html = `<h2 class="detailtitle">${clean(title(x,kind))}</h2><div class="meta material-type">${clean(kind === 'dua' ? materialType(x) : kindTitle[kind])}</div>`;
+  let html = `<h2 class="detailtitle">${clean(title(x,kind))}</h2><div class="meta material-type">${clean(kind === 'dua' ? materialType(x) : kind === 'person' && isTajik() ? 'Шахсияти таърихӣ' : kindTitle[kind])}</div>`;
   if (kind === 'dua') {
     if (narrativeQuranEntries.has(x.id)) html += '<p class="reading-note" data-narrative-boundary="1">'+(localizedDua(x) ? 'Ин оят ё порча қисми нақлӣ дорад, ки сухани худи дуо нест. Матни пурра бе ихтисор нигоҳ дошта шудааст.' : 'Этот аят или отрывок включает повествование, которое не является словами самой мольбы. Полный текст сохранён без сокращений.')+'</p>';
-    if (x.excerptKind === 'dhikr_instruction') html += '<p class="reading-note" data-instruction-not-formula="1">'+(localizedDua(x) ? 'Ин наставиш аз ҳадис аст, на ибораи муқарраршуда барои такрори айнӣ.' : 'Это наставление из хадиса для изучения, а не установленная формула для дословного повторения.')+'</p>';
+    if (x.excerptKind === 'dhikr_instruction') html += '<p class="reading-note" data-instruction-not-formula="1">'+(localizedDua(x) ? 'Ин дастур аз ҳадис аст, на ибораи муқарраршуда барои такрори айнӣ.' : 'Это наставление из хадиса для изучения, а не установленная формула для дословного повторения.')+'</p>';
     html += readingTimingNote(x);
     const excerptContext=excerptContextExplanation(x);
     if(excerptContext) html += `<p class="reading-note" data-supplication-excerpt-context="1"><strong>Границы цитаты:</strong> ${clean(excerptContext)}</p>`;
@@ -17133,7 +17141,7 @@ function details(r) {
     html += verses || arabic(x.arabicText);
     if (verses) html += studyPanel(x);
     html += quranPauseComparison(x);
-    if(x.transliterationRu) { const note = pronunciationExplanation(x); const quranReading = x.transliterationNoteRu ? null : linkedQuranReadingNote(x); html += `<details class="source-inline" open><summary>${t ? 'Транскрипсия (ба русӣ)' : 'Транскрипция'}</summary>${para('',x.transliterationRu)}${note ? `<p class="bodycopy" data-pronunciation-note><strong>Как читать:</strong> ${clean(note)}</p>` : ''}${quranReading ? `<p class="attribution" data-pronunciation-source><a href="${clean(quranReading.referenceUrl)}" target="_blank" rel="noopener noreferrer">${clean(quranReading.referenceLabel || 'Разбор слова: Quranic Arabic Corpus')}</a></p>` : ''}${quranReading?.pauseGuideUrl ? `<p class="attribution" data-pause-source><a href="${clean(quranReading.pauseGuideUrl)}" target="_blank" rel="noopener noreferrer">Общие правила остановки: About Tajweed</a></p>` : ''}</details>`; }
+    if(x.transliterationRu) { const note = pronunciationExplanation(x); const quranReading = x.transliterationNoteRu ? null : linkedQuranReadingNote(x); html += `<details class="source-inline" open><summary>${t ? 'Транскрипсия (ба русӣ)' : 'Транскрипция'}</summary>${readingTranscription('',x.transliterationRu)}${note ? `<p class="bodycopy" data-pronunciation-note><strong>Как читать:</strong> ${clean(note)}</p>` : ''}${quranReading ? `<p class="attribution" data-pronunciation-source><a href="${clean(quranReading.referenceUrl)}" target="_blank" rel="noopener noreferrer">${clean(quranReading.referenceLabel || 'Разбор слова: Quranic Arabic Corpus')}</a></p>` : ''}${quranReading?.pauseGuideUrl ? `<p class="attribution" data-pause-source><a href="${clean(quranReading.pauseGuideUrl)}" target="_blank" rel="noopener noreferrer">Общие правила остановки: About Tajweed</a></p>` : ''}</details>`; }
     if(t) {
       if(!verses) html += '<h3 class="subheading" lang="tg">Тарҷумаи маъно</h3><p class="bodycopy" lang="tg" data-tg-meaning="1">'+clean(t.meaning)+'</p><details><summary lang="ru">Русский перевод</summary>'+para('',x.translationRu)+'</details>';
       html += tajikMeaningStatus()+'<h3 class="subheading" lang="tg">Шарҳи кӯтоҳ</h3><p class="bodycopy" lang="tg">'+clean(t.context)+'</p>';
@@ -17179,11 +17187,11 @@ function details(r) {
     if(caution) html += '<p class="reading-note" data-name-basis-caution="'+clean(x.id)+'" lang="'+(tgName?'tg':'ru')+'"><strong>'+(tgName?'Таваҷҷуҳ ба асос: ':'Важное уточнение об основании: ')+'</strong>'+clean(caution[tgName?1:0])+' '+(x.id==='name_083'?'<a href="https://sunnah.com/tirmidhi:2799" target="_blank" rel="noopener noreferrer">2799</a>':'<a href="https://usul.ai/ar/t/the-fundamental-principles-on-the-names-and-attributes-of-allah/15" target="_blank" rel="noopener noreferrer">'+(tgName?'Қайди муаллиф':'Оговорка составителя')+'</a>')+'</p>';
     if(n){
       html += arabic(x.arabic)+'<div lang="tg" data-tg-name="1">'+para('Маъно',n.meaning)+para('Шарҳ',n.explanation)+para('Асоси ном',n.basis)+'</div>';
-      if(x.supplication) html += '<h3 class="subheading" lang="tg">Намунаи дуои шахсӣ</h3><p class="reading-note" lang="tg" data-personal-dua="1">Намунаи таълимии муаллифӣ; иқтибос аз Қуръон ё ҳадис нест. Шумораи муайяни такрор муқаррар нашудааст.</p>'+arabic(x.supplication.arabic)+para('Транскрипсия (ба русӣ)',x.supplication.transliterationRu)+'<div lang="tg" data-tg-name-dua="1">'+para('Тарҷумаи маънои дуо',n.dua)+'</div>';
+      if(x.supplication) html += '<h3 class="subheading" lang="tg">Намунаи дуои шахсӣ</h3><p class="reading-note" lang="tg" data-personal-dua="1">Намунаи таълимии муаллифӣ; иқтибос аз Қуръон ё ҳадис нест. Шумораи муайяни такрор муқаррар нашудааст.</p>'+arabic(x.supplication.arabic)+readingTranscription('Транскрипсия (ба русӣ)',x.supplication.transliterationRu)+'<div lang="tg" data-tg-name-dua="1">'+para('Тарҷумаи маънои дуо',n.dua)+'</div>';
       html += tajikMeaningStatus()+'<details lang="ru"><summary>Русские значения и пояснения</summary>'+para('Значение',x.meaningRu)+para('Пояснение',x.explanationRu)+para('Основание',x.nameSource?.basisNote)+para('Перевод смысла личной мольбы',x.supplication?.meaningRu)+'</details>';
     } else {
       html += arabic(x.arabic) + para('Значение',x.meaningRu) + para('Пояснение',x.explanationRu) + para('Основание имени',x.nameSource?.basisNote);
-      if(x.supplication) html += `<h3 class="subheading">${clean(x.supplication.label || 'Пример личной мольбы')}</h3><p class="reading-note" lang="ru" data-personal-dua="1">Авторский учебный пример, не цитата из Корана или хадиса. Установленного числа повторений нет.</p>` + arabic(x.supplication.arabic) + para('Транскрипция',x.supplication.transliterationRu) + para('Перевод смысла',x.supplication.meaningRu);
+      if(x.supplication) html += `<h3 class="subheading">${clean(x.supplication.label || 'Пример личной мольбы')}</h3><p class="reading-note" lang="ru" data-personal-dua="1">Авторский учебный пример, не цитата из Корана или хадиса. Установленного числа повторений нет.</p>` + arabic(x.supplication.arabic) + readingTranscription('Транскрипция',x.supplication.transliterationRu) + para('Перевод смысла',x.supplication.meaningRu);
       if(isTajik()) html += '<p class="attribution" lang="tg">Тарҷумаи тоҷикӣ ҳанӯз омода нест; матни русӣ нишон дода шудааст.</p>';
     }
   }
@@ -17195,7 +17203,7 @@ function details(r) {
     html += h?'<div lang="tg" data-tg-library-profile="1">'+para('Мухтасар',h.summary)+tajikMeaningStatus()+'</div><details lang="ru"><summary>Краткое описание на русском</summary>'+para('Кратко',x.summaryRu)+'</details>':para('Кратко',x.summaryRu);
     for(const [i,s] of (x.sections||[]).entries()){
       const st=h?.sections[i];
-      html += '<div id="lib-part-'+i+'">'+(st?'<section lang="tg">'+para(st.title,st.text)+warning(st.dispute||st.uncertainty)+'</section><details lang="ru"><summary>Текст раздела на русском</summary>'+para(s.titleRu,s.textRu)+warning(s.disputeRu||s.uncertaintyRu)+'</details>':para(s.titleRu,s.textRu)+warning(s.disputeRu||s.uncertaintyRu))+arabic(s.arabicText)+para(s.transliterationRu?'Транскрипция':'',s.transliterationRu)+(['detailsRu','rulingRu','traditionRu'].map((key,j)=>{const value=libraryExtra(x,s,key,isTajik());const ru=['Дополнительные пояснения','Правовая оценка','Традиция и мазхаб'][j];const tg=['Шарҳи иловагӣ','Ҳукми шаръӣ','Анъана ва мазҳаб'][j];return isTajik()&&value!==s[key]?'<div lang="tg">'+para(tg,value)+'</div><details lang="ru"><summary>'+ru+' (русский оригинал)</summary>'+para('',s[key])+'</details>':para(ru,value);}).join(''))+prophetSectionSources(s.sourceRefs,isTajik())+'</div>';
+      html += '<div id="lib-part-'+i+'">'+(st?'<section lang="tg">'+para(st.title,st.text)+warning(st.dispute||st.uncertainty)+'</section><details lang="ru"><summary>Текст раздела на русском</summary>'+para(s.titleRu,s.textRu)+warning(s.disputeRu||s.uncertaintyRu)+'</details>':para(s.titleRu,s.textRu)+warning(s.disputeRu||s.uncertaintyRu))+arabic(s.arabicText)+readingTranscription(s.transliterationRu?'Транскрипция':'',s.transliterationRu)+(['detailsRu','rulingRu','traditionRu'].map((key,j)=>{const value=libraryExtra(x,s,key,isTajik());const ru=['Дополнительные пояснения','Правовая оценка','Традиция и мазхаб'][j];const tg=['Шарҳи иловагӣ','Ҳукми шаръӣ','Анъана ва мазҳаб'][j];return isTajik()&&value!==s[key]?'<div lang="tg">'+para(tg,value)+'</div><details lang="ru"><summary>'+ru+' (русский оригинал)</summary>'+para('',s[key])+'</details>':para(ru,value);}).join(''))+prophetSectionSources(s.sourceRefs,isTajik())+'</div>';
     }
     html += related(x.duaEntryIds,'dua');
   }
@@ -17231,12 +17239,15 @@ function persistReading() {
   if (!active) return;
   reading[active.key] = $('.sheet').scrollTop; reading.last = active.key; save('reading',reading);
 }
-function show(key, about = false, restoredScroll = null) {
+function show(key, about = false, restoredScroll = null, part = '', previousRoute = null) {
   const r = findRecord(key); if(!r) return;
+  // Retain the actual underlying screen in memory; no private query goes in the URL.
+  const returnHash=previousRoute ?? (routing?null:location.hash);
+  pushRoute(materialHash(key,part),true);
   window.TalabI18n?.rememberReading('material',key);
-  if(active) { persistReading(); modalStack.push({key:active.key,scroll:$('.sheet').scrollTop}); }
+  if(active) { persistReading(); modalStack.push({key:active.key,scroll:$('.sheet').scrollTop,returnHash:active.returnHash}); }
   else lastFocus = document.activeElement;
-  active = {key,...r}; $('#detail').innerHTML = details(r); $('#modal').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+  active = {key,...r,returnHash}; $('#detail').innerHTML = details(r); $('#modal').classList.remove('hidden'); document.body.style.overflow = 'hidden';
   $('.sheet').scrollTop = restoredScroll ?? reading[key] ?? 0;
   if(about) { $('#materialSource').open = true; $('#materialSource').scrollIntoView(); }
   $('.close').focus({preventScroll:true});
@@ -17244,18 +17255,101 @@ function show(key, about = false, restoredScroll = null) {
 function close() {
   persistReading();
   const previous = modalStack.pop();
-  if(previous) { active = null; show(previous.key,false,previous.scroll); return; }
+  if(previous) { active = null; show(previous.key,false,previous.scroll,'',previous.returnHash); return; }
   active = null; $('#modal').classList.add('hidden'); document.body.style.overflow = ''; if(tab==='progress'){render();$('#screen').focus({preventScroll:true});}else lastFocus?.focus({preventScroll:true});
 }
 function refreshDetail() { if(!active) return; const y = $('.sheet').scrollTop; const studyOpen = $('[data-study]')?.open; const expanded = $('#materialSource')?.open; $('#detail').innerHTML = details(active); if(expanded) $('#materialSource').open = true; if(studyOpen != null && $('[data-study]')) $('[data-study]').open = studyOpen; $('.sheet').scrollTop = y; }
-window.addEventListener('hashchange',e=>{
-  const id=studyCourseFor(location.hash);
-  if(id){
-    while(active)close();closeNavMore();
-    tab='library'; knowledgeGroup=id; query=''; educationTopic=null; duaGroup=null; render();
-    window.scrollTo(0,0);$('#screen h1')?.focus({preventScroll:true});
-  }else if(!location.hash&&studyCourseFor(new URL(e.oldURL).hash)&&tab==='library'&&Object.hasOwn(studyCourses,knowledgeGroup))setTab('library');
-});
+// Hashes contain public IDs only. Browser history never contains personal lists or queries.
+let routing=false, pendingLesson=false, dismissedMaterialReturn=null;
+function pushRoute(hash,modal=false){
+  if(routing || location.hash===hash || dismissedMaterialReturn===hash)return;
+  window.history.pushState({talabModal:modal},'',location.pathname+location.search+hash);
+}
+function currentRoute(){
+  if(tab==='home')return '';
+  if(tab==='quran')return qSelection?'#quran/'+quranIndex()[qSelection.index].number+':'+qSelection.verse:'#quran';
+  if(tab==='hadith')return hadithLibrary.route();
+  if(tab==='dua'&&duaGroup)return '#dua/'+duaGroup;
+  if(tab!=='library'||!knowledgeGroup)return '#'+tab;
+  if(knowledgeGroup==='beginner')return location.hash.startsWith('#beginner/')?location.hash:'#beginner';
+  if(Object.hasOwn(studyCourses,knowledgeGroup))return studyCourseFor(location.hash)===knowledgeGroup?location.hash:'#'+knowledgeGroup;
+  return '#library/'+knowledgeGroup+(educationTopic?'/'+educationTopic:'');
+}
+function focusPart(el){
+  if(!el)return;
+  for(let n=el;n;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true;
+  el.tabIndex=-1;el.focus({preventScroll:true});el.scrollIntoView({block:'center'});
+}
+function focusLesson(){
+  if(!pendingLesson)return;
+  const el=document.getElementById('course-'+location.hash.split('/')[1]);
+  if(el){pendingLesson=false;focusPart(el);}
+}
+function materialHash(key,part){
+  return '#material/'+key+(part?'/'+part:'');
+}
+function followAddress(){
+  // Unreleased links must not retain an unrelated screen or a private fragment.
+  if(/^#questions(?:\/|$)/.test(location.hash)&&!studyCourses.questions.owns(location.hash)){
+    window.history.replaceState(null,'',location.pathname+location.search+'#library');
+  }
+  const hash=location.hash, course=studyCourseFor(hash);
+  // Escape already closed the reader synchronously; preserve the still-mounted list,
+  // search, or course when the browser finishes traversing its previous entry.
+  if(dismissedMaterialReturn!==null){
+    const expected=dismissedMaterialReturn;dismissedMaterialReturn=null;
+    if(hash===expected)return;
+  }
+  if(active?.returnHash!==null && active?.returnHash===hash){
+    routing=true;try{close();}finally{routing=false;}return;
+  }
+  const card=hash.match(/^#material\/((?:dua|lib|history|name|person|caliph):[\w-]+)(?:\/([\w-]+))?$/);
+  const group=hash.match(/^#library\/(events|people|caliphs|education|family|prophet)(?:\/(pillars|prayer|alphabet|basics|surah))?$/);
+  const lesson=hash.match(/^#beginner(?:\/([\w-]+))?$/);
+  const category=hash.match(/^#dua\/([\w-]+)$/);
+  const simple=/^#(home|library|quran|dua|names|favorites|progress|caliphs|review|site-search|prayer-calendar|check-yourself)$/.test(hash);
+  if(hash&&!simple&&!category&&!lesson&&!group&&!card&&!course&&!hadithLibrary.own(hash))return;
+  routing=true;
+  try{
+    if(active){modalStack.length=0;close();}
+    closeNavMore();
+    pendingLesson=!!lesson?.[1];
+    if(hadithLibrary.visit())return;
+    if(hash==='#site-search'){
+      siteSearch.resume();tab='site-search';render();return;
+    }
+    query='';filter='all';educationTopic=group?.[2]||null;duaGroup=category?.[1]||null;
+    knowledgeGroup=course||group?.[1]||(lesson?'beginner':null);
+    tab=knowledgeGroup?'library':category?'dua':simple?hash.slice(1):'home';
+    if(card){
+      const kind=card[1].split(':')[0];
+      tab=kind==='name'?'names':kind==='dua'?'dua':'library';
+      knowledgeGroup=({history:'events',person:'people',caliph:'caliphs'})[kind]||null;
+    }
+    if(tab==='quran')resetQuran();
+    render();
+    if(card&&db.catalog&&findRecord(card[1])){
+      show(card[1]);
+      if(card[2])focusPart($('#detail #'+CSS.escape(card[2])));
+    }else if(!lesson?.[1]){
+      window.scrollTo(0,0);($('#screen h1')||$('#screen')).focus({preventScroll:true});
+    }
+  }finally{routing=false;}
+}
+window.addEventListener('hashchange',followAddress);
+function dismissMaterial(){
+  if(!active)return;
+  const back=window.history.state?.talabModal && location.hash.startsWith('#material/');
+  const expected=active.returnHash;
+  // Close visibly on the same input event. Traverse the history afterwards; a
+  // direct/reloaded material has no in-memory return screen and is routed normally.
+  routing=true;try{close();}finally{routing=false;}
+  if(back){
+    dismissedMaterialReturn=expected;
+    window.history.back();
+  }else window.history.replaceState(null,'',location.pathname+location.search+currentRoute());
+}
+
 document.addEventListener('click',async e => {
   const b = e.target.closest('button,[data-close]'); if(!b) return;
   if(b.id==='navMore') { const opened=$('#nav').classList.toggle('more-open'); b.setAttribute('aria-expanded',String(opened)); if(opened) $('#nav .nav-secondary').focus(); return; }
@@ -17275,12 +17369,12 @@ document.addEventListener('click',async e => {
     else $('#storageMessage').hidden=false;
     return;
   }
-  if(b.dataset.close) { close(); return; }
+  if(b.dataset.close) { dismissMaterial(); return; }
   if(b.id === 'themeBtn') { const next = theme === 'light' ? 'dark' : 'light'; if(save('theme',next)) { theme=next; render(); } return; }
   if(b.dataset.back) { if(b.dataset.back==='dua') duaGroup=null; else {knowledgeGroup=null;educationTopic=null;} query=''; render(); return; }
   if(b.dataset.educationBack) { educationTopic=null; query=''; render(); return; }
   if(b.dataset.educationTopic) { educationTopic=b.dataset.educationTopic; query=''; render(); window.scrollTo(0,0); return; }
-  if(b.dataset.homeKnowledge) { setTab('library'); knowledgeGroup=['prayer','basics','surah'].includes(b.dataset.homeKnowledge)?'education':b.dataset.homeKnowledge; educationTopic=['prayer','basics','surah'].includes(b.dataset.homeKnowledge)?b.dataset.homeKnowledge:null; render(); return; }
+  if(b.dataset.homeKnowledge) { tab='library';query='';filter='all';duaGroup=null; knowledgeGroup=['prayer','basics','surah'].includes(b.dataset.homeKnowledge)?'education':b.dataset.homeKnowledge; educationTopic=['prayer','basics','surah'].includes(b.dataset.homeKnowledge)?b.dataset.homeKnowledge:null; render(); return; }
   if(b.dataset.duaGroup) { duaGroup=b.dataset.duaGroup; query=''; render(); window.scrollTo(0,0); return; }
   if(b.dataset.knowledgeGroup) { knowledgeGroup=b.dataset.knowledgeGroup; educationTopic=null; query=''; render(); window.scrollTo(0,0); return; }
   if(b.dataset.filter) { filter = b.dataset.filter; render(); return; }
@@ -17303,7 +17397,7 @@ document.addEventListener('click',e=>{ if($('#nav').classList.contains('more-ope
 document.addEventListener('keydown',e => {
   if(e.key==='Escape'&&$('#nav').classList.contains('more-open')) { closeNavMore(); $('#navMore').focus(); return; }
   if(!active) return;
-  if(e.key==='Escape') {close();return;}
+  if(e.key==='Escape') {dismissMaterial();return;}
   if(e.key==='Tab') {const f=[...$('.sheet').querySelectorAll('button,a,input,summary')].filter(el=>el.getClientRects().length);const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
 });
 $('.sheet').addEventListener('scroll',() => { if(active) { reading[active.key]=$('.sheet').scrollTop;reading.last=active.key; } },{passive:true});
@@ -17312,9 +17406,8 @@ new ResizeObserver(() => document.documentElement.style.setProperty('--nav-heigh
 window.homeShell.connect();
 registerStudyCourses();
 if(tab==='site-search')siteSearch.resume();
-hadithLibrary.visit();
-if(tab==='site-search')render();
-if ((knowledgeGroup === 'beginner' && !document.querySelector('.beginner-overview')) || isFutureSection(tab)) render();
+if(location.hash)followAddress();
+
 Promise.all([
   fetch('data/content.json').then(r=>{
     if(!r.ok) throw Error('HTTP '+r.status);

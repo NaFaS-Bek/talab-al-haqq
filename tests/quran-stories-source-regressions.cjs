@@ -92,8 +92,11 @@ const releaseMatch=sw.match(/^const RELEASE = (\{[^\r\n]+\});/m);
 assert(releaseMatch,'Offline PWA release must be prepared');
 const release=JSON.parse(releaseMatch[1]);
 assert(Object.hasOwn(release.resources,'site-search.js'),'Search needs verified offline asset');
-assert.equal(Object.keys(release.resources).length,692,'692 offline assets expected: prior 684 plus four course modules and four course datasets');
+assert.equal(Object.keys(release.resources).length,695,'695 offline assets expected: prior 692 plus reading.js, reading.css and the closed questions module');
 for(const course of ['aqida','ethics','seerah','afterlife'])for(const asset of [course+'.js','data/'+course+'.json'])assert.match(release.resources[asset],/^[0-9a-f]{64}$/);
+for(const asset of ['reading.js','reading.css','complexQuestions.js'])assert.match(release.resources[asset],/^[0-9a-f]{64}$/);
+assert(!Object.hasOwn(release.resources,'data/complexQuestions.json'),'Closed questions bank must not be in public offline resources');
+assert(!Object.keys(release.resources).some(p=>/^data\/hadith-(?:search|[0-9]+)\.json$/.test(p)),'Unaccepted supplementary hadith entries must not be shipped');
 assert.match(release.resources['data/check-yourself.json'],/^[0-9a-f]{64}$/);
 for(const p of ['hadith.js','data/hadith.json'])assert.match(release.resources[p],/^[0-9a-f]{64}$/);
 for(const stem of ['Amiri','NotoSans']){
@@ -105,5 +108,5 @@ for(const p of ['family-rights-tg.html','family-nikah-tg.html','family-mahr-tg.h
 for(const p of ['stories.html','app.js','index.html']){
  assert(/^[0-9a-f]{64}$/.test(release.resources[p]||''),'Missing SHA-256 for '+p);
 }
-console.log('PASS: eighteen source-grounded stories, Quran/hadith distinction, source URLs, filters, navigation and 692-asset PWA');
+console.log('PASS: eighteen source-grounded stories, Quran/hadith distinction, source URLs, filters, navigation and 695-asset PWA');
 console.log('NOT CERTIFIED: independent exegetical, isnad, Arabic, translation or theological review');

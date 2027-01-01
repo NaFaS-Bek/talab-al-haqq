@@ -20,9 +20,9 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SW = join(ROOT, "sw.js");
 const REQUIRED = [
-  "index.html", "app.js", "i18n.js", "style.css", "pillars-common.css", "lesson-layout.css",
+  "index.html", "app.js", "i18n.js", "style.css", "pillars-common.css", "lesson-layout.css", "reading.js", "reading.css",
   "manifest.webmanifest", "icon.svg",
-  "site-search.js", "aqida.js", "data/aqida.json", "ethics.js", "data/ethics.json", "seerah.js", "data/seerah.json", "afterlife.js", "data/afterlife.json", "quran.js", "quran-reading-guide.js", "prayer-calendar.js", "hadith.js", "data/hadith.json", "check-yourself.js", "data/check-yourself.json", "beginner-path.js", "data/dua-tg.js", "data/content.json", "data/caliph_history.json",
+  "site-search.js", "complexQuestions.js", "aqida.js", "data/aqida.json", "ethics.js", "data/ethics.json", "seerah.js", "data/seerah.json", "afterlife.js", "data/afterlife.json", "quran.js", "quran-reading-guide.js", "prayer-calendar.js", "hadith.js", "data/hadith.json", "check-yourself.js", "data/check-yourself.json", "beginner-path.js", "data/dua-tg.js", "data/content.json", "data/caliph_history.json",
   "TANZIL-LICENSE.txt",
 ];
 const ASSET_DIRS = ["fonts", "icons", "data/quran", "data/pronunciation"];
@@ -52,6 +52,10 @@ function listFilesRecursively(folder) {
 
 function resourceFiles() {
   const paths = [...REQUIRED];
+  const count=JSON.parse(readFileSync(join(ROOT,'data/hadith.json'),'utf8')).packCount??0;
+  if(!Number.isInteger(count)||count<0||count>32)fail('Invalid hadith pack count');
+  if(count)paths.push('data/hadith-search.json');
+  for(let i=1;i<=count;i++)paths.push('data/hadith-'+i+'.json');
   for (const name of readdirSync(ROOT)) {
     if (name.endsWith(".html") && name !== "index.html") paths.push(name);
   }

@@ -72,6 +72,19 @@ const fs=require('node:fs');
    await page.keyboard.press('Escape');
    assert(await page.locator('#modal').evaluate(el=>el.classList.contains('hidden')),
      'Escape should close the reader');
+   await page.waitForURL('**/#dua/morning');
+   await page.locator('[data-open="'+key+'"]').click();
+   await page.waitForURL('**/#material/'+key);
+   await page.goBack();
+   await page.waitForURL('**/#dua/morning');
+   await page.waitForFunction(()=>document.querySelector('#modal').classList.contains('hidden'));
+   await page.goForward();
+   await page.waitForURL('**/#material/'+key);
+   await page.waitForFunction(()=>active?.key!==undefined);
+   assert.equal(await page.evaluate(()=>active.key),key);
+   await page.keyboard.press('Escape');
+   await page.waitForURL('**/#dua/morning');
+   await page.waitForFunction(()=>document.querySelector('#modal').classList.contains('hidden'));
    if(await page.locator('#navMore').isVisible()) await page.locator('#navMore').click();
    await page.locator('.bottom [data-tab="favorites"]').click();
    assert.equal(await page.locator('[data-open="'+key+'"]').count(),1,

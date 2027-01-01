@@ -52,6 +52,8 @@ const expectedByCard=x=>[...new Map(x.refs.map(r=>[JSON.stringify(r),r])).values
     }
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),x.id+' horizontal overflow');
     await page.keyboard.press('Escape');
+    await page.waitForURL('**/#library');
+    assert.equal(await page.locator('#search').inputValue(),x.titleRu,'Return preserves the existing source search');
    }
    assert.deepEqual(errors,[]);
    console.log('Library Sistani + WHO + Sunnah',width,lang,cards.length,'cards',cards.map(x=>expectedByCard(x).length).reduce((a,b)=>a+b,0),'distinct shown records; 106 original occurrences PASS');

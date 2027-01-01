@@ -37,7 +37,7 @@ jobs:
       - run: node tests/quran-audio-catalog.cjs
       - run: npm install --no-save playwright
       - id: browser_setup
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium firefox
       - run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/talab-http.log 2>&1 &
           sleep 2
@@ -97,6 +97,43 @@ jobs:
           run_check node tests/afterlife.cjs
           run_check node tests/study-course-integration.cjs
           exit "$failed"
+      - name: Reading accessibility, bilingual editorial fixes and catalog scale
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' }}
+        run: |
+          failed=0
+          run_check() { "$@" || { echo "::error::Failed: $*"; failed=1; }; }
+          run_check node tests/reading-accessibility.cjs
+          run_check node tests/reading-static.cjs
+          run_check node tests/reading-media.cjs
+          run_check node tests/reading-zoom.cjs
+          run_check node tests/bilingual-editorial.cjs
+          run_check node tests/hadith-v2.cjs
+          run_check node tests/hadith-load.cjs
+          exit "$failed"
+      - name: Unified routes, private question guard and history
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' }}
+        run: |
+          failed=0
+          run_check() { "$@" || { echo "::error::Failed: $*"; failed=1; }; }
+          run_check node tests/navigation-links.cjs
+          run_check node tests/navigation-integrity.cjs chrome
+          run_check node tests/navigation-integrity.cjs firefox
+          run_check node tests/questions.cjs
+          run_check node tests/questions-search.cjs
+          exit "$failed"
+      - name: Check out previous live four-course release
+        id: reading_baseline
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' }}
+        uses: actions/checkout@v4
+        with:
+          ref: 90e781911b08b145af532030bb1666746604c5ab
+          path: reading-baseline
+          persist-credentials: false
+      - name: Real four-course to next release navigation state transition
+        if: ${{ !cancelled() && steps.reading_baseline.outcome == 'success' }}
+        run: |
+          (cd reading-baseline && node tool/prepare_website.mjs --check-root && node tool/prepare_website.mjs --build build/website)
+          NAV_PREVIOUS="$PWD/reading-baseline/build/website" node tests/navigation-integrity.cjs update
       - name: Check out previous published release for migration test
         id: baseline_checkout
         if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' }}

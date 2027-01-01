@@ -4,7 +4,8 @@ const{chromium}=require('playwright');
 const db=JSON.parse(fs.readFileSync('data/content.json','utf8')),src=fs.readFileSync('data/dua-tg.js','utf8');
 const map=vm.runInNewContext(src+'\nJSON.parse(JSON.stringify(historicalSourceTg));');
 const checked=new Map(db.history.sources.filter(r=>map[r.url+'\n'+r.noteRu+'\n'+r.location]?.fields.excerptRu?.ru===r.excerptRu).map(r=>[r.id,r]));
-assert.equal(checked.size,91);
+assert.equal(checked.size,100);
+for(const id of ['hs_one_q_96','hs_one_q_9_40','hs_one_q_3_123','hs_one_q_3_152','hs_one_q_3_172','hs_one_q_33_9','hs_one_q_33_25','hs_one_q_48_27','hs_one_tdv_hatice'])assert(checked.has(id),id);
 for(const r of checked.values()){
  const v=map[r.url+'\n'+r.noteRu+'\n'+r.location];for(const [k,f] of Object.entries(v.fields)){assert.equal(r[k],f.ru);assert(f.tg.length>5);}
 }
@@ -42,9 +43,10 @@ const events=db.history.events.filter(x=>refs(x).length);
    }
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),event.id+' overflow');
    await page.keyboard.press('Escape');
+   await page.waitForURL('**/#library/events');
   }
-  assert.equal(seen.size,58);assert.equal(events.length,26);assert.deepEqual(errors,[]);
-  console.log('History event source explanations',width,lang,seen.size,'visible; 91 source records prepared PASS');
+  assert.equal(seen.size,66);assert.equal(events.length,27);assert.deepEqual(errors,[]);
+  console.log('History event source explanations',width,lang,seen.size,'visible; 100 source records prepared PASS');
   await page.close();
  }
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
