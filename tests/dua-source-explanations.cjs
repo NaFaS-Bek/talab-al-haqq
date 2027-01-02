@@ -24,7 +24,11 @@ assert.notEqual(map[items.find(x=>x.id==='h_tirmidhi_3391_morning').key].tg,map[
    for(const x of items){
     const separate=x.id==='h_muslim_2018a'||x.id==='h_muslim_2727a'?'adhkar':['morning','evening','surahs'].includes(x.category)?x.category:null;
     if(separate){await clickNav(page,'home');await page.click('#screen [data-filter="'+separate+'"]')}
-    else await page.locator('[data-dua-group="'+x.category+'"]').click();
+    else {
+     // This prayer is intentionally curated under Requests rather than Gratitude.
+     const group=x.id==='h_muslim_2725a'?'requests':x.category;
+     await page.locator('[data-dua-group="'+group+'"]').click();
+    }
     await page.locator('[data-open="dua:'+x.id+'"]').click();
     const source=page.locator('#detail #materialSource');
     await source.locator(':scope > summary').click();
