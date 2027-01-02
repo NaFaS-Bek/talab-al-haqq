@@ -85,8 +85,8 @@ async function workerStatus(page){
   await page.locator('#detail [data-fav]').click();
   await page.keyboard.press('Escape');
   await page.locator('#themeBtn').click();
-  await clickNav(page,'dua');
-  await page.locator('[data-dua-group="morning"]').click();
+  await clickNav(page,'home');
+  await page.locator('#screen [data-tab="dua"][data-filter="morning"]').click();
   const firstDua=page.locator('[data-open^="dua:"]').first();
   const countKey=await firstDua.getAttribute('data-open');
   await firstDua.click();

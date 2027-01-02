@@ -60,8 +60,8 @@ const fs=require('node:fs');
    await page.reload({waitUntil:'networkidle'});
    assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('light')),!wasLight,
      'Chosen theme should persist in localStorage');
-   await clickNav(page,'dua');
-   await page.locator('[data-dua-group="morning"]').click();
+   await clickNav(page,'home');
+   await page.locator('#screen [data-tab="dua"][data-filter="morning"]').click();
    const first=page.locator('[data-open^="dua:"]').first();
    assert(await first.count()>0,'Morning adhkar list not populated');
    const key=await first.getAttribute('data-open');
@@ -112,8 +112,8 @@ const fs=require('node:fs');
    await clickNav(malformed,'favorites');
    assert.equal(await malformed.locator('[data-open]').count(),0,
      'Malformed favorites should be treated as an empty selection');
-   await clickNav(malformed,'dua');
-   await malformed.locator('[data-dua-group="morning"]').click();
+   await clickNav(malformed,'home');
+   await malformed.locator('#screen [data-tab="dua"][data-filter="morning"]').click();
    await malformed.locator('[data-open^="dua:"]').first().click();
    assert(await malformed.locator('#detail [data-fav]').count()>0,
      'Details must remain usable after corrupted saved data');

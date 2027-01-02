@@ -23,10 +23,10 @@ const assert=require('node:assert/strict');
       assert.equal(await page.locator('#talab-translation-notice').count(),0,'No outdated global translation warning on translated homepage');
       assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('nfs_lang'))),'tg');
       await clickNav(page,'dua');
-      assert.equal(await page.locator('#screen h2').first().innerText(),'Дуоҳо ва зикрҳо');
+      assert.equal(await page.locator('#screen h2').first().innerText(),'Дуоҳо барои ҳолатҳои гуногун');
       assert.equal(await page.locator('#talab-translation-notice').count(),0,'No global translation warning on translated duas');
       await require('./quran-study.cjs')(page);
-      await page.locator('[data-dua-group="morning"]').click();
+      await page.locator('#screen [data-tab="dua"][data-filter="morning"]').click();
       assert.equal(await page.locator('[data-open^="dua:"]').count(),7);
       await page.locator('[data-open="dua:q_surah_112"]').click();
       assert.equal(await page.locator('#detail [data-tg-meaning]').count(),4);
@@ -54,8 +54,15 @@ const assert=require('node:assert/strict');
       await clickNav(page,'dua');
       await page.locator('#talab-lang-switch [data-language="tg"]').click();
       await page.locator('[data-dua-group="daily"]').click();
-      assert.equal(await page.locator('[data-open^="dua:"]').count(),10);
+      assert.equal(await page.locator('[data-open^="dua:"]').count(),8);
       for(const id of ['h_bukhari_6324_waking','h_tirmidhi_1858_before','h_tirmidhi_1858_forgot','h_tirmidhi_3458','h_abudawud_5095','h_muslim_2018a','h_muslim_1342','h_muslim_2708a','h_bukhari_6324_sleep','h_muslim_2727a']){
+        const extra=['h_muslim_2018a','h_muslim_2727a'].includes(id);
+        if(extra){
+          await clickNav(page,'home');await page.click('#screen [data-filter="adhkar"]');
+          assert.equal(await page.locator('[data-open^="dua:"]').count(),2);
+        }else if(!page.url().endsWith('#dua/daily')){
+          await clickNav(page,'dua');await page.click('[data-dua-group="daily"]');
+        }
         await page.locator('[data-open="dua:'+id+'"]').click();
         assert.equal(await page.locator('#detail [data-tg-meaning]').count(),1,id);
         assert.equal(await page.locator('#detail [data-tg-meaning-status]').count(),1,id);
@@ -66,7 +73,7 @@ const assert=require('node:assert/strict');
         if(id==='h_muslim_2727a') assert.match(await page.locator('#detail').innerText(),/34 бор[\s\S]*33 бор[\s\S]*33 бор/);
         await page.keyboard.press('Escape');
       }
-      await page.locator('[data-back="dua"]').click();
+      await clickNav(page,'dua');
       await page.locator('[data-dua-group="prophets"]').click();
       assert.equal(await page.locator('[data-open^="dua:"]').count(),13);
       for(const id of ['q_7_23','q_71_28','q_14_40_41','q_2_127_128','q_26_169','q_12_101','q_21_83','q_7_89','q_20_25_28','q_21_87','q_21_89','q_27_19','q_5_114']){
@@ -108,8 +115,9 @@ const assert=require('node:assert/strict');
         await page.keyboard.press('Escape');
       }
       await page.locator('[data-back="dua"]').click();
-      for(const [id,category,count] of [['h_muslim_2202','health',1],['h_bukhari_6369','anxiety',1],['h_bukhari_3282','anxiety',1],['h_bukhari_5743','health',1],['h_muslim_918b','loss',1],['h_muslim_2725a','gratitude',1],['q_17_24','family',1],['q_2_250','hardship',1],['q_surah_1','surahs',7],['q_surah_103','surahs',3],['q_surah_108','surahs',3],['q_surah_109','surahs',6]]){
-        await page.locator('[data-dua-group="'+category+'"]').click();
+      for(const [id,category,count] of [['h_muslim_2202','health',1],['h_bukhari_6369','anxiety',1],['h_bukhari_3282','anxiety',1],['h_bukhari_5743','health',1],['h_muslim_918b','loss',1],['h_muslim_2725a','requests',1],['q_17_24','family',1],['q_2_250','hardship',1],['q_surah_1','surahs',7],['q_surah_103','surahs',3],['q_surah_108','surahs',3],['q_surah_109','surahs',6]]){
+        if(category==='surahs'){await clickNav(page,'home');await page.click('#screen [data-filter="surahs"]')}
+        else await page.locator('[data-dua-group="'+category+'"]').click();
         await page.locator('[data-open="dua:'+id+'"]').click();
         assert.equal(await page.locator('#detail [data-tg-meaning-status]').count(),1,id);
         assert.equal(await page.locator('#detail [data-tg-meaning]').count(),count,id);
@@ -147,7 +155,7 @@ const assert=require('node:assert/strict');
           await source.locator(':scope > summary').click();
         }
         await page.keyboard.press('Escape');
-        await page.locator('[data-back="dua"]').click();
+        await clickNav(page,'dua');
       }
       if(await page.locator('#navMore').isVisible()) await page.locator('#navMore').click();
       await clickNav(page,'names');

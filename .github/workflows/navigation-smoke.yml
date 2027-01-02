@@ -56,6 +56,9 @@ jobs:
           run_check node tests/lesson-widths.cjs
           run_check node tests/source-explainers.cjs
           run_check node tests/dua-source-explanations.cjs
+          run_check node tests/dua-hardship-navigation.cjs
+          run_check node tests/dua-split.cjs
+          run_check node tests/dua-coverage.cjs
           run_check node tests/library-source-explanations.cjs
           run_check node tests/caliph-source-explanations.cjs
           run_check node tests/history-source-scope.cjs

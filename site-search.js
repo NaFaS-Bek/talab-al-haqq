@@ -76,13 +76,20 @@ const siteSearch=(()=>{
    }
    return {category,title,target,fields,number:String(number)};
  }
+ function duaRecord(x){
+     const t=tajikMeaning(x);
+     return record('dua',pair(x.titleRu,t?.title),{card:'dua:'+x.id},
+       [...(typeof hardshipKeywords==="function"?hardshipKeywords(x):[]),x.arabicText,x.transliterationRu,x.translationRu,x.contextRu,x.explanationRu,t?.meaning,t?.context,
+        ...(x.segments||[]).flatMap(s=>[s.arabicText,s.translationRu,s.transliterationRu,t?.segments?.[s.id]?.meaning])]);
+ }
+ function matchesDua(x,query){
+   const key=normalize(query);
+   return !key||!!match(duaRecord(x),key,fold(key));
+ }
  function core(){
    const out=[];
    for(const x of entries.filter(visible)){
-     const t=tajikMeaning(x);
-     out.push(record('dua',pair(x.titleRu,t?.title),{card:'dua:'+x.id},
-       [x.arabicText,x.transliterationRu,x.translationRu,x.contextRu,x.explanationRu,t?.meaning,t?.context,
-        ...(x.segments||[]).flatMap(s=>[s.arabicText,s.translationRu,s.transliterationRu,t?.segments?.[s.id]?.meaning])]));
+     out.push(duaRecord(x));
    }
    for(const x of db.names.names.filter(visible)){
      const t=tajikName(x),s=x.supplication;
@@ -446,5 +453,5 @@ const siteSearch=(()=>{
    for(const [id,rows] of sets)counts[id]=rows.length;
    return {counts,categories,normalizedUTF8:bytes,errors:[...failed],pending:[...pending.keys()]};
  }
- return {page,run,resume,register,stats};
+ return {page,run,resume,register,stats,matchesDua};
 })();
