@@ -13,6 +13,17 @@ const widths=[320,375,390,768,1024,1280,1440,1920];
 async function measureRoute(page,selectors,courseReady=false){
  const handle=await page.waitForFunction(({selectors,courseReady})=>{
   if(courseReady && document.querySelectorAll('[data-course-stage]').length!==9)return false;
+  // clickNav closes the desktop drawer, whose 280 ms CSS transition also
+  // changes the content width. Measure the settled reading layout, not a
+  // frame where the home/lesson width is still in motion.
+  const toggle=document.querySelector('#drawerToggle'),drawer=document.querySelector('#sectionDrawer');
+  if(toggle&&getComputedStyle(toggle).display!=='none'){
+   if(toggle.getAttribute('aria-expanded')!=='false'||(drawer&&!drawer.inert))return false;
+   // Force the current style before observing CSS transitions. This also
+   // works with reduced motion and the earlier non-pushing drawer.
+   getComputedStyle(document.body).marginLeft;
+   if([document.body,toggle,drawer].filter(Boolean).some(el=>el.getAnimations().some(a=>a.playState==='running'||a.pending)))return false;
+  }
   const boxes=selectors.map(selector=>{
    const node=document.querySelector(selector);
    if(!node||!node.isConnected||getComputedStyle(node).visibility==='hidden')return null;
