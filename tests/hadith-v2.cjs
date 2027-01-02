@@ -25,9 +25,11 @@ server.listen(0,'127.0.0.1',async()=>{
  const inputs=process.argv[2]?JSON.parse(fs.readFileSync(process.argv[2])):[],admitted=Array.from({length:d.packCount||0},(_,i)=>require('../data/hadith-'+(i+1)+'.json')).flat();
  assert.equal(admitted.length,supplement.length);
  assert(admitted.every(x=>x.reviewStatus==='editorial_reviewed'&&x.published===true&&x.expertReview===null&&x.publicationApproval));
- assert(!admitted.some(x=>x.id==='wisdom_h_bukhari_5999'));
+ const printed=admitted.find(x=>x.id==='wisdom_h_bukhari_5999');
+ assert(printed&&printed.arabicText==='لَلَّهُ أَرْحَمُ بِعِبَادِهِ مِنْ هَذِهِ بِوَلَدِهَا');
+ assert.equal(printed.sourceEdition.url,'https://upload.wikimedia.org/wikipedia/commons/b/be/Bukhari_08.pdf#page=11');
  if(supplement.length){
-  assert.equal(supplement.length,50);
+  assert.equal(supplement.length,51);
   const baseCatalog={topics:d.topics,additions:d.additions,items:d.items};
   const regenerated=partition(baseCatalog,admitted);
   assert.deepEqual(regenerated.catalog,d);
@@ -112,6 +114,7 @@ server.listen(0,'127.0.0.1',async()=>{
     assert.match(await p.locator('.hl-full .hl-review-status').innerText(),lang==='ru'?/Независимая экспертиза не проведена/:/Арзёбии мустақил анҷом нашудааст/);
     assert.equal(await p.locator('.hl-full a[href="'+x.sourceTerms+'"]').count(),1);
     assert.equal(await p.locator('.hl-full a[href="'+x.sourceUrl+'"]').count()>=1,true);
+    if(x.sourceEdition){assert.equal(await p.locator('.hl-full a[href="'+x.sourceEdition.url+'"]').count(),1);assert.match(await p.locator('.hl-full a[href="'+x.sourceEdition.url+'"]').innerText(),lang==='ru'?/том 8, стр. 8/:/ҷилди 8, саҳ. 8/);}
     const k=x.quran.ayahs[0];await p.click('.hl-links a[href="#quran/'+k+'"]');
     await p.waitForSelector('[data-reading-ayah="'+k+'"] .verse-arabic');
    }

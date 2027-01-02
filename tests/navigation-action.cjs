@@ -8,7 +8,7 @@ async function clickNav(page, id) {
     await item.click();
     // The drawer remains open after selection, as required. Close explicitly
     // before unrelated reading/search checks.
-    if(await toggle.getAttribute('aria-expanded')==='true') await page.locator('#drawerClose').click();
+    if(await toggle.getAttribute('aria-expanded')==='true') await toggle.click();
     return;
   }
   await page.locator('#nav [data-tab="'+id+'"]').click();

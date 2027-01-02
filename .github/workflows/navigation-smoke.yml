@@ -136,7 +136,19 @@ jobs:
           run_check() { "$@" || { echo "::error::Failed: $*"; failed=1; }; }
           run_check env BASE_ROOT="$PWD/drawer-baseline" node tests/sidebar-desktop.cjs
           run_check env BASE_ROOT="$PWD/drawer-baseline" node tests/language-dedup.cjs
+          run_check node tests/sidebar-edge.cjs
           exit "$failed"
+      - name: Check out original desktop drawer release
+        id: edge_baseline
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' }}
+        uses: actions/checkout@v4
+        with:
+          ref: 9f879256dea9c15ba75362b8f86e2f66a61474db
+          path: edge-baseline
+          persist-credentials: false
+      - name: Confirm unchanged mobile layout after drawer animation
+        if: ${{ !cancelled() && steps.edge_baseline.outcome == 'success' }}
+        run: BASE_ROOT="$PWD/edge-baseline" node tests/sidebar-mobile-stable.cjs
       - name: Check out previous live four-course release
         id: reading_baseline
         if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' }}

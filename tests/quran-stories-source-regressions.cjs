@@ -102,9 +102,11 @@ assert(!Object.hasOwn(release.resources,'data/complexQuestions.json'),'Closed qu
 const packPaths=Object.keys(release.resources).filter(p=>/^data\/hadith-(?:search|[0-9]+)\.json$/.test(p)).sort();
 assert.deepEqual(packPaths,['data/hadith-1.json','data/hadith-search.json']);
 const accepted=JSON.parse(fs.readFileSync('data/hadith-1.json','utf8'));
-assert.equal(accepted.length,50);
+assert.equal(accepted.length,51);
 assert(accepted.every(x=>x.published===true&&x.reviewStatus==='editorial_reviewed'&&x.expertReview===null&&x.publicationApproval&&!x.hidden));
-assert(!accepted.some(x=>x.id==='wisdom_h_bukhari_5999'),'Unaccepted hadith must not be shipped');
+const printed=accepted.find(x=>x.id==='wisdom_h_bukhari_5999');
+assert(printed&&printed.arabicText==='لَلَّهُ أَرْحَمُ بِعِبَادِهِ مِنْ هَذِهِ بِوَلَدِهَا');
+assert.equal(printed.sourceEdition.url,'https://upload.wikimedia.org/wikipedia/commons/b/be/Bukhari_08.pdf#page=11');
 assert.match(release.resources['data/check-yourself.json'],/^[0-9a-f]{64}$/);
 for(const p of ['hadith.js','data/hadith.json'])assert.match(release.resources[p],/^[0-9a-f]{64}$/);
 for(const stem of ['Amiri','NotoSans']){
