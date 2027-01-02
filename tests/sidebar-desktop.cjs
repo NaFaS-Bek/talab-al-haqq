@@ -31,6 +31,7 @@ for(const width of [320,390,999]){
     await p.click('#themeBtn');await p.click('#navMore');
     await p.waitForSelector('#nav.more-open .nav-secondary');
     await p.evaluate(()=>document.fonts.ready);
+    await p.evaluate(()=>Promise.allSettled(document.getAnimations().filter(a=>a.effect.getTiming().iterations!==Infinity).map(a=>a.finished)));
     snapshots.push(await p.evaluate(()=>[document.documentElement.scrollWidth,...[...document.querySelectorAll('.brand,.top,.header-actions,#screen,#nav,#nav button')].map(e=>{
       const r=e.getBoundingClientRect();return [e.dataset.tab,e.innerText.slice(0,40),r.x,r.y,r.width,r.height];
     })]));
@@ -54,7 +55,7 @@ for(const width of [1000,1280,1920]){
  assert.equal(await p.locator('#nav').isVisible(),false);
  await button.focus();await p.keyboard.press('Enter');await p.waitForTimeout(300);
  console.log('open',JSON.stringify(await dims()));
- assert(await opened());assert(await p.locator('#drawerClose').evaluate(x=>x===document.activeElement));
+ assert(await opened());assert(await button.evaluate(x=>x===document.activeElement));assert.equal(await p.locator('#drawerClose').count(),0);
  await p.keyboard.press('Tab');assert(await p.locator('.drawer-link').first().evaluate(x=>x===document.activeElement));
  for(const lang of ['tg','ru']){
    await p.click('[data-language='+lang+']');for(let i=0;i<2;i++){await p.click('#themeBtn');
@@ -65,18 +66,18 @@ for(const width of [1000,1280,1920]){
  }
  await p.locator('.drawer-link').nth(1).click();await p.waitForSelector('.q-catalog');
  await p.waitForTimeout(2100);assert(await opened());
- await p.keyboard.press('Escape');assert(!await opened());assert(await button.evaluate(x=>x===document.activeElement));
- await button.click();await button.click();assert(!await opened());
+ await p.keyboard.press('Escape');assert(!await opened());assert(await button.evaluate(x=>x===document.activeElement));await p.evaluate(()=>Promise.allSettled(document.getAnimations().filter(a=>a.effect.getTiming().iterations!==Infinity).map(a=>a.finished)));
+ await button.click();await button.click();assert(!await opened());await p.evaluate(()=>Promise.allSettled(document.getAnimations().filter(a=>a.effect.getTiming().iterations!==Infinity).map(a=>a.finished)));
  await p.evaluate(()=>window.scrollTo(0,320));
  const snapshot=()=>p.evaluate(()=>[location.href,scrollY,tab,document.querySelector('#screen').innerText]);
  const old=await snapshot();
  await p.keyboard.press('Enter');assert(await opened());
  await p.mouse.click(width-10,440);assert(await opened());
- await p.keyboard.press('Escape');assert.deepEqual(await snapshot(),old);
+ await p.keyboard.press('Escape');await p.evaluate(()=>Promise.allSettled(document.getAnimations().filter(a=>a.effect.getTiming().iterations!==Infinity).map(a=>a.finished)));assert.deepEqual(await snapshot(),old);
  await p.evaluate(()=>window.scrollTo(0,0));
  await p.emulateMedia({reducedMotion:'reduce'});await button.click();
  assert.equal(await panel.evaluate(x=>getComputedStyle(x).transitionDuration),'0s');
- await p.click('#drawerClose');assert(!await opened());assert(await p.locator('.q-catalog').isVisible());
+ await button.click();assert(!await opened());assert(await p.locator('.q-catalog').isVisible());
  await button.click();await p.setViewportSize({width:999,height:844});
  await p.waitForFunction(()=>document.querySelector('#sectionDrawer').inert);
  assert(!await button.isVisible());assert(await p.locator('#navMore').isVisible());

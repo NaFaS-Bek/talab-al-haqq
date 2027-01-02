@@ -69,7 +69,8 @@ for(const x of hadithData.directory||[]){
  assert(!hadithRouteIds.has(x.id));hadithRouteIds.add(x.id);
 }
 assert.equal(hadithRouteIds.size,68+(hadithData.directory||[]).length);
-assert(!hadithRouteIds.has('wisdom_h_bukhari_5999'));
+assert(hadithRouteIds.has('wisdom_h_bukhari_5999'));
+assert.equal(hadithRouteIds.size,119);
 function knownDynamicFragment(target,id){return target==='index.html'&&/^hadith\/[\w-]+$/.test(id)&&hadithRouteIds.has(id.slice(7));}
 assert(knownDynamicFragment('index.html','hadith/wisdom_h_bukhari_5997'));
 assert(!knownDynamicFragment('index.html','hadith/wisdom_history_zayd_review'));

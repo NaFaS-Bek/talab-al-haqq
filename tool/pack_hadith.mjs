@@ -15,7 +15,7 @@ export function partition(base,input){
     keys.forEach(k=>known.add(k));
     if(!/^wisdom_h_[\w-]+$/.test(id)||!['al_kafi','bukhari','muslim'].includes(collection)||type!=='hadith'||
        !topics.length||!topics.every(t=>base.topics.some(y=>y.id===t))||!x.grades?.length||
-       ![x.sourceUrl,...x.grades.flatMap(g=>[g.sourceUrl,g.methodUrl].filter(Boolean)),...(x.additionalSources||[]),...[x.sourceTerms,x.sourceLicense].filter(Boolean)].every(url=>/^https:\/\/[^"<>\s]+$/.test(url)))
+       ![x.sourceUrl,...x.grades.flatMap(g=>[g.sourceUrl,g.methodUrl].filter(Boolean)),...(x.additionalSources||[]),...[x.sourceTerms,x.sourceLicense,x.sourceEdition?.url].filter(Boolean)].every(url=>/^https:\/\/[^"<>\s]+$/.test(url)))
       throw Error('Review schema for '+id);
     const teaser=s=>s.split(' ').slice(0,18).join(' ');
     directory.push({id,canonicalKey,collection,tradition,locator,type,titleRu,titleTg,topics,

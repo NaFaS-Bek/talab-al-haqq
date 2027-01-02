@@ -17503,7 +17503,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:') {
 
 // Keep the mobile bar as the source of destinations, localized labels and actions.
 (() => {
-  const panel = $('#sectionDrawer'), toggle = $('#drawerToggle'), closeButton = $('#drawerClose');
+  const panel = $('#sectionDrawer'), toggle = $('#drawerToggle');
   const links = [...document.querySelectorAll('#nav button[data-tab]')].map(source => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -17518,7 +17518,6 @@ if('serviceWorker' in navigator && location.protocol!=='file:') {
     const label = isTajik() ? 'Бахшҳои сомона' : 'Разделы сайта';
     const dismiss = isTajik() ? 'Пӯшидани меню' : 'Закрыть меню';
     toggle.setAttribute('aria-label', panel.inert ? (isTajik() ? 'Кушодани меню' : 'Открыть меню') : dismiss);
-    closeButton.setAttribute('aria-label', dismiss);
     panel.setAttribute('aria-label', label);
     for (const {source, button} of links) {
       button.lastElementChild.textContent = source.querySelector('span').textContent;
@@ -17526,8 +17525,11 @@ if('serviceWorker' in navigator && location.protocol!=='file:') {
       else button.removeAttribute('aria-current');
     }
   }
-  function position() {
-    panel.style.setProperty('--drawer-top', Math.max(0, Math.ceil(toggle.closest('header').getBoundingClientRect().bottom))+'px');
+  let idleTimer;
+  const activity = ['pointermove', 'pointerdown', 'keydown', 'wheel', 'focusin', 'scroll'];
+  function restartTimer() {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => setOpen(false), 12000);
   }
   const desktop = window.matchMedia('(min-width: 1000px)');
   desktop.addEventListener('change', () => {
@@ -17539,19 +17541,19 @@ if('serviceWorker' in navigator && location.protocol!=='file:') {
     panel.inert = !open;
     sync();
     if (open) {
-      position();
-      window.addEventListener('scroll', position, {passive:true});
-      window.addEventListener('resize', position);
+      for (const type of activity) document.addEventListener(type, restartTimer, {capture:true, passive:true});
+      restartTimer();
       panel.scrollTop = 0;
-      closeButton.focus({preventScroll:true});
+      toggle.focus({preventScroll:true});
     } else {
-      window.removeEventListener('scroll', position);
-      window.removeEventListener('resize', position);
-      if (desktop.matches) toggle.focus({preventScroll:true});
+      for (const type of activity) document.removeEventListener(type, restartTimer, true);
+      clearTimeout(idleTimer);
+      if (desktop.matches && (panel.contains(document.activeElement) || document.activeElement === document.body)) {
+        toggle.focus({preventScroll:true});
+      }
     }
   }
   toggle.addEventListener('click', () => setOpen(panel.inert));
-  closeButton.addEventListener('click', () => setOpen(false));
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !panel.inert && !active && !event.repeat) {
       event.preventDefault();
@@ -17561,6 +17563,6 @@ if('serviceWorker' in navigator && location.protocol!=='file:') {
   new MutationObserver(sync).observe($('#nav'), {
     childList:true, characterData:true, subtree:true, attributes:true, attributeFilter:['aria-current']
   });
-  new ResizeObserver(() => { if (!panel.inert) position(); }).observe(toggle.closest('header'));
+
   sync();
 })();
