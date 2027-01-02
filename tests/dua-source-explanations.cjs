@@ -22,7 +22,13 @@ assert.notEqual(map[items.find(x=>x.id==='h_tirmidhi_3391_morning').key].tg,map[
    if(lang==='tg')await page.locator('#talab-lang-switch [data-language="tg"]').click();
    await clickNav(page,'dua');
    for(const x of items){
-    await page.locator('[data-dua-group="'+x.category+'"]').click();
+    const separate=x.id==='h_muslim_2018a'||x.id==='h_muslim_2727a'?'adhkar':['morning','evening','surahs'].includes(x.category)?x.category:null;
+    if(separate){await clickNav(page,'home');await page.click('#screen [data-filter="'+separate+'"]')}
+    else {
+     // This prayer is intentionally curated under Requests rather than Gratitude.
+     const group=x.id==='h_muslim_2725a'?'requests':x.category;
+     await page.locator('[data-dua-group="'+group+'"]').click();
+    }
     await page.locator('[data-open="dua:'+x.id+'"]').click();
     const source=page.locator('#detail #materialSource');
     await source.locator(':scope > summary').click();
@@ -34,7 +40,7 @@ assert.notEqual(map[items.find(x=>x.id==='h_tirmidhi_3391_morning').key].tg,map[
     assert.equal(await record.locator('a[href="'+x.url+'"]').count(),1,x.id);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),x.id+' horizontal scroll');
     await page.keyboard.press('Escape');
-    await page.locator('[data-back="dua"]').click();
+    await clickNav(page,'dua');
    }
    assert.deepEqual(errors,[],width+' '+lang);
    console.log('DUA explanations',width,lang,items.length,'PASS');

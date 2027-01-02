@@ -8,7 +8,7 @@ module.exports = async function checkStudy(page) {
   await checkLibrary(page);
   const panel = page.locator('#detail [data-study]');
   const search = page.locator('#search');
-  await page.locator('[data-dua-group="study"]').click();
+  await page.locator('#screen [data-tab="dua"][data-filter="study"]').click();
   assert.equal(await page.locator('[data-open^="dua:"]').count(),7);
   for (const [n, ids] of [[1,[94,926,14]], [103,[926,94,90]], [108,[926,94,90]], [109,[15,94,90]], [112,[94,926]], [113,[926,94,90]], [114,[926,94]]]) {
     const card = cards.find(c=>c.id==='q_surah_'+n);
@@ -34,7 +34,7 @@ module.exports = async function checkStudy(page) {
     await search.fill(term);
     assert.equal(await page.locator('[data-open="dua:q_surah_113"]').count(),1);
   }
-  await page.locator('[data-back="dua"]').click();
+  await clickNav(page,'home');
 };
 
 async function checkLibrary(page) {
@@ -132,7 +132,7 @@ async function checkLibrary(page) {
   // The independent search index needs 500 loads, but the complete reader regression needs 502.
   assert.equal(requests.length,502);
   await require('./quran-search.cjs').checkSearch(page);
-  await clickNav(page,'dua');
+  await clickNav(page,'home');
 }
 
 const fs = require('node:fs');

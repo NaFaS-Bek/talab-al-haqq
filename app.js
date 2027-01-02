@@ -16198,7 +16198,7 @@ function initData(d, c) {
   if (tab !== 'quran' && !(tab === 'library' && knowledgeGroup === 'beginner')) render();
   else document.querySelector('[data-await-catalog]')?.removeAttribute('hidden');
 }
-function setTab(t) { if(t==='quran') resetQuran(); tab = t; query = ''; filter = 'all'; knowledgeGroup = null; educationTopic = null; duaGroup = null; render(); window.scrollTo(0, 0); }
+function setTab(t, group = null) { if(t==='quran') resetQuran(); tab = t; query = ''; filter = 'all'; knowledgeGroup = null; educationTopic = null; duaGroup = t === 'dua' ? group : null; render(); window.scrollTo(0, 0); }
 function toggleReview() {
   if (tab !== 'review') {
     reviewReturnState = {tab, filter, query, knowledgeGroup, educationTopic, duaGroup, scrollY: window.scrollY};
@@ -16228,7 +16228,7 @@ function item(x, kind, about = false) {
   return `<button class="item" ${about ? 'data-about' : 'data-open'}="${kind}:${clean(x.id)}">${kind === 'name' ? `<span class="number">${x.number}</span>` : ''}<span class="itembody"><strong>${clean(title(x, kind))}</strong><small>${clean((subtitle || '').slice(0, 140))}${(subtitle || '').length > 140 ? '…' : ''}</small>${isTajik() && !about && ['lib','history','person','caliph'].includes(kind) && !(kind==='caliph'&&localizedCaliph(x)) && !(kind==='lib'&&localizedLibrary(x)) && !(['history','person'].includes(kind)&&historyTajik(x)) ? '<small lang="tg" data-tg-card-pending>Ба русӣ · тарҷума ҳанӯз омода нест</small>' : ''}</span>${kind === 'name' ? `<span class="arabicMini" lang="ar" dir="rtl">${clean(x.arabic)}</span>` : '<span class="arrow" aria-hidden="true">›</span>'}</button>`;
 }
 function search() { return `<label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="Найти материал" placeholder="Найти материал…" value="${clean(query)}" autocomplete="off"></label>`; }
-function section(t, more) { return `<div class="sectionhead"><h2>${clean(t)}</h2>${more ? `<button data-tab="${clean(more)}">Смотреть всё →</button>` : ''}</div>`; }
+function section(t, more, group) { return `<div class="sectionhead"><h2>${clean(t)}</h2>${more ? `<button data-tab="${clean(more)}"${group ? ` data-filter="${clean(group)}"` : ''}>Смотреть всё →</button>` : ''}</div>`; }
 function footer() { return ''; }
 // The extended course is loaded only inside the existing beginner route.
 let beginnerCourseRequest=null, beginnerCourseFailed=false;
@@ -16265,6 +16265,11 @@ function openBeginner(lesson) {
   tab='library'; knowledgeGroup='beginner'; educationTopic=null; duaGroup=null; query=''; filter='all';
   render(); window.scrollTo(0,0); document.querySelector('.beginner-overview h1')?.focus({preventScroll:true});
 }
+// The catalogue already exposes these cards. Feature only source-checked prayers.
+function duaPreview() {
+  const prayers = entries.filter(x=>isSupplication(x) && x.reviewStatus==='source_checked');
+  return ['h_muslim_2202','h_bukhari_6369','q_27_19'].map(id=>prayers.find(x=>x.id===id)).filter(Boolean);
+}
 function home() {
   const last = reading.last && findRecord(reading.last);
   const resume = quranResume();
@@ -16277,18 +16282,101 @@ function home() {
     <button class="tile feature-tile" data-tab="library"><span class="emoji" aria-hidden="true">${uiIcon('library')}</span><strong>Исламские знания</strong><small>Основы ислама, пророки, история и повседневная практика.</small><span class="feature-link">Выбрать направление <span aria-hidden="true">→</span></span></button>
   </div>
   ${section('Каждый день')}<div class="grid daily-grid">${gridTile('sun','Утренние азкары','Начать день с поминания','data-tab="dua" data-filter="morning"')}${gridTile('moon','Вечерние азкары','Мольбы перед ночью','data-tab="dua" data-filter="evening"')}${gridTile('dua','Дуа по ситуациям','Обращения к Аллаху','data-tab="dua"')}${gridTile('names','99 имён Аллаха','Значения и размышления','data-tab="names"')}</div>
+  <div class="quicklinks home-start">${[
+    ['study',studyTitle()],['surahs','Суры для чтения'],['adhkar',qLabel('Другие азкары','Зикрҳои дигар')]
+  ].map(([id,label])=>`<button class="action" data-tab="dua" data-filter="${id}">${clean(label)}</button>`).join('')}</div>
   ${section('С чего начать')}${beginnerCard()}<div class="quicklinks home-start">${groupButton('Основы ислама','Вера, поклонение и повседневная практика','data-home-knowledge','basics')}${groupButton('Истории пророков','Биографии и уроки историй','data-home-knowledge','prophet')}${groupButton('Исторические события','Хронология исламской истории','data-home-knowledge','events')}</div>
   ${section('Люди, история и семья')}<div class="grid">${gridTile('library',qLabel('Хадисы','Ҳадисҳо'),qLabel('Темы, передатчики и сборники','Мавзуъҳо, ровиён ва маҷмуаҳо'),'data-tab="hadith"')}${gridTile('library','История халифов','Биографии и источники','data-tab="caliphs"')}<a class="tile tile-link" href="stories.html"><span class="emoji" aria-hidden="true">${uiIcon('library')}</span><strong>Поучительные истории</strong><small>Восемнадцать историй: Коран, хадисы и выводы</small><span class="tile-arrow" aria-hidden="true">↗</span></a><a class="tile tile-link" href="family-rights.html"><span class="emoji" aria-hidden="true">${uiIcon('heart')}</span><strong>Муж и жена: права и обязанности</strong><small>Коран, хадисы и жизненные примеры</small><span class="tile-arrow" aria-hidden="true">↗</span></a></div>
-  ${section('Дуа в трудные моменты','dua')}${entries.slice(0,3).map(x=>item(x,'dua')).join('')}
+  ${section('Дуа','dua')}${duaPreview().map(x=>item(x,'dua')).join('')}
   <section class="trust-card"><span class="trust-icon" aria-hidden="true">${uiIcon('info')}</span><div><h2>Открытость и достоверность</h2><p>Арабский оригинал, перевод смысла, источники и редакционные пояснения отделены друг от друга.</p><p class="attribution" data-project-name>Talab al-Haqq · <a href="https://talab-al-haqq.ru/">talab-al-haqq.ru</a></p><a class="feature-link" href="${isTajik()?'about-tg.html':'about.html'}#rights">${isTajik()?'Шартҳои истифода':'Условия использования'}</a> <a class="feature-link" href="${isTajik()?'about-tg.html':'about.html'}">${isTajik()?'Дар бораи лоиҳа':'О проекте'} <span aria-hidden="true">→</span></a></div></section>${footer()}`;
 }
+function isSupplication(x) {
+  return x.contentKind==='dua' && x.excerptKind!=='full_surah' && !x.hidden && x.published!==false && x.reviewStatus!=='hold_for_source_review';
+}
+const duaSelections = new Map([
+  ['gratitude',{title:['Благодарность и благополучие','Шукргузорӣ ва некӯаҳволӣ'],
+    help:['Благодарность за блага, пробуждение и пищу','Шукр барои неъматҳо, бедор шудан ва ғизо'],
+    ids:['q_27_19','q_12_101','h_bukhari_6324_waking','h_tirmidhi_3458'],
+    terms:['благодарность','благополучие','за блага','радость','шукр','сипос','некӯаҳволӣ','шодӣ']}],
+  ['requests',{title:['Просьбы и желания','Дархостҳо ва орзуҳо'],
+    help:['О верном пути, облегчении дел и пропитании','Дар бораи ҳидоят, осонии корҳо ва ризқ'],
+    ids:['h_muslim_2725a','q_20_25_28','q_21_89','q_5_114','q_2_127_128'],
+    terms:['просьба','желание','нужда','дархост','орзу','ниёз']}],
+  ['others',{title:['Дуа за близких и других людей','Дуо барои наздикон ва дигарон'],
+    help:['За родителей, семью, больных и верующих','Барои падару модар, оила, беморон ва аҳли имон'],
+    ids:['q_17_24','q_71_28','q_14_40_41','q_26_169','h_bukhari_5743'],
+    terms:['за близких','за других','за родителей','наздикон','барои дигарон','падару модар']}]
+]);
+const hardshipTopics = [
+  {id:'hardship-health', title:['Дуа при болезни и боли','Дуоҳо ҳангоми беморӣ ва дард'],
+    terms:['болезнь','боли','болит','исцеление','за больного','беморӣ','дард','шифо','барои бемор']},
+  {id:'hardship-trials', title:['Дуа при тревоге и испытаниях','Дуоҳо ҳангоми изтироб ва озмоишҳо'],
+    terms:['тревога','испытания','трудности','изтироб','озмоиш','душвориҳо']}
+];
+const hardshipTerms = {
+  h_muslim_2202:['головная боль','головной боли','болит голова','дарди сар','сардард','Бисмиллоҳ','аъузу биллоҳи ва қудратиҳи'],
+  h_bukhari_5743:['больному','бемор','Аллоҳумма раббан нос'],
+  h_bukhari_6369:['тревожность','переживания','беспокойство','долги','ташвиш','нигаронӣ','қарз','Аллоҳумма инни аъузу бика'],
+  h_bukhari_3282:['гнев','хашм','ғазаб'], h_muslim_918b:['потеря','горе','мусибат','талафот'],
+  q_21_83:['Айюб','Аййуб','Аюб','дарду ранҷ'], q_2_250:['сабр','терпение','раббано африғ'],
+  q_20_25_28:['облегчение','осонӣ','раббишраҳ ли садри']
+};
+function hardshipTopic(x) {
+  if(!isSupplication(x))return null;
+  const ids=x.categoryIds||[];
+  if(ids.includes('health'))return hardshipTopics[0];
+  return ids.includes('hardship')||ids.includes('anxiety') ? hardshipTopics[1] : null;
+}
+function hardshipKeywords(x) {
+  const topic=hardshipTopic(x);
+  const extra=[...duaSelections.values()].filter(g=>g.ids.includes(x.id)).flatMap(g=>[...g.title,...g.terms]);
+  return [...extra,...(topic?['Дуа в трудные моменты','Дуоҳо дар лаҳзаҳои душвор',...topic.title,...topic.terms]:[]),
+    ...(hardshipTerms[x.id]||[]),...(x.aliasesRu||[]),...(x.tagsRu||[])];
+}
+function hardshipPage(topic) {
+  const rows=entries.filter(x=>hardshipTopic(x)&&(!topic||hardshipTopic(x)===topic));
+  const result=rows.filter(x=>siteSearch.matchesDua(x,query));
+  const heading=topic?topic.title[+isTajik()]:'Дуа в трудные моменты';
+  const back=topic?`<button class="action" data-dua-group="hardship">← ${qLabel('Дуа в трудные моменты','Дуоҳо дар лаҳзаҳои душвор')}</button>`:backButton('dua');
+  const sections=(topic?[topic]:hardshipTopics).map(g=>{
+    const a=result.filter(x=>hardshipTopic(x)===g);
+    if(!a.length)return '';
+    const head=topic?'':groupButton(g.title[+isTajik()],qLabel('Открыть только этот подраздел','Танҳо ҳамин зербахшро кушоед'),'data-dua-group',g.id,a.length);
+    return `<section>${head}${a.map(x=>item(x,'dua')).join('')}</section>`;
+  }).join('');
+  const warning=result.some(x=>x.id==='h_muslim_2202')?`<p class="lead">${qLabel('При головной боли здесь приведена общая мольба при боли в теле (Муслим 2202). Дуа не заменяет лечение. При внезапной сильной головной боли срочно обратитесь за медицинской помощью.','Барои дарди сар ин ҷо дуои умумӣ ҳангоми дарди бадан оварда шудааст (Муслим 2202). Дуо ҷойи табобатро намегирад. Агар ногаҳон саратон сахт дард кунад, фавран ба ёрии таъҷилии тиббӣ муроҷиат кунед.')}</p>`:'';
+  return `${back}${section(heading)}${search()}<p class="lead" role="status">${qLabel('Найдено','Ёфт шуд')}: ${result.length}</p>${warning}${sections||empty()}`;
+}
 function dua() {
-  let cats = [{id:'study',title:studyTitle()},{id:'morning',title:'Утренние азкары'},{id:'evening',title:'Вечерние азкары'},...db.catalog.categories,...db.catalog_additions.categories];
-  cats = [...new Map(cats.map(c => [c.id,c])).values()];
-  if (!duaGroup) return `${section('Дуа и азкары')}<p class="lead">Выберите тему. Материалы появятся только внутри выбранного раздела.</p>${search()}${query ? entries.filter(textSearch).map(x=>item(x,'dua')).join('') || empty() : cats.map(c => groupButton(c.id === 'surahs' ? 'Суры для чтения' : (c.titleRu || c.title),c.id==='study' ? (isTajik()?'Оятҳо, тафсир ва саволҳо':'Аяты, тафсир и вопросы') : 'Открыть материалы раздела','data-dua-group',c.id,duaCategoryEntries(c.id).length)).join('')}${footer()}`;
-  const category = cats.find(c=>c.id===duaGroup);
-  const a = duaCategoryEntries(duaGroup).filter(textSearch);
-  return `${backButton('dua')}${section(duaGroup === 'surahs' ? 'Суры для чтения' : (category?.titleRu || category?.title || 'Дуа'))}${search()}<p class="lead">Материалов: ${a.length}</p>${a.map(x => item(x,'dua')).join('') || empty()}${footer()}`;
+  const topic=hardshipTopics.find(g=>g.id===duaGroup);
+  if(topic||duaGroup==='hardship')return hardshipPage(topic);
+  // Retain legacy group URLs and the original curated morning/evening lists.
+  const special = new Map([
+    ['study',studyTitle()],['surahs','Суры для чтения'],['morning','Утренние азкары'],
+    ['evening','Вечерние азкары'],['adhkar',qLabel('Другие азкары','Зикрҳои дигар')]
+  ]);
+  const cats = new Map([['hardship',qLabel('Дуа в трудные моменты','Дуоҳо дар лаҳзаҳои душвор')]]);
+  for(const [id,g] of duaSelections)cats.set(id,g.title[+isTajik()]);
+  for(const c of [...db.catalog.categories,...db.catalog_additions.categories])if(!cats.has(c.id))cats.set(c.id,c.titleRu||c.title);
+  const prayers = id=>duaSelections.has(id) ? duaSelections.get(id).ids.map(key=>entries.find(x=>x.id===key)).filter(x=>x&&isSupplication(x)) : duaCategoryEntries(id).filter(isSupplication);
+  if (!duaGroup) {
+    const groups = [...cats].map(([id,label])=>{
+      if(special.has(id))return '';
+      const count=id==='hardship'?entries.filter(hardshipTopic).length:prayers(id).length;
+      const help=id==='hardship'?qLabel('Болезнь и боль · Тревога и испытания','Беморӣ ва дард · Изтироб ва озмоишҳо'):
+        duaSelections.has(id)?duaSelections.get(id).help[+isTajik()]:'Открыть материалы раздела';
+      return count ? groupButton(label,help,'data-dua-group',id,count) : '';
+    }).join('');
+    const results=query ? entries.filter(isSupplication).filter(x=>textSearch(x)||siteSearch.matchesDua(x,query)).map(x=>item(x,'dua')).join('')||empty() : groups;
+    return `${section('Дуа по ситуациям')}<p class="lead">Выберите тему. Материалы появятся только внутри выбранного раздела.</p>${search()}${results}${footer()}`;
+  }
+  const label=special.get(duaGroup)||cats.get(duaGroup)||'Дуа';
+  const list=duaGroup==='adhkar' ? entries.filter(x=>x.contentKind==='dhikr' && !x.categoryIds.some(id=>['morning','evening','surahs'].includes(id)))
+    : special.has(duaGroup)||duaGroup==='returning' ? duaCategoryEntries(duaGroup) : prayers(duaGroup);
+  const note=duaGroup==='requests'?`<p class="lead">${qLabel('Это примеры обращений к Аллаху. Исполнение желания в определённый срок не обещано.','Инҳо намунаҳои дуо ба Аллоҳанд. Бароварда шудани орзу дар муҳлати муайян ваъда нашудааст.')}</p>`:'';
+  const a=list.filter(x=>textSearch(x)||(duaSelections.has(duaGroup)&&siteSearch.matchesDua(x,query)));
+  const back=special.has(duaGroup)||duaGroup==='returning' ? `<button class="action" data-tab="home">← ${qLabel('Главная','Асосӣ')}</button>` : backButton('dua');
+  return `${back}${section(label)}${note}${search()}<p class="lead">Материалов: ${a.length}</p>${a.map(x=>item(x,'dua')).join('')||empty()}${footer()}`;
 }
 function empty() { return '<p class="empty">Подходящих материалов нет. Попробуйте другой запрос или откройте каталог тем.</p>'; }
 function names() {
@@ -17354,7 +17442,7 @@ document.addEventListener('click',async e => {
   const b = e.target.closest('button,[data-close]'); if(!b) return;
   if(b.id==='navMore') { const opened=$('#nav').classList.toggle('more-open'); b.setAttribute('aria-expanded',String(opened)); if(opened) $('#nav .nav-secondary').focus(); return; }
   if(b.dataset.tab==='hadith' && location.hash!=='#hadith'){location.hash='hadith';return;}
-  if(b.dataset.tab) { const wasMore=$('#nav').classList.contains('more-open'); closeNavMore(); while(active) close(); if(b.dataset.tab === 'review') { toggleReview(); } else { reviewReturnState = null; setTab(b.dataset.tab); if(b.dataset.filter) { duaGroup=b.dataset.filter; render(); } if(b.id==='qSearchBtn') $('#search')?.focus(); else if(homeHero.contains(b) || (wasMore&&b.classList.contains('nav-secondary'))) $('#screen').focus({preventScroll:true}); } return; }
+  if(b.dataset.tab) { const wasMore=$('#nav').classList.contains('more-open'); closeNavMore(); while(active) close(); if(b.dataset.tab === 'review') { toggleReview(); } else { reviewReturnState = null; setTab(b.dataset.tab,b.dataset.filter); if(b.id==='qSearchBtn') $('#search')?.focus(); else if(homeHero.contains(b) || (wasMore&&b.classList.contains('nav-secondary'))) $('#screen').focus({preventScroll:true}); } return; }
   if('futureRetry' in b.dataset && isFutureSection(tab)){futureSectionErrors.delete(tab);render();return;}
   if(b.dataset.beginner) { openBeginner(); return; }
   if('courseRetry' in b.dataset) { beginnerCourseFailed=false;loadBeginnerCourse();return; }
